@@ -23,3 +23,6 @@ members = [
     "tools",
 ]
 
+[tool.ruff]
+line-length = 100
+

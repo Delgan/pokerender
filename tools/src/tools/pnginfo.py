@@ -74,10 +74,7 @@ def _fields_for_chunk(
         return {"text": payload.decode("latin-1")}
 
     if chunk_type == "PLTE":
-        entries = [
-            tuple(payload[index : index + 3])
-            for index in range(0, len(payload), 3)
-        ]
+        entries = [tuple(payload[index : index + 3]) for index in range(0, len(payload), 3)]
         return {
             "palette_entry_count": len(entries),
             "palette_entries": entries,
@@ -108,7 +105,7 @@ def _fields_for_chunk(
     return {}
 
 
-def parse_png(path: Path) -> Iterator[PngChunk]:
+def _parse_png(path: Path) -> Iterator[PngChunk]:
     """Yield the fields found in *path* without validating PNG conformance."""
     data = path.read_bytes()
     if data[:8] != _PNG_SIGNATURE:
@@ -151,7 +148,7 @@ def pnginfo(path: Path, console: Console | None = None) -> None:
     """Print the fields found in a PNG using Rich."""
     console = console or Console()
 
-    for chunk in parse_png(path):
+    for chunk in _parse_png(path):
         console.print(
             f"[bold cyan]{chunk.chunk_type}[/] [dim]@ {chunk.offset}[/] "
             f"[green]length[/]=[white]{chunk.length}[/] "
