@@ -1,0 +1,2951 @@
+{
+  "pokemon": [
+    {
+      "slug": "bulbasaur",
+      "dex_number": 1,
+      "species": "bulbasaur",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "ivysaur",
+      "dex_number": 2,
+      "species": "ivysaur",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "venusaur",
+      "dex_number": 3,
+      "species": "venusaur",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "charmander",
+      "dex_number": 4,
+      "species": "charmander",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "charmeleon",
+      "dex_number": 5,
+      "species": "charmeleon",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "charizard",
+      "dex_number": 6,
+      "species": "charizard",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "squirtle",
+      "dex_number": 7,
+      "species": "squirtle",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "wartortle",
+      "dex_number": 8,
+      "species": "wartortle",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "blastoise",
+      "dex_number": 9,
+      "species": "blastoise",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "caterpie",
+      "dex_number": 10,
+      "species": "caterpie",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "metapod",
+      "dex_number": 11,
+      "species": "metapod",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "butterfree",
+      "dex_number": 12,
+      "species": "butterfree",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "weedle",
+      "dex_number": 13,
+      "species": "weedle",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "kakuna",
+      "dex_number": 14,
+      "species": "kakuna",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "beedrill",
+      "dex_number": 15,
+      "species": "beedrill",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "pidgey",
+      "dex_number": 16,
+      "species": "pidgey",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "pidgeotto",
+      "dex_number": 17,
+      "species": "pidgeotto",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "pidgeot",
+      "dex_number": 18,
+      "species": "pidgeot",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "rattata",
+      "dex_number": 19,
+      "species": "rattata",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "raticate",
+      "dex_number": 20,
+      "species": "raticate",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "spearow",
+      "dex_number": 21,
+      "species": "spearow",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "fearow",
+      "dex_number": 22,
+      "species": "fearow",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "ekans",
+      "dex_number": 23,
+      "species": "ekans",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "arbok",
+      "dex_number": 24,
+      "species": "arbok",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "pikachu",
+      "dex_number": 25,
+      "species": "pikachu",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "raichu",
+      "dex_number": 26,
+      "species": "raichu",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "sandshrew",
+      "dex_number": 27,
+      "species": "sandshrew",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "sandslash",
+      "dex_number": 28,
+      "species": "sandslash",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "nidoran-f",
+      "dex_number": 29,
+      "species": "nidoran-f",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "nidorina",
+      "dex_number": 30,
+      "species": "nidorina",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "nidoqueen",
+      "dex_number": 31,
+      "species": "nidoqueen",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "nidoran-m",
+      "dex_number": 32,
+      "species": "nidoran-m",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "nidorino",
+      "dex_number": 33,
+      "species": "nidorino",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "nidoking",
+      "dex_number": 34,
+      "species": "nidoking",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "clefairy",
+      "dex_number": 35,
+      "species": "clefairy",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "clefable",
+      "dex_number": 36,
+      "species": "clefable",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "vulpix",
+      "dex_number": 37,
+      "species": "vulpix",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "ninetales",
+      "dex_number": 38,
+      "species": "ninetales",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "jigglypuff",
+      "dex_number": 39,
+      "species": "jigglypuff",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "wigglytuff",
+      "dex_number": 40,
+      "species": "wigglytuff",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "zubat",
+      "dex_number": 41,
+      "species": "zubat",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "golbat",
+      "dex_number": 42,
+      "species": "golbat",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "oddish",
+      "dex_number": 43,
+      "species": "oddish",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "gloom",
+      "dex_number": 44,
+      "species": "gloom",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "vileplume",
+      "dex_number": 45,
+      "species": "vileplume",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "paras",
+      "dex_number": 46,
+      "species": "paras",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "parasect",
+      "dex_number": 47,
+      "species": "parasect",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "venonat",
+      "dex_number": 48,
+      "species": "venonat",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "venomoth",
+      "dex_number": 49,
+      "species": "venomoth",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "diglett",
+      "dex_number": 50,
+      "species": "diglett",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "dugtrio",
+      "dex_number": 51,
+      "species": "dugtrio",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "meowth",
+      "dex_number": 52,
+      "species": "meowth",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "persian",
+      "dex_number": 53,
+      "species": "persian",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "psyduck",
+      "dex_number": 54,
+      "species": "psyduck",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "golduck",
+      "dex_number": 55,
+      "species": "golduck",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "mankey",
+      "dex_number": 56,
+      "species": "mankey",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "primeape",
+      "dex_number": 57,
+      "species": "primeape",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "growlithe",
+      "dex_number": 58,
+      "species": "growlithe",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "arcanine",
+      "dex_number": 59,
+      "species": "arcanine",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "poliwag",
+      "dex_number": 60,
+      "species": "poliwag",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "poliwhirl",
+      "dex_number": 61,
+      "species": "poliwhirl",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "poliwrath",
+      "dex_number": 62,
+      "species": "poliwrath",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "abra",
+      "dex_number": 63,
+      "species": "abra",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "kadabra",
+      "dex_number": 64,
+      "species": "kadabra",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "alakazam",
+      "dex_number": 65,
+      "species": "alakazam",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "machop",
+      "dex_number": 66,
+      "species": "machop",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "machoke",
+      "dex_number": 67,
+      "species": "machoke",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "machamp",
+      "dex_number": 68,
+      "species": "machamp",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "bellsprout",
+      "dex_number": 69,
+      "species": "bellsprout",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "weepinbell",
+      "dex_number": 70,
+      "species": "weepinbell",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "victreebel",
+      "dex_number": 71,
+      "species": "victreebel",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "tentacool",
+      "dex_number": 72,
+      "species": "tentacool",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "tentacruel",
+      "dex_number": 73,
+      "species": "tentacruel",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "geodude",
+      "dex_number": 74,
+      "species": "geodude",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "graveler",
+      "dex_number": 75,
+      "species": "graveler",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "golem",
+      "dex_number": 76,
+      "species": "golem",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "ponyta",
+      "dex_number": 77,
+      "species": "ponyta",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "rapidash",
+      "dex_number": 78,
+      "species": "rapidash",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "slowpoke",
+      "dex_number": 79,
+      "species": "slowpoke",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "slowbro",
+      "dex_number": 80,
+      "species": "slowbro",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "magnemite",
+      "dex_number": 81,
+      "species": "magnemite",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "magneton",
+      "dex_number": 82,
+      "species": "magneton",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "farfetchd",
+      "dex_number": 83,
+      "species": "farfetchd",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "doduo",
+      "dex_number": 84,
+      "species": "doduo",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "dodrio",
+      "dex_number": 85,
+      "species": "dodrio",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "seel",
+      "dex_number": 86,
+      "species": "seel",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "dewgong",
+      "dex_number": 87,
+      "species": "dewgong",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "grimer",
+      "dex_number": 88,
+      "species": "grimer",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "muk",
+      "dex_number": 89,
+      "species": "muk",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "shellder",
+      "dex_number": 90,
+      "species": "shellder",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "cloyster",
+      "dex_number": 91,
+      "species": "cloyster",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "gastly",
+      "dex_number": 92,
+      "species": "gastly",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "haunter",
+      "dex_number": 93,
+      "species": "haunter",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "gengar",
+      "dex_number": 94,
+      "species": "gengar",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "onix",
+      "dex_number": 95,
+      "species": "onix",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "drowzee",
+      "dex_number": 96,
+      "species": "drowzee",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "hypno",
+      "dex_number": 97,
+      "species": "hypno",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "krabby",
+      "dex_number": 98,
+      "species": "krabby",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "kingler",
+      "dex_number": 99,
+      "species": "kingler",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "voltorb",
+      "dex_number": 100,
+      "species": "voltorb",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "electrode",
+      "dex_number": 101,
+      "species": "electrode",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "exeggcute",
+      "dex_number": 102,
+      "species": "exeggcute",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "exeggutor",
+      "dex_number": 103,
+      "species": "exeggutor",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "cubone",
+      "dex_number": 104,
+      "species": "cubone",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "marowak",
+      "dex_number": 105,
+      "species": "marowak",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "hitmonlee",
+      "dex_number": 106,
+      "species": "hitmonlee",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "hitmonchan",
+      "dex_number": 107,
+      "species": "hitmonchan",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "lickitung",
+      "dex_number": 108,
+      "species": "lickitung",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "koffing",
+      "dex_number": 109,
+      "species": "koffing",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "weezing",
+      "dex_number": 110,
+      "species": "weezing",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "rhyhorn",
+      "dex_number": 111,
+      "species": "rhyhorn",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "rhydon",
+      "dex_number": 112,
+      "species": "rhydon",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "chansey",
+      "dex_number": 113,
+      "species": "chansey",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "tangela",
+      "dex_number": 114,
+      "species": "tangela",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "kangaskhan",
+      "dex_number": 115,
+      "species": "kangaskhan",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "horsea",
+      "dex_number": 116,
+      "species": "horsea",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "seadra",
+      "dex_number": 117,
+      "species": "seadra",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "goldeen",
+      "dex_number": 118,
+      "species": "goldeen",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "seaking",
+      "dex_number": 119,
+      "species": "seaking",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "staryu",
+      "dex_number": 120,
+      "species": "staryu",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "starmie",
+      "dex_number": 121,
+      "species": "starmie",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "mr-mime",
+      "dex_number": 122,
+      "species": "mr-mime",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "scyther",
+      "dex_number": 123,
+      "species": "scyther",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "jynx",
+      "dex_number": 124,
+      "species": "jynx",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "electabuzz",
+      "dex_number": 125,
+      "species": "electabuzz",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "magmar",
+      "dex_number": 126,
+      "species": "magmar",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "pinsir",
+      "dex_number": 127,
+      "species": "pinsir",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "tauros",
+      "dex_number": 128,
+      "species": "tauros",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "magikarp",
+      "dex_number": 129,
+      "species": "magikarp",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "gyarados",
+      "dex_number": 130,
+      "species": "gyarados",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "lapras",
+      "dex_number": 131,
+      "species": "lapras",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "ditto",
+      "dex_number": 132,
+      "species": "ditto",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "eevee",
+      "dex_number": 133,
+      "species": "eevee",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "vaporeon",
+      "dex_number": 134,
+      "species": "vaporeon",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "jolteon",
+      "dex_number": 135,
+      "species": "jolteon",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "flareon",
+      "dex_number": 136,
+      "species": "flareon",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "porygon",
+      "dex_number": 137,
+      "species": "porygon",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "omanyte",
+      "dex_number": 138,
+      "species": "omanyte",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "omastar",
+      "dex_number": 139,
+      "species": "omastar",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "kabuto",
+      "dex_number": 140,
+      "species": "kabuto",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "kabutops",
+      "dex_number": 141,
+      "species": "kabutops",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "aerodactyl",
+      "dex_number": 142,
+      "species": "aerodactyl",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "snorlax",
+      "dex_number": 143,
+      "species": "snorlax",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "articuno",
+      "dex_number": 144,
+      "species": "articuno",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "zapdos",
+      "dex_number": 145,
+      "species": "zapdos",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "moltres",
+      "dex_number": 146,
+      "species": "moltres",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "dratini",
+      "dex_number": 147,
+      "species": "dratini",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "dragonair",
+      "dex_number": 148,
+      "species": "dragonair",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "dragonite",
+      "dex_number": 149,
+      "species": "dragonite",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "mewtwo",
+      "dex_number": 150,
+      "species": "mewtwo",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "mew",
+      "dex_number": 151,
+      "species": "mew",
+      "variant": null,
+      "generation": 1
+    },
+    {
+      "slug": "chikorita",
+      "dex_number": 152,
+      "species": "chikorita",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "bayleef",
+      "dex_number": 153,
+      "species": "bayleef",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "meganium",
+      "dex_number": 154,
+      "species": "meganium",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "cyndaquil",
+      "dex_number": 155,
+      "species": "cyndaquil",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "quilava",
+      "dex_number": 156,
+      "species": "quilava",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "typhlosion",
+      "dex_number": 157,
+      "species": "typhlosion",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "totodile",
+      "dex_number": 158,
+      "species": "totodile",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "croconaw",
+      "dex_number": 159,
+      "species": "croconaw",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "feraligatr",
+      "dex_number": 160,
+      "species": "feraligatr",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "sentret",
+      "dex_number": 161,
+      "species": "sentret",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "furret",
+      "dex_number": 162,
+      "species": "furret",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "hoothoot",
+      "dex_number": 163,
+      "species": "hoothoot",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "noctowl",
+      "dex_number": 164,
+      "species": "noctowl",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "ledyba",
+      "dex_number": 165,
+      "species": "ledyba",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "ledian",
+      "dex_number": 166,
+      "species": "ledian",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "spinarak",
+      "dex_number": 167,
+      "species": "spinarak",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "ariados",
+      "dex_number": 168,
+      "species": "ariados",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "crobat",
+      "dex_number": 169,
+      "species": "crobat",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "chinchou",
+      "dex_number": 170,
+      "species": "chinchou",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "lanturn",
+      "dex_number": 171,
+      "species": "lanturn",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "pichu",
+      "dex_number": 172,
+      "species": "pichu",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "cleffa",
+      "dex_number": 173,
+      "species": "cleffa",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "igglybuff",
+      "dex_number": 174,
+      "species": "igglybuff",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "togepi",
+      "dex_number": 175,
+      "species": "togepi",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "togetic",
+      "dex_number": 176,
+      "species": "togetic",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "natu",
+      "dex_number": 177,
+      "species": "natu",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "xatu",
+      "dex_number": 178,
+      "species": "xatu",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "mareep",
+      "dex_number": 179,
+      "species": "mareep",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "flaaffy",
+      "dex_number": 180,
+      "species": "flaaffy",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "ampharos",
+      "dex_number": 181,
+      "species": "ampharos",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "bellossom",
+      "dex_number": 182,
+      "species": "bellossom",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "marill",
+      "dex_number": 183,
+      "species": "marill",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "azumarill",
+      "dex_number": 184,
+      "species": "azumarill",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "sudowoodo",
+      "dex_number": 185,
+      "species": "sudowoodo",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "politoed",
+      "dex_number": 186,
+      "species": "politoed",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "hoppip",
+      "dex_number": 187,
+      "species": "hoppip",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "skiploom",
+      "dex_number": 188,
+      "species": "skiploom",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "jumpluff",
+      "dex_number": 189,
+      "species": "jumpluff",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "aipom",
+      "dex_number": 190,
+      "species": "aipom",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "sunkern",
+      "dex_number": 191,
+      "species": "sunkern",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "sunflora",
+      "dex_number": 192,
+      "species": "sunflora",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "yanma",
+      "dex_number": 193,
+      "species": "yanma",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "wooper",
+      "dex_number": 194,
+      "species": "wooper",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "quagsire",
+      "dex_number": 195,
+      "species": "quagsire",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "espeon",
+      "dex_number": 196,
+      "species": "espeon",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "umbreon",
+      "dex_number": 197,
+      "species": "umbreon",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "murkrow",
+      "dex_number": 198,
+      "species": "murkrow",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "slowking",
+      "dex_number": 199,
+      "species": "slowking",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "misdreavus",
+      "dex_number": 200,
+      "species": "misdreavus",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "unown",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "unown-a",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "a",
+      "generation": 2
+    },
+    {
+      "slug": "unown-b",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "b",
+      "generation": 2
+    },
+    {
+      "slug": "unown-c",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "c",
+      "generation": 2
+    },
+    {
+      "slug": "unown-d",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "d",
+      "generation": 2
+    },
+    {
+      "slug": "unown-e",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "e",
+      "generation": 2
+    },
+    {
+      "slug": "unown-exclamation",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "exclamation",
+      "generation": 3
+    },
+    {
+      "slug": "unown-f",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "f",
+      "generation": 2
+    },
+    {
+      "slug": "unown-g",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "g",
+      "generation": 2
+    },
+    {
+      "slug": "unown-h",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "h",
+      "generation": 2
+    },
+    {
+      "slug": "unown-i",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "i",
+      "generation": 2
+    },
+    {
+      "slug": "unown-j",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "j",
+      "generation": 2
+    },
+    {
+      "slug": "unown-k",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "k",
+      "generation": 2
+    },
+    {
+      "slug": "unown-l",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "l",
+      "generation": 2
+    },
+    {
+      "slug": "unown-m",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "m",
+      "generation": 2
+    },
+    {
+      "slug": "unown-n",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "n",
+      "generation": 2
+    },
+    {
+      "slug": "unown-o",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "o",
+      "generation": 2
+    },
+    {
+      "slug": "unown-p",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "p",
+      "generation": 2
+    },
+    {
+      "slug": "unown-q",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "q",
+      "generation": 2
+    },
+    {
+      "slug": "unown-question",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "question",
+      "generation": 3
+    },
+    {
+      "slug": "unown-r",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "r",
+      "generation": 2
+    },
+    {
+      "slug": "unown-s",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "s",
+      "generation": 2
+    },
+    {
+      "slug": "unown-t",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "t",
+      "generation": 2
+    },
+    {
+      "slug": "unown-u",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "u",
+      "generation": 2
+    },
+    {
+      "slug": "unown-v",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "v",
+      "generation": 2
+    },
+    {
+      "slug": "unown-w",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "w",
+      "generation": 2
+    },
+    {
+      "slug": "unown-x",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "x",
+      "generation": 2
+    },
+    {
+      "slug": "unown-y",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "y",
+      "generation": 2
+    },
+    {
+      "slug": "unown-z",
+      "dex_number": 201,
+      "species": "unown",
+      "variant": "z",
+      "generation": 2
+    },
+    {
+      "slug": "wobbuffet",
+      "dex_number": 202,
+      "species": "wobbuffet",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "girafarig",
+      "dex_number": 203,
+      "species": "girafarig",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "pineco",
+      "dex_number": 204,
+      "species": "pineco",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "forretress",
+      "dex_number": 205,
+      "species": "forretress",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "dunsparce",
+      "dex_number": 206,
+      "species": "dunsparce",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "gligar",
+      "dex_number": 207,
+      "species": "gligar",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "steelix",
+      "dex_number": 208,
+      "species": "steelix",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "snubbull",
+      "dex_number": 209,
+      "species": "snubbull",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "granbull",
+      "dex_number": 210,
+      "species": "granbull",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "qwilfish",
+      "dex_number": 211,
+      "species": "qwilfish",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "scizor",
+      "dex_number": 212,
+      "species": "scizor",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "shuckle",
+      "dex_number": 213,
+      "species": "shuckle",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "heracross",
+      "dex_number": 214,
+      "species": "heracross",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "sneasel",
+      "dex_number": 215,
+      "species": "sneasel",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "teddiursa",
+      "dex_number": 216,
+      "species": "teddiursa",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "ursaring",
+      "dex_number": 217,
+      "species": "ursaring",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "slugma",
+      "dex_number": 218,
+      "species": "slugma",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "magcargo",
+      "dex_number": 219,
+      "species": "magcargo",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "swinub",
+      "dex_number": 220,
+      "species": "swinub",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "piloswine",
+      "dex_number": 221,
+      "species": "piloswine",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "corsola",
+      "dex_number": 222,
+      "species": "corsola",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "remoraid",
+      "dex_number": 223,
+      "species": "remoraid",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "octillery",
+      "dex_number": 224,
+      "species": "octillery",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "delibird",
+      "dex_number": 225,
+      "species": "delibird",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "mantine",
+      "dex_number": 226,
+      "species": "mantine",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "skarmory",
+      "dex_number": 227,
+      "species": "skarmory",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "houndour",
+      "dex_number": 228,
+      "species": "houndour",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "houndoom",
+      "dex_number": 229,
+      "species": "houndoom",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "kingdra",
+      "dex_number": 230,
+      "species": "kingdra",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "phanpy",
+      "dex_number": 231,
+      "species": "phanpy",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "donphan",
+      "dex_number": 232,
+      "species": "donphan",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "porygon2",
+      "dex_number": 233,
+      "species": "porygon2",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "stantler",
+      "dex_number": 234,
+      "species": "stantler",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "smeargle",
+      "dex_number": 235,
+      "species": "smeargle",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "tyrogue",
+      "dex_number": 236,
+      "species": "tyrogue",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "hitmontop",
+      "dex_number": 237,
+      "species": "hitmontop",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "smoochum",
+      "dex_number": 238,
+      "species": "smoochum",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "elekid",
+      "dex_number": 239,
+      "species": "elekid",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "magby",
+      "dex_number": 240,
+      "species": "magby",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "miltank",
+      "dex_number": 241,
+      "species": "miltank",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "blissey",
+      "dex_number": 242,
+      "species": "blissey",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "raikou",
+      "dex_number": 243,
+      "species": "raikou",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "entei",
+      "dex_number": 244,
+      "species": "entei",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "suicune",
+      "dex_number": 245,
+      "species": "suicune",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "larvitar",
+      "dex_number": 246,
+      "species": "larvitar",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "pupitar",
+      "dex_number": 247,
+      "species": "pupitar",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "tyranitar",
+      "dex_number": 248,
+      "species": "tyranitar",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "lugia",
+      "dex_number": 249,
+      "species": "lugia",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "ho-oh",
+      "dex_number": 250,
+      "species": "ho-oh",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "celebi",
+      "dex_number": 251,
+      "species": "celebi",
+      "variant": null,
+      "generation": 2
+    },
+    {
+      "slug": "treecko",
+      "dex_number": 252,
+      "species": "treecko",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "grovyle",
+      "dex_number": 253,
+      "species": "grovyle",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "sceptile",
+      "dex_number": 254,
+      "species": "sceptile",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "torchic",
+      "dex_number": 255,
+      "species": "torchic",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "combusken",
+      "dex_number": 256,
+      "species": "combusken",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "blaziken",
+      "dex_number": 257,
+      "species": "blaziken",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "mudkip",
+      "dex_number": 258,
+      "species": "mudkip",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "marshtomp",
+      "dex_number": 259,
+      "species": "marshtomp",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "swampert",
+      "dex_number": 260,
+      "species": "swampert",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "poochyena",
+      "dex_number": 261,
+      "species": "poochyena",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "mightyena",
+      "dex_number": 262,
+      "species": "mightyena",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "zigzagoon",
+      "dex_number": 263,
+      "species": "zigzagoon",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "linoone",
+      "dex_number": 264,
+      "species": "linoone",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "wurmple",
+      "dex_number": 265,
+      "species": "wurmple",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "silcoon",
+      "dex_number": 266,
+      "species": "silcoon",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "beautifly",
+      "dex_number": 267,
+      "species": "beautifly",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "cascoon",
+      "dex_number": 268,
+      "species": "cascoon",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "dustox",
+      "dex_number": 269,
+      "species": "dustox",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "lotad",
+      "dex_number": 270,
+      "species": "lotad",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "lombre",
+      "dex_number": 271,
+      "species": "lombre",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "ludicolo",
+      "dex_number": 272,
+      "species": "ludicolo",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "seedot",
+      "dex_number": 273,
+      "species": "seedot",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "nuzleaf",
+      "dex_number": 274,
+      "species": "nuzleaf",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "shiftry",
+      "dex_number": 275,
+      "species": "shiftry",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "taillow",
+      "dex_number": 276,
+      "species": "taillow",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "swellow",
+      "dex_number": 277,
+      "species": "swellow",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "wingull",
+      "dex_number": 278,
+      "species": "wingull",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "pelipper",
+      "dex_number": 279,
+      "species": "pelipper",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "ralts",
+      "dex_number": 280,
+      "species": "ralts",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "kirlia",
+      "dex_number": 281,
+      "species": "kirlia",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "gardevoir",
+      "dex_number": 282,
+      "species": "gardevoir",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "surskit",
+      "dex_number": 283,
+      "species": "surskit",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "masquerain",
+      "dex_number": 284,
+      "species": "masquerain",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "shroomish",
+      "dex_number": 285,
+      "species": "shroomish",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "breloom",
+      "dex_number": 286,
+      "species": "breloom",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "slakoth",
+      "dex_number": 287,
+      "species": "slakoth",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "vigoroth",
+      "dex_number": 288,
+      "species": "vigoroth",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "slaking",
+      "dex_number": 289,
+      "species": "slaking",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "nincada",
+      "dex_number": 290,
+      "species": "nincada",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "ninjask",
+      "dex_number": 291,
+      "species": "ninjask",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "shedinja",
+      "dex_number": 292,
+      "species": "shedinja",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "whismur",
+      "dex_number": 293,
+      "species": "whismur",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "loudred",
+      "dex_number": 294,
+      "species": "loudred",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "exploud",
+      "dex_number": 295,
+      "species": "exploud",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "makuhita",
+      "dex_number": 296,
+      "species": "makuhita",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "hariyama",
+      "dex_number": 297,
+      "species": "hariyama",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "azurill",
+      "dex_number": 298,
+      "species": "azurill",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "nosepass",
+      "dex_number": 299,
+      "species": "nosepass",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "skitty",
+      "dex_number": 300,
+      "species": "skitty",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "delcatty",
+      "dex_number": 301,
+      "species": "delcatty",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "sableye",
+      "dex_number": 302,
+      "species": "sableye",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "mawile",
+      "dex_number": 303,
+      "species": "mawile",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "aron",
+      "dex_number": 304,
+      "species": "aron",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "lairon",
+      "dex_number": 305,
+      "species": "lairon",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "aggron",
+      "dex_number": 306,
+      "species": "aggron",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "meditite",
+      "dex_number": 307,
+      "species": "meditite",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "medicham",
+      "dex_number": 308,
+      "species": "medicham",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "electrike",
+      "dex_number": 309,
+      "species": "electrike",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "manectric",
+      "dex_number": 310,
+      "species": "manectric",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "plusle",
+      "dex_number": 311,
+      "species": "plusle",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "minun",
+      "dex_number": 312,
+      "species": "minun",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "volbeat",
+      "dex_number": 313,
+      "species": "volbeat",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "illumise",
+      "dex_number": 314,
+      "species": "illumise",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "roselia",
+      "dex_number": 315,
+      "species": "roselia",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "gulpin",
+      "dex_number": 316,
+      "species": "gulpin",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "swalot",
+      "dex_number": 317,
+      "species": "swalot",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "carvanha",
+      "dex_number": 318,
+      "species": "carvanha",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "sharpedo",
+      "dex_number": 319,
+      "species": "sharpedo",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "wailmer",
+      "dex_number": 320,
+      "species": "wailmer",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "wailord",
+      "dex_number": 321,
+      "species": "wailord",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "numel",
+      "dex_number": 322,
+      "species": "numel",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "camerupt",
+      "dex_number": 323,
+      "species": "camerupt",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "torkoal",
+      "dex_number": 324,
+      "species": "torkoal",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "spoink",
+      "dex_number": 325,
+      "species": "spoink",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "grumpig",
+      "dex_number": 326,
+      "species": "grumpig",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "spinda",
+      "dex_number": 327,
+      "species": "spinda",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "trapinch",
+      "dex_number": 328,
+      "species": "trapinch",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "vibrava",
+      "dex_number": 329,
+      "species": "vibrava",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "flygon",
+      "dex_number": 330,
+      "species": "flygon",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "cacnea",
+      "dex_number": 331,
+      "species": "cacnea",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "cacturne",
+      "dex_number": 332,
+      "species": "cacturne",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "swablu",
+      "dex_number": 333,
+      "species": "swablu",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "altaria",
+      "dex_number": 334,
+      "species": "altaria",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "zangoose",
+      "dex_number": 335,
+      "species": "zangoose",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "seviper",
+      "dex_number": 336,
+      "species": "seviper",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "lunatone",
+      "dex_number": 337,
+      "species": "lunatone",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "solrock",
+      "dex_number": 338,
+      "species": "solrock",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "barboach",
+      "dex_number": 339,
+      "species": "barboach",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "whiscash",
+      "dex_number": 340,
+      "species": "whiscash",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "corphish",
+      "dex_number": 341,
+      "species": "corphish",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "crawdaunt",
+      "dex_number": 342,
+      "species": "crawdaunt",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "baltoy",
+      "dex_number": 343,
+      "species": "baltoy",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "claydol",
+      "dex_number": 344,
+      "species": "claydol",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "lileep",
+      "dex_number": 345,
+      "species": "lileep",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "cradily",
+      "dex_number": 346,
+      "species": "cradily",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "anorith",
+      "dex_number": 347,
+      "species": "anorith",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "armaldo",
+      "dex_number": 348,
+      "species": "armaldo",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "feebas",
+      "dex_number": 349,
+      "species": "feebas",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "milotic",
+      "dex_number": 350,
+      "species": "milotic",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "castform",
+      "dex_number": 351,
+      "species": "castform",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "castform-rainy",
+      "dex_number": 351,
+      "species": "castform",
+      "variant": "rainy",
+      "generation": 3
+    },
+    {
+      "slug": "castform-snowy",
+      "dex_number": 351,
+      "species": "castform",
+      "variant": "snowy",
+      "generation": 3
+    },
+    {
+      "slug": "castform-sunny",
+      "dex_number": 351,
+      "species": "castform",
+      "variant": "sunny",
+      "generation": 3
+    },
+    {
+      "slug": "kecleon",
+      "dex_number": 352,
+      "species": "kecleon",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "shuppet",
+      "dex_number": 353,
+      "species": "shuppet",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "banette",
+      "dex_number": 354,
+      "species": "banette",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "duskull",
+      "dex_number": 355,
+      "species": "duskull",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "dusclops",
+      "dex_number": 356,
+      "species": "dusclops",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "tropius",
+      "dex_number": 357,
+      "species": "tropius",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "chimecho",
+      "dex_number": 358,
+      "species": "chimecho",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "absol",
+      "dex_number": 359,
+      "species": "absol",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "wynaut",
+      "dex_number": 360,
+      "species": "wynaut",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "snorunt",
+      "dex_number": 361,
+      "species": "snorunt",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "glalie",
+      "dex_number": 362,
+      "species": "glalie",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "spheal",
+      "dex_number": 363,
+      "species": "spheal",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "sealeo",
+      "dex_number": 364,
+      "species": "sealeo",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "walrein",
+      "dex_number": 365,
+      "species": "walrein",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "clamperl",
+      "dex_number": 366,
+      "species": "clamperl",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "huntail",
+      "dex_number": 367,
+      "species": "huntail",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "gorebyss",
+      "dex_number": 368,
+      "species": "gorebyss",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "relicanth",
+      "dex_number": 369,
+      "species": "relicanth",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "luvdisc",
+      "dex_number": 370,
+      "species": "luvdisc",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "bagon",
+      "dex_number": 371,
+      "species": "bagon",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "shelgon",
+      "dex_number": 372,
+      "species": "shelgon",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "salamence",
+      "dex_number": 373,
+      "species": "salamence",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "beldum",
+      "dex_number": 374,
+      "species": "beldum",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "metang",
+      "dex_number": 375,
+      "species": "metang",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "metagross",
+      "dex_number": 376,
+      "species": "metagross",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "regirock",
+      "dex_number": 377,
+      "species": "regirock",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "regice",
+      "dex_number": 378,
+      "species": "regice",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "registeel",
+      "dex_number": 379,
+      "species": "registeel",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "latias",
+      "dex_number": 380,
+      "species": "latias",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "latios",
+      "dex_number": 381,
+      "species": "latios",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "kyogre",
+      "dex_number": 382,
+      "species": "kyogre",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "groudon",
+      "dex_number": 383,
+      "species": "groudon",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "rayquaza",
+      "dex_number": 384,
+      "species": "rayquaza",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "jirachi",
+      "dex_number": 385,
+      "species": "jirachi",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "deoxys",
+      "dex_number": 386,
+      "species": "deoxys",
+      "variant": null,
+      "generation": 3
+    },
+    {
+      "slug": "deoxys-attack",
+      "dex_number": 386,
+      "species": "deoxys",
+      "variant": "attack",
+      "generation": 3
+    },
+    {
+      "slug": "deoxys-defense",
+      "dex_number": 386,
+      "species": "deoxys",
+      "variant": "defense",
+      "generation": 3
+    },
+    {
+      "slug": "deoxys-normal",
+      "dex_number": 386,
+      "species": "deoxys",
+      "variant": "normal",
+      "generation": 3
+    },
+    {
+      "slug": "deoxys-speed",
+      "dex_number": 386,
+      "species": "deoxys",
+      "variant": "speed",
+      "generation": 3
+    }
+  ]
+}
