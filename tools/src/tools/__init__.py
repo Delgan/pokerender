@@ -3,7 +3,7 @@
 import click
 
 from .download_bulbapedia_sprites import command as download_bulbapedia_sprites_command
-from .make_catalog import command as make_catalog_command
+from .make_json_catalog import command as make_json_catalog_command
 from .make_transparency_mask import command as make_transparency_mask_command
 from .pnginfo import command as pnginfo_command
 from .restructure_for_pokeapi import command as restructure_for_pokeapi_command
@@ -16,6 +16,6 @@ def main() -> None:
 
 main.add_command(pnginfo_command)
 main.add_command(download_bulbapedia_sprites_command)
-main.add_command(make_catalog_command)
+main.add_command(make_json_catalog_command)
 main.add_command(make_transparency_mask_command)
 main.add_command(restructure_for_pokeapi_command)
