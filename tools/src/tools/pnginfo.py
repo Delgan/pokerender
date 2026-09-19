@@ -1,9 +1,9 @@
 """Minimal PNG field parser and Rich-based printer."""
 
+import struct
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
-import struct
-from typing import Iterator
 
 import click
 from rich.console import Console

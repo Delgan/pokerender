@@ -74,7 +74,7 @@ def supported_categories(generation: int, version: str):
 
 def plan_category_sprites(
     *, catalog: list[Pokemon], generation: int, version: str, category: str, slug: str | None
-) -> Iterator[SpriteTask]:
+):
     """Yield tasks for one category."""
     if category not in supported_categories(generation, version):
         raise ValueError(f"unsupported category for {version}: {category}")
@@ -91,7 +91,7 @@ def plan_category_sprites(
 
 def plan_version_sprites(
     *, catalog: list[Pokemon], generation: int, version: str, slug: str | None
-) -> Iterator[SpriteTask]:
+):
     """Yield tasks for every category in one version."""
     for category in supported_categories(generation, version):
         yield from plan_category_sprites(
@@ -99,9 +99,7 @@ def plan_version_sprites(
         )
 
 
-def plan_gen_sprites(
-    *, catalog: list[Pokemon], generation: int, slug: str | None
-) -> Iterator[SpriteTask]:
+def plan_gen_sprites(*, catalog: list[Pokemon], generation: int, slug: str | None):
     """Yield tasks for every version and category in one generation."""
     for version in supported_versions(generation):
         yield from plan_version_sprites(
@@ -109,7 +107,7 @@ def plan_gen_sprites(
         )
 
 
-def plan_all_sprites(*, catalog: list[Pokemon], slug: str | None) -> Iterator[SpriteTask]:
+def plan_all_sprites(*, catalog: list[Pokemon], slug: str | None):
     """Yield tasks for every generation, version, and category."""
     for generation in supported_generations():
         for version in supported_versions(generation):

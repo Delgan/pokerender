@@ -1,7 +1,7 @@
 """Build a Pokémon catalog from PokeAPI."""
 
-from collections.abc import Iterator
 import json
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +14,6 @@ from rich.progress import (
     TextColumn,
     TimeRemainingColumn,
 )
-
 
 _POKEAPI_URL = "https://pokeapi.co/api/v2"
 _GENERATIONS = {

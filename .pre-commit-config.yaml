@@ -1,7 +1,7 @@
 repos:
   # General file checks
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -15,15 +15,25 @@ repos:
 
   # Python code formatting with Ruff
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.1.13
+    rev: v0.16.8
     hooks:
       - id: ruff
         args: ['--fix']
       - id: ruff-format
 
+  # Type checking
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty
+        entry: uv run --locked ty check
+        language: system
+        types: [python]
+        pass_filenames: false
+
   # Spell checking
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.2.6
+    rev: v2.4.3
     hooks:
       - id: codespell
 

@@ -1,7 +1,6 @@
 """Transparency mask generation utility."""
 
 from pathlib import Path
-
 import click
 from PIL import Image
 

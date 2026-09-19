@@ -3,14 +3,9 @@ name = "pokerender"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "Delgan", email = "delgan.py@gmail.com" }
-]
+authors = [{ name = "Delgan", email = "delgan.py@gmail.com" }]
 requires-python = ">=3.13"
-dependencies = [
-    "click>=8.5.0",
-    "pooch>=1.9.0",
-]
+dependencies = ["click>=8.5.0", "pooch>=1.9.0"]
 
 [project.scripts]
 pokerender = "pokerender._cli:main"
@@ -20,10 +15,34 @@ requires = ["uv_build>=0.12.7,<0.13.0"]
 build-backend = "uv_build"
 
 [tool.uv.workspace]
-members = [
-    "tools",
-]
+members = ["tools"]
 
 [tool.ruff]
 line-length = 100
+target-version = "py313"
 
+[tool.ruff.lint]
+select = [
+    "F",
+    "E",
+    "W",
+    "I",
+    "UP",
+    "B",
+    "N",
+    "D",
+    "PT",
+    "PYI",
+    "RET",
+    "RUF",
+    "PERF",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.2",
+    "ty>=0.0.82",
+]

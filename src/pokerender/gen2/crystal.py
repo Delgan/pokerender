@@ -1,7 +1,7 @@
 """Generation 2 Crystal renderer."""
 
-from ..catalog import Pokemon
 from .._rendering import require_supported
+from ..catalog import Pokemon
 
 
 def categories() -> tuple[str, ...]:

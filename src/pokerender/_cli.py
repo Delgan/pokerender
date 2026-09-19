@@ -7,13 +7,13 @@ import click
 from ._pipeline import run
 from ._planning import (
     SpriteTask,
+    plan_all_sprites,
+    plan_category_sprites,
+    plan_gen_sprites,
+    plan_version_sprites,
     supported_categories,
     supported_generations,
     supported_versions,
-    plan_category_sprites,
-    plan_all_sprites,
-    plan_gen_sprites,
-    plan_version_sprites,
 )
 from .catalog import load_pokemon_catalog
 
@@ -31,7 +31,10 @@ def _category_command(generation: int, version: str, category: str) -> click.Com
 
     @click.command(
         name=category,
-        help=f"Render every sprite in the {category!r} category, or choose a SLUG to render one sprite.",
+        help=(
+            f"Render every sprite in the {category!r} category, "
+            "or choose a SLUG to render one sprite."
+        ),
         short_help="Render sprites from this category.",
     )
     @click.argument("slug", required=False)
