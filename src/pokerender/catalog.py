@@ -1,11 +1,36 @@
 """Access the embedded Pokémon catalog."""
 
 import json
+from dataclasses import dataclass
 from importlib.resources import files
-from typing import Any
 
 
-def load_pokemon_catalog() -> dict[str, Any]:
+@dataclass(frozen=True, slots=True)
+class Pokemon:
+    """A Pokémon entry from the embedded catalog."""
+
+    slug: str
+    dex_number: int
+    species: str
+    variant: str | None
+    generation: int
+
+
+def load_pokemon_catalog() -> list[Pokemon]:
     """Load and return the embedded Pokémon catalog."""
     catalog = files("pokerender").joinpath("data", "catalog.json")
-    return json.loads(catalog.read_text(encoding="utf-8"))
+    entries = json.loads(catalog.read_text(encoding="utf-8"))["pokemon"]
+    return [Pokemon(**entry) for entry in entries]
+
+
+def by_slug(catalog: list[Pokemon], slug: str) -> Pokemon:
+    """Return the catalog entry matching ``slug``."""
+    for entry in catalog:
+        if entry.slug == slug:
+            return entry
+    raise ValueError(f"unknown Pokémon: {slug}")
+
+
+def up_to(catalog: list[Pokemon], generation: int) -> list[Pokemon]:
+    """Return catalog entries available up to and including a generation."""
+    return [entry for entry in catalog if entry.generation <= generation]

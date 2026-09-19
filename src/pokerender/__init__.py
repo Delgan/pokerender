@@ -1,5 +1,3 @@
-from .catalog import load_pokemon_catalog
+"""Public Python API for pokerender."""
 
-
-def main() -> None:
-    print(load_pokemon_catalog()["pokemon"])
+__all__ = []

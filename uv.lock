@@ -256,11 +256,15 @@ name = "pokerender"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "click" },
     { name = "pooch" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pooch", specifier = ">=1.9.0" }]
+requires-dist = [
+    { name = "click", specifier = ">=8.5.0" },
+    { name = "pooch", specifier = ">=1.9.0" },
+]
 
 [[package]]
 name = "pokerender-tools"
