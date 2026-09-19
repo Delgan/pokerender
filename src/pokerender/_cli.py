@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import click
+from rich.progress import Progress
 
 from ._pipeline import run
 from ._planning import (
@@ -17,6 +18,7 @@ from ._planning import (
     supported_generations,
     supported_versions,
 )
+from ._progress import progress_columns
 from ._sources import clear_cache
 from .catalog import Pokemon, load_pokemon_catalog
 
@@ -35,7 +37,12 @@ def _run_planner(planner: Iterable[SpriteTask], source_overrides: dict[str, Path
         tasks = list(planner)
     except ValueError as error:
         raise click.ClickException(str(error)) from error
-    run(tasks, source_overrides)
+    progress = Progress(*progress_columns())
+    progress.start()
+    try:
+        run(tasks, source_overrides, progress=progress)
+    finally:
+        progress.stop()
 
 
 def _category_command(generation: int, version: str, category: str) -> click.Command:

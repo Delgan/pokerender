@@ -3,9 +3,60 @@
 import logging
 import shutil
 from dataclasses import dataclass
-from pathlib import Path
+from typing import cast
 
 import pooch
+from pooch.typing import Downloader
+from rich import filesize
+from rich.progress import Progress, TaskID
+
+
+class _RichProgressBar:
+    """Adapt a Rich task to Pooch's progress-bar protocol."""
+
+    def __init__(self, progress: Progress, repository: str):
+        self.progress = progress
+        self.repository = repository
+        self.task_id: TaskID | None = None
+        self.total = 0
+        self.completed = 0
+        self.finalizing = False
+
+    def update(self, completed: int) -> None:
+        if self.task_id is None:
+            self.task_id = self.progress.add_task(
+                f"Downloading [bold]{self.repository}[/bold]",
+                total=None,
+                downloaded="0 B",
+                kind="download",
+                status="",
+            )
+        if self.finalizing:
+            if completed:
+                self.completed = completed
+            self.finalizing = False
+        else:
+            self.completed += completed
+        self.progress.update(
+            self.task_id,
+            total=self.total or None,
+            completed=self.completed,
+            downloaded=filesize.decimal(self.completed),
+        )
+
+    def reset(self) -> None:
+        if self.task_id is not None:
+            self.finalizing = True
+
+    def close(self) -> None:
+        if self.task_id is not None:
+            self.progress.update(
+                self.task_id,
+                total=self.completed,
+                completed=self.completed,
+                downloaded=filesize.decimal(self.completed),
+                status="[green]OK[/green]",
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,7 +82,7 @@ def clear_cache():
         pass
 
 
-def resolve_source(spec: SourceSpec) -> Path:
+def resolve_source(spec: SourceSpec, progress: Progress):
     """Return a local source checkout, downloading it when necessary."""
     root = cache_path()
 
@@ -39,6 +90,9 @@ def resolve_source(spec: SourceSpec) -> Path:
     archive_name = f"{source_name}.tar.gz"
     logger = pooch.get_logger()
     previous_level = logger.level
+    progress_bar = _RichProgressBar(progress, spec.repository)
+    downloader = pooch.HTTPDownloader(progressbar=progress_bar)
+
     logger.setLevel(logging.WARNING)
     try:
         pooch.retrieve(
@@ -47,6 +101,7 @@ def resolve_source(spec: SourceSpec) -> Path:
             fname=archive_name,
             path=root,
             processor=pooch.Untar(extract_dir=source_name),
+            downloader=cast(Downloader, downloader),
         )
     finally:
         logger.setLevel(previous_level)

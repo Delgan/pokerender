@@ -3,6 +3,8 @@
 from collections.abc import Iterable
 from pathlib import Path
 
+from rich.progress import Progress
+
 from . import gen1, gen2, gen3
 from ._planning import SpriteTask
 from ._sources import SourceSpec, resolve_source
@@ -108,7 +110,12 @@ def _render_one(task: SpriteTask, sources: dict[str, Path]) -> None:
             raise ValueError(f"unsupported generation: {task.generation}")
 
 
-def run(tasks: Iterable[SpriteTask], source_overrides: dict[str, Path] | None = None) -> None:
+def run(
+    tasks: Iterable[SpriteTask],
+    source_overrides: dict[str, Path] | None = None,
+    *,
+    progress: Progress,
+):
     """Resolve sources before executing tasks sequentially."""
     task_list = list(tasks)
     overrides = source_overrides or {}
@@ -121,9 +128,19 @@ def run(tasks: Iterable[SpriteTask], source_overrides: dict[str, Path] | None = 
             continue
         override = overrides.get(name)
         if override is not None:
+            if not override.is_dir():
+                raise ValueError(f"source path is not a directory: {override}")
             sources[name] = override
         else:
-            sources[name] = resolve_source(specs[name])
+            sources[name] = resolve_source(specs[name], progress)
 
+    if not task_list:
+        return
+
+    render_task = progress.add_task(
+        "Rendering sprites", total=len(task_list), kind="render", status=""
+    )
     for task in task_list:
         _render_one(task, sources)
+        progress.advance(render_task)
+    progress.update(render_task, status="[green]OK[/green]")
