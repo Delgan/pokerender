@@ -1,6 +1,8 @@
 """Command-line interface for pokerender."""
 
 from collections.abc import Iterable
+from dataclasses import dataclass
+from pathlib import Path
 
 import click
 
@@ -15,20 +17,28 @@ from ._planning import (
     supported_generations,
     supported_versions,
 )
-from .catalog import load_pokemon_catalog
+from ._sources import clear_cache
+from .catalog import Pokemon, load_pokemon_catalog
 
 
-def _run_planner(planner: Iterable[SpriteTask]) -> None:
+@dataclass(frozen=True, slots=True)
+class CliContext:
+    """State shared by all CLI commands."""
+
+    catalog: list[Pokemon]
+    source_overrides: dict[str, Path]
+
+
+def _run_planner(planner: Iterable[SpriteTask], source_overrides: dict[str, Path]) -> None:
     """Plan and run tasks, converting planning errors for the CLI."""
     try:
         tasks = list(planner)
     except ValueError as error:
         raise click.ClickException(str(error)) from error
-    run(tasks)
+    run(tasks, source_overrides)
 
 
 def _category_command(generation: int, version: str, category: str) -> click.Command:
-
     @click.command(
         name=category,
         help=(
@@ -40,20 +50,20 @@ def _category_command(generation: int, version: str, category: str) -> click.Com
     @click.argument("slug", required=False)
     @click.pass_context
     def category_command(ctx: click.Context, slug: str | None) -> None:
+        state: CliContext = ctx.find_root().obj
         planner = plan_category_sprites(
-            catalog=ctx.find_root().obj,
+            catalog=state.catalog,
             generation=generation,
             version=version,
             category=category,
             slug=slug,
         )
-        _run_planner(planner)
+        _run_planner(planner, state.source_overrides)
 
     return category_command
 
 
 def _version_command(generation: int, version: str) -> click.Group:
-
     @click.group(
         name=version,
         invoke_without_command=True,
@@ -64,53 +74,101 @@ def _version_command(generation: int, version: str) -> click.Group:
     @click.pass_context
     def group(ctx: click.Context) -> None:
         if ctx.invoked_subcommand is None:
+            state: CliContext = ctx.find_root().obj
             planner = plan_version_sprites(
-                catalog=ctx.find_root().obj, generation=generation, version=version, slug=None
+                catalog=state.catalog,
+                generation=generation,
+                version=version,
             )
-            _run_planner(planner)
+            _run_planner(planner, state.source_overrides)
 
     for category in supported_categories(generation, version):
         group.add_command(_category_command(generation, version, category))
-
     return group
 
 
 def _generation_command(generation: int) -> click.Group:
-
     @click.group(
         name=f"gen{generation}",
         invoke_without_command=True,
         subcommand_metavar="VERSION",
-        help=f"Render every sprite in generation {generation}, or choose a VERSION.",
+        help=f"Render every Pokémon sprite in generation {generation}, or choose a VERSION.",
         short_help="Render sprites from this generation.",
     )
     @click.pass_context
     def group(ctx: click.Context) -> None:
         if ctx.invoked_subcommand is None:
+            state: CliContext = ctx.find_root().obj
             planner = plan_gen_sprites(
-                catalog=ctx.find_root().obj, generation=generation, slug=None
+                catalog=state.catalog,
+                generation=generation,
             )
-            _run_planner(planner)
+            _run_planner(planner, state.source_overrides)
 
     for version in supported_versions(generation):
         group.add_command(_version_command(generation, version))
-
     return group
 
 
-def _main_command():
-
+def _main_command() -> click.Group:
     @click.group(
         invoke_without_command=True,
         subcommand_metavar="GENERATION",
         help="Render every Pokémon sprite, or choose a GENERATION.",
     )
+    @click.option(
+        "--refresh-sources",
+        is_flag=True,
+        help="Redownload all source repositories before rendering.",
+    )
+    @click.option(
+        "--pokered-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokered checkout instead of downloading it.",
+    )
+    @click.option(
+        "--pokeyellow-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokeyellow checkout instead of downloading it.",
+    )
+    @click.option(
+        "--pokegold-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokegold checkout instead of downloading it.",
+    )
+    @click.option(
+        "--pokecrystal-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokecrystal checkout instead of downloading it.",
+    )
+    @click.option(
+        "--pokeruby-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokeruby checkout instead of downloading it.",
+    )
+    @click.option(
+        "--pokefirered-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokefirered checkout instead of downloading it.",
+    )
+    @click.option(
+        "--pokeemerald-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokeemerald checkout instead of downloading it.",
+    )
     @click.pass_context
-    def main(ctx: click.Context) -> None:
-        ctx.obj = load_pokemon_catalog()
+    def main(ctx: click.Context, refresh_sources: bool, **paths: Path | None) -> None:
+        if refresh_sources:
+            clear_cache()
+        ctx.obj = CliContext(
+            catalog=load_pokemon_catalog(),
+            source_overrides={
+                name.removesuffix("_path"): path for name, path in paths.items() if path is not None
+            },
+        )
         if ctx.invoked_subcommand is None:
-            planner = plan_all_sprites(catalog=ctx.obj, slug=None)
-            _run_planner(planner)
+            planner = plan_all_sprites(catalog=ctx.obj.catalog)
+            _run_planner(planner, ctx.obj.source_overrides)
 
     for generation in supported_generations():
         main.add_command(_generation_command(generation))

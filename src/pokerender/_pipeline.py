@@ -1,40 +1,129 @@
 """Sequential execution of sprite tasks."""
 
 from collections.abc import Iterable
+from pathlib import Path
 
 from . import gen1, gen2, gen3
 from ._planning import SpriteTask
+from ._sources import SourceSpec, resolve_source
 
 
-def _render_one(task: SpriteTask) -> None:
-    """Render exactly one task."""
+def _source_specs() -> dict[str, SourceSpec]:
+    """Return the source repositories used by the renderer invocations."""
+    return {
+        "pokered": SourceSpec(
+            name="pokered",
+            repository="pret/pokered",
+            commit="a1a22aaf84d1675bcdbaeb194592379d586d838e",
+            sha256="be0520c19c43ef2396e6e91ae7bdb46fd7e7b5ea3a76a5f285e2231c0f32ce3c",
+        ),
+        "pokeyellow": SourceSpec(
+            name="pokeyellow",
+            repository="pret/pokeyellow",
+            commit="e89ead154b9968aa50eed9328ff2b38b6c194382",
+            sha256="2abfabd0f83420ce5d3f04d120729d2b3c4f5960ac23a89f1c66fd95477842ff",
+        ),
+        "pokegold": SourceSpec(
+            name="pokegold",
+            repository="pret/pokegold",
+            commit="656583c939d30f920a316177311a502dd222b57c",
+            sha256="dbed7124580157069b0b8c46756573beefffd61d1a5493759040900c17e7ba32",
+        ),
+        "pokecrystal": SourceSpec(
+            name="pokecrystal",
+            repository="pret/pokecrystal",
+            commit="7a7881d0d62e0ddbd82dcf10e7116807487ac651",
+            sha256="e5fee6761305e73e10742482fc2a97a9c2162ce132d821babef72f5dd40a4798",
+        ),
+        "pokeruby": SourceSpec(
+            name="pokeruby",
+            repository="pret/pokeruby",
+            commit="63a8cbf0016b351a4e68f7036fa0b77e23d2f2c1",
+            sha256="fb2bb0fd2947da6b045dee833c683067de4d058b0e07d89585c78e843e9506a4",
+        ),
+        "pokefirered": SourceSpec(
+            name="pokefirered",
+            repository="pret/pokefirered",
+            commit="c75f352304d529f6ba92d4f74b9cf8b5c3810788",
+            sha256="72686d411c84e7c847b678ea88c0a0b76a9f4ef615b63b24938dc3cd77f42ecd",
+        ),
+        "pokeemerald": SourceSpec(
+            name="pokeemerald",
+            repository="pret/pokeemerald",
+            commit="5eff78649e7170a877b961ef0b3da13b81a16038",
+            sha256="1a112b43069ce03571cf09dd3c7d368c2eaa05d04acc6275e4426d5fce98fe56",
+        ),
+    }
+
+
+def _source_name(task: SpriteTask) -> str:
+    """Return the source required by a task."""
     match task.generation, task.version:
-        case 1, "red":
-            gen1.red.render(task.category, task.pokemon)
-        case 1, "blue":
-            gen1.blue.render(task.category, task.pokemon)
+        case 1, "red" | "blue":
+            return "pokered"
         case 1, "yellow":
-            gen1.yellow.render(task.category, task.pokemon)
-        case 2, "gold":
-            gen2.gold.render(task.category, task.pokemon)
-        case 2, "silver":
-            gen2.silver.render(task.category, task.pokemon)
+            return "pokeyellow"
+        case 2, "gold" | "silver":
+            return "pokegold"
         case 2, "crystal":
-            gen2.crystal.render(task.category, task.pokemon)
+            return "pokecrystal"
         case 3, "emerald":
-            gen3.emerald.render(task.category, task.pokemon)
+            return "pokeemerald"
         case 3, "firered-leafgreen":
-            gen3.firered_leafgreen.render(task.category, task.pokemon)
+            return "pokefirered"
         case 3, "ruby-sapphire":
-            gen3.ruby_sapphire.render(task.category, task.pokemon)
+            return "pokeruby"
         case 1 | 2 | 3, _:
             raise ValueError(f"unsupported version: gen{task.generation}/{task.version}")
         case _:
             raise ValueError(f"unsupported generation: {task.generation}")
 
 
+def _render_one(task: SpriteTask, sources: dict[str, Path]) -> None:
+    """Render exactly one task using its renderer-specific source."""
+    match task.generation, task.version:
+        case 1, "red":
+            gen1.red.render(task.category, task.pokemon, pokered=sources["pokered"])
+        case 1, "blue":
+            gen1.blue.render(task.category, task.pokemon, pokered=sources["pokered"])
+        case 1, "yellow":
+            gen1.yellow.render(task.category, task.pokemon, pokeyellow=sources["pokeyellow"])
+        case 2, "gold":
+            gen2.gold.render(task.category, task.pokemon, pokegold=sources["pokegold"])
+        case 2, "silver":
+            gen2.silver.render(task.category, task.pokemon, pokegold=sources["pokegold"])
+        case 2, "crystal":
+            gen2.crystal.render(task.category, task.pokemon, pokecrystal=sources["pokecrystal"])
+        case 3, "emerald":
+            gen3.emerald.render(task.category, task.pokemon, pokeemerald=sources["pokeemerald"])
+        case 3, "firered-leafgreen":
+            gen3.firered_leafgreen.render(
+                task.category, task.pokemon, pokefirered=sources["pokefirered"]
+            )
+        case 3, "ruby-sapphire":
+            gen3.ruby_sapphire.render(task.category, task.pokemon, pokeruby=sources["pokeruby"])
+        case 1 | 2 | 3, _:
+            raise ValueError(f"unsupported version: gen{task.generation}/{task.version}")
+        case _:
+            raise ValueError(f"unsupported generation: {task.generation}")
 
-def run(tasks: Iterable[SpriteTask]) -> None:
-    """Execute tasks sequentially."""
-    for task in tasks:
-        _render_one(task)
+
+def run(tasks: Iterable[SpriteTask], source_overrides: dict[str, Path] | None = None) -> None:
+    """Resolve sources before executing tasks sequentially."""
+    task_list = list(tasks)
+    overrides = source_overrides or {}
+    specs = _source_specs()
+
+    sources: dict[str, Path] = {}
+    for task in task_list:
+        name = _source_name(task)
+        if name in sources:
+            continue
+        override = overrides.get(name)
+        if override is not None:
+            sources[name] = override
+        else:
+            sources[name] = resolve_source(specs[name])
+
+    for task in task_list:
+        _render_one(task, sources)

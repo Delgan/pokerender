@@ -1,5 +1,7 @@
 """Generation 3 FireRed/LeafGreen renderer."""
 
+from pathlib import Path
+
 from .._rendering import require_supported
 from ..catalog import Pokemon
 
@@ -15,6 +17,6 @@ def supports(category: str, pokemon: Pokemon) -> bool:
 
 
 @require_supported(supports)
-def render(category: str, pokemon: Pokemon) -> None:
+def render(category: str, pokemon: Pokemon, pokefirered: Path) -> None:
     """Render one FireRed/LeafGreen sprite."""
     print(f"/gen3/firered-leafgreen/{category}/{pokemon.slug}")
