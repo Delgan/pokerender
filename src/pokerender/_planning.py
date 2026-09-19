@@ -1,8 +1,8 @@
 """Turn user selections into concrete, renderable sprite tasks."""
 
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import get_args, get_type_hints
+from typing import Protocol
 
 from . import gen1, gen2, gen3
 from .catalog import Pokemon, by_slug, up_to
@@ -26,54 +26,54 @@ class SpriteTask:
         return self.generation, self.version, self.category, self.slug
 
 
-def _categories_from_renderer(renderer: Callable[..., object]) -> tuple[str, ...]:
-    """Extract the category literals declared by a renderer."""
-    category = get_type_hints(renderer)["category"]
-    return tuple(get_args(category))
+class _Renderer(Protocol):
+    """Interface implemented by each game-version renderer module."""
+
+    def categories(self) -> tuple[str, ...]:
+        """Return the sprite categories provided by the renderer."""
+        ...
+
+    def supports(self, category: str, pokemon: Pokemon) -> bool:
+        """Return whether the renderer provides a requested sprite."""
+        ...
 
 
-def _renderer_catalog():
-    """Return the supported renderer generations, versions, and categories."""
-    return (
-        (1, "red", _categories_from_renderer(gen1.red.render)),
-        (1, "blue", _categories_from_renderer(gen1.blue.render)),
-        (1, "yellow", _categories_from_renderer(gen1.yellow.render)),
-        (2, "gold", _categories_from_renderer(gen2.gold.render)),
-        (2, "silver", _categories_from_renderer(gen2.silver.render)),
-        (2, "crystal", _categories_from_renderer(gen2.crystal.render)),
-        (3, "firered-leafgreen", _categories_from_renderer(gen3.firered_leafgreen.render)),
-        (3, "ruby-sapphire", _categories_from_renderer(gen3.ruby_sapphire.render)),
-        (3, "emerald", _categories_from_renderer(gen3.emerald.render)),
-    )
+def _renderer_catalog() -> dict[tuple[int, str], _Renderer]:
+    """Return the supported generation/version renderers."""
+    return {
+        (1, "red"): gen1.red,
+        (1, "blue"): gen1.blue,
+        (1, "yellow"): gen1.yellow,
+        (2, "gold"): gen2.gold,
+        (2, "silver"): gen2.silver,
+        (2, "crystal"): gen2.crystal,
+        (3, "firered-leafgreen"): gen3.firered_leafgreen,
+        (3, "ruby-sapphire"): gen3.ruby_sapphire,
+        (3, "emerald"): gen3.emerald,
+    }
 
 
 def supported_generations():
     """Return the supported generations."""
-    return tuple(sorted({gen for gen, _, _ in _renderer_catalog()}))
+    return tuple(sorted({gen for gen, _ in _renderer_catalog()}))
 
 
 def supported_versions(generation: int):
     """Return the supported versions for a generation."""
     if generation not in supported_generations():
         raise ValueError(f"unsupported generation: {generation}")
-    return tuple(version for gen, version, _ in _renderer_catalog() if gen == generation)
+    return tuple(version for gen, version in _renderer_catalog() if gen == generation)
 
 
 def supported_categories(generation: int, version: str):
     """Return the categories supported by a generation/version pair."""
     if version not in supported_versions(generation):
         raise ValueError(f"unsupported version: gen{generation}/{version}")
-    render_id = (generation, version)
-    return next(cats for gen, ver, cats in _renderer_catalog() if (gen, ver) == render_id)
+    return _renderer_catalog()[(generation, version)].categories()
 
 
 def plan_category_sprites(
-    *,
-    catalog: list[Pokemon],
-    generation: int,
-    version: str,
-    category: str,
-    slug: str | None,
+    *, catalog: list[Pokemon], generation: int, version: str, category: str, slug: str | None
 ) -> Iterator[SpriteTask]:
     """Yield tasks for one category."""
     if category not in supported_categories(generation, version):
@@ -85,24 +85,17 @@ def plan_category_sprites(
         return
 
     for pokemon in up_to(catalog, generation):
-        yield SpriteTask(generation, version, category, pokemon)
+        if _renderer_catalog()[(generation, version)].supports(category, pokemon):
+            yield SpriteTask(generation, version, category, pokemon)
 
 
 def plan_version_sprites(
-    *,
-    catalog: list[Pokemon],
-    generation: int,
-    version: str,
-    slug: str | None,
+    *, catalog: list[Pokemon], generation: int, version: str, slug: str | None
 ) -> Iterator[SpriteTask]:
     """Yield tasks for every category in one version."""
     for category in supported_categories(generation, version):
         yield from plan_category_sprites(
-            catalog=catalog,
-            generation=generation,
-            version=version,
-            category=category,
-            slug=slug,
+            catalog=catalog, generation=generation, version=version, category=category, slug=slug
         )
 
 
@@ -112,14 +105,14 @@ def plan_gen_sprites(
     """Yield tasks for every version and category in one generation."""
     for version in supported_versions(generation):
         yield from plan_version_sprites(
-            catalog=catalog,
-            generation=generation,
-            version=version,
-            slug=slug,
+            catalog=catalog, generation=generation, version=version, slug=slug
         )
 
 
 def plan_all_sprites(*, catalog: list[Pokemon], slug: str | None) -> Iterator[SpriteTask]:
     """Yield tasks for every generation, version, and category."""
     for generation in supported_generations():
-        yield from plan_gen_sprites(catalog=catalog, generation=generation, slug=slug)
+        for version in supported_versions(generation):
+            yield from plan_version_sprites(
+                catalog=catalog, generation=generation, version=version, slug=slug
+            )
