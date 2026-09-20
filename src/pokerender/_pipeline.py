@@ -7,6 +7,7 @@ from rich.progress import Progress
 
 from . import gen1, gen2, gen3
 from ._planning import SpriteTask
+from ._rendering import RenderedSprite
 from ._sources import SourceSpec, resolve_source
 
 
@@ -81,33 +82,87 @@ def _source_name(task: SpriteTask) -> str:
             raise ValueError(f"unsupported generation: {task.generation}")
 
 
-def _render_one(task: SpriteTask, sources: dict[str, Path]) -> None:
+def _render_one(task: SpriteTask, sources: dict[str, Path]) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""
     match task.generation, task.version:
         case 1, "red":
-            gen1.red.render(task.category, task.pokemon, pokered=sources["pokered"])
+            result = gen1.red.render(
+                task.category,
+                task.pokemon,
+                pokered=sources["pokered"],
+            )
         case 1, "blue":
-            gen1.blue.render(task.category, task.pokemon, pokered=sources["pokered"])
+            result = gen1.blue.render(
+                task.category,
+                task.pokemon,
+                pokered=sources["pokered"],
+            )
         case 1, "yellow":
-            gen1.yellow.render(task.category, task.pokemon, pokeyellow=sources["pokeyellow"])
+            result = gen1.yellow.render(
+                task.category,
+                task.pokemon,
+                pokeyellow=sources["pokeyellow"],
+            )
         case 2, "gold":
-            gen2.gold.render(task.category, task.pokemon, pokegold=sources["pokegold"])
+            result = gen2.gold.render(
+                task.category,
+                task.pokemon,
+                pokegold=sources["pokegold"],
+            )
         case 2, "silver":
-            gen2.silver.render(task.category, task.pokemon, pokegold=sources["pokegold"])
+            result = gen2.silver.render(
+                task.category,
+                task.pokemon,
+                pokegold=sources["pokegold"],
+            )
         case 2, "crystal":
-            gen2.crystal.render(task.category, task.pokemon, pokecrystal=sources["pokecrystal"])
+            result = gen2.crystal.render(
+                task.category,
+                task.pokemon,
+                pokecrystal=sources["pokecrystal"],
+            )
         case 3, "emerald":
-            gen3.emerald.render(task.category, task.pokemon, pokeemerald=sources["pokeemerald"])
+            result = gen3.emerald.render(
+                task.category,
+                task.pokemon,
+                pokeemerald=sources["pokeemerald"],
+            )
         case 3, "firered-leafgreen":
-            gen3.firered_leafgreen.render(
-                task.category, task.pokemon, pokefirered=sources["pokefirered"]
+            result = gen3.firered_leafgreen.render(
+                task.category,
+                task.pokemon,
+                pokefirered=sources["pokefirered"],
             )
         case 3, "ruby-sapphire":
-            gen3.ruby_sapphire.render(task.category, task.pokemon, pokeruby=sources["pokeruby"])
+            result = gen3.ruby_sapphire.render(
+                task.category,
+                task.pokemon,
+                pokeruby=sources["pokeruby"],
+            )
         case 1 | 2 | 3, _:
             raise ValueError(f"unsupported version: gen{task.generation}/{task.version}")
         case _:
             raise ValueError(f"unsupported generation: {task.generation}")
+
+    return result
+
+
+def _destination(
+    task: SpriteTask,
+    output: Path | None,
+    strip_components: int,
+    output_as_file: bool,
+):
+    """Return the destination stem for a rendered task."""
+    if not 0 <= strip_components <= 3:
+        raise ValueError(f"strip_components must be between 0 and 3: {strip_components}")
+
+    if output_as_file:
+        return (output if output is not None else Path(task.slug)).with_suffix("")
+
+    path_parts = task.path.split("/")
+    relative_parts = path_parts[strip_components:]
+    return (output or Path("sprites")).joinpath(*relative_parts)
 
 
 def run(
@@ -115,6 +170,9 @@ def run(
     source_overrides: dict[str, Path] | None = None,
     *,
     progress: Progress,
+    output: Path | None = None,
+    strip_components: int = 0,
+    output_as_file: bool = False,
 ):
     """Resolve sources before executing tasks sequentially."""
     task_list = list(tasks)
@@ -140,7 +198,11 @@ def run(
     render_task = progress.add_task(
         "Rendering sprites", total=len(task_list), kind="render", status=""
     )
+
     for task in task_list:
-        _render_one(task, sources)
+        destination = _destination(task, output, strip_components, output_as_file)
+        result = _render_one(task, sources)
+        result.save(destination)
         progress.advance(render_task)
+
     progress.update(render_task, status="[green]OK[/green]")

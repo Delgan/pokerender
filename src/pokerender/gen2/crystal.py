@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from .._rendering import require_supported
+from .._rendering import RenderedSprite, require_supported
 from ..catalog import Pokemon
 
 
@@ -24,6 +24,6 @@ def supports(category: str, pokemon: Pokemon) -> bool:
 
 
 @require_supported(supports)
-def render(category: str, pokemon: Pokemon, pokecrystal: Path) -> None:
+def render(category: str, pokemon: Pokemon, pokecrystal: Path) -> RenderedSprite:
     """Render one Crystal sprite."""
-    print(f"/gen2/crystal/{category}/{pokemon.slug}")
+    raise NotImplementedError

@@ -1,3 +1,6 @@
 """Public Python API for pokerender."""
 
-__all__ = []
+from ._errors import SpriteUnavailableError
+from ._rendering import RenderedSprite
+
+__all__ = ["RenderedSprite", "SpriteUnavailableError"]

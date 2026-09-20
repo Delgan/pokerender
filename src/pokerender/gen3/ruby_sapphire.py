@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from .._rendering import require_supported
+from .._rendering import RenderedSprite, require_supported
 from ..catalog import Pokemon
 
 
@@ -21,6 +21,6 @@ def supports(category: str, pokemon: Pokemon) -> bool:
 
 
 @require_supported(supports)
-def render(category: str, pokemon: Pokemon, pokeruby: Path) -> None:
+def render(category: str, pokemon: Pokemon, pokeruby: Path) -> RenderedSprite:
     """Render one Ruby/Sapphire sprite."""
-    print(f"/gen3/ruby-sapphire/{category}/{pokemon.slug}")
+    raise NotImplementedError

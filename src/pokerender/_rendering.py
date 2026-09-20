@@ -2,13 +2,54 @@
 
 from collections.abc import Callable
 from functools import wraps
+from io import BytesIO
 from pathlib import Path
 from typing import Any, TypeVar
 
+from PIL import Image
+from PIL.Image import Image as PILImage
+
+from ._errors import SpriteUnavailableError
 from .catalog import Pokemon
-from .errors import SpriteUnavailableError
 
 R = TypeVar("R")
+
+
+class RenderedSprite:
+    """Encoded sprite data and the file suffix it should be written with."""
+
+    __slots__ = ("_data", "_suffix")
+
+    def __init__(self, data: bytes, suffix: str) -> None:
+        if not suffix.startswith(".") or "/" in suffix or "\\" in suffix:
+            raise ValueError(f"invalid sprite suffix: {suffix!r}")
+        self._data = bytes(data)
+        self._suffix = suffix
+
+    @property
+    def data(self) -> bytes:
+        """Return the original encoded bytes."""
+        return self._data
+
+    @property
+    def suffix(self) -> str:
+        """Return the file suffix, including the leading dot."""
+        return self._suffix
+
+    def save(self, destination: Path, *, with_suffix: bool = True) -> Path:
+        """Write the original bytes and return the path that was written."""
+        destination = Path(destination)
+        if with_suffix:
+            destination = destination.with_suffix(self._suffix)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(self._data)
+        return destination
+
+    def to_pil(self) -> PILImage:
+        """Decode the bytes as a Pillow image without re-encoding them."""
+        image = Image.open(BytesIO(self._data))
+        image.load()
+        return image
 
 
 def require_supported(supports: Callable[[str, Pokemon], bool]):
