@@ -10,6 +10,7 @@ from rich.progress import Progress
 from ._pipeline import run
 from ._planning import (
     SpriteTask,
+    filter_sprite_tasks,
     plan_all_sprites,
     plan_category_sprites,
     plan_gen_sprites,
@@ -29,12 +30,17 @@ class CliContext:
 
     catalog: list[Pokemon]
     source_overrides: dict[str, Path]
+    filters: tuple[str, ...]
 
 
-def _run_planner(planner: Iterable[SpriteTask], source_overrides: dict[str, Path]) -> None:
-    """Plan and run tasks, converting planning errors for the CLI."""
+def _run_planner(
+    planner: Iterable[SpriteTask],
+    source_overrides: dict[str, Path],
+    filters: tuple[str, ...],
+) -> None:
+    """Plan, filter, and run tasks, converting planning errors for the CLI."""
     try:
-        tasks = list(planner)
+        tasks = list(filter_sprite_tasks(planner, filters))
     except ValueError as error:
         raise click.ClickException(str(error)) from error
     progress = Progress(*progress_columns())
@@ -65,7 +71,7 @@ def _category_command(generation: int, version: str, category: str) -> click.Com
             category=category,
             slug=slug,
         )
-        _run_planner(planner, state.source_overrides)
+        _run_planner(planner, state.source_overrides, state.filters)
 
     return category_command
 
@@ -87,7 +93,7 @@ def _version_command(generation: int, version: str) -> click.Group:
                 generation=generation,
                 version=version,
             )
-            _run_planner(planner, state.source_overrides)
+            _run_planner(planner, state.source_overrides, state.filters)
 
     for category in supported_categories(generation, version):
         group.add_command(_category_command(generation, version, category))
@@ -110,7 +116,7 @@ def _generation_command(generation: int) -> click.Group:
                 catalog=state.catalog,
                 generation=generation,
             )
-            _run_planner(planner, state.source_overrides)
+            _run_planner(planner, state.source_overrides, state.filters)
 
     for version in supported_versions(generation):
         group.add_command(_version_command(generation, version))
@@ -122,6 +128,16 @@ def _main_command() -> click.Group:
         invoke_without_command=True,
         subcommand_metavar="GENERATION",
         help="Render every Pokémon sprite, or choose a GENERATION.",
+    )
+    @click.option(
+        "--filter",
+        "filters",
+        multiple=True,
+        metavar="GLOB",
+        help=(
+            "Only render sprites whose canonical path matches GLOB. Canonical paths are of the form"
+            " GENERATION/VERSION/CATEGORY/SLUG. Repeat to include matches from multiple patterns."
+        ),
     )
     @click.option(
         "--refresh-sources",
@@ -164,7 +180,12 @@ def _main_command() -> click.Group:
         help="Use a local pokeemerald checkout instead of downloading it.",
     )
     @click.pass_context
-    def main(ctx: click.Context, refresh_sources: bool, **paths: Path | None) -> None:
+    def main(
+        ctx: click.Context,
+        filters: tuple[str, ...],
+        refresh_sources: bool,
+        **paths: Path | None,
+    ) -> None:
         if refresh_sources:
             clear_cache()
         ctx.obj = CliContext(
@@ -172,10 +193,15 @@ def _main_command() -> click.Group:
             source_overrides={
                 name.removesuffix("_path"): path for name, path in paths.items() if path is not None
             },
+            filters=filters,
         )
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(catalog=ctx.obj.catalog)
-            _run_planner(planner, ctx.obj.source_overrides)
+            _run_planner(
+                planner,
+                ctx.obj.source_overrides,
+                ctx.obj.filters,
+            )
 
     for generation in supported_generations():
         main.add_command(_generation_command(generation))

@@ -1,6 +1,8 @@
 """Turn user selections into concrete, renderable sprite tasks."""
 
+from collections.abc import Iterable
 from dataclasses import dataclass
+from pathlib import PurePosixPath
 
 from ._registry import renderer_spec, renderer_specs
 from .catalog import Pokemon, by_slug, up_to
@@ -22,6 +24,24 @@ class SpriteTask:
     @property
     def identity(self) -> tuple[int, str, str, str]:
         return self.generation, self.version, self.category, self.slug
+
+    @property
+    def path(self) -> str:
+        """Return the task's canonical path used by selection filters."""
+        return f"gen{self.generation}/{self.version}/{self.category}/{self.slug}"
+
+
+def filter_sprite_tasks(tasks: Iterable[SpriteTask], patterns: Iterable[str]):
+    """Yield tasks whose canonical path matches at least one glob pattern."""
+    patterns = tuple(patterns)
+    if not patterns:
+        yield from tasks
+        return
+
+    for task in tasks:
+        path = PurePosixPath(task.path)
+        if any(path.full_match(pattern, case_sensitive=True) for pattern in patterns):
+            yield task
 
 
 def supported_generations():
