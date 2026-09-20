@@ -1,5 +1,6 @@
 """Generation 3 Ruby/Sapphire renderer."""
 
+from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
 
@@ -66,6 +67,12 @@ def render(category: str, pokemon: Pokemon, pokeruby: Path) -> RenderedSprite:
     output = BytesIO()
     with Image.open(src / f"{template_name}.png") as image:
         image.load()
+        if pokemon.species == "spinda" and category.startswith("front-"):
+            spots_pattern = files("pokerender").joinpath(
+                "data", "gen3-spinda-masks", "ruby-sapphire.png"
+            )
+            with spots_pattern.open("rb") as mask_file, Image.open(mask_file) as mask:
+                image.paste(mask, mask=mask.convert("RGBA"))
         image.putpalette(palette)
         image.save(output, format="PNG", bits=4, compress_level=9)
 

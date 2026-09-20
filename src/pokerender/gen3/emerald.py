@@ -1,5 +1,6 @@
 """Generation 3 Emerald renderer."""
 
+from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
 
@@ -73,14 +74,17 @@ def render(category: str, pokemon: Pokemon, pokeemerald: Path) -> RenderedSprite
     output = BytesIO()
     with Image.open(template_src / f"{template_name}.png") as source:
         source.load()
+        if pokemon.species == "spinda" and category.startswith("front-"):
+            spots_pattern = files("pokerender").joinpath("data", "gen3-spinda-masks", "emerald.png")
+            with spots_pattern.open("rb") as mask_file, Image.open(mask_file) as mask:
+                source.paste(mask, mask=mask.convert("RGBA"))
+        source.putpalette(palette)
         if source.height > 64:
             height = source.height // 2
             top = 0 if crop_top else height
             with source.crop((0, top, source.width, top + height)) as image:
-                image.putpalette(palette)
                 image.save(output, format="PNG", bits=4, compress_level=9)
         else:
-            source.putpalette(palette)
             source.save(output, format="PNG", bits=4, compress_level=9)
 
     return RenderedSprite(output.getvalue(), ".png")
