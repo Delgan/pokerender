@@ -1,8 +1,17 @@
 """Generation 3 Ruby/Sapphire renderer."""
 
+from io import BytesIO
 from pathlib import Path
 
-from .._rendering import RenderedSprite, require_supported
+from PIL import Image, ImagePalette
+
+from .._rendering import (
+    RenderedSprite,
+    read_jasc_palette,
+    require_supported,
+    rgb555_to_rgb888,
+    rgb888_to_rgb555,
+)
 from ..catalog import Pokemon
 
 
@@ -23,4 +32,41 @@ def supports(category: str, pokemon: Pokemon) -> bool:
 @require_supported(supports)
 def render(category: str, pokemon: Pokemon, pokeruby: Path) -> RenderedSprite:
     """Render one Ruby/Sapphire sprite."""
-    raise NotImplementedError
+    species = pokemon.species.replace("-", "_")
+    src = pokeruby / "graphics" / "pokemon" / species
+
+    palette_name, template_name = {
+        "front-regular": ("normal", "front"),
+        "back-regular": ("normal", "back"),
+        "front-shiny": ("shiny", "front"),
+        "back-shiny": ("shiny", "back"),
+    }[category]
+
+    if pokemon.species == "unown":
+        variant = {
+            "exclamation": "exclamation_mark",
+            "question": "question_mark",
+        }.get(pokemon.variant, pokemon.variant or "a")
+        template_name = f"{template_name}_{variant}"
+    elif pokemon.species == "castform":
+        variant = pokemon.variant or "normal"
+        template_name = f"{template_name}_{variant}_form"
+        palette_suffix = "_shiny" if category.endswith("-shiny") else ""
+        palette_name = f"{variant}_form{palette_suffix}"
+
+    colors = read_jasc_palette(src / f"{palette_name}.pal")
+    if len(colors) != 16:
+        raise ValueError(f"expected 16 palette entries, got {len(colors)}")
+
+    colors = tuple(rgb555_to_rgb888(rgb888_to_rgb555(color)) for color in colors)
+    palette = ImagePalette.ImagePalette(
+        "RGB", bytes(component for color in colors for component in color)
+    )
+
+    output = BytesIO()
+    with Image.open(src / f"{template_name}.png") as image:
+        image.load()
+        image.putpalette(palette)
+        image.save(output, format="PNG", bits=4, compress_level=9)
+
+    return RenderedSprite(output.getvalue(), ".png")
