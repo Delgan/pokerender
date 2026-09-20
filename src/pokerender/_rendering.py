@@ -15,6 +15,39 @@ from .catalog import Pokemon
 R = TypeVar("R")
 
 
+def read_jasc_palette(path: Path) -> tuple[tuple[int, int, int], ...]:
+    """Read RGB colors from a JASC-PAL file."""
+    lines = path.read_text(encoding="ascii").splitlines()
+    if len(lines) < 3 or lines[:2] != ["JASC-PAL", "0100"]:
+        raise ValueError(f"unsupported palette format: {path}")
+
+    try:
+        count = int(lines[2])
+        colors = tuple(tuple(int(value) for value in line.split()) for line in lines[3 : 3 + count])
+    except ValueError as error:
+        raise ValueError(f"invalid palette: {path}") from error
+
+    if len(colors) != count or any(
+        len(color) != 3 or any(not 0 <= component <= 255 for component in color) for color in colors
+    ):
+        raise ValueError(f"invalid palette: {path}")
+    return tuple((color[0], color[1], color[2]) for color in colors)
+
+
+def rgb888_to_rgb555(color: tuple[int, int, int]) -> tuple[int, int, int]:
+    """Convert RGB888 channels to the 5-bit values used by GBA palettes."""
+    return color[0] // 8, color[1] // 8, color[2] // 8
+
+
+def rgb555_to_rgb888(color: tuple[int, int, int]) -> tuple[int, int, int]:
+    """Convert GBA RGB555 channels using gbagfx's upconversion algorithm."""
+    return (
+        color[0] * 255 // 31,
+        color[1] * 255 // 31,
+        color[2] * 255 // 31,
+    )
+
+
 class RenderedSprite:
     """Encoded sprite data and the file suffix it should be written with."""
 

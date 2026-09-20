@@ -1,8 +1,17 @@
 """Generation 3 FireRed/LeafGreen renderer."""
 
+from io import BytesIO
 from pathlib import Path
 
-from .._rendering import RenderedSprite, require_supported
+from PIL import Image, ImagePalette
+
+from .._rendering import (
+    RenderedSprite,
+    read_jasc_palette,
+    require_supported,
+    rgb555_to_rgb888,
+    rgb888_to_rgb555,
+)
 from ..catalog import Pokemon
 
 
@@ -19,4 +28,57 @@ def supports(category: str, pokemon: Pokemon) -> bool:
 @require_supported(supports)
 def render(category: str, pokemon: Pokemon, pokefirered: Path) -> RenderedSprite:
     """Render one FireRed/LeafGreen sprite."""
-    raise NotImplementedError
+    species = pokemon.species.replace("-", "_")
+    src = pokefirered / "graphics" / "pokemon" / species
+    palette_src = src
+    template_src = src
+
+    if pokemon.species == "unown":
+        variant = {
+            "exclamation": "exclamation_mark",
+            "question": "question_mark",
+        }.get(pokemon.variant, pokemon.variant or "a")
+        template_src /= variant
+    elif pokemon.species == "castform":
+        variant_src = src / (pokemon.variant or "normal")
+        palette_src = variant_src
+        template_src = variant_src
+
+    palette_name, template_name = {
+        "front-regular": ("normal", "front"),
+        "back-regular": ("normal", "back"),
+        "front-shiny": ("shiny", "front"),
+        "back-shiny": ("shiny", "back"),
+    }[category]
+
+    deoxys_crop_top = True
+    if pokemon.species == "deoxys":
+        if pokemon.slug == "deoxys-defense":
+            template_name += "_def"
+            deoxys_crop_top = False
+        elif pokemon.slug == "deoxys-attack":
+            deoxys_crop_top = False
+
+    colors = read_jasc_palette(palette_src / f"{palette_name}.pal")
+    if len(colors) != 16:
+        raise ValueError(f"expected 16 palette entries, got {len(colors)}")
+
+    colors = tuple(rgb555_to_rgb888(rgb888_to_rgb555(color)) for color in colors)
+    palette = ImagePalette.ImagePalette(
+        "RGB", bytes(component for color in colors for component in color)
+    )
+
+    output = BytesIO()
+    with Image.open(template_src / f"{template_name}.png") as source:
+        source.load()
+        if pokemon.species == "deoxys":
+            height = source.height // 2
+            top = 0 if deoxys_crop_top else height
+            with source.crop((0, top, source.width, top + height)) as image:
+                image.putpalette(palette)
+                image.save(output, format="PNG", bits=4, compress_level=9)
+        else:
+            source.putpalette(palette)
+            source.save(output, format="PNG", bits=4, compress_level=9)
+
+    return RenderedSprite(output.getvalue(), ".png")
