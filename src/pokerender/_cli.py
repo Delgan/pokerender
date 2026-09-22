@@ -5,7 +5,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import click
+from rich.console import Console
 from rich.progress import Progress
+from rich.text import Text
+from rich.tree import Tree
 
 from ._pipeline import run
 from ._planning import (
@@ -33,6 +36,27 @@ class CliContext:
     filters: tuple[str, ...]
     output: Path | None
     gif: bool
+
+
+def _show_tree(catalog: list[Pokemon]) -> None:
+    """Display the hierarchy of available sprites and category counts."""
+    tasks = list(plan_all_sprites(catalog=catalog))
+    counts = {(task.generation, task.version, task.category): 0 for task in tasks}
+    for task in tasks:
+        counts[task.generation, task.version, task.category] += 1
+
+    tree = Tree(Text(".", style="bold cyan"), guide_style="dim white")
+    for generation in supported_generations():
+        generation_branch = tree.add(Text(f"gen{generation}", style="bold blue"))
+        for version in supported_versions(generation):
+            version_branch = generation_branch.add(Text(version, style="green"))
+            for category in supported_categories(generation, version):
+                count = counts.get((generation, version, category), 0)
+                label = Text(category, style="white")
+                label.append(f" ({count})", style="dim")
+                version_branch.add(label)
+
+    Console().print(tree)
 
 
 def _run_planner(
@@ -187,15 +211,21 @@ def _main_command() -> click.Group:
         ),
     )
     @click.option(
+        "--animations-as-gif",
+        "gif",
+        is_flag=True,
+        help="Write animated sprites as GIFs instead of APNGs.",
+    )
+    @click.option(
+        "--show-tree",
+        is_flag=True,
+        help="Display the tree of available sprites and exit.",
+    )
+    @click.option(
         "--clear-cache",
         "clear_cache_action",
         is_flag=True,
         help="Clear the source cache and exit.",
-    )
-    @click.option(
-        "--gif",
-        is_flag=True,
-        help="Write Crystal animated sprites as GIFs instead of APNGs.",
     )
     @click.option(
         "--pokered-path",
@@ -239,6 +269,7 @@ def _main_command() -> click.Group:
         output: Path,
         clear_cache_action: bool,
         gif: bool,
+        show_tree: bool,
         **paths: Path | None,
     ) -> None:
         if clear_cache_action:
@@ -253,6 +284,9 @@ def _main_command() -> click.Group:
             output=output,
             gif=gif,
         )
+        if show_tree:
+            _show_tree(ctx.obj.catalog)
+            ctx.exit()
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(catalog=ctx.obj.catalog)
             _run_planner(
