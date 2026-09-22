@@ -1,6 +1,7 @@
 """Access the embedded Pokémon catalog."""
 
 import json
+from collections.abc import Iterator
 from dataclasses import dataclass
 from importlib.resources import files
 
@@ -31,6 +32,8 @@ def by_slug(catalog: list[Pokemon], slug: str) -> Pokemon:
     raise ValueError(f"unknown Pokémon: {slug}")
 
 
-def up_to(catalog: list[Pokemon], generation: int) -> list[Pokemon]:
-    """Return catalog entries available up to and including a generation."""
-    return [entry for entry in catalog if entry.generation <= generation]
+def up_to(catalog: list[Pokemon], generation: int) -> Iterator[Pokemon]:
+    """Yield catalog entries available up to and including a generation."""
+    for entry in catalog:
+        if entry.generation <= generation:
+            yield entry
