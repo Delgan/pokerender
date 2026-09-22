@@ -32,6 +32,7 @@ class CliContext:
     source_overrides: dict[str, Path]
     filters: tuple[str, ...]
     output: Path | None
+    gif: bool
 
 
 def _run_planner(
@@ -41,6 +42,7 @@ def _run_planner(
     output: Path | None,
     strip_components: int,
     output_as_file: bool = False,
+    gif: bool = False,
 ) -> None:
     """Plan, filter, and run tasks, converting planning errors for the CLI."""
     try:
@@ -58,6 +60,7 @@ def _run_planner(
             output=output,
             strip_components=strip_components,
             output_as_file=output_as_file,
+            gif=gif,
             progress=progress,
         )
     finally:
@@ -91,6 +94,7 @@ def _category_command(generation: int, version: str, category: str) -> click.Com
             state.output,
             strip_components=3,
             output_as_file=slug is not None,
+            gif=state.gif,
         )
 
     return category_command
@@ -119,6 +123,7 @@ def _version_command(generation: int, version: str) -> click.Group:
                 state.filters,
                 state.output,
                 strip_components=2,
+                gif=state.gif,
             )
 
     for category in supported_categories(generation, version):
@@ -148,6 +153,7 @@ def _generation_command(generation: int) -> click.Group:
                 state.filters,
                 state.output,
                 strip_components=1,
+                gif=state.gif,
             )
 
     for version in supported_versions(generation):
@@ -184,6 +190,11 @@ def _main_command() -> click.Group:
         "--refresh-sources",
         is_flag=True,
         help="Redownload all source repositories before rendering.",
+    )
+    @click.option(
+        "--gif",
+        is_flag=True,
+        help="Write Crystal animated sprites as GIFs instead of APNGs.",
     )
     @click.option(
         "--pokered-path",
@@ -226,6 +237,7 @@ def _main_command() -> click.Group:
         filters: tuple[str, ...],
         output: Path,
         refresh_sources: bool,
+        gif: bool,
         **paths: Path | None,
     ) -> None:
         if refresh_sources:
@@ -237,6 +249,7 @@ def _main_command() -> click.Group:
             },
             filters=filters,
             output=output,
+            gif=gif,
         )
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(catalog=ctx.obj.catalog)
@@ -246,6 +259,7 @@ def _main_command() -> click.Group:
                 ctx.obj.filters,
                 ctx.obj.output,
                 strip_components=0,
+                gif=ctx.obj.gif,
             )
 
     for generation in supported_generations():

@@ -82,7 +82,7 @@ def _source_name(task: SpriteTask) -> str:
             raise ValueError(f"unsupported generation: {task.generation}")
 
 
-def _render_one(task: SpriteTask, sources: dict[str, Path]) -> RenderedSprite:
+def _render_one(task: SpriteTask, sources: dict[str, Path], *, gif: bool = False) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""
     match task.generation, task.version:
         case 1, "red":
@@ -120,6 +120,7 @@ def _render_one(task: SpriteTask, sources: dict[str, Path]) -> RenderedSprite:
                 task.category,
                 task.pokemon,
                 pokecrystal=sources["pokecrystal"],
+                gif=gif,
             )
         case 3, "emerald":
             result = gen3.emerald.render(
@@ -173,6 +174,7 @@ def run(
     output: Path | None = None,
     strip_components: int = 0,
     output_as_file: bool = False,
+    gif: bool = False,
 ):
     """Resolve sources before executing tasks sequentially."""
     task_list = list(tasks)
@@ -201,7 +203,7 @@ def run(
 
     for task in task_list:
         destination = _destination(task, output, strip_components, output_as_file)
-        result = _render_one(task, sources)
+        result = _render_one(task, sources, gif=gif)
         result.save(destination)
         progress.advance(render_task)
 
