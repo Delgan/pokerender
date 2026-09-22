@@ -187,9 +187,10 @@ def _main_command() -> click.Group:
         ),
     )
     @click.option(
-        "--refresh-sources",
+        "--clear-cache",
+        "clear_cache_action",
         is_flag=True,
-        help="Redownload all source repositories before rendering.",
+        help="Clear the source cache and exit.",
     )
     @click.option(
         "--gif",
@@ -236,12 +237,13 @@ def _main_command() -> click.Group:
         ctx: click.Context,
         filters: tuple[str, ...],
         output: Path,
-        refresh_sources: bool,
+        clear_cache_action: bool,
         gif: bool,
         **paths: Path | None,
     ) -> None:
-        if refresh_sources:
+        if clear_cache_action:
             clear_cache()
+            ctx.exit()
         ctx.obj = CliContext(
             catalog=load_pokemon_catalog(),
             source_overrides={
