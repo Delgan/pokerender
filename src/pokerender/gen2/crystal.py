@@ -83,22 +83,6 @@ def supports(category: str, pokemon: Pokemon) -> bool:
     return pokemon.generation <= 2 and category in categories()
 
 
-def _gif_durations(durations: list[Fraction]) -> list[int]:
-    """Convert frame durations to GIF centiseconds without cumulative drift."""
-    cumulative_ms = Fraction(0)
-    previous_centiseconds = 0
-    gif_durations = []
-    for duration in durations:
-        cumulative_ms += duration
-        exact_centiseconds = cumulative_ms / 10
-        cumulative_centiseconds = (
-            2 * exact_centiseconds.numerator + exact_centiseconds.denominator
-        ) // (2 * exact_centiseconds.denominator)
-        gif_durations.append((cumulative_centiseconds - previous_centiseconds) * 10)
-        previous_centiseconds = cumulative_centiseconds
-    return gif_durations
-
-
 def _animated_frames(
     source: Image.Image,
     mask: Image.Image,
@@ -140,9 +124,7 @@ def _animated_frames(
 
 
 @require_supported(supports)
-def render(
-    category: str, pokemon: Pokemon, pokecrystal: Path, *, gif: bool = False
-) -> RenderedSprite:
+def render(category: str, pokemon: Pokemon, pokecrystal: Path) -> RenderedSprite:
     """Render one Crystal sprite."""
     species = {
         "farfetchd": "farfetch_d",
@@ -192,35 +174,20 @@ def render(
             palette = _palette(source, shiny, palette_path)
             frames = _animated_frames(source, mask, palette, animation)
             output = BytesIO()
-            if gif:
-                frames[0].save(
-                    output,
-                    format="GIF",
-                    save_all=True,
-                    append_images=frames[1:],
-                    duration=_gif_durations(durations),
-                    loop=0,
-                    transparency=4,
-                    background=4,
-                    disposal=2,
-                    optimize=False,
-                )
-                output_suffix = ".gif"
-            else:
-                frames[0].save(
-                    output,
-                    format="PNG",
-                    save_all=True,
-                    append_images=frames[1:],
-                    # APNG stores rational delays in seconds, so preserve the
-                    # Game Boy timing instead of rounding each frame to a millisecond.
-                    duration=durations,
-                    loop=0,
-                    # Five palette entries (including transparency) require four bits.
-                    # bits=4,
-                    compress_level=9,
-                )
-                output_suffix = ".png"
+            frames[0].save(
+                output,
+                format="PNG",
+                save_all=True,
+                append_images=frames[1:],
+                # APNG stores rational delays in seconds, so preserve the
+                # Game Boy timing instead of rounding each frame to a millisecond.
+                duration=durations,
+                loop=0,
+                # Five palette entries (including transparency) require four bits.
+                # bits=4,
+                compress_level=9,
+            )
+            output_suffix = ".png"
         else:
             if is_back:
                 sprite = source

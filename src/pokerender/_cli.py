@@ -35,7 +35,6 @@ class CliContext:
     source_overrides: dict[str, Path]
     filters: tuple[str, ...]
     output: Path | None
-    gif: bool
 
 
 def _show_tree(catalog: list[Pokemon]) -> None:
@@ -66,7 +65,6 @@ def _run_planner(
     output: Path | None,
     strip_components: int,
     output_as_file: bool = False,
-    gif: bool = False,
 ) -> None:
     """Plan, filter, and run tasks, converting planning errors for the CLI."""
     try:
@@ -84,7 +82,6 @@ def _run_planner(
             output=output,
             strip_components=strip_components,
             output_as_file=output_as_file,
-            gif=gif,
             progress=progress,
         )
     finally:
@@ -118,7 +115,6 @@ def _category_command(generation: int, version: str, category: str) -> click.Com
             state.output,
             strip_components=3,
             output_as_file=slug is not None,
-            gif=state.gif,
         )
 
     return category_command
@@ -147,7 +143,6 @@ def _version_command(generation: int, version: str) -> click.Group:
                 state.filters,
                 state.output,
                 strip_components=2,
-                gif=state.gif,
             )
 
     for category in supported_categories(generation, version):
@@ -177,7 +172,6 @@ def _generation_command(generation: int) -> click.Group:
                 state.filters,
                 state.output,
                 strip_components=1,
-                gif=state.gif,
             )
 
     for version in supported_versions(generation):
@@ -209,12 +203,6 @@ def _main_command() -> click.Group:
             "Only render sprites whose canonical path matches GLOB. Canonical paths are of the form"
             " GENERATION/VERSION/CATEGORY/SLUG. Repeat to include matches from multiple patterns."
         ),
-    )
-    @click.option(
-        "--animations-as-gif",
-        "gif",
-        is_flag=True,
-        help="Write animated sprites as GIFs instead of APNGs.",
     )
     @click.option(
         "--show-tree",
@@ -268,7 +256,6 @@ def _main_command() -> click.Group:
         filters: tuple[str, ...],
         output: Path,
         clear_cache_action: bool,
-        gif: bool,
         show_tree: bool,
         **paths: Path | None,
     ) -> None:
@@ -282,7 +269,6 @@ def _main_command() -> click.Group:
             },
             filters=filters,
             output=output,
-            gif=gif,
         )
         if show_tree:
             _show_tree(ctx.obj.catalog)
@@ -295,7 +281,6 @@ def _main_command() -> click.Group:
                 ctx.obj.filters,
                 ctx.obj.output,
                 strip_components=0,
-                gif=ctx.obj.gif,
             )
 
     for generation in supported_generations():
