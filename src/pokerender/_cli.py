@@ -7,8 +7,6 @@ from pathlib import Path
 import click
 from rich.console import Console
 from rich.progress import Progress
-from rich.text import Text
-from rich.tree import Tree
 
 from ._pipeline import run
 from ._planning import (
@@ -24,6 +22,7 @@ from ._planning import (
 )
 from ._progress import progress_columns
 from ._sources import clear_cache
+from ._sprite_tree import show_tree
 from .catalog import Pokemon, load_pokemon_catalog
 
 
@@ -35,27 +34,6 @@ class CliContext:
     source_overrides: dict[str, Path]
     filters: tuple[str, ...]
     output: Path | None
-
-
-def _show_tree(catalog: list[Pokemon]) -> None:
-    """Display the hierarchy of available sprites and category counts."""
-    tasks = list(plan_all_sprites(catalog=catalog))
-    counts = {(task.generation, task.version, task.category): 0 for task in tasks}
-    for task in tasks:
-        counts[task.generation, task.version, task.category] += 1
-
-    tree = Tree(Text(".", style="bold cyan"), guide_style="dim white")
-    for generation in supported_generations():
-        generation_branch = tree.add(Text(f"gen{generation}", style="bold blue"))
-        for version in supported_versions(generation):
-            version_branch = generation_branch.add(Text(version, style="green"))
-            for category in supported_categories(generation, version):
-                count = counts.get((generation, version, category), 0)
-                label = Text(category, style="white")
-                label.append(f" ({count})", style="dim")
-                version_branch.add(label)
-
-    Console().print(tree)
 
 
 def _run_planner(
@@ -206,6 +184,7 @@ def _main_command() -> click.Group:
     )
     @click.option(
         "--show-tree",
+        "show_tree_action",
         is_flag=True,
         help="Display the tree of available sprites and exit.",
     )
@@ -256,7 +235,7 @@ def _main_command() -> click.Group:
         filters: tuple[str, ...],
         output: Path,
         clear_cache_action: bool,
-        show_tree: bool,
+        show_tree_action: bool,
         **paths: Path | None,
     ) -> None:
         if clear_cache_action:
@@ -270,8 +249,8 @@ def _main_command() -> click.Group:
             filters=filters,
             output=output,
         )
-        if show_tree:
-            _show_tree(ctx.obj.catalog)
+        if show_tree_action:
+            show_tree(ctx.obj.catalog, Console())
             ctx.exit()
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(catalog=ctx.obj.catalog)
