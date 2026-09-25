@@ -1,6 +1,7 @@
 """Compare files or folders byte-wise or by decoded image pixels."""
 
 import hashlib
+from fractions import Fraction
 from pathlib import Path
 
 import click
@@ -16,6 +17,11 @@ def _files(path: Path) -> dict[Path, Path]:
     return {file.relative_to(path): file for file in path.rglob("*") if file.is_file()}
 
 
+def _has_file_under(path: Path) -> bool:
+    """Return whether *path* contains at least one direct file."""
+    return path.is_file() or (path.is_dir() and any(file.is_file() for file in path.iterdir()))
+
+
 def _shared_folder_files(first: Path, second: Path) -> tuple[dict[Path, Path], dict[Path, Path]]:
     """Return files under folders that exist in both inputs."""
     first_files = _files(first)
@@ -29,24 +35,91 @@ def _shared_folder_files(first: Path, second: Path) -> tuple[dict[Path, Path], d
             parent == Path(".") or parent in shared_directories for parent in relative.parents
         )
 
+    def should_compare(relative: Path, path: Path, other: Path) -> bool:
+        if not is_shared(relative) or not path.is_file():
+            return is_shared(relative)
+        # An empty directory on one side is allowed to represent an intentionally
+        # omitted image set. Do not report the files on the other side as missing.
+        return _has_file_under(other / relative.parent)
+
     return (
-        {relative: path for relative, path in first_files.items() if is_shared(relative)},
-        {relative: path for relative, path in second_files.items() if is_shared(relative)},
+        {
+            relative: path
+            for relative, path in first_files.items()
+            if should_compare(relative, path, second)
+        },
+        {
+            relative: path
+            for relative, path in second_files.items()
+            if should_compare(relative, path, first)
+        },
     )
 
 
+def _visible_rgba(image: Image.Image) -> bytes:
+    """Return RGBA pixels with RGB data normalized for transparent pixels."""
+    rgba = image.convert("RGBA")
+    try:
+        data = bytearray(rgba.tobytes())
+    finally:
+        rgba.close()
+
+    for offset in range(0, len(data), 4):
+        if data[offset + 3] == 0:
+            data[offset : offset + 3] = b"\0\0\0"
+    return bytes(data)
+
+
 def _visual_digest(path: Path) -> bytes:
-    """Return a digest of the decoded RGBA pixels in an image."""
+    """Return a digest of the decoded visible RGBA pixels in an image."""
     with Image.open(path) as image:
         image.load()
-        rgba = image.convert("RGBA")
-        try:
-            payload = (
-                image.width.to_bytes(4, "big") + image.height.to_bytes(4, "big") + rgba.tobytes()
-            )
-        finally:
-            rgba.close()
+        payload = (
+            image.width.to_bytes(4, "big") + image.height.to_bytes(4, "big") + _visible_rgba(image)
+        )
     return hashlib.sha256(payload).digest()
+
+
+def _animation_durations(path: Path) -> tuple[Fraction, ...] | None:
+    """Return decoded animation durations in milliseconds, if the image is animated."""
+    with Image.open(path) as image:
+        if not getattr(image, "is_animated", False):
+            return None
+
+        durations: list[Fraction] = []
+        for frame in range(getattr(image, "n_frames", 1)):
+            image.seek(frame)
+            duration = image.info.get("duration")
+            if duration is None:
+                raise ValueError(f"animated image has no duration for frame {frame}: {path}")
+            durations.append(Fraction(str(duration)))
+        return tuple(durations)
+
+
+def _duration_difference(first: Path, second: Path) -> str | None:
+    """Describe an animation-duration difference, if one exists."""
+    try:
+        first_durations = _animation_durations(first)
+        second_durations = _animation_durations(second)
+    except (OSError, ValueError):
+        return None
+
+    if first_durations == second_durations:
+        return None
+    if first_durations is None or second_durations is None:
+        return "animation vs static image"
+    if len(first_durations) != len(second_durations):
+        return f"{len(first_durations)} frames vs {len(second_durations)} frames"
+
+    for frame, (first_duration, second_duration) in enumerate(
+        zip(first_durations, second_durations, strict=True)
+    ):
+        if first_duration != second_duration:
+            return (
+                f"duration at frame {frame}: {float(first_duration):g}ms vs "
+                f"{float(second_duration):g}ms"
+            )
+    return "animation durations differ"
 
 
 def _same(first: Path, second: Path, bytewise: bool) -> bool:
@@ -54,9 +127,24 @@ def _same(first: Path, second: Path, bytewise: bool) -> bool:
     if bytewise:
         return first.read_bytes() == second.read_bytes()
     try:
-        return _visual_digest(first) == _visual_digest(second)
+        return (
+            _visual_digest(first) == _visual_digest(second)
+            and _duration_difference(first, second) is None
+        )
     except (OSError, ValueError):
         return first.read_bytes() == second.read_bytes()
+
+
+def _difference_details(first: Path, second: Path) -> str:
+    """Return human-readable visual and animation differences."""
+    differences: list[str] = []
+    visual_difference = _visual_difference(first, second)
+    if visual_difference is not None:
+        differences.append(f"pixels: {visual_difference}")
+    duration_difference = _duration_difference(first, second)
+    if duration_difference is not None:
+        differences.append(f"durations: {duration_difference}")
+    return "; ".join(differences)
 
 
 def _byte_difference(first: Path, second: Path) -> str:
@@ -78,19 +166,13 @@ def _visual_difference(first: Path, second: Path) -> str | None:
     """Describe decoded pixel differences, when both files are images."""
     try:
         with Image.open(first) as left, Image.open(second) as right:
-            left_rgba = left.convert("RGBA")
-            right_rgba = right.convert("RGBA")
-            try:
-                if left_rgba.size != right_rgba.size:
-                    left_width, left_height = left_rgba.size
-                    right_width, right_height = right_rgba.size
-                    return f"{left_width}x{left_height} vs {right_width}x{right_height}"
+            if left.size != right.size:
+                left_width, left_height = left.size
+                right_width, right_height = right.size
+                return f"{left_width}x{left_height} vs {right_width}x{right_height}"
 
-                left_data = left_rgba.tobytes()
-                right_data = right_rgba.tobytes()
-            finally:
-                left_rgba.close()
-                right_rgba.close()
+            left_data = _visible_rgba(left)
+            right_data = _visible_rgba(right)
     except (OSError, ValueError):
         return None
 
@@ -120,8 +202,8 @@ def command(first: Path, second: Path, byte_wise: bool) -> None:
             if byte_wise:
                 details = f" ({_byte_difference(first, second)})"
             else:
-                difference = _visual_difference(first, second)
-                details = f" ({difference})" if difference is not None else ""
+                difference = _difference_details(first, second)
+                details = f" ({difference})" if difference else ""
             console.print(
                 Text.assemble(
                     ("different: ", "red"),
@@ -163,8 +245,8 @@ def command(first: Path, second: Path, byte_wise: bool) -> None:
             if byte_wise:
                 details = f" ({_byte_difference(left, right)})"
             else:
-                difference = _visual_difference(left, right)
-                details = f" ({difference})" if difference is not None else ""
+                difference = _difference_details(left, right)
+                details = f" ({difference})" if difference else ""
             console.print(
                 Text.assemble(
                     ("different: ", "red"),
