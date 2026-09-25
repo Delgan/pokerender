@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from .._rendering import RenderedSprite, require_supported
+from .._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported
 from ..catalog import Pokemon
 
 
@@ -17,6 +17,11 @@ def supports(category: str, pokemon: Pokemon) -> bool:
 
 
 @require_supported(supports)
-def render(category: str, pokemon: Pokemon, pokered: Path) -> RenderedSprite:
+def render(
+    category: str,
+    pokemon: Pokemon,
+    pokered: Path,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+) -> RenderedSprite:
     """Render one Blue sprite."""
     raise NotImplementedError

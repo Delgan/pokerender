@@ -21,6 +21,7 @@ from ._planning import (
     supported_versions,
 )
 from ._progress import progress_columns
+from ._rendering import Rgb555ConversionMethod
 from ._sources import clear_cache
 from ._sprite_tree import show_tree
 from .catalog import Pokemon, load_pokemon_catalog
@@ -34,6 +35,7 @@ class CliContext:
     source_overrides: dict[str, Path]
     filters: tuple[str, ...]
     output: Path | None
+    rgb555_conversion_method: Rgb555ConversionMethod
 
 
 def _run_planner(
@@ -41,6 +43,7 @@ def _run_planner(
     source_overrides: dict[str, Path],
     filters: tuple[str, ...],
     output: Path | None,
+    rgb555_conversion_method: Rgb555ConversionMethod,
     strip_components: int,
     output_as_file: bool = False,
 ) -> None:
@@ -58,6 +61,7 @@ def _run_planner(
             tasks,
             source_overrides,
             output=output,
+            rgb555_conversion_method=rgb555_conversion_method,
             strip_components=strip_components,
             output_as_file=output_as_file,
             progress=progress,
@@ -91,6 +95,7 @@ def _category_command(generation: int, version: str, category: str) -> click.Com
             state.source_overrides,
             state.filters,
             state.output,
+            state.rgb555_conversion_method,
             strip_components=3,
             output_as_file=slug is not None,
         )
@@ -120,6 +125,7 @@ def _version_command(generation: int, version: str) -> click.Group:
                 state.source_overrides,
                 state.filters,
                 state.output,
+                state.rgb555_conversion_method,
                 strip_components=2,
             )
 
@@ -149,6 +155,7 @@ def _generation_command(generation: int) -> click.Group:
                 state.source_overrides,
                 state.filters,
                 state.output,
+                state.rgb555_conversion_method,
                 strip_components=1,
             )
 
@@ -181,6 +188,13 @@ def _main_command() -> click.Group:
             "Only render sprites whose canonical path matches GLOB. Canonical paths are of the form"
             " GENERATION/VERSION/CATEGORY/SLUG. Repeat to include matches from multiple patterns."
         ),
+    )
+    @click.option(
+        "--rgb555-conversion-method",
+        type=click.Choice(Rgb555ConversionMethod, case_sensitive=False),
+        default=Rgb555ConversionMethod.SCALE_ROUND.name.lower(),
+        show_default=True,
+        help="Method for converting RGB555 colors to RGB888.",
     )
     @click.option(
         "--show-tree",
@@ -233,6 +247,7 @@ def _main_command() -> click.Group:
     def main(
         ctx: click.Context,
         filters: tuple[str, ...],
+        rgb555_conversion_method: Rgb555ConversionMethod,
         output: Path,
         clear_cache_action: bool,
         show_tree_action: bool,
@@ -248,6 +263,7 @@ def _main_command() -> click.Group:
             },
             filters=filters,
             output=output,
+            rgb555_conversion_method=rgb555_conversion_method,
         )
         if show_tree_action:
             show_tree(ctx.obj.catalog, Console())
@@ -259,6 +275,7 @@ def _main_command() -> click.Group:
                 ctx.obj.source_overrides,
                 ctx.obj.filters,
                 ctx.obj.output,
+                ctx.obj.rgb555_conversion_method,
                 strip_components=0,
             )
 

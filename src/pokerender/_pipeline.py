@@ -7,7 +7,7 @@ from rich.progress import Progress
 
 from . import gen1, gen2, gen3
 from ._planning import SpriteTask
-from ._rendering import RenderedSprite
+from ._rendering import RenderedSprite, Rgb555ConversionMethod
 from ._sources import SourceSpec, resolve_source
 
 
@@ -82,7 +82,11 @@ def _source_name(task: SpriteTask) -> str:
             raise ValueError(f"unsupported generation: {task.generation}")
 
 
-def _render_one(task: SpriteTask, sources: dict[str, Path]) -> RenderedSprite:
+def _render_one(
+    task: SpriteTask,
+    sources: dict[str, Path],
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""
     match task.generation, task.version:
         case 1, "red":
@@ -90,54 +94,63 @@ def _render_one(task: SpriteTask, sources: dict[str, Path]) -> RenderedSprite:
                 task.category,
                 task.pokemon,
                 pokered=sources["pokered"],
+                rgb555_conversion_method=rgb555_conversion_method,
             )
         case 1, "blue":
             result = gen1.blue.render(
                 task.category,
                 task.pokemon,
                 pokered=sources["pokered"],
+                rgb555_conversion_method=rgb555_conversion_method,
             )
         case 1, "yellow":
             result = gen1.yellow.render(
                 task.category,
                 task.pokemon,
                 pokeyellow=sources["pokeyellow"],
+                rgb555_conversion_method=rgb555_conversion_method,
             )
         case 2, "gold":
             result = gen2.gold.render(
                 task.category,
                 task.pokemon,
                 pokegold=sources["pokegold"],
+                rgb555_conversion_method=rgb555_conversion_method,
             )
         case 2, "silver":
             result = gen2.silver.render(
                 task.category,
                 task.pokemon,
                 pokegold=sources["pokegold"],
+                rgb555_conversion_method=rgb555_conversion_method,
             )
         case 2, "crystal":
             result = gen2.crystal.render(
                 task.category,
                 task.pokemon,
                 pokecrystal=sources["pokecrystal"],
+                rgb555_conversion_method=rgb555_conversion_method,
             )
         case 3, "emerald":
             result = gen3.emerald.render(
                 task.category,
                 task.pokemon,
                 pokeemerald=sources["pokeemerald"],
+                rgb555_conversion_method=rgb555_conversion_method,
             )
         case 3, "firered-leafgreen":
             result = gen3.firered_leafgreen.render(
                 task.category,
                 task.pokemon,
                 pokefirered=sources["pokefirered"],
+                rgb555_conversion_method=rgb555_conversion_method,
             )
         case 3, "ruby-sapphire":
             result = gen3.ruby_sapphire.render(
                 task.category,
                 task.pokemon,
                 pokeruby=sources["pokeruby"],
+                rgb555_conversion_method=rgb555_conversion_method,
             )
         case 1 | 2 | 3, _:
             raise ValueError(f"unsupported version: gen{task.generation}/{task.version}")
@@ -170,6 +183,7 @@ def run(
     source_overrides: dict[str, Path] | None = None,
     *,
     progress: Progress,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     output: Path | None = None,
     strip_components: int = 0,
     output_as_file: bool = False,
@@ -201,7 +215,7 @@ def run(
 
     for task in task_list:
         destination = _destination(task, output, strip_components, output_as_file)
-        result = _render_one(task, sources)
+        result = _render_one(task, sources, rgb555_conversion_method)
         destination.parent.mkdir(parents=True, exist_ok=True)
         result.save_to(destination)
         progress.advance(render_task)

@@ -8,6 +8,7 @@ from PIL import Image, ImagePalette
 
 from .._rendering import (
     RenderedSprite,
+    Rgb555ConversionMethod,
     require_supported,
     rgb555_to_rgb888,
     rgb888_to_rgb555,
@@ -27,7 +28,12 @@ def supports(category: str, pokemon: Pokemon) -> bool:
 
 
 @require_supported(supports)
-def render(category: str, pokemon: Pokemon, pokefirered: Path) -> RenderedSprite:
+def render(
+    category: str,
+    pokemon: Pokemon,
+    pokefirered: Path,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+) -> RenderedSprite:
     """Render one FireRed/LeafGreen sprite."""
     species = pokemon.species.replace("-", "_")
     src = pokefirered / "graphics" / "pokemon" / species
@@ -64,7 +70,9 @@ def render(category: str, pokemon: Pokemon, pokefirered: Path) -> RenderedSprite
     if len(colors) != 16:
         raise ValueError(f"expected 16 palette entries, got {len(colors)}")
 
-    colors = tuple(rgb555_to_rgb888(rgb888_to_rgb555(color)) for color in colors)
+    colors = tuple(
+        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
+    )
     palette = ImagePalette.ImagePalette(
         "RGB", bytes(component for color in colors for component in color)
     )

@@ -11,15 +11,21 @@ from .._rendering import (
     Rgb555ConversionMethod,
     require_supported,
     rgb555_to_rgb888,
+    rgb888_to_rgb555,
 )
 from ..catalog import Pokemon
 from ._palette import read_rgb555_palette
 
 
-def _palette(source: Image.Image, shiny: bool, palette_source: Path) -> ImagePalette.ImagePalette:
+def _palette(
+    source: Image.Image,
+    shiny: bool,
+    palette_source: Path,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> ImagePalette.ImagePalette:
     if shiny:
         middle = tuple(
-            rgb555_to_rgb888(color, Rgb555ConversionMethod.BIT_REPLICATION)
+            rgb555_to_rgb888(color, rgb555_conversion_method)
             for color in read_rgb555_palette(palette_source)
         )
         colors = ((255, 255, 255), middle[0], middle[1], (0, 0, 0))
@@ -27,7 +33,13 @@ def _palette(source: Image.Image, shiny: bool, palette_source: Path) -> ImagePal
         raw = source.getpalette()
         if raw is None or len(raw) < 12:
             raise ValueError("expected a four-colour indexed Pokémon sprite")
-        colors = tuple(tuple(raw[index : index + 3]) for index in range(0, 12, 3))
+        colors = tuple(
+            rgb555_to_rgb888(
+                rgb888_to_rgb555((raw[index], raw[index + 1], raw[index + 2])),
+                rgb555_conversion_method,
+            )
+            for index in range(0, 12, 3)
+        )
 
     # Index 4 is used for the transparent canvas background.
     return ImagePalette.ImagePalette(
@@ -46,7 +58,12 @@ def supports(category: str, pokemon: Pokemon) -> bool:
 
 
 @require_supported(supports)
-def render(category: str, pokemon: Pokemon, pokegold: Path) -> RenderedSprite:
+def render(
+    category: str,
+    pokemon: Pokemon,
+    pokegold: Path,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+) -> RenderedSprite:
     """Render one Gold sprite."""
     species = {
         "farfetchd": "farfetch_d",
@@ -92,7 +109,7 @@ def render(category: str, pokemon: Pokemon, pokegold: Path) -> RenderedSprite:
                 f"expected a {source.width}x{source.height} transparency mask: {mask_path}"
             )
 
-        palette = _palette(source, shiny, palette_path)
+        palette = _palette(source, shiny, palette_path, rgb555_conversion_method)
         canvas = Image.new("P", (56, 56), 4)
         canvas.putpalette(palette)
         canvas.paste(source, offset)

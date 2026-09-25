@@ -32,7 +32,7 @@ class Rgb555ConversionMethod(Enum):
 
 def rgb555_to_rgb888(
     color: tuple[int, int, int],
-    method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_TRUNCATE,
+    method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> tuple[int, int, int]:
     """Convert RGB555 channels to RGB888 using the selected expansion method."""
 
@@ -86,7 +86,7 @@ def require_supported(supports: Callable[[str, Pokemon], bool]):
         version = version.replace("_", "-")
 
         @wraps(render)
-        def wrapped(category: str, pokemon: Pokemon, *args: Path, **kwargs: Any) -> R:
+        def wrapped(category: str, pokemon: Pokemon, *args: Any, **kwargs: Any) -> R:
             if not supports(category, pokemon):
                 raise SpriteUnavailableError(
                     f"sprite unavailable: {gen}/{version}/{category}/{pokemon.slug}"
