@@ -7,14 +7,22 @@ from pathlib import Path
 
 from PIL import Image, ImagePalette
 
-from .._rendering import RenderedSprite, gbc_rgb555_to_rgb888, require_supported
+from .._rendering import (
+    RenderedSprite,
+    Rgb555ConversionMethod,
+    require_supported,
+    rgb555_to_rgb888,
+)
 from ..catalog import Pokemon
 from ._palette import read_rgb555_palette
 
 
 def _palette(source: Image.Image, shiny: bool, palette_source: Path) -> ImagePalette.ImagePalette:
     if shiny:
-        middle = tuple(gbc_rgb555_to_rgb888(color) for color in read_rgb555_palette(palette_source))
+        middle = tuple(
+            rgb555_to_rgb888(color, Rgb555ConversionMethod.BIT_REPLICATION)
+            for color in read_rgb555_palette(palette_source)
+        )
         colors = ((255, 255, 255), middle[0], middle[1], (0, 0, 0))
     else:
         raw = source.getpalette()

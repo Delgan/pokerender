@@ -1,6 +1,7 @@
 """Shared helpers for sprite renderers."""
 
 from collections.abc import Callable
+from enum import Enum, auto
 from functools import wraps
 from io import BytesIO
 from pathlib import Path
@@ -20,22 +21,35 @@ def rgb888_to_rgb555(color: tuple[int, int, int]) -> tuple[int, int, int]:
     return color[0] // 8, color[1] // 8, color[2] // 8
 
 
-def rgb555_to_rgb888(color: tuple[int, int, int]) -> tuple[int, int, int]:
-    """Convert GBA RGB555 channels using gbagfx's upconversion algorithm."""
-    return (
-        color[0] * 255 // 31,
-        color[1] * 255 // 31,
-        color[2] * 255 // 31,
-    )
+class Rgb555ConversionMethod(Enum):
+    """Methods for expanding 5-bit RGB channels to 8 bits."""
+
+    LEFT_SHIFT = auto()
+    BIT_REPLICATION = auto()
+    SCALE_TRUNCATE = auto()
+    SCALE_ROUND = auto()
 
 
-def gbc_rgb555_to_rgb888(color: tuple[int, int, int]) -> tuple[int, int, int]:
-    """Convert Game Boy Color RGB555 channels to RGB888."""
-    return (
-        (color[0] << 3) | (color[0] >> 2),
-        (color[1] << 3) | (color[1] >> 2),
-        (color[2] << 3) | (color[2] >> 2),
-    )
+def rgb555_to_rgb888(
+    color: tuple[int, int, int],
+    method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_TRUNCATE,
+) -> tuple[int, int, int]:
+    """Convert RGB555 channels to RGB888 using the selected expansion method."""
+
+    def convert(value: int) -> int:
+        match method:
+            case Rgb555ConversionMethod.LEFT_SHIFT:
+                return value << 3
+            case Rgb555ConversionMethod.BIT_REPLICATION:
+                return (value << 3) | (value >> 2)
+            case Rgb555ConversionMethod.SCALE_TRUNCATE:
+                return value * 255 // 31
+            case Rgb555ConversionMethod.SCALE_ROUND:
+                return (value * 255 + 15) // 31
+            case _:
+                raise ValueError(f"unsupported RGB555-to-RGB888 method: {method!r}")
+
+    return convert(color[0]), convert(color[1]), convert(color[2])
 
 
 class RenderedSprite:
