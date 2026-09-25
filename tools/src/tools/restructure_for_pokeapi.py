@@ -46,7 +46,13 @@ def _pokemon_filename(pokemon: Pokemon, suffix: str) -> str:
     return name + suffix
 
 
-def _destination_path(relative: Path, catalog: list[Pokemon], destination: Path) -> Path:
+def _destination_path(
+    relative: Path,
+    catalog: list[Pokemon],
+    destination: Path,
+    *,
+    with_transparency: bool = False,
+) -> Path:
     """Return the PokeAPI path corresponding to one rendered sprite."""
     if len(relative.parts) != 4 or relative.parts[0][:3] != "gen":
         raise click.ClickException(f"unexpected pokerender path: {relative}")
@@ -83,6 +89,9 @@ def _destination_path(relative: Path, catalog: list[Pokemon], destination: Path)
     except KeyError as error:
         raise click.ClickException(f"unsupported category: {category}") from error
 
+    if with_transparency and generation in (1, 2) and "animated" not in category_path:
+        category_path = ("transparent", *category_path)
+
     return (
         destination
         / "pokemon"
@@ -94,7 +103,9 @@ def _destination_path(relative: Path, catalog: list[Pokemon], destination: Path)
     )
 
 
-def restructure_for_pokeapi(source: Path, destination: Path) -> None:
+def restructure_for_pokeapi(
+    source: Path, destination: Path, *, with_transparency: bool = False
+) -> None:
     """Copy a full pokerender output into the PokeAPI layout."""
     if not source.is_dir():
         raise click.ClickException(f"source is not a directory: {source}")
@@ -105,7 +116,12 @@ def restructure_for_pokeapi(source: Path, destination: Path) -> None:
         raise click.ClickException("input contains no rendered sprites")
     for source_file in source_files:
         relative = source_file.relative_to(source)
-        target = _destination_path(relative, catalog, destination)
+        target = _destination_path(
+            relative,
+            catalog,
+            destination,
+            with_transparency=with_transparency,
+        )
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source_file, target)
 
@@ -113,6 +129,11 @@ def restructure_for_pokeapi(source: Path, destination: Path) -> None:
 @click.command(name="restructure-for-pokeapi")
 @click.argument("source", type=click.Path(exists=True, file_okay=False, path_type=Path))
 @click.argument("destination", type=click.Path(file_okay=False, path_type=Path))
-def command(source: Path, destination: Path) -> None:
+@click.option(
+    "--with-transparency",
+    is_flag=True,
+    help="Put static generation I and II sprites in their transparent directory.",
+)
+def command(source: Path, destination: Path, with_transparency: bool) -> None:
     """Copy a full pokerender output into the PokeAPI sprites layout."""
-    restructure_for_pokeapi(source, destination)
+    restructure_for_pokeapi(source, destination, with_transparency=with_transparency)
