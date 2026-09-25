@@ -51,9 +51,7 @@ def _version_group_generations() -> dict[str, int | None]:
     generations = {}
     for result in listing["results"]:
         version_group = _get_json(result["url"])
-        generations[result["url"]] = _generation_number(
-            version_group["generation"]["name"]
-        )
+        generations[result["url"]] = _generation_number(version_group["generation"]["name"])
     return generations
 
 
@@ -68,9 +66,7 @@ def _form_generation(
 
 
 def _iter_species(max_dex_number: int) -> Iterator[dict[str, Any]]:
-    listing = _get_json(
-        f"{_POKEAPI_URL}/pokemon-species?limit={max_dex_number}&offset=0"
-    )
+    listing = _get_json(f"{_POKEAPI_URL}/pokemon-species?limit={max_dex_number}&offset=0")
     yield from (_get_json(result["url"]) for result in listing["results"])
 
 

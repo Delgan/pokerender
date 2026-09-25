@@ -19,16 +19,11 @@ def make_transparency_mask(source: Path, destination: Path) -> None:
 
         alpha = image.convert("RGBA").getchannel("A")
         alpha_values = alpha.getcolors(maxcolors=256) or []
-        invalid_values = {
-            value
-            for _, value in alpha_values
-            if value not in (0, 255)
-        }
+        invalid_values = {value for _, value in alpha_values if value not in (0, 255)}
         if invalid_values:
             values = ", ".join(str(value) for value in sorted(invalid_values))
             raise ValueError(
-                "input image contains semi-transparent pixels "
-                f"(alpha values: {values})"
+                f"input image contains semi-transparent pixels (alpha values: {values})"
             )
 
         mask = alpha.point(lambda value: 255 if value == 0 else 0).convert("1")
