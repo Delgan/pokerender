@@ -202,6 +202,9 @@ def render(
                 # APNG stores rational delays in seconds, so preserve the
                 # Game Boy timing instead of rounding each frame to a millisecond.
                 duration=durations,
+                # Alternate APNG disposal NONE and PREVIOUS so Pillow doesn't merge identical
+                # frames into delays that exceed the 16-bit duration field.
+                disposal=[0 if index % 2 == 0 else 2 for index in range(len(frames))],
                 loop=0,
                 # Five palette entries (including transparency) require four bits.
                 # bits=4,
