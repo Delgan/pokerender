@@ -3,6 +3,7 @@ name = "pokerender"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
+license = { file = "LICENSE" }
 authors = [{ name = "Delgan", email = "delgan.py@gmail.com" }]
 requires-python = ">=3.13"
 dependencies = [
@@ -47,7 +48,4 @@ select = [
 convention = "google"
 
 [dependency-groups]
-dev = [
-    "pre-commit>=4.6.2",
-    "ty>=0.0.82",
-]
+dev = ["pre-commit>=4.6.2", "ty>=0.0.82"]
