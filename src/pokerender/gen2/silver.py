@@ -99,4 +99,4 @@ def render(category: str, pokemon: Pokemon, pokegold: Path) -> RenderedSprite:
         # Let Pillow choose the minimum bit depth for the five palette entries.
         canvas.save(output, format="PNG", compress_level=9)
 
-    return RenderedSprite(output.getvalue(), ".png")
+    return RenderedSprite(output.getvalue())

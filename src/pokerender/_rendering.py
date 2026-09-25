@@ -39,32 +39,21 @@ def gbc_rgb555_to_rgb888(color: tuple[int, int, int]) -> tuple[int, int, int]:
 
 
 class RenderedSprite:
-    """Encoded sprite data and the file suffix it should be written with."""
+    """A rendered sprite stored as encoded PNG data."""
 
-    __slots__ = ("_data", "_suffix")
+    __slots__ = ("_data",)
 
-    def __init__(self, data: bytes, suffix: str) -> None:
-        if not suffix.startswith(".") or "/" in suffix or "\\" in suffix:
-            raise ValueError(f"invalid sprite suffix: {suffix!r}")
+    def __init__(self, data: bytes) -> None:
         self._data = bytes(data)
-        self._suffix = suffix
 
     @property
     def data(self) -> bytes:
         """Return the original encoded bytes."""
         return self._data
 
-    @property
-    def suffix(self) -> str:
-        """Return the file suffix, including the leading dot."""
-        return self._suffix
-
-    def save(self, destination: Path, *, with_suffix: bool = True) -> Path:
-        """Write the original bytes and return the path that was written."""
+    def save_to(self, destination: Path) -> Path:
+        """Write the original bytes to the destination and return its path."""
         destination = Path(destination)
-        if with_suffix:
-            destination = destination.with_suffix(self._suffix)
-        destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(self._data)
         return destination
 

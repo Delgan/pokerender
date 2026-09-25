@@ -76,4 +76,4 @@ def render(category: str, pokemon: Pokemon, pokeruby: Path) -> RenderedSprite:
         image.putpalette(palette)
         image.save(output, format="PNG", bits=4, compress_level=9)
 
-    return RenderedSprite(output.getvalue(), ".png")
+    return RenderedSprite(output.getvalue())

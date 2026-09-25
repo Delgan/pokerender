@@ -87,4 +87,4 @@ def render(category: str, pokemon: Pokemon, pokeemerald: Path) -> RenderedSprite
         else:
             source.save(output, format="PNG", bits=4, compress_level=9)
 
-    return RenderedSprite(output.getvalue(), ".png")
+    return RenderedSprite(output.getvalue())

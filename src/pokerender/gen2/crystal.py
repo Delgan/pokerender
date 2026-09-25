@@ -149,7 +149,6 @@ def render(category: str, pokemon: Pokemon, pokecrystal: Path) -> RenderedSprite
     mask_path = files("pokerender").joinpath(
         "data", "gen2-transparency-masks", "crystal", mask_category, f"{mask_name}.png"
     )
-    output_suffix = ".png"
 
     with Image.open(source_path) as source, mask_path.open("rb") as mask_file:
         source.load()
@@ -183,7 +182,6 @@ def render(category: str, pokemon: Pokemon, pokecrystal: Path) -> RenderedSprite
                 # bits=4,
                 compress_level=9,
             )
-            output_suffix = ".png"
         else:
             if is_back:
                 sprite = source
@@ -213,4 +211,4 @@ def render(category: str, pokemon: Pokemon, pokecrystal: Path) -> RenderedSprite
             output = BytesIO()
             canvas.save(output, format="PNG", compress_level=9)
 
-    return RenderedSprite(output.getvalue(), output_suffix)
+    return RenderedSprite(output.getvalue())

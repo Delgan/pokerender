@@ -88,4 +88,4 @@ def render(category: str, pokemon: Pokemon, pokefirered: Path) -> RenderedSprite
             source.putpalette(palette)
             source.save(output, format="PNG", bits=4, compress_level=9)
 
-    return RenderedSprite(output.getvalue(), ".png")
+    return RenderedSprite(output.getvalue())

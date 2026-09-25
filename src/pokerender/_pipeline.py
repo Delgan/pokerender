@@ -153,16 +153,16 @@ def _destination(
     strip_components: int,
     output_as_file: bool,
 ):
-    """Return the destination stem for a rendered task."""
+    """Return the PNG destination path for a rendered task."""
     if not 0 <= strip_components <= 3:
         raise ValueError(f"strip_components must be between 0 and 3: {strip_components}")
 
     if output_as_file:
-        return (output if output is not None else Path(task.slug)).with_suffix("")
+        return (output if output is not None else Path(task.slug)).with_suffix(".png")
 
     path_parts = task.path.split("/")
     relative_parts = path_parts[strip_components:]
-    return (output or Path("sprites")).joinpath(*relative_parts)
+    return (output or Path("sprites")).joinpath(*relative_parts).with_suffix(".png")
 
 
 def run(
@@ -202,7 +202,8 @@ def run(
     for task in task_list:
         destination = _destination(task, output, strip_components, output_as_file)
         result = _render_one(task, sources)
-        result.save(destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        result.save_to(destination)
         progress.advance(render_task)
 
     progress.update(render_task, status="[green]OK[/green]")
