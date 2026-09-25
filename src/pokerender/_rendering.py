@@ -15,25 +15,6 @@ from .catalog import Pokemon
 R = TypeVar("R")
 
 
-def read_jasc_palette(path: Path) -> tuple[tuple[int, int, int], ...]:
-    """Read RGB colors from a JASC-PAL file."""
-    lines = path.read_text(encoding="ascii").splitlines()
-    if len(lines) < 3 or lines[:2] != ["JASC-PAL", "0100"]:
-        raise ValueError(f"unsupported palette format: {path}")
-
-    try:
-        count = int(lines[2])
-        colors = tuple(tuple(int(value) for value in line.split()) for line in lines[3 : 3 + count])
-    except ValueError as error:
-        raise ValueError(f"invalid palette: {path}") from error
-
-    if len(colors) != count or any(
-        len(color) != 3 or any(not 0 <= component <= 255 for component in color) for color in colors
-    ):
-        raise ValueError(f"invalid palette: {path}")
-    return tuple((color[0], color[1], color[2]) for color in colors)
-
-
 def rgb888_to_rgb555(color: tuple[int, int, int]) -> tuple[int, int, int]:
     """Convert RGB888 channels to the 5-bit values used by GBA palettes."""
     return color[0] // 8, color[1] // 8, color[2] // 8
@@ -55,25 +36,6 @@ def gbc_rgb555_to_rgb888(color: tuple[int, int, int]) -> tuple[int, int, int]:
         (color[1] << 3) | (color[1] >> 2),
         (color[2] << 3) | (color[2] >> 2),
     )
-
-
-def read_rgb555_palette(path: Path) -> tuple[tuple[int, int, int], ...]:
-    """Read RGB555 colours from a pokegold palette file."""
-    colors: list[tuple[int, int, int]] = []
-    for line in path.read_text(encoding="ascii").splitlines():
-        fields = line.split()
-        if len(fields) == 4 and fields[0] == "RGB":
-            colors.append(
-                (
-                    int(fields[1].rstrip(",")),
-                    int(fields[2].rstrip(",")),
-                    int(fields[3].rstrip(",")),
-                )
-            )
-
-    if len(colors) != 2 or any(any(not 0 <= value <= 31 for value in color) for color in colors):
-        raise ValueError(f"invalid RGB555 palette: {path}")
-    return tuple(colors)
 
 
 class RenderedSprite:

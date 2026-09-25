@@ -8,12 +8,12 @@ from PIL import Image, ImagePalette
 
 from .._rendering import (
     RenderedSprite,
-    read_jasc_palette,
     require_supported,
     rgb555_to_rgb888,
     rgb888_to_rgb555,
 )
 from ..catalog import Pokemon
+from ._palette import read_jasc_palette
 
 
 def categories():

@@ -6,13 +6,9 @@ from pathlib import Path
 
 from PIL import Image, ImagePalette
 
-from .._rendering import (
-    RenderedSprite,
-    gbc_rgb555_to_rgb888,
-    read_rgb555_palette,
-    require_supported,
-)
+from .._rendering import RenderedSprite, gbc_rgb555_to_rgb888, require_supported
 from ..catalog import Pokemon
+from ._palette import read_rgb555_palette
 
 
 def _palette(source: Image.Image, shiny: bool, palette_source: Path) -> ImagePalette.ImagePalette:
