@@ -3,6 +3,7 @@
 import struct
 from collections.abc import Iterator
 from dataclasses import dataclass, field
+from fractions import Fraction
 from pathlib import Path
 
 import click
@@ -94,7 +95,21 @@ def _fields_for_chunk(
             return {"alpha_values": list(payload)}
         return {"data_size": len(payload)}
 
-    if chunk_type in {"IDAT", "fdAT", "fcTL"}:
+    if chunk_type == "fcTL" and len(payload) == 26:
+        sequence_number = struct.unpack_from(">I", payload)[0]
+        delay_num, delay_den = struct.unpack_from(">HH", payload, 20)
+        # APNG defines a zero delay denominator as 100.
+        duration = Fraction(delay_num, delay_den or 100)
+        milliseconds = f"{float(duration) * 1000:.3f}".rstrip("0").rstrip(".")
+        return {
+            "sequence_number": sequence_number,
+            "duration": f"{delay_num}/{delay_den} s ({milliseconds} ms)",
+        }
+
+    if chunk_type == "fdAT" and len(payload) >= 4:
+        return {"sequence_number": struct.unpack_from(">I", payload)[0]}
+
+    if chunk_type == "IDAT":
         return {}
 
     if chunk_type == "IEND":
