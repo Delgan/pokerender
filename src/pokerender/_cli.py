@@ -24,6 +24,7 @@ from ._planning import (
 from ._progress import progress_columns
 from ._registry import RendererVersion
 from ._rendering import Rgb555ConversionMethod
+from ._sources import Source
 from ._sprite_tree import show_tree
 from .catalog import Pokemon, load_pokemon_catalog
 
@@ -33,7 +34,7 @@ class CliContext:
     """State shared by all CLI commands."""
 
     catalog: list[Pokemon]
-    source_overrides: dict[str, Path]
+    source_overrides: dict[Source, Path]
     filters: tuple[str, ...]
     output: Path | None
     rgb555_conversion_method: Rgb555ConversionMethod
@@ -41,7 +42,7 @@ class CliContext:
 
 def _run_planner(
     planner: Iterable[SpriteTask],
-    source_overrides: dict[str, Path],
+    source_overrides: dict[Source, Path],
     filters: tuple[str, ...],
     output: Path | None,
     rgb555_conversion_method: Rgb555ConversionMethod,
@@ -258,7 +259,9 @@ def _main_command() -> click.Group:
         ctx.obj = CliContext(
             catalog=load_pokemon_catalog(),
             source_overrides={
-                name.removesuffix("_path"): path for name, path in paths.items() if path is not None
+                Source[name.removesuffix("_path").upper()]: path
+                for name, path in paths.items()
+                if path is not None
             },
             filters=filters,
             output=output,
