@@ -27,6 +27,7 @@ def render(
     pokemon: Pokemon,
     pokegold: Path,
     *,
+    japanese_variant: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Gold sprite."""
@@ -56,9 +57,15 @@ def render(
         palette_path = source_dir.parent / "unown" / "shiny.pal"
     mask_name = pokemon.slug
     mask_category = "back" if is_back else "front"
+    mask_root = "gold-japanese" if japanese_variant else "gold"
     mask_path = files("pokerender").joinpath(
-        "data", "gen2-transparency-masks", "gold", mask_category, f"{mask_name}.png"
+        "data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
     )
+    # Japanese mask overrides are only needed where the regional silhouette changed.
+    if not mask_path.is_file() and japanese_variant:
+        mask_path = files("pokerender").joinpath(
+            "data", "gen2-transparency-masks", "gold", mask_category, f"{mask_name}.png"
+        )
 
     with Image.open(source_path) as source, mask_path.open("rb") as mask_file:
         source.load()

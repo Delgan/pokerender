@@ -16,6 +16,7 @@ class Source(Enum):
     POKERED = auto()
     POKEYELLOW = auto()
     POKEGOLD = auto()
+    POKESILVER_JP = auto()
     POKECRYSTAL = auto()
     POKERUBY = auto()
     POKEFIRERED = auto()
@@ -56,6 +57,12 @@ def _source_spec(source: Source) -> _SourceSpec:
                 repository="pret/pokegold",
                 commit="656583c939d30f920a316177311a502dd222b57c",
                 sha256="dbed7124580157069b0b8c46756573beefffd61d1a5493759040900c17e7ba32",
+            )
+        case Source.POKESILVER_JP:
+            return _SourceSpec(
+                repository="Narishma-gb/pokesilver",
+                commit="edbe53978ef1777fc5c41019e17b7544070eab92",
+                sha256="fb5e42fe0132bf259add0da673656b23bea70684811f284e5a0357ebeae0451a",
             )
         case Source.POKECRYSTAL:
             return _SourceSpec(

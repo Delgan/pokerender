@@ -13,25 +13,27 @@ from ._rendering import RenderedSprite, Rgb555ConversionMethod
 from ._sources import Source, resolve_source
 
 
-def _source_for(version: RendererVersion) -> Source:
-    """Return the source required by a renderer version."""
-    match version:
-        case RendererVersion.RED | RendererVersion.BLUE:
+def _source_for(version: RendererVersion, japanese_variant: bool) -> Source:
+    """Return the source required by a version and its rendering variant."""
+    match version, japanese_variant:
+        case RendererVersion.RED | RendererVersion.BLUE, _:
             return Source.POKERED
-        case RendererVersion.YELLOW:
+        case RendererVersion.YELLOW, _:
             return Source.POKEYELLOW
-        case RendererVersion.GOLD | RendererVersion.SILVER:
+        case RendererVersion.GOLD | RendererVersion.SILVER, True:
+            return Source.POKESILVER_JP
+        case RendererVersion.GOLD | RendererVersion.SILVER, False:
             return Source.POKEGOLD
-        case RendererVersion.CRYSTAL:
+        case RendererVersion.CRYSTAL, _:
             return Source.POKECRYSTAL
-        case RendererVersion.EMERALD:
+        case RendererVersion.EMERALD, _:
             return Source.POKEEMERALD
-        case RendererVersion.FIRERED_LEAFGREEN:
+        case RendererVersion.FIRERED_LEAFGREEN, _:
             return Source.POKEFIRERED
-        case RendererVersion.RUBY_SAPPHIRE:
+        case RendererVersion.RUBY_SAPPHIRE, _:
             return Source.POKERUBY
         case _:
-            assert_never(version)
+            assert_never((version, japanese_variant))
 
 
 def _render_one(
@@ -63,17 +65,21 @@ def _render_one(
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.GOLD:
+            source = _source_for(task.version, task.japanese_variant)
             result = gen2.gold.render(
                 task.category,
                 task.pokemon,
-                pokegold=sources[Source.POKEGOLD],
+                pokegold=sources[source],
+                japanese_variant=task.japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.SILVER:
+            source = _source_for(task.version, task.japanese_variant)
             result = gen2.silver.render(
                 task.category,
                 task.pokemon,
-                pokegold=sources[Source.POKEGOLD],
+                pokegold=sources[source],
+                japanese_variant=task.japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.CRYSTAL:
@@ -143,7 +149,7 @@ def run(
     overrides = source_overrides or {}
     sources: dict[Source, Path] = {}
     for task in task_list:
-        source = _source_for(task.version)
+        source = _source_for(task.version, task.japanese_variant)
         if source in sources:
             continue
         override = overrides.get(source)

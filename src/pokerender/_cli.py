@@ -38,6 +38,7 @@ class CliContext:
     filters: tuple[str, ...]
     output: Path | None
     rgb555_conversion_method: Rgb555ConversionMethod
+    japanese_variant: bool
 
 
 def _run_planner(
@@ -72,6 +73,26 @@ def _run_planner(
         progress.stop()
 
 
+def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
+    """Map local source CLI arguments to their source identifiers."""
+    source_options = {
+        "pokered_path": Source.POKERED,
+        "pokeyellow_path": Source.POKEYELLOW,
+        "pokegold_path": Source.POKEGOLD,
+        "pokesilver_path": Source.POKESILVER_JP,
+        "pokecrystal_path": Source.POKECRYSTAL,
+        "pokeruby_path": Source.POKERUBY,
+        "pokefirered_path": Source.POKEFIRERED,
+        "pokeemerald_path": Source.POKEEMERALD,
+    }
+    overrides = {}
+    for option, source in source_options.items():
+        path = paths[option]
+        if path is not None:
+            overrides[source] = path
+    return overrides
+
+
 def _category_command(version: RendererVersion, category: str) -> click.Command:
     @click.command(
         name=category,
@@ -90,6 +111,7 @@ def _category_command(version: RendererVersion, category: str) -> click.Command:
             version=version,
             category=category,
             slug=slug,
+            japanese_variant=state.japanese_variant,
         )
         _run_planner(
             planner,
@@ -119,6 +141,7 @@ def _version_command(version: RendererVersion) -> click.Group:
             planner = plan_version_sprites(
                 catalog=state.catalog,
                 version=version,
+                japanese_variant=state.japanese_variant,
             )
             _run_planner(
                 planner,
@@ -149,6 +172,7 @@ def _generation_command(generation: int) -> click.Group:
             planner = plan_gen_sprites(
                 catalog=state.catalog,
                 generation=generation,
+                japanese_variant=state.japanese_variant,
             )
             _run_planner(
                 planner,
@@ -162,25 +186,6 @@ def _generation_command(generation: int) -> click.Group:
     for version in supported_versions(generation):
         group.add_command(_version_command(version))
     return group
-
-
-def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
-    """Map local source CLI arguments to their source identifiers."""
-    source_options = {
-        "pokered_path": Source.POKERED,
-        "pokeyellow_path": Source.POKEYELLOW,
-        "pokegold_path": Source.POKEGOLD,
-        "pokecrystal_path": Source.POKECRYSTAL,
-        "pokeruby_path": Source.POKERUBY,
-        "pokefirered_path": Source.POKEFIRERED,
-        "pokeemerald_path": Source.POKEEMERALD,
-    }
-    overrides = {}
-    for option, source in source_options.items():
-        path = paths[option]
-        if path is not None:
-            overrides[source] = path
-    return overrides
 
 
 def _main_command() -> click.Group:
@@ -216,6 +221,11 @@ def _main_command() -> click.Group:
         help="Method for converting RGB555 colors to RGB888.",
     )
     @click.option(
+        "--japanese-variant",
+        is_flag=True,
+        help="Use Japanese-region sprite data where available (currently Gold and Silver).",
+    )
+    @click.option(
         "--show-tree",
         "show_tree_action",
         is_flag=True,
@@ -249,6 +259,11 @@ def _main_command() -> click.Group:
         help="Use a local pokegold checkout instead of downloading it.",
     )
     @click.option(
+        "--pokesilver-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokesilver checkout instead of downloading it.",
+    )
+    @click.option(
         "--pokecrystal-path",
         type=click.Path(exists=True, file_okay=False, path_type=Path),
         help="Use a local pokecrystal checkout instead of downloading it.",
@@ -277,6 +292,7 @@ def _main_command() -> click.Group:
         clear_cache_action: bool,
         prefetch_sources_action: bool,
         show_tree_action: bool,
+        japanese_variant: bool,
         **paths: Path | None,
     ) -> None:
         if clear_cache_action:
@@ -296,9 +312,13 @@ def _main_command() -> click.Group:
             filters=filters,
             output=output,
             rgb555_conversion_method=rgb555_conversion_method,
+            japanese_variant=japanese_variant,
         )
         if ctx.invoked_subcommand is None:
-            planner = plan_all_sprites(catalog=ctx.obj.catalog)
+            planner = plan_all_sprites(
+                catalog=ctx.obj.catalog,
+                japanese_variant=ctx.obj.japanese_variant,
+            )
             _run_planner(
                 planner,
                 ctx.obj.source_overrides,
