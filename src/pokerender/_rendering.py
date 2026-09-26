@@ -5,7 +5,7 @@ from enum import Enum, auto
 from functools import wraps
 from io import BytesIO
 from pathlib import Path
-from typing import Any, TypeVar, assert_never
+from typing import Concatenate, assert_never
 
 from PIL import Image
 from PIL.Image import Image as PILImage
@@ -13,7 +13,7 @@ from PIL.Image import Image as PILImage
 from ._errors import SpriteUnavailableError
 from .catalog import Pokemon
 
-R = TypeVar("R")
+type SupportedRenderer[**P, R] = Callable[Concatenate[str, Pokemon, P], R]
 
 
 def rgb888_to_rgb555(color: tuple[int, int, int]) -> tuple[int, int, int]:
@@ -78,15 +78,17 @@ class RenderedSprite:
         return image
 
 
-def require_supported(supports: Callable[[str, Pokemon], bool]):
+def require_supported[**P, R](
+    supports: Callable[[str, Pokemon], bool],
+) -> Callable[[SupportedRenderer[P, R]], SupportedRenderer[P, R]]:
     """Decorate a renderer with its version-specific availability check."""
 
-    def decorator(render: Callable[..., R]):
+    def decorator(render: SupportedRenderer[P, R]) -> SupportedRenderer[P, R]:
         *_, gen, version = render.__module__.split(".")[-2:]
         version = version.replace("_", "-")
 
         @wraps(render)
-        def wrapped(category: str, pokemon: Pokemon, *args: Any, **kwargs: Any) -> R:
+        def wrapped(category: str, pokemon: Pokemon, *args: P.args, **kwargs: P.kwargs) -> R:
             if not supports(category, pokemon):
                 raise SpriteUnavailableError(
                     f"sprite unavailable: {gen}/{version}/{category}/{pokemon.slug}"
