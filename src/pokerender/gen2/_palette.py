@@ -1,5 +1,6 @@
 """Generation 2 palette helpers."""
 
+from importlib.resources.abc import Traversable
 from pathlib import Path
 
 from PIL import Image, ImagePalette
@@ -7,7 +8,7 @@ from PIL import Image, ImagePalette
 from .._rendering import Rgb555ConversionMethod, rgb555_to_rgb888, rgb888_to_rgb555
 
 
-def read_rgb555_palette(path: Path) -> tuple[tuple[int, int, int], ...]:
+def read_rgb555_palette(path: Path | Traversable) -> tuple[tuple[int, int, int], ...]:
     """Read RGB555 colours from a Generation 2 palette file."""
     colors: list[tuple[int, int, int]] = []
     for line in path.read_text(encoding="ascii").splitlines():
@@ -29,7 +30,7 @@ def read_rgb555_palette(path: Path) -> tuple[tuple[int, int, int], ...]:
 def build_palette(
     source: Image.Image,
     shiny: bool,
-    palette_source: Path,
+    palette_source: Path | Traversable,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> ImagePalette.ImagePalette:
     """Build a Generation 2 sprite palette."""

@@ -222,7 +222,7 @@ def _main_command() -> click.Group:
     @click.option(
         "--japanese-variant",
         is_flag=True,
-        help="Use Japanese-region sprite data where available (currently Gold and Silver).",
+        help="Use Japanese-region data where available.",
     )
     @click.option(
         "--show-tree",

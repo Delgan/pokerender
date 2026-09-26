@@ -12,7 +12,7 @@ from ..catalog import Pokemon
 from ._palette import build_palette
 
 
-def animate(src: Path) -> list[tuple[int, int]]:
+def _animate(src: Path) -> list[tuple[int, int]]:
     """Interpret one of Crystal's Pokémon animation scripts."""
     instructions = [line.strip() for line in src.read_text().splitlines()]
 
@@ -109,6 +109,7 @@ def render(
     pokemon: Pokemon,
     pokecrystal: Path,
     *,
+    japanese_variant: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
@@ -134,10 +135,17 @@ def render(
     palette_path = source_dir / "shiny.pal"
     if pokemon.species == "unown":
         palette_path = source_dir.parent / "unown" / "shiny.pal"
+
+    japanese_jynx = japanese_variant and pokemon.species == "jynx"
+    jynx_data = files("pokerender").joinpath("data", "gen2-crystal-japanese-jynx")
+    if japanese_jynx and shiny:
+        palette_path = jynx_data.joinpath("shiny.pal")
+
     mask_name = pokemon.slug
     mask_category = "back" if is_back else "front"
+    mask_root = "crystal-japanese" if japanese_jynx else "crystal"
     mask_path = files("pokerender").joinpath(
-        "data", "gen2-transparency-masks", "crystal", mask_category, f"{mask_name}.png"
+        "data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
     )
 
     with Image.open(source_path) as source, mask_path.open("rb") as mask_file:
@@ -145,11 +153,33 @@ def render(
         mask = Image.open(mask_file)
         mask.load()
 
+        if japanese_jynx:
+            jynx_mask_path = jynx_data.joinpath(f"{'back' if is_back else 'front'}.png")
+            with (
+                jynx_mask_path.open("rb") as jynx_mask_file,
+                Image.open(jynx_mask_file) as jynx_mask,
+            ):
+                jynx_mask.load()
+                if jynx_mask.size != source.size:
+                    raise ValueError(
+                        f"expected a {source.width}x{source.height} Japanese Jynx patch: "
+                        f"{jynx_mask_path}"
+                    )
+                source.paste(jynx_mask, mask=jynx_mask.convert("RGBA"))
+                if not shiny:
+                    # The regular Japanese patch carries its intended palette.
+                    jynx_palette = jynx_mask.getpalette()
+                    if jynx_palette is None:
+                        raise ValueError(
+                            f"expected an indexed Japanese Jynx patch: {jynx_mask_path}"
+                        )
+                    source.putpalette(jynx_palette)
+
         if category.endswith("-animated"):
             animation = [
-                *animate(source_dir / "anim.asm"),
+                *_animate(source_dir / "anim.asm"),
                 (0, 18),
-                *animate(source_dir / "anim_idle.asm"),
+                *_animate(source_dir / "anim_idle.asm"),
             ]
             game_boy_frame_ms = Fraction(70224 * 1000, 4194304)
             durations = [ticks * game_boy_frame_ms for _, ticks in animation]

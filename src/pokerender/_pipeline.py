@@ -87,6 +87,7 @@ def _render_one(
                 task.category,
                 task.pokemon,
                 pokecrystal=sources[Source.POKECRYSTAL],
+                japanese_variant=task.japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.EMERALD:
