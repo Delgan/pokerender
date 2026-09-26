@@ -102,3 +102,9 @@ def resolve_source(source: Source, progress: Progress) -> Path:
     if len(roots) != 1:
         raise ValueError(f"could not identify extracted source root for {source.slug}")
     return roots[0]
+
+
+def prefetch_all_sources(progress: Progress) -> None:
+    """Download every game source into the cache."""
+    for source in Source:
+        resolve_source(source, progress)

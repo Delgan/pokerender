@@ -24,7 +24,7 @@ from ._planning import (
 from ._progress import progress_columns
 from ._registry import RendererVersion
 from ._rendering import Rgb555ConversionMethod
-from ._sources import Source
+from ._sources import Source, prefetch_all_sources
 from ._sprite_tree import show_tree
 from .catalog import Pokemon, load_pokemon_catalog
 
@@ -222,6 +222,12 @@ def _main_command() -> click.Group:
         help="Display the tree of available sprites and exit.",
     )
     @click.option(
+        "--prefetch-sources",
+        "prefetch_sources_action",
+        is_flag=True,
+        help="Download all game sources and exit.",
+    )
+    @click.option(
         "--clear-cache",
         "clear_cache_action",
         is_flag=True,
@@ -269,11 +275,16 @@ def _main_command() -> click.Group:
         rgb555_conversion_method: Rgb555ConversionMethod,
         output: Path,
         clear_cache_action: bool,
+        prefetch_sources_action: bool,
         show_tree_action: bool,
         **paths: Path | None,
     ) -> None:
         if clear_cache_action:
             clear_cache()
+            ctx.exit()
+        if prefetch_sources_action:
+            with Progress(*progress_columns()) as progress:
+                prefetch_all_sources(progress)
             ctx.exit()
         catalog = load_pokemon_catalog()
         if show_tree_action:
