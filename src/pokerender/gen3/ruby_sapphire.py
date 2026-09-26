@@ -36,6 +36,7 @@ def render(
     category: str,
     pokemon: Pokemon,
     pokeruby: Path,
+    *,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Ruby/Sapphire sprite."""

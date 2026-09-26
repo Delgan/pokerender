@@ -62,6 +62,7 @@ def render(
     category: str,
     pokemon: Pokemon,
     pokegold: Path,
+    *,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Silver sprite."""
