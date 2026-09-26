@@ -12,6 +12,7 @@ from .._rendering import (
     require_supported,
     rgb555_to_rgb888,
     rgb888_to_rgb555,
+    sbit_555,
 )
 from ..catalog import Pokemon
 from ._palette import read_jasc_palette
@@ -86,7 +87,13 @@ def render(
             top = 0 if deoxys_crop_top else height
             with source.crop((0, top, source.width, top + height)) as image:
                 image.putpalette(palette)
-                image.save(output, format="PNG", bits=4, compress_level=9)
+                image.save(
+                    output,
+                    format="PNG",
+                    bits=4,
+                    pnginfo=sbit_555(),
+                    compress_level=9,
+                )
         else:
             if pokemon.species == "spinda" and category.startswith("front-"):
                 spots_pattern = files("pokerender").joinpath(
@@ -95,6 +102,6 @@ def render(
                 with spots_pattern.open("rb") as mask_file, Image.open(mask_file) as mask:
                     source.paste(mask, mask=mask.convert("RGBA"))
             source.putpalette(palette)
-            source.save(output, format="PNG", bits=4, compress_level=9)
+            source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
 
     return RenderedSprite(output.getvalue())

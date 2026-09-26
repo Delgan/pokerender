@@ -12,6 +12,7 @@ from .._rendering import (
     require_supported,
     rgb555_to_rgb888,
     rgb888_to_rgb555,
+    sbit_555,
 )
 from ..catalog import Pokemon
 from ._palette import read_jasc_palette
@@ -92,8 +93,14 @@ def render(
             height = source.height // 2
             top = 0 if crop_top else height
             with source.crop((0, top, source.width, top + height)) as image:
-                image.save(output, format="PNG", bits=4, compress_level=9)
+                image.save(
+                    output,
+                    format="PNG",
+                    bits=4,
+                    pnginfo=sbit_555(),
+                    compress_level=9,
+                )
         else:
-            source.save(output, format="PNG", bits=4, compress_level=9)
+            source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
 
     return RenderedSprite(output.getvalue())

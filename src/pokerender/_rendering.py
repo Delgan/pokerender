@@ -9,6 +9,7 @@ from typing import Concatenate, assert_never
 
 from PIL import Image
 from PIL.Image import Image as PILImage
+from PIL.PngImagePlugin import PngInfo
 
 from ._errors import SpriteUnavailableError
 from .catalog import Pokemon
@@ -50,6 +51,13 @@ def rgb555_to_rgb888(
                 assert_never(method)
 
     return convert(color[0]), convert(color[1]), convert(color[2])
+
+
+def sbit_555() -> PngInfo:
+    """Return PNG metadata declaring RGB555 palette precision."""
+    info = PngInfo()
+    info.add(b"sBIT", bytes((5, 5, 5)))
+    return info
 
 
 class RenderedSprite:

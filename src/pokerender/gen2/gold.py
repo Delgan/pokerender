@@ -6,7 +6,12 @@ from pathlib import Path
 
 from PIL import Image
 
-from .._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported
+from .._rendering import (
+    RenderedSprite,
+    Rgb555ConversionMethod,
+    require_supported,
+    sbit_555,
+)
 from ..catalog import Pokemon
 from ._palette import build_palette
 
@@ -94,6 +99,6 @@ def render(
 
         output = BytesIO()
         # Let Pillow choose the minimum bit depth for the five palette entries.
-        canvas.save(output, format="PNG", compress_level=9)
+        canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
 
     return RenderedSprite(output.getvalue())

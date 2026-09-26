@@ -7,7 +7,12 @@ from pathlib import Path
 
 from PIL import Image, ImagePalette
 
-from .._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported
+from .._rendering import (
+    RenderedSprite,
+    Rgb555ConversionMethod,
+    require_supported,
+    sbit_555,
+)
 from ..catalog import Pokemon
 from ._palette import build_palette
 
@@ -201,6 +206,7 @@ def render(
                 # frames into delays that exceed the 16-bit duration field.
                 disposal=[0 if index % 2 == 0 else 2 for index in range(len(frames))],
                 loop=0,
+                pnginfo=sbit_555(),
                 # Five palette entries (including transparency) require four bits.
                 # bits=4,
                 compress_level=9,
@@ -232,6 +238,6 @@ def render(
             canvas.info["transparency"] = 4
 
             output = BytesIO()
-            canvas.save(output, format="PNG", compress_level=9)
+            canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
 
     return RenderedSprite(output.getvalue())
