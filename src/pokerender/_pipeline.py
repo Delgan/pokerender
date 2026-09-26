@@ -13,9 +13,9 @@ from ._rendering import RenderedSprite, Rgb555ConversionMethod
 from ._sources import Source, resolve_source
 
 
-def _source_for(task: SpriteTask) -> Source:
-    """Return the source required by a task."""
-    match task.version:
+def _source_for(version: RendererVersion) -> Source:
+    """Return the source required by a renderer version."""
+    match version:
         case RendererVersion.RED | RendererVersion.BLUE:
             return Source.POKERED
         case RendererVersion.YELLOW:
@@ -31,7 +31,7 @@ def _source_for(task: SpriteTask) -> Source:
         case RendererVersion.RUBY_SAPPHIRE:
             return Source.POKERUBY
         case _:
-            assert_never(task.version)
+            assert_never(version)
 
 
 def _render_one(
@@ -143,7 +143,7 @@ def run(
     overrides = source_overrides or {}
     sources: dict[Source, Path] = {}
     for task in task_list:
-        source = _source_for(task)
+        source = _source_for(task.version)
         if source in sources:
             continue
         override = overrides.get(source)
