@@ -1,6 +1,6 @@
 """Sequential execution of sprite tasks."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import assert_never
 
@@ -36,7 +36,7 @@ def _source_for(version: RendererVersion) -> Source:
 
 def _render_one(
     task: SpriteTask,
-    sources: dict[Source, Path],
+    sources: Mapping[Source, Path],
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""

@@ -164,6 +164,25 @@ def _generation_command(generation: int) -> click.Group:
     return group
 
 
+def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
+    """Map local source CLI arguments to their source identifiers."""
+    source_options = {
+        "pokered_path": Source.POKERED,
+        "pokeyellow_path": Source.POKEYELLOW,
+        "pokegold_path": Source.POKEGOLD,
+        "pokecrystal_path": Source.POKECRYSTAL,
+        "pokeruby_path": Source.POKERUBY,
+        "pokefirered_path": Source.POKEFIRERED,
+        "pokeemerald_path": Source.POKEEMERALD,
+    }
+    overrides = {}
+    for option, source in source_options.items():
+        path = paths[option]
+        if path is not None:
+            overrides[source] = path
+    return overrides
+
+
 def _main_command() -> click.Group:
     @click.group(
         invoke_without_command=True,
@@ -256,20 +275,17 @@ def _main_command() -> click.Group:
         if clear_cache_action:
             clear_cache()
             ctx.exit()
+        catalog = load_pokemon_catalog()
+        if show_tree_action:
+            show_tree(catalog, Console())
+            ctx.exit()
         ctx.obj = CliContext(
-            catalog=load_pokemon_catalog(),
-            source_overrides={
-                Source[name.removesuffix("_path").upper()]: path
-                for name, path in paths.items()
-                if path is not None
-            },
+            catalog=catalog,
+            source_overrides=_source_overrides(paths),
             filters=filters,
             output=output,
             rgb555_conversion_method=rgb555_conversion_method,
         )
-        if show_tree_action:
-            show_tree(ctx.obj.catalog, Console())
-            ctx.exit()
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(catalog=ctx.obj.catalog)
             _run_planner(
