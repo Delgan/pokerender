@@ -157,7 +157,7 @@ def _parse_png(path: Path) -> Iterator[PngChunk]:
         offset = crc_end
 
 
-def pnginfo(path: Path, console: Console | None = None) -> None:
+def png_info(path: Path, console: Console | None = None) -> None:
     """Print the fields found in a PNG using Rich."""
     console = console or Console()
 
@@ -171,8 +171,8 @@ def pnginfo(path: Path, console: Console | None = None) -> None:
             console.print(f"  [yellow]{name}[/]=[white]{value}[/]")
 
 
-@click.command(name="pnginfo")
+@click.command(name="png-info")
 @click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 def command(path: Path) -> None:
     """Display fields found in a PNG file."""
-    pnginfo(path)
+    png_info(path)
