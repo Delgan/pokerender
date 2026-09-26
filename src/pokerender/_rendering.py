@@ -5,7 +5,7 @@ from enum import Enum, auto
 from functools import wraps
 from io import BytesIO
 from pathlib import Path
-from typing import Any, TypeVar
+from typing import Any, TypeVar, assert_never
 
 from PIL import Image
 from PIL.Image import Image as PILImage
@@ -47,7 +47,7 @@ def rgb555_to_rgb888(
             case Rgb555ConversionMethod.SCALE_ROUND:
                 return (value * 255 + 15) // 31
             case _:
-                raise ValueError(f"unsupported RGB555-to-RGB888 method: {method!r}")
+                assert_never(method)
 
     return convert(color[0]), convert(color[1]), convert(color[2])
 
