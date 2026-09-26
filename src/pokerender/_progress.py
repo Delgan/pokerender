@@ -3,12 +3,32 @@
 from rich.progress import (
     BarColumn,
     Column,
+    ProgressBar,
     ProgressColumn,
     Task,
     TextColumn,
     TimeElapsedColumn,
 )
 from rich.text import Text
+
+
+class FailureAwareBarColumn(BarColumn):
+    """Render failed progress tasks as static red bars."""
+
+    def render(self, task: Task) -> ProgressBar:
+        if not task.fields.get("failed"):
+            return super().render(task)
+        return ProgressBar(
+            total=max(0, task.total) if task.total is not None else None,
+            completed=max(0, task.completed),
+            width=None if self.bar_width is None else max(1, self.bar_width),
+            pulse=False,
+            animation_time=task.get_time(),
+            style="red",
+            complete_style="red",
+            finished_style="red",
+            pulse_style="red",
+        )
 
 
 class ProgressInfoColumn(ProgressColumn):
@@ -30,8 +50,8 @@ class ProgressInfoColumn(ProgressColumn):
 def progress_columns() -> tuple[ProgressColumn, ...]:
     """Return the common progress columns."""
     return (
-        TextColumn("{task.description}", table_column=Column(width=32)),
-        BarColumn(),
+        TextColumn("{task.description}", table_column=Column(width=44)),
+        FailureAwareBarColumn(),
         ProgressInfoColumn(),
         TimeElapsedColumn(),
         TextColumn("{task.fields[status]}", table_column=Column(width=5)),

@@ -9,6 +9,7 @@ from rich.console import Console
 from rich.progress import Progress
 
 from ._downloader import clear_cache
+from ._errors import SourceResolutionError
 from ._pipeline import run
 from ._planning import (
     SpriteTask,
@@ -69,6 +70,9 @@ def _run_planner(
             output_as_file=output_as_file,
             progress=progress,
         )
+    except SourceResolutionError as error:
+        message = f"{click.style(error.repository, bold=True)}: {error.detail}"
+        raise click.ClickException(message) from error
     finally:
         progress.stop()
 
@@ -300,7 +304,13 @@ def _main_command() -> click.Group:
             ctx.exit()
         if prefetch_sources_action:
             with Progress(*progress_columns()) as progress:
-                prefetch_all_sources(progress)
+                failures = prefetch_all_sources(progress)
+            if failures:
+                details = "\n".join(
+                    f"- {click.style(error.repository, bold=True)}: {error.detail}"
+                    for error in failures
+                )
+                raise click.ClickException(f"Could not prefetch sources:\n{details}")
             ctx.exit()
         catalog = load_pokemon_catalog()
         if show_tree_action:

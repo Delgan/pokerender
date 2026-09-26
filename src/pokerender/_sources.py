@@ -8,6 +8,7 @@ from typing import assert_never
 from rich.progress import Progress
 
 from ._downloader import download_archive
+from ._errors import SourceResolutionError
 
 
 class Source(Enum):
@@ -92,26 +93,35 @@ def _source_spec(source: Source) -> _SourceSpec:
             assert_never(source)
 
 
-def resolve_source(source: Source, progress: Progress) -> Path:
+def resolve_source(source: Source, progress: Progress, *, show_cached: bool = False) -> Path:
     """Return a local source checkout, downloading it when necessary."""
     spec = _source_spec(source)
     source_name = f"{source.slug}-{spec.commit}-{spec.sha256}"
     archive_name = f"{source_name}.tar.gz"
-    source_dir = download_archive(
-        url=f"https://github.com/{spec.repository}/archive/{spec.commit}.tar.gz",
-        known_hash=spec.sha256,
-        archive_name=archive_name,
-        extract_dir=source_name,
-        progress=progress,
-        description=source.slug,
-    )
-    roots = [path for path in source_dir.iterdir() if path.is_dir()]
-    if len(roots) != 1:
-        raise ValueError(f"could not identify extracted source root for {source.slug}")
-    return roots[0]
+    try:
+        source_dir = download_archive(
+            url=f"https://github.com/{spec.repository}/archive/{spec.commit}.tar.gz",
+            known_hash=spec.sha256,
+            archive_name=archive_name,
+            extract_dir=source_name,
+            progress=progress,
+            description=spec.repository,
+            show_cached=show_cached,
+        )
+        roots = [path for path in source_dir.iterdir() if path.is_dir()]
+        if len(roots) != 1:
+            raise ValueError(f"could not identify extracted source root for {source.slug}")
+        return roots[0]
+    except Exception as error:
+        raise SourceResolutionError(spec.repository, str(error)) from error
 
 
-def prefetch_all_sources(progress: Progress) -> None:
-    """Download every game source into the cache."""
+def prefetch_all_sources(progress: Progress) -> list[SourceResolutionError]:
+    """Download every game source and return any failures."""
+    failures = []
     for source in Source:
-        resolve_source(source, progress)
+        try:
+            resolve_source(source, progress, show_cached=True)
+        except SourceResolutionError as error:
+            failures.append(error)
+    return failures

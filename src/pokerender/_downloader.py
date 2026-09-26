@@ -14,15 +14,18 @@ from rich.progress import Progress, TaskID
 class _PoochProgressBar:
     """Adapt a Rich task to Pooch's progress-bar protocol."""
 
-    def __init__(self, progress: Progress, description: str):
+    def __init__(self, progress: Progress, description: str, show_cached: bool):
         self.progress = progress
         self.description = description
+        self.show_cached = show_cached
         self.task_id: TaskID | None = None
         self.total = 0
         self.completed = 0
         self.finalizing = False
+        if show_cached:
+            self._start_task()
 
-    def update(self, completed: int) -> None:
+    def _start_task(self) -> None:
         if self.task_id is None:
             self.task_id = self.progress.add_task(
                 f"Downloading [bold]{self.description}[/bold]",
@@ -31,6 +34,10 @@ class _PoochProgressBar:
                 kind="download",
                 status="",
             )
+
+    def update(self, completed: int) -> None:
+        self._start_task()
+        assert self.task_id is not None
         if self.finalizing:
             if completed:
                 self.completed = completed
@@ -49,14 +56,33 @@ class _PoochProgressBar:
             self.finalizing = True
 
     def close(self) -> None:
-        if self.task_id is not None:
-            self.progress.update(
-                self.task_id,
-                total=self.completed,
-                completed=self.completed,
-                downloaded=filesize.decimal(self.completed),
-                status="[green]OK[/green]",
-            )
+        self.complete(self.completed)
+
+    def complete(self, downloaded: int) -> None:
+        """Mark the task complete, including when the archive was cached."""
+        if self.task_id is None:
+            return
+        self.completed = downloaded
+        self.progress.update(
+            self.task_id,
+            total=downloaded,
+            completed=downloaded,
+            downloaded=filesize.decimal(downloaded),
+            status="[green]OK[/green]",
+        )
+
+    def fail(self) -> None:
+        """Mark the download task as failed."""
+        self._start_task()
+        assert self.task_id is not None
+        total = max(self.total, self.completed, 1)
+        self.progress.update(
+            self.task_id,
+            total=total,
+            completed=total,
+            failed=True,
+            status="[red]ERROR[/red]",
+        )
 
 
 def cache_path() -> Path:
@@ -80,12 +106,13 @@ def download_archive(
     extract_dir: str,
     progress: Progress,
     description: str,
+    show_cached: bool = False,
 ) -> Path:
     """Download and extract an archive at ``url`` into the shared cache."""
     root = cache_path()
     logger = pooch.get_logger()
     previous_level = logger.level
-    progress_bar = _PoochProgressBar(progress, description)
+    progress_bar = _PoochProgressBar(progress, description, show_cached)
     downloader = pooch.HTTPDownloader(progressbar=progress_bar)
 
     logger.setLevel(logging.WARNING)
@@ -98,6 +125,10 @@ def download_archive(
             processor=pooch.Untar(extract_dir=extract_dir),
             downloader=cast(Downloader, downloader),
         )
+        progress_bar.complete((root / archive_name).stat().st_size)
+    except Exception:
+        progress_bar.fail()
+        raise
     finally:
         logger.setLevel(previous_level)
 
