@@ -1,6 +1,10 @@
-"""Generation 2 palette file parsing."""
+"""Generation 2 palette helpers."""
 
 from pathlib import Path
+
+from PIL import Image, ImagePalette
+
+from .._rendering import Rgb555ConversionMethod, rgb555_to_rgb888, rgb888_to_rgb555
 
 
 def read_rgb555_palette(path: Path) -> tuple[tuple[int, int, int], ...]:
@@ -20,3 +24,34 @@ def read_rgb555_palette(path: Path) -> tuple[tuple[int, int, int], ...]:
     if len(colors) != 2 or any(any(not 0 <= value <= 31 for value in color) for color in colors):
         raise ValueError(f"invalid RGB555 palette: {path}")
     return tuple(colors)
+
+
+def build_palette(
+    source: Image.Image,
+    shiny: bool,
+    palette_source: Path,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> ImagePalette.ImagePalette:
+    """Build a Generation 2 sprite palette."""
+    if shiny:
+        middle = tuple(
+            rgb555_to_rgb888(color, rgb555_conversion_method)
+            for color in read_rgb555_palette(palette_source)
+        )
+        colors = ((255, 255, 255), middle[0], middle[1], (0, 0, 0))
+    else:
+        raw = source.getpalette()
+        if raw is None or len(raw) < 12:
+            raise ValueError("expected a four-colour indexed Pokémon sprite")
+        colors = tuple(
+            rgb555_to_rgb888(
+                rgb888_to_rgb555((raw[index], raw[index + 1], raw[index + 2])),
+                rgb555_conversion_method,
+            )
+            for index in range(0, 12, 3)
+        )
+
+    # Index 4 is used for the transparent canvas background.
+    return ImagePalette.ImagePalette(
+        "RGB", bytes(component for color in (*colors, (255, 255, 255)) for component in color)
+    )

@@ -7,45 +7,9 @@ from pathlib import Path
 
 from PIL import Image, ImagePalette
 
-from .._rendering import (
-    RenderedSprite,
-    Rgb555ConversionMethod,
-    require_supported,
-    rgb555_to_rgb888,
-    rgb888_to_rgb555,
-)
+from .._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported
 from ..catalog import Pokemon
-from ._palette import read_rgb555_palette
-
-
-def _palette(
-    source: Image.Image,
-    shiny: bool,
-    palette_source: Path,
-    rgb555_conversion_method: Rgb555ConversionMethod,
-) -> ImagePalette.ImagePalette:
-    if shiny:
-        middle = tuple(
-            rgb555_to_rgb888(color, rgb555_conversion_method)
-            for color in read_rgb555_palette(palette_source)
-        )
-        colors = ((255, 255, 255), middle[0], middle[1], (0, 0, 0))
-    else:
-        raw = source.getpalette()
-        if raw is None or len(raw) < 12:
-            raise ValueError("expected a four-colour indexed Pokémon sprite")
-        colors = tuple(
-            rgb555_to_rgb888(
-                rgb888_to_rgb555((raw[index], raw[index + 1], raw[index + 2])),
-                rgb555_conversion_method,
-            )
-            for index in range(0, 12, 3)
-        )
-
-    # Index 4 is used for the transparent canvas background.
-    return ImagePalette.ImagePalette(
-        "RGB", bytes(component for color in (*colors, (255, 255, 255)) for component in color)
-    )
+from ._palette import build_palette
 
 
 def animate(src: Path) -> list[tuple[int, int]]:
@@ -192,7 +156,7 @@ def render(
             animation.append((0, 0))
             durations.append(Fraction(1000))
 
-            palette = _palette(source, shiny, palette_path, rgb555_conversion_method)
+            palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
             frames = _animated_frames(source, mask, palette, animation)
             output = BytesIO()
             frames[0].save(
@@ -226,7 +190,7 @@ def render(
                     f"expected a {sprite.width}x{sprite.height} transparency mask: {mask_path}"
                 )
 
-            palette = _palette(sprite, shiny, palette_path, rgb555_conversion_method)
+            palette = build_palette(sprite, shiny, palette_path, rgb555_conversion_method)
             canvas = Image.new("P", (56, 56), 4)
             canvas.putpalette(palette)
             canvas.paste(sprite, offset)
