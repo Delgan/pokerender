@@ -39,6 +39,7 @@ class CliContext:
     output: Path | None
     rgb555_conversion_method: Rgb555ConversionMethod
     japanese_variant: bool
+    no_added_transparency: bool
 
 
 def _run_planner(
@@ -49,6 +50,7 @@ def _run_planner(
     rgb555_conversion_method: Rgb555ConversionMethod,
     strip_components: int,
     output_as_file: bool = False,
+    no_added_transparency: bool = False,
 ) -> None:
     """Plan, filter, and run tasks, converting planning errors for the CLI."""
     try:
@@ -65,6 +67,7 @@ def _run_planner(
                 rgb555_conversion_method=rgb555_conversion_method,
                 strip_components=strip_components,
                 output_as_file=output_as_file,
+                no_added_transparency=no_added_transparency,
                 progress=progress,
             )
     except SourceResolutionError as error:
@@ -120,6 +123,7 @@ def _category_command(version: RendererVersion, category: str) -> click.Command:
             state.rgb555_conversion_method,
             strip_components=3,
             output_as_file=slug is not None,
+            no_added_transparency=state.no_added_transparency,
         )
 
     return category_command
@@ -149,6 +153,7 @@ def _version_command(version: RendererVersion) -> click.Group:
                 state.output,
                 state.rgb555_conversion_method,
                 strip_components=2,
+                no_added_transparency=state.no_added_transparency,
             )
 
     for category in supported_categories(version):
@@ -180,6 +185,7 @@ def _generation_command(generation: int) -> click.Group:
                 state.output,
                 state.rgb555_conversion_method,
                 strip_components=1,
+                no_added_transparency=state.no_added_transparency,
             )
 
     for version in supported_versions(generation):
@@ -223,6 +229,11 @@ def _main_command() -> click.Group:
         "--japanese-variant",
         is_flag=True,
         help="Use Japanese-region data where available.",
+    )
+    @click.option(
+        "--no-added-transparency",
+        is_flag=True,
+        help="Keep older-generation sprite backgrounds white and opaque.",
     )
     @click.option(
         "--show-tree",
@@ -292,6 +303,7 @@ def _main_command() -> click.Group:
         prefetch_sources_action: bool,
         show_tree_action: bool,
         japanese_variant: bool,
+        no_added_transparency: bool,
         **paths: Path | None,
     ) -> None:
         if clear_cache_action:
@@ -318,6 +330,7 @@ def _main_command() -> click.Group:
             output=output,
             rgb555_conversion_method=rgb555_conversion_method,
             japanese_variant=japanese_variant,
+            no_added_transparency=no_added_transparency,
         )
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(
@@ -331,6 +344,7 @@ def _main_command() -> click.Group:
                 ctx.obj.output,
                 ctx.obj.rgb555_conversion_method,
                 strip_components=0,
+                no_added_transparency=ctx.obj.no_added_transparency,
             )
 
     for generation in supported_generations():

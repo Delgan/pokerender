@@ -40,6 +40,7 @@ def _render_one(
     task: SpriteTask,
     sources: Mapping[Source, Path],
     rgb555_conversion_method: Rgb555ConversionMethod,
+    no_added_transparency: bool,
 ) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""
     match task.version:
@@ -72,6 +73,7 @@ def _render_one(
                 pokegold=sources[source],
                 japanese_variant=task.japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
+                no_added_transparency=no_added_transparency,
             )
         case RendererVersion.SILVER:
             source = _source_for(task.version, task.japanese_variant)
@@ -81,6 +83,7 @@ def _render_one(
                 pokegold=sources[source],
                 japanese_variant=task.japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
+                no_added_transparency=no_added_transparency,
             )
         case RendererVersion.CRYSTAL:
             result = gen2.crystal.render(
@@ -89,6 +92,7 @@ def _render_one(
                 pokecrystal=sources[Source.POKECRYSTAL],
                 japanese_variant=task.japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
+                no_added_transparency=no_added_transparency,
             )
         case RendererVersion.EMERALD:
             result = gen3.emerald.render(
@@ -144,6 +148,7 @@ def run(
     output: Path | None = None,
     strip_components: int = 0,
     output_as_file: bool = False,
+    no_added_transparency: bool = False,
 ):
     """Resolve sources before executing tasks sequentially."""
     task_list = list(tasks)
@@ -170,7 +175,7 @@ def run(
 
     for task in task_list:
         destination = _destination(task, output, strip_components, output_as_file)
-        result = _render_one(task, sources, rgb555_conversion_method)
+        result = _render_one(task, sources, rgb555_conversion_method, no_added_transparency)
         destination.parent.mkdir(parents=True, exist_ok=True)
         result.save_to(destination)
         progress.advance(render_task)

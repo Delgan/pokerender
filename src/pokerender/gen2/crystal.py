@@ -70,14 +70,14 @@ def supports(category: str, pokemon: Pokemon) -> bool:
 
 def _animated_frames(
     source: Image.Image,
-    mask: Image.Image,
+    mask: Image.Image | None,
     palette: ImagePalette.ImagePalette,
     animation: list[tuple[int, int]],
 ) -> list[Image.Image]:
     """Build the 56x56 frames selected by a Crystal animation script."""
     if source.width not in (40, 48, 56) or source.height % source.width:
         raise ValueError(f"unsupported animated front sprite dimensions: {source.size}")
-    if mask.size != source.size:
+    if mask is not None and mask.size != source.size:
         raise ValueError(
             f"expected a {source.width}x{source.height} transparency mask for animated sprite"
         )
@@ -94,16 +94,17 @@ def _animated_frames(
         canvas = Image.new("P", (56, 56), 4)
         canvas.putpalette(palette)
         canvas.paste(sprite, offset)
-        frame_mask = mask.crop(
-            (0, frame_id * source.width, source.width, (frame_id + 1) * source.width)
-        )
-        canvas.paste(
-            4,
-            (offset[0], offset[1], offset[0] + source.width, offset[1] + source.width),
-            frame_mask,
-        )
-        # Index 4 is the fifth palette entry and is reserved for transparency.
-        canvas.info["transparency"] = 4
+        if mask is not None:
+            frame_mask = mask.crop(
+                (0, frame_id * source.width, source.width, (frame_id + 1) * source.width)
+            )
+            canvas.paste(
+                4,
+                (offset[0], offset[1], offset[0] + source.width, offset[1] + source.width),
+                frame_mask,
+            )
+            # Index 4 is the fifth palette entry and is reserved for transparency.
+            canvas.info["transparency"] = 4
         frames.append(canvas)
     return frames
 
@@ -116,6 +117,7 @@ def render(
     *,
     japanese_variant: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    no_added_transparency: bool = False,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
     species = {
@@ -153,10 +155,13 @@ def render(
         "data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
     )
 
-    with Image.open(source_path) as source, mask_path.open("rb") as mask_file:
+    with Image.open(source_path) as source:
         source.load()
-        mask = Image.open(mask_file)
-        mask.load()
+        mask = None
+        if not no_added_transparency:
+            with mask_path.open("rb") as mask_file, Image.open(mask_file) as mask_image:
+                mask_image.load()
+                mask = mask_image.copy()
 
         if japanese_jynx:
             jynx_mask_path = jynx_data.joinpath(f"{'back' if is_back else 'front'}.png")
@@ -219,9 +224,10 @@ def render(
                     raise ValueError(f"unsupported front sprite dimensions: {source_path}")
                 offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
                 sprite = source.crop((0, 0, source.width, source.width))
-                mask = mask.crop((0, 0, source.width, source.width))
+                if mask is not None:
+                    mask = mask.crop((0, 0, source.width, source.width))
 
-            if mask.size != sprite.size:
+            if mask is not None and mask.size != sprite.size:
                 raise ValueError(
                     f"expected a {sprite.width}x{sprite.height} transparency mask: {mask_path}"
                 )
@@ -230,12 +236,13 @@ def render(
             canvas = Image.new("P", (56, 56), 4)
             canvas.putpalette(palette)
             canvas.paste(sprite, offset)
-            canvas.paste(
-                4,
-                (offset[0], offset[1], offset[0] + sprite.width, offset[1] + sprite.height),
-                mask,
-            )
-            canvas.info["transparency"] = 4
+            if mask is not None:
+                canvas.paste(
+                    4,
+                    (offset[0], offset[1], offset[0] + sprite.width, offset[1] + sprite.height),
+                    mask,
+                )
+                canvas.info["transparency"] = 4
 
             output = BytesIO()
             canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)

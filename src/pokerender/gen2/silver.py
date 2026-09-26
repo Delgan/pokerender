@@ -34,6 +34,7 @@ def render(
     *,
     japanese_variant: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    no_added_transparency: bool = False,
 ) -> RenderedSprite:
     """Render one Silver sprite."""
     species = {
@@ -72,30 +73,34 @@ def render(
             "data", "gen2-transparency-masks", "silver", mask_category, f"{mask_name}.png"
         )
 
-    with Image.open(source_path) as source, mask_path.open("rb") as mask_file:
+    with Image.open(source_path) as source:
         source.load()
         if not is_back:
             offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}.get(source.width)
             if offset is None or source.width != source.height:
                 raise ValueError(f"unsupported front sprite dimensions: {source_path}")
 
-        mask = Image.open(mask_file)
-        mask.load()
-        if mask.size != source.size:
-            raise ValueError(
-                f"expected a {source.width}x{source.height} transparency mask: {mask_path}"
-            )
+        mask = None
+        if not no_added_transparency:
+            with mask_path.open("rb") as mask_file, Image.open(mask_file) as mask_image:
+                mask_image.load()
+                if mask_image.size != source.size:
+                    raise ValueError(
+                        f"expected a {source.width}x{source.height} transparency mask: {mask_path}"
+                    )
+                mask = mask_image.copy()
 
         palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
         canvas = Image.new("P", (56, 56), 4)
         canvas.putpalette(palette)
         canvas.paste(source, offset)
-        canvas.paste(
-            4,
-            (offset[0], offset[1], offset[0] + source.width, offset[1] + source.height),
-            mask,
-        )
-        canvas.info["transparency"] = 4
+        if mask is not None:
+            canvas.paste(
+                4,
+                (offset[0], offset[1], offset[0] + source.width, offset[1] + source.height),
+                mask,
+            )
+            canvas.info["transparency"] = 4
 
         output = BytesIO()
         # Let Pillow choose the minimum bit depth for the five palette entries.
