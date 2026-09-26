@@ -8,6 +8,7 @@ import click
 from rich.console import Console
 from rich.progress import Progress
 
+from ._downloader import clear_cache
 from ._pipeline import run
 from ._planning import (
     SpriteTask,
@@ -22,7 +23,6 @@ from ._planning import (
 )
 from ._progress import progress_columns
 from ._rendering import Rgb555ConversionMethod
-from ._sources import clear_cache
 from ._sprite_tree import show_tree
 from .catalog import Pokemon, load_pokemon_catalog
 
