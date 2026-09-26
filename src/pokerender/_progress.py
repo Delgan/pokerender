@@ -3,6 +3,7 @@
 from rich.progress import (
     BarColumn,
     Column,
+    Progress,
     ProgressBar,
     ProgressColumn,
     Task,
@@ -47,9 +48,9 @@ class ProgressInfoColumn(ProgressColumn):
         return Text(value, justify="right")
 
 
-def progress_columns() -> tuple[ProgressColumn, ...]:
-    """Return the common progress columns."""
-    return (
+def create_progress() -> Progress:
+    """Create the shared progress display."""
+    return Progress(
         TextColumn("{task.description}", table_column=Column(width=44)),
         FailureAwareBarColumn(),
         ProgressInfoColumn(),

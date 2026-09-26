@@ -6,7 +6,6 @@ from pathlib import Path
 
 import click
 from rich.console import Console
-from rich.progress import Progress
 
 from ._downloader import clear_cache
 from ._errors import SourceResolutionError
@@ -22,7 +21,7 @@ from ._planning import (
     supported_generations,
     supported_versions,
 )
-from ._progress import progress_columns
+from ._progress import create_progress
 from ._registry import RendererVersion
 from ._rendering import Rgb555ConversionMethod
 from ._sources import Source, prefetch_all_sources
@@ -57,24 +56,20 @@ def _run_planner(
     except ValueError as error:
         raise click.ClickException(str(error)) from error
 
-    progress = Progress(*progress_columns())
-    progress.start()
-
     try:
-        run(
-            tasks,
-            source_overrides,
-            output=output,
-            rgb555_conversion_method=rgb555_conversion_method,
-            strip_components=strip_components,
-            output_as_file=output_as_file,
-            progress=progress,
-        )
+        with create_progress() as progress:
+            run(
+                tasks,
+                source_overrides,
+                output=output,
+                rgb555_conversion_method=rgb555_conversion_method,
+                strip_components=strip_components,
+                output_as_file=output_as_file,
+                progress=progress,
+            )
     except SourceResolutionError as error:
         message = f"{click.style(error.repository, bold=True)}: {error.detail}"
         raise click.ClickException(message) from error
-    finally:
-        progress.stop()
 
 
 def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
@@ -303,7 +298,7 @@ def _main_command() -> click.Group:
             clear_cache()
             ctx.exit()
         if prefetch_sources_action:
-            with Progress(*progress_columns()) as progress:
+            with create_progress() as progress:
                 failures = prefetch_all_sources(progress)
             if failures:
                 details = "\n".join(
