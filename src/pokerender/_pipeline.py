@@ -2,11 +2,13 @@
 
 from collections.abc import Iterable
 from pathlib import Path
+from typing import assert_never
 
 from rich.progress import Progress
 
 from . import gen1, gen2, gen3
 from ._planning import SpriteTask
+from ._registry import RendererVersion
 from ._rendering import RenderedSprite, Rgb555ConversionMethod
 from ._sources import SourceSpec, resolve_source
 
@@ -61,25 +63,23 @@ def _source_specs() -> dict[str, SourceSpec]:
 
 def _source_name(task: SpriteTask) -> str:
     """Return the source required by a task."""
-    match task.generation, task.version:
-        case 1, "red" | "blue":
+    match task.version:
+        case RendererVersion.RED | RendererVersion.BLUE:
             return "pokered"
-        case 1, "yellow":
+        case RendererVersion.YELLOW:
             return "pokeyellow"
-        case 2, "gold" | "silver":
+        case RendererVersion.GOLD | RendererVersion.SILVER:
             return "pokegold"
-        case 2, "crystal":
+        case RendererVersion.CRYSTAL:
             return "pokecrystal"
-        case 3, "emerald":
+        case RendererVersion.EMERALD:
             return "pokeemerald"
-        case 3, "firered-leafgreen":
+        case RendererVersion.FIRERED_LEAFGREEN:
             return "pokefirered"
-        case 3, "ruby-sapphire":
+        case RendererVersion.RUBY_SAPPHIRE:
             return "pokeruby"
-        case 1 | 2 | 3, _:
-            raise ValueError(f"unsupported version: gen{task.generation}/{task.version}")
         case _:
-            raise ValueError(f"unsupported generation: {task.generation}")
+            assert_never(task.version)
 
 
 def _render_one(
@@ -88,74 +88,72 @@ def _render_one(
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""
-    match task.generation, task.version:
-        case 1, "red":
+    match task.version:
+        case RendererVersion.RED:
             result = gen1.red.render(
                 task.category,
                 task.pokemon,
                 pokered=sources["pokered"],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
-        case 1, "blue":
+        case RendererVersion.BLUE:
             result = gen1.blue.render(
                 task.category,
                 task.pokemon,
                 pokered=sources["pokered"],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
-        case 1, "yellow":
+        case RendererVersion.YELLOW:
             result = gen1.yellow.render(
                 task.category,
                 task.pokemon,
                 pokeyellow=sources["pokeyellow"],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
-        case 2, "gold":
+        case RendererVersion.GOLD:
             result = gen2.gold.render(
                 task.category,
                 task.pokemon,
                 pokegold=sources["pokegold"],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
-        case 2, "silver":
+        case RendererVersion.SILVER:
             result = gen2.silver.render(
                 task.category,
                 task.pokemon,
                 pokegold=sources["pokegold"],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
-        case 2, "crystal":
+        case RendererVersion.CRYSTAL:
             result = gen2.crystal.render(
                 task.category,
                 task.pokemon,
                 pokecrystal=sources["pokecrystal"],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
-        case 3, "emerald":
+        case RendererVersion.EMERALD:
             result = gen3.emerald.render(
                 task.category,
                 task.pokemon,
                 pokeemerald=sources["pokeemerald"],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
-        case 3, "firered-leafgreen":
+        case RendererVersion.FIRERED_LEAFGREEN:
             result = gen3.firered_leafgreen.render(
                 task.category,
                 task.pokemon,
                 pokefirered=sources["pokefirered"],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
-        case 3, "ruby-sapphire":
+        case RendererVersion.RUBY_SAPPHIRE:
             result = gen3.ruby_sapphire.render(
                 task.category,
                 task.pokemon,
                 pokeruby=sources["pokeruby"],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
-        case 1 | 2 | 3, _:
-            raise ValueError(f"unsupported version: gen{task.generation}/{task.version}")
         case _:
-            raise ValueError(f"unsupported generation: {task.generation}")
+            assert_never(task.version)
 
     return result
 

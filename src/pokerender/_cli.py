@@ -22,6 +22,7 @@ from ._planning import (
     supported_versions,
 )
 from ._progress import progress_columns
+from ._registry import RendererVersion
 from ._rendering import Rgb555ConversionMethod
 from ._sprite_tree import show_tree
 from .catalog import Pokemon, load_pokemon_catalog
@@ -70,7 +71,7 @@ def _run_planner(
         progress.stop()
 
 
-def _category_command(generation: int, version: str, category: str) -> click.Command:
+def _category_command(version: RendererVersion, category: str) -> click.Command:
     @click.command(
         name=category,
         help=(
@@ -85,7 +86,6 @@ def _category_command(generation: int, version: str, category: str) -> click.Com
         state: CliContext = ctx.find_root().obj
         planner = plan_category_sprites(
             catalog=state.catalog,
-            generation=generation,
             version=version,
             category=category,
             slug=slug,
@@ -103,12 +103,12 @@ def _category_command(generation: int, version: str, category: str) -> click.Com
     return category_command
 
 
-def _version_command(generation: int, version: str) -> click.Group:
+def _version_command(version: RendererVersion) -> click.Group:
     @click.group(
-        name=version,
+        name=version.slug,
         invoke_without_command=True,
         subcommand_metavar="CATEGORY",
-        help=f"Render every sprite in the {version.title()!r} version, or choose a CATEGORY.",
+        help=f"Render every sprite in the {version.slug.title()!r} version, or choose a CATEGORY.",
         short_help="Render sprites from this version.",
     )
     @click.pass_context
@@ -117,7 +117,6 @@ def _version_command(generation: int, version: str) -> click.Group:
             state: CliContext = ctx.find_root().obj
             planner = plan_version_sprites(
                 catalog=state.catalog,
-                generation=generation,
                 version=version,
             )
             _run_planner(
@@ -129,8 +128,8 @@ def _version_command(generation: int, version: str) -> click.Group:
                 strip_components=2,
             )
 
-    for category in supported_categories(generation, version):
-        group.add_command(_category_command(generation, version, category))
+    for category in supported_categories(version):
+        group.add_command(_category_command(version, category))
     return group
 
 
@@ -160,7 +159,7 @@ def _generation_command(generation: int) -> click.Group:
             )
 
     for version in supported_versions(generation):
-        group.add_command(_version_command(generation, version))
+        group.add_command(_version_command(version))
     return group
 
 

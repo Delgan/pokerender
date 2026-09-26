@@ -16,17 +16,17 @@ from .catalog import Pokemon
 def show_tree(catalog: list[Pokemon], console: Console) -> None:
     """Display the hierarchy of available sprites and category counts."""
     tasks = list(plan_all_sprites(catalog=catalog))
-    counts = {(task.generation, task.version, task.category): 0 for task in tasks}
+    counts = {(task.version, task.category): 0 for task in tasks}
     for task in tasks:
-        counts[task.generation, task.version, task.category] += 1
+        counts[task.version, task.category] += 1
 
     tree = Tree(Text(".", style="bold cyan"), guide_style="dim white")
     for generation in supported_generations():
         generation_branch = tree.add(Text(f"gen{generation}", style="bold blue"))
         for version in supported_versions(generation):
-            version_branch = generation_branch.add(Text(version, style="green"))
-            for category in supported_categories(generation, version):
-                count = counts.get((generation, version, category), 0)
+            version_branch = generation_branch.add(Text(version.slug, style="green"))
+            for category in supported_categories(version):
+                count = counts.get((version, category), 0)
                 label = Text(category, style="white")
                 label.append(f" ({count})", style="dim")
                 version_branch.add(label)

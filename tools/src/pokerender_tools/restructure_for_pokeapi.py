@@ -6,6 +6,7 @@ from pathlib import Path
 import click
 
 from pokerender._planning import supported_categories
+from pokerender._registry import RendererVersion
 from pokerender.catalog import Pokemon, by_slug, load_pokemon_catalog
 
 _GENERATION_NAMES = {1: "generation-i", 2: "generation-ii", 3: "generation-iii"}
@@ -70,7 +71,8 @@ def _destination_path(
     try:
         generation_name = _GENERATION_NAMES[generation]
         version_name = _VERSION_NAMES[generation, version]
-        valid_categories = supported_categories(generation, version)
+        renderer_version = RendererVersion[version.upper().replace("-", "_")]
+        valid_categories = supported_categories(renderer_version)
     except (KeyError, ValueError) as error:
         raise click.ClickException(f"unsupported pokerender path: {relative}") from error
     if category not in valid_categories:

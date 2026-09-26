@@ -1,7 +1,7 @@
 """Registry of renderer implementations."""
 
-from dataclasses import dataclass
-from typing import Protocol
+from enum import Enum, auto
+from typing import Protocol, assert_never
 
 from . import gen1, gen2, gen3
 from .catalog import Pokemon
@@ -19,36 +19,70 @@ class Renderer(Protocol):
         ...
 
 
-@dataclass(frozen=True, slots=True)
-class RendererSpec:
-    """Metadata for a generation/version renderer."""
+class RendererVersion(Enum):
+    """Identifiers for game-version renderers."""
 
-    generation: int
-    version: str
-    renderer: Renderer
+    RED = auto()
+    BLUE = auto()
+    YELLOW = auto()
+    GOLD = auto()
+    SILVER = auto()
+    CRYSTAL = auto()
+    FIRERED_LEAFGREEN = auto()
+    RUBY_SAPPHIRE = auto()
+    EMERALD = auto()
 
-
-def renderer_specs() -> list[RendererSpec]:
-    """Return the renderer specifications known to the application."""
-    return [
-        RendererSpec(1, "red", gen1.red),
-        RendererSpec(1, "blue", gen1.blue),
-        RendererSpec(1, "yellow", gen1.yellow),
-        RendererSpec(2, "gold", gen2.gold),
-        RendererSpec(2, "silver", gen2.silver),
-        RendererSpec(2, "crystal", gen2.crystal),
-        RendererSpec(3, "firered-leafgreen", gen3.firered_leafgreen),
-        RendererSpec(3, "ruby-sapphire", gen3.ruby_sapphire),
-        RendererSpec(3, "emerald", gen3.emerald),
-    ]
+    @property
+    def slug(self) -> str:
+        """Return the canonical path component for this renderer version."""
+        return self.name.lower().replace("_", "-")
 
 
-def renderer_spec(generation: int, name: str) -> RendererSpec:
-    """Return the renderer specification for a generation and version."""
-    specs = renderer_specs()
-    for spec in specs:
-        if spec.generation == generation and spec.version == name:
-            return spec
-    if any(spec.generation == generation for spec in specs):
-        raise ValueError(f"unsupported version: gen{generation}/{name}")
-    raise ValueError(f"unsupported generation: {generation}")
+def get_renderer(version: RendererVersion) -> Renderer:
+    """Return the renderer for a version."""
+    match version:
+        case RendererVersion.RED:
+            return gen1.red
+        case RendererVersion.BLUE:
+            return gen1.blue
+        case RendererVersion.YELLOW:
+            return gen1.yellow
+        case RendererVersion.GOLD:
+            return gen2.gold
+        case RendererVersion.SILVER:
+            return gen2.silver
+        case RendererVersion.CRYSTAL:
+            return gen2.crystal
+        case RendererVersion.FIRERED_LEAFGREEN:
+            return gen3.firered_leafgreen
+        case RendererVersion.RUBY_SAPPHIRE:
+            return gen3.ruby_sapphire
+        case RendererVersion.EMERALD:
+            return gen3.emerald
+        case _:
+            assert_never(version)
+
+
+def get_generation(version: RendererVersion) -> int:
+    """Return the generation associated with a version."""
+    match version:
+        case RendererVersion.RED:
+            return 1
+        case RendererVersion.BLUE:
+            return 1
+        case RendererVersion.YELLOW:
+            return 1
+        case RendererVersion.GOLD:
+            return 2
+        case RendererVersion.SILVER:
+            return 2
+        case RendererVersion.CRYSTAL:
+            return 2
+        case RendererVersion.FIRERED_LEAFGREEN:
+            return 3
+        case RendererVersion.RUBY_SAPPHIRE:
+            return 3
+        case RendererVersion.EMERALD:
+            return 3
+        case _:
+            assert_never(version)
