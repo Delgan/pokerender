@@ -1,6 +1,7 @@
 """Generation 2 Crystal renderer."""
 
-from fractions import Fraction
+import struct
+import zlib
 from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
@@ -66,6 +67,41 @@ def categories() -> tuple[str, ...]:
 def supports(category: str, pokemon: Pokemon) -> bool:
     """Return whether Crystal contains the requested sprite."""
     return pokemon.generation <= 2 and category in categories()
+
+
+def _patch_apng_durations(apng: bytes, duration_ticks: list[int]) -> bytes:
+    """Set APNG frame delays without changing Pillow's encoded frame data."""
+    patched = bytearray(apng)
+    offset = 8  # PNG signature
+    frame_index = 0
+    while offset < len(patched):
+        length = struct.unpack_from(">I", patched, offset)[0]
+        kind = patched[offset + 4 : offset + 8]
+        start = offset + 8
+        end = start + length
+        if end + 4 > len(patched):
+            raise ValueError("invalid PNG chunk length")
+
+        if kind == b"fcTL":
+            if length != 26:
+                raise ValueError("invalid APNG frame control chunk")
+            if frame_index >= len(duration_ticks):
+                raise ValueError("APNG contains more frames than durations")
+
+            # APNG stores delays as fractions of a second in unsigned 16-bit fields.
+            delay_ticks = duration_ticks[frame_index]
+            if not 0 <= delay_ticks <= 65535:
+                raise ValueError("APNG frame duration is outside the supported range")
+            struct.pack_into(">HH", patched, start + 20, delay_ticks, 60)
+            checksum = zlib.crc32(patched[offset + 4 : end]) & 0xFFFFFFFF
+            struct.pack_into(">I", patched, end, checksum)
+            frame_index += 1
+
+        offset = end + 4  # Include CRC
+
+    if frame_index != len(duration_ticks):
+        raise ValueError("APNG frame count does not match the duration count")
+    return bytes(patched)
 
 
 def _animated_frames(
@@ -191,10 +227,9 @@ def render(
                 (0, 18),
                 *_animate(source_dir / "anim_idle.asm"),
             ]
-            game_boy_frame_ms = Fraction(70224 * 1000, 4194304)
-            durations = [ticks * game_boy_frame_ms for _, ticks in animation]
+            duration_ticks = [ticks for _, ticks in animation]
             animation.append((0, 0))
-            durations.append(Fraction(1000))
+            duration_ticks.append(60)
 
             palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
             frames = _animated_frames(source, mask, palette, animation)
@@ -204,18 +239,15 @@ def render(
                 format="PNG",
                 save_all=True,
                 append_images=frames[1:],
-                # APNG stores rational delays in seconds, so preserve the
-                # Game Boy timing instead of rounding each frame to a millisecond.
-                duration=durations,
-                # Alternate APNG disposal NONE and PREVIOUS so Pillow doesn't merge identical
-                # frames into delays that exceed the 16-bit duration field.
-                disposal=[0 if index % 2 == 0 else 2 for index in range(len(frames))],
+                # Omitting duration prevents Pillow from merging identical frames.
+                # Patch the default frame delays afterward as 1/60-second ticks.
                 loop=0,
                 pnginfo=sbit_555(),
                 # Five palette entries (including transparency) require four bits.
                 # bits=4,
                 compress_level=9,
             )
+            output = BytesIO(_patch_apng_durations(output.getvalue(), duration_ticks))
         else:
             if is_back:
                 sprite = source
