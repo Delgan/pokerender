@@ -66,18 +66,16 @@ class RenderedSprite:
     __slots__ = ("_data",)
 
     def __init__(self, data: bytes) -> None:
-        self._data = bytes(data)
+        self._data = data
 
     @property
     def data(self) -> bytes:
         """Return the original encoded bytes."""
         return self._data
 
-    def save_to(self, destination: Path) -> Path:
-        """Write the original bytes to the destination and return its path."""
-        destination = Path(destination)
+    def save_to(self, destination: Path):
+        """Write the original bytes to the destination."""
         destination.write_bytes(self._data)
-        return destination
 
     def to_pil(self) -> PILImage:
         """Decode the bytes as a Pillow image without re-encoding them."""

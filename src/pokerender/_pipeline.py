@@ -135,11 +135,17 @@ def _destination(
         raise ValueError(f"strip_components must be between 0 and 3: {strip_components}")
 
     if output_as_file:
-        return (output if output is not None else Path(task.slug)).with_suffix(".png")
+        if output is not None:
+            return output
+        return Path(task.slug).with_suffix(".png")
+
+    if output is None:
+        output = Path("sprites")
 
     path_parts = task.path.split("/")
     relative_parts = path_parts[strip_components:]
-    return (output or Path("sprites")).joinpath(*relative_parts).with_suffix(".png")
+
+    return output.joinpath(*relative_parts).with_suffix(".png")
 
 
 def run(
