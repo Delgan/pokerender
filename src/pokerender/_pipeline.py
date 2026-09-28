@@ -91,6 +91,7 @@ def _render_one(
                 task.pokemon,
                 pokecrystal=sources[Source.POKECRYSTAL],
                 japanese_variant=task.japanese_variant,
+                animated=task.animated,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
             )

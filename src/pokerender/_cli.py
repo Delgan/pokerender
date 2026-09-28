@@ -39,6 +39,7 @@ class CliContext:
     output: Path | None
     rgb555_conversion_method: Rgb555ConversionMethod
     japanese_variant: bool
+    animated: bool
     no_added_transparency: bool
 
 
@@ -114,6 +115,7 @@ def _category_command(version: RendererVersion, category: str) -> click.Command:
             category=category,
             slug=slug,
             japanese_variant=state.japanese_variant,
+            animated=state.animated,
         )
         _run_planner(
             planner,
@@ -145,6 +147,7 @@ def _version_command(version: RendererVersion) -> click.Group:
                 catalog=state.catalog,
                 version=version,
                 japanese_variant=state.japanese_variant,
+                animated=state.animated,
             )
             _run_planner(
                 planner,
@@ -177,6 +180,7 @@ def _generation_command(generation: int) -> click.Group:
                 catalog=state.catalog,
                 generation=generation,
                 japanese_variant=state.japanese_variant,
+                animated=state.animated,
             )
             _run_planner(
                 planner,
@@ -229,6 +233,11 @@ def _main_command() -> click.Group:
         "--japanese-variant",
         is_flag=True,
         help="Use Japanese-region data where available.",
+    )
+    @click.option(
+        "--animated",
+        is_flag=True,
+        help="Render sprites as animations when available.",
     )
     @click.option(
         "--no-added-transparency",
@@ -303,6 +312,7 @@ def _main_command() -> click.Group:
         prefetch_sources_action: bool,
         show_tree_action: bool,
         japanese_variant: bool,
+        animated: bool,
         no_added_transparency: bool,
         **paths: Path | None,
     ) -> None:
@@ -330,12 +340,14 @@ def _main_command() -> click.Group:
             output=output,
             rgb555_conversion_method=rgb555_conversion_method,
             japanese_variant=japanese_variant,
+            animated=animated,
             no_added_transparency=no_added_transparency,
         )
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(
                 catalog=ctx.obj.catalog,
                 japanese_variant=ctx.obj.japanese_variant,
+                animated=ctx.obj.animated,
             )
             _run_planner(
                 planner,
