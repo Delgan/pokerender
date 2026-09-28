@@ -7,6 +7,7 @@ from pathlib import Path
 import click
 from rich.console import Console
 
+from ._catalog_display import show_catalog
 from ._downloader import clear_cache
 from ._errors import SourceResolutionError
 from ._pipeline import run
@@ -256,6 +257,12 @@ def _main_command() -> click.Group:
         help="Display the tree of available sprites and exit.",
     )
     @click.option(
+        "--show-catalog",
+        "show_catalog_action",
+        is_flag=True,
+        help="Display the Pokémon catalog and exit.",
+    )
+    @click.option(
         "--prefetch-sources",
         "prefetch_sources_action",
         is_flag=True,
@@ -316,6 +323,7 @@ def _main_command() -> click.Group:
         clear_cache_action: bool,
         prefetch_sources_action: bool,
         show_tree_action: bool,
+        show_catalog_action: bool,
         japanese_variant: bool,
         animated: bool,
         no_added_transparency: bool,
@@ -335,6 +343,9 @@ def _main_command() -> click.Group:
                 raise click.ClickException(f"Could not prefetch sources:\n{details}")
             ctx.exit()
         catalog = load_pokemon_catalog()
+        if show_catalog_action:
+            show_catalog(catalog, Console())
+            ctx.exit()
         if show_tree_action:
             show_tree(catalog, Console())
             ctx.exit()
