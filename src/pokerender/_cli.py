@@ -225,7 +225,8 @@ def _main_command() -> click.Group:
         metavar="GLOB",
         help=(
             "Only render sprites whose canonical path matches GLOB. Canonical paths are of the form"
-            " GENERATION/VERSION/CATEGORY/SLUG. Repeat to include matches from multiple patterns."
+            " GENERATION/VERSION/CATEGORY/SLUG. Prefix GLOB with ! to exclude matches. Repeat to"
+            " add patterns."
         ),
     )
     @click.option(

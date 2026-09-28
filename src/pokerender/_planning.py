@@ -35,16 +35,22 @@ class SpriteTask:
         return f"gen{self.generation}/{self.version.slug}/{self.category}/{self.slug}"
 
 
-def filter_sprite_tasks(tasks: Iterable[SpriteTask], patterns: Iterable[str]):
-    """Yield tasks whose canonical path matches at least one glob pattern."""
-    patterns = tuple(patterns)
+def filter_sprite_tasks(tasks: Iterable[SpriteTask], patterns: tuple[str, ...]):
+    """Yield tasks matching an include pattern and no exclude pattern."""
     if not patterns:
         yield from tasks
         return
 
+    include_patterns = tuple(pattern for pattern in patterns if not pattern.startswith("!"))
+    exclude_patterns = tuple(pattern[1:] for pattern in patterns if pattern.startswith("!"))
+
     for task in tasks:
         path = PurePosixPath(task.path)
-        if any(path.full_match(pattern, case_sensitive=True) for pattern in patterns):
+        if any(path.full_match(pattern) for pattern in exclude_patterns):
+            continue
+        if not include_patterns:
+            yield task
+        if any(path.full_match(pattern) for pattern in include_patterns):
             yield task
 
 
