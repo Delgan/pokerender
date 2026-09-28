@@ -15,8 +15,6 @@ class SpriteTask:
     version: RendererVersion
     category: str
     pokemon: Pokemon
-    japanese_variant: bool = False
-    animated: bool = False
 
     @property
     def generation(self) -> int:
@@ -73,32 +71,23 @@ def plan_category_sprites(
     version: RendererVersion,
     category: str,
     slug: str | None,
-    japanese_variant: bool = False,
-    animated: bool = False,
 ):
     """Yield tasks for one category."""
     renderer = get_renderer(version)
     if category not in renderer.categories():
         raise ValueError(f"unsupported category for {version.slug}: {category}")
 
-    is_animated = animated and version is RendererVersion.CRYSTAL and category.startswith("front-")
     if slug is not None:
         pokemon = by_slug(catalog, slug)
-        yield SpriteTask(version, category, pokemon, japanese_variant, is_animated)
+        yield SpriteTask(version, category, pokemon)
         return
 
     for pokemon in up_to(catalog, get_generation(version)):
         if renderer.supports(category, pokemon):
-            yield SpriteTask(version, category, pokemon, japanese_variant, is_animated)
+            yield SpriteTask(version, category, pokemon)
 
 
-def plan_version_sprites(
-    *,
-    catalog: list[Pokemon],
-    version: RendererVersion,
-    japanese_variant: bool = False,
-    animated: bool = False,
-):
+def plan_version_sprites(*, catalog: list[Pokemon], version: RendererVersion):
     """Yield tasks for every category in one version."""
     for category in supported_categories(version):
         yield from plan_category_sprites(
@@ -106,36 +95,16 @@ def plan_version_sprites(
             version=version,
             category=category,
             slug=None,
-            japanese_variant=japanese_variant,
-            animated=animated,
         )
 
 
-def plan_gen_sprites(
-    *,
-    catalog: list[Pokemon],
-    generation: int,
-    japanese_variant: bool = False,
-    animated: bool = False,
-):
+def plan_gen_sprites(*, catalog: list[Pokemon], generation: int):
     """Yield tasks for every version and category in one generation."""
     for version in supported_versions(generation):
-        yield from plan_version_sprites(
-            catalog=catalog,
-            version=version,
-            japanese_variant=japanese_variant,
-            animated=animated,
-        )
+        yield from plan_version_sprites(catalog=catalog, version=version)
 
 
-def plan_all_sprites(
-    *, catalog: list[Pokemon], japanese_variant: bool = False, animated: bool = False
-):
+def plan_all_sprites(*, catalog: list[Pokemon]):
     """Yield tasks for every generation, version, and category."""
     for generation in supported_generations():
-        yield from plan_gen_sprites(
-            catalog=catalog,
-            generation=generation,
-            japanese_variant=japanese_variant,
-            animated=animated,
-        )
+        yield from plan_gen_sprites(catalog=catalog, generation=generation)

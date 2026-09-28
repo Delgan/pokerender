@@ -48,10 +48,13 @@ def _run_planner(
     source_overrides: dict[Source, Path],
     filters: tuple[str, ...],
     output: Path | None,
-    rgb555_conversion_method: Rgb555ConversionMethod,
+    *,
     strip_components: int,
     output_as_file: bool = False,
     no_added_transparency: bool = False,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+    japanese_variant: bool,
+    animated: bool,
 ) -> None:
     """Plan, filter, and run tasks, converting planning errors for the CLI."""
     try:
@@ -65,11 +68,13 @@ def _run_planner(
                 tasks,
                 source_overrides,
                 output=output,
-                rgb555_conversion_method=rgb555_conversion_method,
                 strip_components=strip_components,
                 output_as_file=output_as_file,
                 no_added_transparency=no_added_transparency,
                 progress=progress,
+                rgb555_conversion_method=rgb555_conversion_method,
+                japanese_variant=japanese_variant,
+                animated=animated,
             )
     except SourceResolutionError as error:
         message = f"{click.style(error.repository, bold=True)}: {error.detail}"
@@ -114,18 +119,18 @@ def _category_command(version: RendererVersion, category: str) -> click.Command:
             version=version,
             category=category,
             slug=slug,
-            japanese_variant=state.japanese_variant,
-            animated=state.animated,
         )
         _run_planner(
-            planner,
-            state.source_overrides,
-            state.filters,
-            state.output,
-            state.rgb555_conversion_method,
+            planner=planner,
+            source_overrides=state.source_overrides,
+            filters=state.filters,
+            output=state.output,
             strip_components=3,
             output_as_file=slug is not None,
             no_added_transparency=state.no_added_transparency,
+            rgb555_conversion_method=state.rgb555_conversion_method,
+            japanese_variant=state.japanese_variant,
+            animated=state.animated,
         )
 
     return category_command
@@ -146,17 +151,17 @@ def _version_command(version: RendererVersion) -> click.Group:
             planner = plan_version_sprites(
                 catalog=state.catalog,
                 version=version,
-                japanese_variant=state.japanese_variant,
-                animated=state.animated,
             )
             _run_planner(
-                planner,
-                state.source_overrides,
-                state.filters,
-                state.output,
-                state.rgb555_conversion_method,
+                planner=planner,
+                source_overrides=state.source_overrides,
+                filters=state.filters,
+                output=state.output,
                 strip_components=2,
                 no_added_transparency=state.no_added_transparency,
+                rgb555_conversion_method=state.rgb555_conversion_method,
+                japanese_variant=state.japanese_variant,
+                animated=state.animated,
             )
 
     for category in supported_categories(version):
@@ -179,17 +184,17 @@ def _generation_command(generation: int) -> click.Group:
             planner = plan_gen_sprites(
                 catalog=state.catalog,
                 generation=generation,
-                japanese_variant=state.japanese_variant,
-                animated=state.animated,
             )
             _run_planner(
-                planner,
-                state.source_overrides,
-                state.filters,
-                state.output,
-                state.rgb555_conversion_method,
+                planner=planner,
+                source_overrides=state.source_overrides,
+                filters=state.filters,
+                output=state.output,
                 strip_components=1,
                 no_added_transparency=state.no_added_transparency,
+                rgb555_conversion_method=state.rgb555_conversion_method,
+                japanese_variant=state.japanese_variant,
+                animated=state.animated,
             )
 
     for version in supported_versions(generation):
@@ -346,17 +351,17 @@ def _main_command() -> click.Group:
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(
                 catalog=ctx.obj.catalog,
-                japanese_variant=ctx.obj.japanese_variant,
-                animated=ctx.obj.animated,
             )
             _run_planner(
-                planner,
-                ctx.obj.source_overrides,
-                ctx.obj.filters,
-                ctx.obj.output,
-                ctx.obj.rgb555_conversion_method,
+                planner=planner,
+                source_overrides=ctx.obj.source_overrides,
+                filters=ctx.obj.filters,
+                output=ctx.obj.output,
                 strip_components=0,
                 no_added_transparency=ctx.obj.no_added_transparency,
+                rgb555_conversion_method=ctx.obj.rgb555_conversion_method,
+                japanese_variant=ctx.obj.japanese_variant,
+                animated=ctx.obj.animated,
             )
 
     for generation in supported_generations():

@@ -39,6 +39,8 @@ def _source_for(version: RendererVersion, japanese_variant: bool) -> Source:
 def _render_one(
     task: SpriteTask,
     sources: Mapping[Source, Path],
+    japanese_variant: bool,
+    animated: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
     no_added_transparency: bool,
 ) -> RenderedSprite:
@@ -66,22 +68,22 @@ def _render_one(
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.GOLD:
-            source = _source_for(task.version, task.japanese_variant)
+            source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
             result = gen2.gold.render(
                 task.category,
                 task.pokemon,
                 pokegold=sources[source],
-                japanese_variant=task.japanese_variant,
+                japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
             )
         case RendererVersion.SILVER:
-            source = _source_for(task.version, task.japanese_variant)
+            source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
             result = gen2.silver.render(
                 task.category,
                 task.pokemon,
                 pokegold=sources[source],
-                japanese_variant=task.japanese_variant,
+                japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
             )
@@ -90,8 +92,8 @@ def _render_one(
                 task.category,
                 task.pokemon,
                 pokecrystal=sources[Source.POKECRYSTAL],
-                japanese_variant=task.japanese_variant,
-                animated=task.animated,
+                japanese_variant=japanese_variant,
+                animated=animated,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
             )
@@ -146,6 +148,8 @@ def run(
     *,
     progress: Progress,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    japanese_variant: bool = False,
+    animated: bool = False,
     output: Path | None = None,
     strip_components: int = 0,
     output_as_file: bool = False,
@@ -156,7 +160,7 @@ def run(
     overrides = source_overrides or {}
     sources: dict[Source, Path] = {}
     for task in task_list:
-        source = _source_for(task.version, task.japanese_variant)
+        source = _source_for(task.version, japanese_variant)
         if source in sources:
             continue
         override = overrides.get(source)
@@ -176,7 +180,14 @@ def run(
 
     for task in task_list:
         destination = _destination(task, output, strip_components, output_as_file)
-        result = _render_one(task, sources, rgb555_conversion_method, no_added_transparency)
+        result = _render_one(
+            task,
+            sources,
+            japanese_variant,
+            animated,
+            rgb555_conversion_method,
+            no_added_transparency,
+        )
         destination.parent.mkdir(parents=True, exist_ok=True)
         result.save_to(destination)
         progress.advance(render_task)
