@@ -2947,5 +2947,986 @@
       "variant": "speed",
       "generation": 3
     }
+  ],
+  "trainers": [
+    {
+      "slug": "aqua-admin-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "aqua-admin-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "aqua-grunt-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "aqua-grunt-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "aqua-leader-archie",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "arena-tycoon-greta",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "aroma-lady",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "battle-girl",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "beauty",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "biker",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "bird-keeper",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "black-belt",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "brendan",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "bug-catcher",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "bug-maniac",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "burglar",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "camper",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "champion-rival",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "champion-steven",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "champion-wallace",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "channeler",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "collector",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "cool-couple",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "cool-trainer-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "cool-trainer-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "crush-girl",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "crush-kin",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "cue-ball",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "cycling-triathlete-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "cycling-triathlete-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "dome-ace-tucker",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "dragon-tamer",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "elite-four-agatha",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "elite-four-bruno",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "elite-four-drake",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "elite-four-glacia",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "elite-four-lance",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "elite-four-lorelei",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "elite-four-phoebe",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "elite-four-sidney",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "engineer",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "expert-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "expert-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "factory-head-noland",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "fisherman",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "gamer",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "gentleman",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "guitarist",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "hex-maniac",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "hiker",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "interviewer",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "juggler",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "kindler",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "lady",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "lass",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "leader-blaine",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "leader-brawly",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "leader-brock",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "leader-erika",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "leader-flannery",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "leader-giovanni",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "leader-juan",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "leader-koga",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "leader-lt-surge",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "leader-misty",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "leader-norman",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "leader-roxanne",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "leader-sabrina",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "leader-tate-and-liza",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "leader-wallace",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "leader-wattson",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "leader-winona",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "leaf",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "magma-admin",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "magma-admin-f",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "magma-admin-m",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "magma-grunt-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "magma-grunt-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "magma-leader-maxie",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "may",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "ninja-boy",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "old-couple",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "painter",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "palace-maven-spenser",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "parasol-lady",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "picnicker",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "pike-queen-lucy",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "pokefan-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "pokefan-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "pokemaniac",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "pokemon-breeder",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "pokemon-breeder-f",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "pokemon-breeder-m",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "pokemon-ranger-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "pokemon-ranger-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "professor-oak",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "psychic-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "psychic-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "pyramid-king-brandon",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "red",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "rich-boy",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "rival-early",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "rival-late",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "rocker",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "rocket-grunt-f",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "rocket-grunt-m",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "ruin-maniac",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "running-triathlete-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "running-triathlete-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "sailor",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "salon-maiden-anabel",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "school-kid-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "school-kid-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "scientist",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "sis-and-bro",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "sr-and-jr",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "steven",
+      "generation": 3,
+      "versions": [
+        "rse"
+      ]
+    },
+    {
+      "slug": "super-nerd",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "swimmer-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "swimmer-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "swimming-triathlete-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "swimming-triathlete-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "tamer",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "tuber-f",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "tuber-m",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "twins",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "wally",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "young-couple",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    },
+    {
+      "slug": "youngster",
+      "generation": 3,
+      "versions": [
+        "frlg",
+        "rse"
+      ]
+    }
   ]
 }

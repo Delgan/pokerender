@@ -1,8 +1,8 @@
-"""Access the embedded Pokémon catalog."""
+"""Access the embedded Pokémon and trainer catalog."""
 
 import json
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from importlib.resources import files
 
 
@@ -18,17 +18,30 @@ class Pokemon:
 
 
 @dataclass(frozen=True, slots=True)
+class Trainer:
+    """A trainer entry from the embedded catalog."""
+
+    slug: str
+    generation: int
+    versions: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True, slots=True)
 class Catalog:
-    """Family-specific entries in the embedded asset catalog."""
+    """Pokémon and trainer entries in the embedded asset catalog."""
 
     pokemon: list[Pokemon]
+    trainers: list[Trainer] = field(default_factory=list)
 
 
 def load_catalog() -> Catalog:
     """Load and return the embedded asset catalog."""
     catalog = files("pokerender").joinpath("data", "catalog.json")
-    entries = json.loads(catalog.read_text(encoding="utf-8"))["pokemon"]
-    return Catalog(pokemon=[Pokemon(**entry) for entry in entries])
+    data = json.loads(catalog.read_text(encoding="utf-8"))
+    return Catalog(
+        pokemon=[Pokemon(**entry) for entry in data["pokemon"]],
+        trainers=[Trainer(**entry) for entry in data["trainers"]],
+    )
 
 
 def by_slug(catalog: list[Pokemon], slug: str) -> Pokemon:
@@ -40,7 +53,7 @@ def by_slug(catalog: list[Pokemon], slug: str) -> Pokemon:
 
 
 def up_to(catalog: list[Pokemon], generation: int) -> Iterator[Pokemon]:
-    """Yield catalog entries available up to and including a generation."""
+    """Yield Pokémon available up to and including a generation."""
     for entry in catalog:
         if entry.generation <= generation:
             yield entry
