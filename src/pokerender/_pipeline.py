@@ -48,30 +48,26 @@ def _render_one(
     match task.version:
         case RendererVersion.RED:
             result = gen1.red.render(
-                task.category,
-                task.pokemon,
+                task.request,
                 pokered=sources[Source.POKERED],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.BLUE:
             result = gen1.blue.render(
-                task.category,
-                task.pokemon,
+                task.request,
                 pokered=sources[Source.POKERED],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.YELLOW:
             result = gen1.yellow.render(
-                task.category,
-                task.pokemon,
+                task.request,
                 pokeyellow=sources[Source.POKEYELLOW],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.GOLD:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
             result = gen2.gold.render(
-                task.category,
-                task.pokemon,
+                task.request,
                 pokegold=sources[source],
                 japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
@@ -80,8 +76,7 @@ def _render_one(
         case RendererVersion.SILVER:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
             result = gen2.silver.render(
-                task.category,
-                task.pokemon,
+                task.request,
                 pokegold=sources[source],
                 japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
@@ -89,8 +84,7 @@ def _render_one(
             )
         case RendererVersion.CRYSTAL:
             result = gen2.crystal.render(
-                task.category,
-                task.pokemon,
+                task.request,
                 pokecrystal=sources[Source.POKECRYSTAL],
                 japanese_variant=japanese_variant,
                 animated=animated,
@@ -99,22 +93,19 @@ def _render_one(
             )
         case RendererVersion.EMERALD:
             result = gen3.emerald.render(
-                task.category,
-                task.pokemon,
+                task.request,
                 pokeemerald=sources[Source.POKEEMERALD],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.FIRERED_LEAFGREEN:
             result = gen3.firered_leafgreen.render(
-                task.category,
-                task.pokemon,
+                task.request,
                 pokefirered=sources[Source.POKEFIRERED],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.RUBY_SAPPHIRE:
             result = gen3.ruby_sapphire.render(
-                task.category,
-                task.pokemon,
+                task.request,
                 pokeruby=sources[Source.POKERUBY],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
@@ -131,8 +122,8 @@ def _destination(
     output_as_file: bool,
 ):
     """Return the PNG destination path for a rendered task."""
-    if not 0 <= strip_components <= 3:
-        raise ValueError(f"strip_components must be between 0 and 3: {strip_components}")
+    if not 0 <= strip_components <= 4:
+        raise ValueError(f"strip_components must be between 0 and 4: {strip_components}")
 
     if output_as_file:
         if output is not None:

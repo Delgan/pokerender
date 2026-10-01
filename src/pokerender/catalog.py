@@ -17,11 +17,18 @@ class Pokemon:
     generation: int
 
 
-def load_pokemon_catalog() -> list[Pokemon]:
-    """Load and return the embedded Pokémon catalog."""
+@dataclass(frozen=True, slots=True)
+class Catalog:
+    """Family-specific entries in the embedded asset catalog."""
+
+    pokemon: list[Pokemon]
+
+
+def load_catalog() -> Catalog:
+    """Load and return the embedded asset catalog."""
     catalog = files("pokerender").joinpath("data", "catalog.json")
     entries = json.loads(catalog.read_text(encoding="utf-8"))["pokemon"]
-    return [Pokemon(**entry) for entry in entries]
+    return Catalog(pokemon=[Pokemon(**entry) for entry in entries])
 
 
 def by_slug(catalog: list[Pokemon], slug: str) -> Pokemon:

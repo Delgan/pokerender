@@ -1,21 +1,16 @@
-"""Display the embedded Pokémon catalog."""
+"""Display the available asset catalogs."""
 
 from rich.console import Console
 from rich.text import Text
 
-from .catalog import Pokemon
+from .assets import AssetFamily
+from .catalog import Catalog
 
 
-def show_catalog(catalog: list[Pokemon], console: Console) -> None:
-    """Display each Pokémon's Pokédex number, generation, slug, and informational tags."""
-    alias_slugs = {"unown-a", "deoxys-normal"}
-    for pokemon in catalog:
+def show_catalog(catalog: Catalog, console: Console) -> None:
+    """Display each asset family's slug entries."""
+    for pokemon in catalog.pokemon:
         line = Text()
-        line.append(f"gen{pokemon.generation} ", style="yellow")
-        line.append(f"#{pokemon.dex_number:03} ", style="cyan")
+        line.append(f"{AssetFamily.POKEMON} ", style="bright_red")
         line.append(pokemon.slug, style="bold white")
-        if pokemon.slug in alias_slugs:
-            line.append(" [alias]", style="magenta")
-        elif pokemon.variant:
-            line.append(" [form]", style="magenta")
         console.print(line)

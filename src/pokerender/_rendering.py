@@ -12,9 +12,9 @@ from PIL.Image import Image as PILImage
 from PIL.PngImagePlugin import PngInfo
 
 from ._errors import SpriteUnavailableError
-from .catalog import Pokemon
+from .assets import SpriteRequest
 
-type SupportedRenderer[**P, R] = Callable[Concatenate[str, Pokemon, P], R]
+type SupportedRenderer[**P, R] = Callable[Concatenate[SpriteRequest, P], R]
 
 
 def rgb888_to_rgb555(color: tuple[int, int, int]) -> tuple[int, int, int]:
@@ -85,7 +85,7 @@ class RenderedSprite:
 
 
 def require_supported[**P, R](
-    supports: Callable[[str, Pokemon], bool],
+    supports: Callable[[SpriteRequest], bool],
 ) -> Callable[[SupportedRenderer[P, R]], SupportedRenderer[P, R]]:
     """Decorate a renderer with its version-specific availability check."""
 
@@ -94,12 +94,13 @@ def require_supported[**P, R](
         version = version.replace("_", "-")
 
         @wraps(render)
-        def wrapped(category: str, pokemon: Pokemon, *args: P.args, **kwargs: P.kwargs) -> R:
-            if not supports(category, pokemon):
+        def wrapped(request: SpriteRequest, *args: P.args, **kwargs: P.kwargs) -> R:
+            if not supports(request):
                 raise SpriteUnavailableError(
-                    f"sprite unavailable: {gen}/{version}/{category}/{pokemon.slug}"
+                    f"sprite unavailable: "
+                    f"{gen}/{version}/{request.family}/{request.category}/{request.asset}"
                 )
-            return render(category, pokemon, *args, **kwargs)
+            return render(request, *args, **kwargs)
 
         return wrapped
 

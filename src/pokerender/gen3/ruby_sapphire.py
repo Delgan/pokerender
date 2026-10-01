@@ -14,33 +14,41 @@ from .._rendering import (
     rgb888_to_rgb555,
     sbit_555,
 )
-from ..catalog import Pokemon
+from ..assets import AssetFamily, PokemonCategory, SpriteRequest
 from ._palette import read_jasc_palette
 
 
-def categories():
-    """Return the categories supported by Ruby/Sapphire."""
-    return ("front-regular", "back-regular", "front-shiny", "back-shiny")
+def families() -> tuple[AssetFamily, ...]:
+    """Return the asset families supported by Ruby/Sapphire."""
+    return (AssetFamily.POKEMON,)
 
 
-def supports(category: str, pokemon: Pokemon) -> bool:
+def categories(family: AssetFamily) -> tuple[PokemonCategory, ...]:
+    """Return the categories supported by Ruby/Sapphire for a family."""
+    if family is AssetFamily.POKEMON:
+        return tuple(PokemonCategory)
+    return ()
+
+
+def supports(request: SpriteRequest) -> bool:
     """Return whether Ruby/Sapphire contains the requested sprite."""
     return (
-        pokemon.generation <= 3
-        and category in categories()
-        and pokemon.slug not in ("deoxys-defense", "deoxys-attack", "deoxys-speed")
+        request.asset.generation <= 3
+        and request.category in categories(request.family)
+        and request.asset.slug not in ("deoxys-defense", "deoxys-attack", "deoxys-speed")
     )
 
 
 @require_supported(supports)
 def render(
-    category: str,
-    pokemon: Pokemon,
+    request: SpriteRequest,
     pokeruby: Path,
     *,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Ruby/Sapphire sprite."""
+    category = request.category
+    pokemon = request.asset
     species = pokemon.species.replace("-", "_")
     src = pokeruby / "graphics" / "pokemon" / species
 

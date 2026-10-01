@@ -16,9 +16,11 @@ from ._planning import (
     filter_sprite_tasks,
     plan_all_sprites,
     plan_category_sprites,
+    plan_family_sprites,
     plan_gen_sprites,
     plan_version_sprites,
     supported_categories,
+    supported_families,
     supported_generations,
     supported_versions,
 )
@@ -27,14 +29,15 @@ from ._registry import RendererVersion
 from ._rendering import Rgb555ConversionMethod
 from ._sources import Source, prefetch_all_sources
 from ._sprite_tree import show_tree
-from .catalog import Pokemon, load_pokemon_catalog
+from .assets import AssetFamily, PokemonCategory
+from .catalog import Catalog, load_catalog
 
 
 @dataclass(frozen=True, slots=True)
 class CliContext:
     """State shared by all CLI commands."""
 
-    catalog: list[Pokemon]
+    catalog: Catalog
     source_overrides: dict[Source, Path]
     filters: tuple[str, ...]
     output: Path | None
@@ -102,9 +105,13 @@ def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
     return overrides
 
 
-def _category_command(version: RendererVersion, category: str) -> click.Command:
+def _category_command(
+    version: RendererVersion,
+    family: AssetFamily,
+    category: PokemonCategory,
+) -> click.Command:
     @click.command(
-        name=category,
+        name=str(category),
         help=(
             f"Render every sprite in the {category!r} category, "
             "or choose a SLUG to render one sprite."
@@ -118,6 +125,7 @@ def _category_command(version: RendererVersion, category: str) -> click.Command:
         planner = plan_category_sprites(
             catalog=state.catalog,
             version=version,
+            family=family,
             category=category,
             slug=slug,
         )
@@ -126,7 +134,7 @@ def _category_command(version: RendererVersion, category: str) -> click.Command:
             source_overrides=state.source_overrides,
             filters=state.filters,
             output=state.output,
-            strip_components=3,
+            strip_components=4,
             output_as_file=slug is not None,
             no_added_transparency=state.no_added_transparency,
             rgb555_conversion_method=state.rgb555_conversion_method,
@@ -137,12 +145,46 @@ def _category_command(version: RendererVersion, category: str) -> click.Command:
     return category_command
 
 
-def _version_command(version: RendererVersion) -> click.Group:
+def _family_command(version: RendererVersion, family: AssetFamily) -> click.Group:
     @click.group(
-        name=version.slug,
+        name=str(family),
         invoke_without_command=True,
         subcommand_metavar="CATEGORY",
-        help=f"Render every sprite in the {version.slug.title()!r} version, or choose a CATEGORY.",
+        help=f"Render every {family} sprite in {version.title()}, or choose a CATEGORY.",
+        short_help=f"Render {family} sprites.",
+    )
+    @click.pass_context
+    def group(ctx: click.Context) -> None:
+        if ctx.invoked_subcommand is None:
+            state: CliContext = ctx.find_root().obj
+            planner = plan_family_sprites(
+                catalog=state.catalog,
+                version=version,
+                family=family,
+            )
+            _run_planner(
+                planner=planner,
+                source_overrides=state.source_overrides,
+                filters=state.filters,
+                output=state.output,
+                strip_components=3,
+                no_added_transparency=state.no_added_transparency,
+                rgb555_conversion_method=state.rgb555_conversion_method,
+                japanese_variant=state.japanese_variant,
+                animated=state.animated,
+            )
+
+    for category in supported_categories(version, family):
+        group.add_command(_category_command(version, family, category))
+    return group
+
+
+def _version_command(version: RendererVersion) -> click.Group:
+    @click.group(
+        name=str(version),
+        invoke_without_command=True,
+        subcommand_metavar="FAMILY",
+        help=f"Render every sprite in the {version.title()!r} version, or choose a FAMILY.",
         short_help="Render sprites from this version.",
     )
     @click.pass_context
@@ -165,8 +207,8 @@ def _version_command(version: RendererVersion) -> click.Group:
                 animated=state.animated,
             )
 
-    for category in supported_categories(version):
-        group.add_command(_category_command(version, category))
+    for family in supported_families(version):
+        group.add_command(_family_command(version, family))
     return group
 
 
@@ -175,7 +217,7 @@ def _generation_command(generation: int) -> click.Group:
         name=f"gen{generation}",
         invoke_without_command=True,
         subcommand_metavar="VERSION",
-        help=f"Render every Pokémon sprite in generation {generation}, or choose a VERSION.",
+        help=f"Render every sprite in generation {generation}, or choose a VERSION.",
         short_help="Render sprites from this generation.",
     )
     @click.pass_context
@@ -207,7 +249,7 @@ def _main_command() -> click.Group:
     @click.group(
         invoke_without_command=True,
         subcommand_metavar="GENERATION",
-        help="Render every Pokémon sprite, or choose a GENERATION.",
+        help="Render every available sprite, or choose a GENERATION.",
     )
     @click.option(
         "--output",
@@ -225,8 +267,8 @@ def _main_command() -> click.Group:
         metavar="GLOB",
         help=(
             "Only render sprites whose canonical path matches GLOB. Canonical paths are of the form"
-            " GENERATION/VERSION/CATEGORY/SLUG. Prefix GLOB with ! to exclude matches. Repeat to"
-            " add patterns."
+            " GENERATION/VERSION/FAMILY/CATEGORY/SLUG. Prefix GLOB with ! to exclude matches."
+            " Repeat to add patterns."
         ),
     )
     @click.option(
@@ -261,7 +303,7 @@ def _main_command() -> click.Group:
         "--show-catalog",
         "show_catalog_action",
         is_flag=True,
-        help="Display the Pokémon catalog and exit.",
+        help="Display the available asset catalogs and exit.",
     )
     @click.option(
         "--prefetch-sources",
@@ -343,7 +385,7 @@ def _main_command() -> click.Group:
                 )
                 raise click.ClickException(f"Could not prefetch sources:\n{details}")
             ctx.exit()
-        catalog = load_pokemon_catalog()
+        catalog = load_catalog()
         if show_catalog_action:
             show_catalog(catalog, Console())
             ctx.exit()

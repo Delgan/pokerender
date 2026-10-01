@@ -7,7 +7,8 @@ import click
 
 from pokerender._planning import supported_categories
 from pokerender._registry import RendererVersion
-from pokerender.catalog import Pokemon, by_slug, load_pokemon_catalog
+from pokerender.assets import AssetFamily
+from pokerender.catalog import Pokemon, by_slug, load_catalog
 
 _GENERATION_NAMES = {1: "generation-i", 2: "generation-ii", 3: "generation-iii"}
 _VERSION_NAMES = {
@@ -55,7 +56,7 @@ def _destination_path(
     with_transparency: bool = False,
 ) -> Path:
     """Return the PokeAPI path corresponding to one rendered sprite."""
-    if len(relative.parts) != 4 or relative.parts[0][:3] != "gen":
+    if len(relative.parts) != 5 or relative.parts[0][:3] != "gen":
         raise click.ClickException(f"unexpected pokerender path: {relative}")
 
     try:
@@ -63,8 +64,11 @@ def _destination_path(
     except ValueError as error:
         raise click.ClickException(f"unexpected pokerender path: {relative}") from error
     version = relative.parts[1]
-    category = relative.parts[2]
-    source_file = relative.parts[3]
+    family = relative.parts[2]
+    category = relative.parts[3]
+    source_file = relative.parts[4]
+    if family != AssetFamily.POKEMON:
+        raise click.ClickException(f"unsupported asset family: {family}")
     slug = Path(source_file).stem
     pokemon = by_slug(catalog, slug)
 
@@ -72,7 +76,7 @@ def _destination_path(
         generation_name = _GENERATION_NAMES[generation]
         version_name = _VERSION_NAMES[generation, version]
         renderer_version = RendererVersion[version.upper().replace("-", "_")]
-        valid_categories = supported_categories(renderer_version)
+        valid_categories = supported_categories(renderer_version, AssetFamily.POKEMON)
     except (KeyError, ValueError) as error:
         raise click.ClickException(f"unsupported pokerender path: {relative}") from error
     if category not in valid_categories:
@@ -112,7 +116,7 @@ def restructure_for_pokeapi(
     if not source.is_dir():
         raise click.ClickException(f"source is not a directory: {source}")
 
-    catalog = load_pokemon_catalog()
+    catalog = load_catalog().pokemon
     source_files = [file for file in source.rglob("*") if file.is_file()]
     if not source_files:
         raise click.ClickException("input contains no rendered sprites")

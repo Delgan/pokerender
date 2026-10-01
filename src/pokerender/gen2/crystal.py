@@ -14,7 +14,7 @@ from .._rendering import (
     require_supported,
     sbit_555,
 )
-from ..catalog import Pokemon
+from ..assets import AssetFamily, PokemonCategory, SpriteRequest
 from ._palette import build_palette
 
 
@@ -52,19 +52,21 @@ def _animate(src: Path) -> list[tuple[int, int]]:
     return animation
 
 
-def categories() -> tuple[str, ...]:
-    """Return the categories supported by Crystal."""
-    return (
-        "front-regular",
-        "back-regular",
-        "front-shiny",
-        "back-shiny",
-    )
+def families() -> tuple[AssetFamily, ...]:
+    """Return the asset families supported by Crystal."""
+    return (AssetFamily.POKEMON,)
 
 
-def supports(category: str, pokemon: Pokemon) -> bool:
+def categories(family: AssetFamily) -> tuple[PokemonCategory, ...]:
+    """Return the categories supported by Crystal for a family."""
+    if family is AssetFamily.POKEMON:
+        return tuple(PokemonCategory)
+    return ()
+
+
+def supports(request: SpriteRequest) -> bool:
     """Return whether Crystal contains the requested sprite."""
-    return pokemon.generation <= 2 and category in categories()
+    return request.asset.generation <= 2 and request.category in categories(request.family)
 
 
 def _patch_apng_durations(apng: bytes, duration_ticks: list[int]) -> bytes:
@@ -145,8 +147,7 @@ def _animated_frames(
 
 @require_supported(supports)
 def render(
-    category: str,
-    pokemon: Pokemon,
+    request: SpriteRequest,
     pokecrystal: Path,
     *,
     japanese_variant: bool = False,
@@ -155,6 +156,8 @@ def render(
     no_added_transparency: bool = False,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
+    category = request.category
+    pokemon = request.asset
     species = {
         "farfetchd": "farfetch_d",
         "mr-mime": "mr__mime",

@@ -1,41 +1,40 @@
 """Registry of renderer implementations."""
 
-from enum import Enum, auto
+from enum import StrEnum
 from typing import Protocol, assert_never
 
 from . import gen1, gen2, gen3
-from .catalog import Pokemon
+from .assets import AssetFamily, PokemonCategory, SpriteRequest
 
 
 class Renderer(Protocol):
     """Interface implemented by each game-version renderer module."""
 
-    def categories(self) -> tuple[str, ...]:
-        """Return the sprite categories provided by the renderer."""
+    def families(self) -> tuple[AssetFamily, ...]:
+        """Return the asset families provided by the renderer."""
         ...
 
-    def supports(self, category: str, pokemon: Pokemon) -> bool:
+    def categories(self, family: AssetFamily) -> tuple[PokemonCategory, ...]:
+        """Return the categories provided for an asset family."""
+        ...
+
+    def supports(self, request: SpriteRequest) -> bool:
         """Return whether the renderer provides a requested sprite."""
         ...
 
 
-class RendererVersion(Enum):
+class RendererVersion(StrEnum):
     """Identifiers for game-version renderers."""
 
-    RED = auto()
-    BLUE = auto()
-    YELLOW = auto()
-    GOLD = auto()
-    SILVER = auto()
-    CRYSTAL = auto()
-    FIRERED_LEAFGREEN = auto()
-    RUBY_SAPPHIRE = auto()
-    EMERALD = auto()
-
-    @property
-    def slug(self) -> str:
-        """Return the canonical path component for this renderer version."""
-        return self.name.lower().replace("_", "-")
+    RED = "red"
+    BLUE = "blue"
+    YELLOW = "yellow"
+    GOLD = "gold"
+    SILVER = "silver"
+    CRYSTAL = "crystal"
+    FIRERED_LEAFGREEN = "firered-leafgreen"
+    RUBY_SAPPHIRE = "ruby-sapphire"
+    EMERALD = "emerald"
 
 
 def get_renderer(version: RendererVersion) -> Renderer:
