@@ -32,10 +32,12 @@ repos:
         pass_filenames: false
 
   # Spell checking
-  - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.3
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.50.3
     hooks:
-      - id: codespell
+      - id: typos
+        args: [--force-exclude]
+        pass_filenames: false
 
 default_language_version:
   python: python3.13

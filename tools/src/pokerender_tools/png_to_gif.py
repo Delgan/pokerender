@@ -62,7 +62,7 @@ def _convert(source: Path, destination: Path) -> None:
 
 
 def png_to_gif(paths: tuple[Path, ...], *, yes: bool = False) -> None:
-    """Convert PNG files to sibling GIFs and remove the original PNGs."""
+    """Convert PNG files to sibling GIFs and remove the original files."""
     files = _png_files(paths)
     destinations = [path.with_suffix(".gif") for path in files]
     if len(set(destinations)) != len(destinations):
@@ -99,5 +99,5 @@ def png_to_gif(paths: tuple[Path, ...], *, yes: bool = False) -> None:
 @click.argument("paths", nargs=-1, required=True, type=click.Path(exists=True, path_type=Path))
 @click.option("-y", "--yes", is_flag=True, help="Skip the confirmation prompt.")
 def command(paths: tuple[Path, ...], yes: bool) -> None:
-    """Convert PNG image(s) or all PNGs in directories to GIF in place."""
+    """Convert PNG files to GIF in place, optionally scanning directories."""
     png_to_gif(paths, yes=yes)
