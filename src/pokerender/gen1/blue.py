@@ -8,7 +8,7 @@ from ..assets import AssetFamily, PokemonCategory, SpriteRequest
 
 def families() -> tuple[AssetFamily, ...]:
     """Return the asset families supported by Blue."""
-    return (AssetFamily.POKEMON,)
+    return ()
 
 
 def categories(family: AssetFamily) -> tuple[PokemonCategory, ...]:
