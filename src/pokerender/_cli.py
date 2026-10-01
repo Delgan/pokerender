@@ -29,7 +29,7 @@ from ._registry import RendererVersion
 from ._rendering import Rgb555ConversionMethod
 from ._sources import Source, prefetch_all_sources
 from ._sprite_tree import show_tree
-from .assets import AssetFamily, PokemonCategory
+from .assets import AssetCategory, AssetFamily
 from .catalog import Catalog, load_catalog
 
 
@@ -108,7 +108,7 @@ def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
 def _category_command(
     version: RendererVersion,
     family: AssetFamily,
-    category: PokemonCategory,
+    category: AssetCategory,
 ) -> click.Command:
     @click.command(
         name=str(category),

@@ -4,7 +4,7 @@ from enum import StrEnum
 from typing import Protocol, assert_never
 
 from . import gen1, gen2, gen3
-from .assets import AssetFamily, PokemonCategory, SpriteRequest
+from .assets import AssetCategory, AssetFamily, SpriteRequest
 
 
 class Renderer(Protocol):
@@ -14,7 +14,7 @@ class Renderer(Protocol):
         """Return the asset families provided by the renderer."""
         ...
 
-    def categories(self, family: AssetFamily) -> tuple[PokemonCategory, ...]:
+    def categories(self, family: AssetFamily) -> tuple[AssetCategory, ...]:
         """Return the categories provided for an asset family."""
         ...
 

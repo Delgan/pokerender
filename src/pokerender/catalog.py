@@ -4,6 +4,7 @@ import json
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from importlib.resources import files
+from typing import Protocol
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,16 +45,24 @@ def load_catalog() -> Catalog:
     )
 
 
-def by_slug(catalog: list[Pokemon], slug: str) -> Pokemon:
+class _CatalogEntry(Protocol):
+    @property
+    def slug(self) -> str: ...
+
+    @property
+    def generation(self) -> int: ...
+
+
+def by_slug[T: _CatalogEntry](catalog: list[T], slug: str) -> T:
     """Return the catalog entry matching ``slug``."""
     for entry in catalog:
         if entry.slug == slug:
             return entry
-    raise ValueError(f"unknown Pokémon: {slug}")
+    raise ValueError(f"unknown asset: {slug}")
 
 
-def up_to(catalog: list[Pokemon], generation: int) -> Iterator[Pokemon]:
-    """Yield Pokémon available up to and including a generation."""
+def up_to[T: _CatalogEntry](catalog: list[T], generation: int) -> Iterator[T]:
+    """Yield assets available up to and including a generation."""
     for entry in catalog:
         if entry.generation <= generation:
             yield entry

@@ -6,7 +6,15 @@ from pathlib import PurePosixPath
 from typing import assert_never
 
 from ._registry import RendererVersion, get_generation, get_renderer
-from .assets import AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
+from .assets import (
+    AssetCategory,
+    AssetFamily,
+    PokemonCategory,
+    PokemonRequest,
+    SpriteRequest,
+    TrainerCategory,
+    TrainerRequest,
+)
 from .catalog import Catalog, by_slug, up_to
 
 
@@ -28,7 +36,7 @@ class SpriteTask:
         return self.request.family
 
     @property
-    def category(self) -> PokemonCategory:
+    def category(self) -> AssetCategory:
         """Return the rendering category of this request."""
         return self.request.category
 
@@ -38,7 +46,7 @@ class SpriteTask:
         return self.request.asset.slug
 
     @property
-    def identity(self) -> tuple[RendererVersion, AssetFamily, PokemonCategory, str]:
+    def identity(self) -> tuple[RendererVersion, AssetFamily, AssetCategory, str]:
         """Return the unique identity of this task."""
         return self.version, self.family, self.category, self.slug
 
@@ -86,7 +94,7 @@ def supported_families(version: RendererVersion) -> tuple[AssetFamily, ...]:
 
 def supported_categories(
     version: RendererVersion, family: AssetFamily
-) -> tuple[PokemonCategory, ...]:
+) -> tuple[AssetCategory, ...]:
     """Return the categories supported for a family and renderer version."""
     renderer = get_renderer(version)
     if family not in renderer.families():
@@ -99,7 +107,7 @@ def plan_category_sprites(
     catalog: Catalog,
     version: RendererVersion,
     family: AssetFamily,
-    category: PokemonCategory,
+    category: AssetCategory,
     slug: str | None,
 ):
     """Yield tasks for one family-specific category."""
@@ -109,21 +117,33 @@ def plan_category_sprites(
     if category not in renderer.categories(family):
         raise ValueError(f"unsupported category for {version}/{family}: {category}")
 
-    match family:
-        case AssetFamily.POKEMON:
-            entries = catalog.pokemon
-        case _:
-            assert_never(family)
-
-    if slug is not None:
-        pokemon = by_slug(entries, slug)
-        yield SpriteTask(version, PokemonRequest(pokemon, category))
+    if family is AssetFamily.POKEMON:
+        if not isinstance(category, PokemonCategory):
+            raise ValueError(f"unsupported category for {version}/{family}: {category}")
+        if slug is not None:
+            pokemon = by_slug(catalog.pokemon, slug)
+            yield SpriteTask(version, PokemonRequest(pokemon, category))
+            return
+        for pokemon in up_to(catalog.pokemon, get_generation(version)):
+            request = PokemonRequest(pokemon, category)
+            if renderer.supports(request):
+                yield SpriteTask(version, request)
         return
 
-    for pokemon in up_to(entries, get_generation(version)):
-        request = PokemonRequest(pokemon, category)
-        if renderer.supports(request):
-            yield SpriteTask(version, request)
+    if family is AssetFamily.TRAINER:
+        if not isinstance(category, TrainerCategory):
+            raise ValueError(f"unsupported category for {version}/{family}: {category}")
+        if slug is not None:
+            trainer = by_slug(catalog.trainers, slug)
+            yield SpriteTask(version, TrainerRequest(trainer, category))
+            return
+        for trainer in up_to(catalog.trainers, get_generation(version)):
+            request = TrainerRequest(trainer, category)
+            if renderer.supports(request):
+                yield SpriteTask(version, request)
+        return
+
+    assert_never(family)
 
 
 def plan_family_sprites(*, catalog: Catalog, version: RendererVersion, family: AssetFamily):

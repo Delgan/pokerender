@@ -3,6 +3,7 @@
 from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
+from typing import cast
 
 from PIL import Image, ImagePalette
 
@@ -14,7 +15,7 @@ from .._rendering import (
     rgb888_to_rgb555,
     sbit_555,
 )
-from ..assets import AssetFamily, PokemonCategory, SpriteRequest
+from ..assets import AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
 from ._palette import read_jasc_palette
 
 
@@ -47,6 +48,7 @@ def render(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one FireRed/LeafGreen sprite."""
+    request = cast(PokemonRequest, request)
     category = request.category
     pokemon = request.asset
     species = pokemon.species.replace("-", "_")

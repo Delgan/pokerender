@@ -5,6 +5,7 @@ import zlib
 from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
+from typing import cast
 
 from PIL import Image, ImagePalette
 
@@ -14,7 +15,7 @@ from .._rendering import (
     require_supported,
     sbit_555,
 )
-from ..assets import AssetFamily, PokemonCategory, SpriteRequest
+from ..assets import AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
 from ._palette import build_palette
 
 
@@ -156,6 +157,7 @@ def render(
     no_added_transparency: bool = False,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
+    request = cast(PokemonRequest, request)
     category = request.category
     pokemon = request.asset
     species = {
