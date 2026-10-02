@@ -28,7 +28,7 @@ from ._progress import create_progress
 from ._registry import RendererVersion
 from ._rendering import Rgb555ConversionMethod
 from ._sources import Source, prefetch_all_sources
-from ._sprite_tree import show_tree
+from ._tree_display import show_tree
 from .assets import AssetCategory, AssetFamily
 from .catalog import Catalog, load_catalog
 
