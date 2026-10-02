@@ -100,7 +100,7 @@ def require_supported[**P, R](
             if support is None or not support.matches(request.asset):
                 raise SpriteUnavailableError(
                     f"sprite unavailable: "
-                    f"{gen}/{version}/{request.family}/{request.category}/{request.asset}"
+                    f"{gen}/{version}/{request.family}/{request.category}/{request.asset.slug}"
                 )
             return render(request, *args, **kwargs)
 
