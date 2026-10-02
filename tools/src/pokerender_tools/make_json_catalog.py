@@ -1,5 +1,7 @@
-"""Build the Pokémon catalog from PokeAPI and trainer sprites from pokeemerald."""
+"""Build the Pokémon catalog from PokeAPI data and trainer sprites from pokeemerald."""
 
+import csv
+import io
 import json
 from collections.abc import Iterator
 from pathlib import Path
@@ -15,7 +17,7 @@ from rich.progress import (
     TimeRemainingColumn,
 )
 
-_POKEAPI_URL = "https://pokeapi.co/api/v2"
+_POKEAPI_CSV_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv"
 _POKEEMERALD_COMMIT = "5eff78649e7170a877b961ef0b3da13b81a16038"
 _POKEFIRERED_COMMIT = "c75f352304d529f6ba92d4f74b9cf8b5c3810788"
 _TRAINER_SOURCE_URLS = {
@@ -32,69 +34,64 @@ _TRAINER_SLUG_ALIASES = {
     "cooltrainer-f": "cool-trainer-f",
     "cooltrainer-m": "cool-trainer-m",
 }
-_GENERATIONS = {
-    "generation-i": 1,
-    "generation-ii": 2,
-    "generation-iii": 3,
-    "generation-iv": 4,
-    "generation-v": 5,
-    "generation-vi": 6,
-    "generation-vii": 7,
-    "generation-viii": 8,
-    "generation-ix": 9,
-}
 
 
-def _get_json(url: str) -> dict[str, Any]:
-    response = requests.get(url, timeout=30)
+def _csv_rows(filename: str) -> list[dict[str, str]]:
+    response = requests.get(f"{_POKEAPI_CSV_URL}/{filename}.csv", timeout=30)
     response.raise_for_status()
-    return response.json()
-
-
-def _generation_number(name: str) -> int | None:
-    return _GENERATIONS.get(name)
-
-
-def _national_dex_number(species: dict[str, Any]) -> int | None:
-    for entry in species["pokedex_numbers"]:
-        if entry["pokedex"]["name"] == "national":
-            return entry["entry_number"]
-    return None
-
-
-def _version_group_generations() -> dict[str, int | None]:
-    listing = _get_json(f"{_POKEAPI_URL}/version-group?limit=1000&offset=0")
-    generations = {}
-    for result in listing["results"]:
-        version_group = _get_json(result["url"])
-        generations[result["url"]] = _generation_number(version_group["generation"]["name"])
-    return generations
+    return list(csv.DictReader(io.StringIO(response.text)))
 
 
 def _form_generation(
-    form: dict[str, Any],
-    version_group_generations: dict[str, int | None],
+    form: dict[str, str],
+    version_group_generations: dict[str, int],
 ) -> int | None:
-    version_group = form.get("version_group")
-    if version_group is None:
+    version_group_id = form["introduced_in_version_group_id"]
+    if not version_group_id:
         return None
-    return version_group_generations.get(version_group["url"])
+    return version_group_generations.get(version_group_id)
 
 
-def _iter_species(max_dex_number: int) -> Iterator[dict[str, Any]]:
-    listing = _get_json(f"{_POKEAPI_URL}/pokemon-species?limit={max_dex_number}&offset=0")
-    yield from (_get_json(result["url"]) for result in listing["results"])
+def _iter_species(max_dex_number: int) -> Iterator[tuple[dict[str, Any], list[dict[str, Any]]]]:
+    species_rows = _csv_rows("pokemon_species")
+    dex_numbers = {
+        row["species_id"]: int(row["pokedex_number"])
+        for row in _csv_rows("pokemon_dex_numbers")
+        if row["pokedex_id"] == "1"
+    }
+    pokemon_by_id = {row["id"]: row for row in _csv_rows("pokemon")}
+    forms_by_pokemon: dict[str, list[dict[str, str]]] = {}
+    for form in _csv_rows("pokemon_forms"):
+        forms_by_pokemon.setdefault(form["pokemon_id"], []).append(form)
+    varieties_by_species: dict[str, list[dict[str, Any]]] = {}
+    for pokemon in pokemon_by_id.values():
+        varieties_by_species.setdefault(pokemon["species_id"], []).append(
+            {
+                "pokemon": pokemon,
+                "forms": forms_by_pokemon.get(pokemon["id"], []),
+            }
+        )
+
+    for species in species_rows:
+        dex_number = dex_numbers.get(species["id"])
+        generation = int(species["generation_id"])
+        if dex_number is None or dex_number > max_dex_number:
+            continue
+        yield (
+            {
+                "name": species["identifier"],
+                "dex_number": dex_number,
+                "generation": generation,
+            },
+            varieties_by_species.get(species["id"], []),
+        )
 
 
 def _trainers() -> list[dict[str, Any]]:
     """Build Gen 3 trainer slugs and their supported game versions."""
     versions_by_slug: dict[str, set[str]] = {}
     for version, url in _TRAINER_SOURCE_URLS.items():
-        response = requests.get(
-            url,
-            headers={"User-Agent": "pokerender-tools/0.1"},
-            timeout=30,
-        )
+        response = requests.get(url, timeout=30)
         response.raise_for_status()
         sprites = response.json()
         if not isinstance(sprites, list):
@@ -131,45 +128,45 @@ def _trainers() -> list[dict[str, Any]]:
 
 def _catalog_entries(
     species: dict[str, Any],
-    variety: dict[str, Any],
-    version_group_generations: dict[str, int | None],
+    varieties: list[dict[str, Any]],
+    version_group_generations: dict[str, int],
 ) -> Iterator[dict[str, Any]]:
-    dex_number = _national_dex_number(species)
-    species_generation = _generation_number(species["generation"]["name"])
-    if dex_number is None or species_generation is None:
+    dex_number = species["dex_number"]
+    species_generation = species["generation"]
+    if species_generation > 3:
         return
 
-    pokemon = _get_json(variety["pokemon"]["url"])
-    if variety["is_default"] and species_generation <= 3:
-        yield {
-            "slug": species["name"],
-            "dex_number": dex_number,
-            "species": species["name"],
-            "variant": None,
-            "generation": species_generation,
-        }
+    for variety in varieties:
+        pokemon = variety["pokemon"]
+        if pokemon["is_default"] == "1":
+            yield {
+                "slug": species["name"],
+                "dex_number": dex_number,
+                "species": species["name"],
+                "variant": None,
+                "generation": species_generation,
+            }
 
-    for form_reference in pokemon["forms"]:
-        form = _get_json(form_reference["url"])
-        form_generation = _form_generation(form, version_group_generations)
-        if form_generation is None or form_generation > 3:
-            continue
+        for form in variety["forms"]:
+            form_generation = _form_generation(form, version_group_generations)
+            if form_generation is None or form_generation > 3:
+                continue
 
-        slug = form["name"]
-        if variety["is_default"] and slug == species["name"]:
-            continue
+            slug = form["identifier"]
+            if pokemon["is_default"] == "1" and slug == species["name"]:
+                continue
 
-        variant = form["form_name"]
-        if not variant and slug.startswith(f"{species['name']}-"):
-            variant = slug.removeprefix(f"{species['name']}-")
+            variant = form["form_identifier"]
+            if not variant and slug.startswith(f"{species['name']}-"):
+                variant = slug.removeprefix(f"{species['name']}-")
 
-        yield {
-            "slug": slug,
-            "dex_number": dex_number,
-            "species": species["name"],
-            "variant": variant or None,
-            "generation": form_generation,
-        }
+            yield {
+                "slug": slug,
+                "dex_number": dex_number,
+                "species": species["name"],
+                "variant": variant or None,
+                "generation": form_generation,
+            }
 
 
 def make_json_catalog(destination: Path, max_dex_number: int = 386) -> None:
@@ -185,21 +182,23 @@ def make_json_catalog(destination: Path, max_dex_number: int = 386) -> None:
         TimeRemainingColumn(),
     )
     with Progress(*progress_columns) as progress:
-        loading_task = progress.add_task("Loading version groups", total=None)
-        version_group_generations = _version_group_generations()
+        loading_task = progress.add_task("Downloading PokeAPI CSV data", total=None)
+        version_group_generations = {
+            row["id"]: int(row["generation_id"]) for row in _csv_rows("version_groups")
+        }
+        species_data = list(_iter_species(max_dex_number))
         progress.remove_task(loading_task)
 
-        task = progress.add_task("Building catalog", total=max_dex_number)
-        for current_species in _iter_species(max_dex_number):
-            for variety in current_species["varieties"]:
-                for entry in _catalog_entries(
-                    current_species,
-                    variety,
-                    version_group_generations,
-                ):
-                    if entry["slug"] not in seen_slugs:
-                        entries.append(entry)
-                        seen_slugs.add(entry["slug"])
+        task = progress.add_task("Building catalog", total=len(species_data))
+        for current_species, varieties in species_data:
+            for entry in _catalog_entries(
+                current_species,
+                varieties,
+                version_group_generations,
+            ):
+                if entry["slug"] not in seen_slugs:
+                    entries.append(entry)
+                    seen_slugs.add(entry["slug"])
             progress.advance(task)
 
     entries.sort(key=lambda entry: (entry["dex_number"], entry["slug"]))
