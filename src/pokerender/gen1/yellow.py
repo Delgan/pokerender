@@ -3,27 +3,17 @@
 from pathlib import Path
 
 from .._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported
-from ..assets import AssetFamily, PokemonCategory, SpriteRequest
+from .._support import Support
+from ..assets import AssetCategory, AssetFamily, SpriteRequest
 
 
-def families() -> tuple[AssetFamily, ...]:
-    """Return the asset families supported by Yellow."""
-    return ()
+def support_for(family: AssetFamily, category: AssetCategory) -> Support | None:
+    """Return the support constraints for a family/category, or None if unsupported."""
+    # Yellow is not implemented yet: register it as providing no sprite at all.
+    return None
 
 
-def categories(family: AssetFamily) -> tuple[PokemonCategory, ...]:
-    """Return the categories supported by Yellow for a family."""
-    if family is AssetFamily.POKEMON:
-        return (PokemonCategory.FRONT_REGULAR, PokemonCategory.BACK_REGULAR)
-    return ()
-
-
-def supports(request: SpriteRequest) -> bool:
-    """Return whether Yellow contains the requested sprite."""
-    return request.asset.generation <= 1 and request.category in categories(request.family)
-
-
-@require_supported(supports)
+@require_supported(support_for)
 def render(
     request: SpriteRequest,
     pokeyellow: Path,

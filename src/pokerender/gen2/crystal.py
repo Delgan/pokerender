@@ -15,7 +15,8 @@ from .._rendering import (
     require_supported,
     sbit_555,
 )
-from ..assets import AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
+from .._support import Support
+from ..assets import AssetCategory, AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
 from ._palette import build_palette
 
 
@@ -53,21 +54,18 @@ def _animate(src: Path) -> list[tuple[int, int]]:
     return animation
 
 
-def families() -> tuple[AssetFamily, ...]:
-    """Return the asset families supported by Crystal."""
-    return (AssetFamily.POKEMON,)
-
-
-def categories(family: AssetFamily) -> tuple[PokemonCategory, ...]:
-    """Return the categories supported by Crystal for a family."""
-    if family is AssetFamily.POKEMON:
-        return tuple(PokemonCategory)
-    return ()
-
-
-def supports(request: SpriteRequest) -> bool:
-    """Return whether Crystal contains the requested sprite."""
-    return request.asset.generation <= 2 and request.category in categories(request.family)
+def support_for(family: AssetFamily, category: AssetCategory) -> Support | None:
+    """Return the support constraints for a family/category, or None if unsupported."""
+    match family, category:
+        case AssetFamily.POKEMON, (
+            PokemonCategory.FRONT_REGULAR
+            | PokemonCategory.BACK_REGULAR
+            | PokemonCategory.FRONT_SHINY
+            | PokemonCategory.BACK_SHINY
+        ):
+            return Support(max_gen=2)
+        case _:
+            return None
 
 
 def _patch_apng_durations(apng: bytes, duration_ticks: list[int]) -> bytes:
@@ -146,7 +144,7 @@ def _animated_frames(
     return frames
 
 
-@require_supported(supports)
+@require_supported(support_for)
 def render(
     request: SpriteRequest,
     pokecrystal: Path,

@@ -15,32 +15,26 @@ from .._rendering import (
     rgb888_to_rgb555,
     sbit_555,
 )
-from ..assets import AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
+from .._support import Support
+from ..assets import AssetCategory, AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
 from ._palette import read_jasc_palette
 
 
-def families() -> tuple[AssetFamily, ...]:
-    """Return the asset families supported by Ruby/Sapphire."""
-    return (AssetFamily.POKEMON,)
+def support_for(family: AssetFamily, category: AssetCategory) -> Support | None:
+    """Return the support constraints for a family/category, or None if unsupported."""
+    match family, category:
+        case AssetFamily.POKEMON, (
+            PokemonCategory.FRONT_REGULAR
+            | PokemonCategory.BACK_REGULAR
+            | PokemonCategory.FRONT_SHINY
+            | PokemonCategory.BACK_SHINY
+        ):
+            return Support(max_gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))
+        case _:
+            return None
 
 
-def categories(family: AssetFamily) -> tuple[PokemonCategory, ...]:
-    """Return the categories supported by Ruby/Sapphire for a family."""
-    if family is AssetFamily.POKEMON:
-        return tuple(PokemonCategory)
-    return ()
-
-
-def supports(request: SpriteRequest) -> bool:
-    """Return whether Ruby/Sapphire contains the requested sprite."""
-    return (
-        request.asset.generation <= 3
-        and request.category in categories(request.family)
-        and request.asset.slug not in ("deoxys-defense", "deoxys-attack", "deoxys-speed")
-    )
-
-
-@require_supported(supports)
+@require_supported(support_for)
 def render(
     request: SpriteRequest,
     pokeruby: Path,

@@ -14,11 +14,11 @@ from .._rendering import (
     rgb888_to_rgb555,
     sbit_555,
 )
+from .._support import Support
 from ..assets import (
     AssetCategory,
     AssetFamily,
     PokemonCategory,
-    PokemonRequest,
     SpriteRequest,
     TrainerCategory,
     TrainerRequest,
@@ -26,39 +26,20 @@ from ..assets import (
 from ._palette import read_jasc_palette
 
 
-def families() -> tuple[AssetFamily, ...]:
-    """Return the asset families supported by Emerald."""
-    return (AssetFamily.POKEMON, AssetFamily.TRAINER)
-
-
-def categories(family: AssetFamily) -> tuple[AssetCategory, ...]:
-    """Return the categories supported by Emerald for a family."""
-    match family:
-        case AssetFamily.POKEMON:
-            return tuple(PokemonCategory)
-        case AssetFamily.TRAINER:
-            return tuple(TrainerCategory)
+def support_for(family: AssetFamily, category: AssetCategory) -> Support | None:
+    """Return the support constraints for a family/category, or None if unsupported."""
+    match family, category:
+        case AssetFamily.POKEMON, (
+            PokemonCategory.FRONT_REGULAR
+            | PokemonCategory.BACK_REGULAR
+            | PokemonCategory.FRONT_SHINY
+            | PokemonCategory.BACK_SHINY
+        ):
+            return Support(max_gen=3, exclude=("deoxys-defense", "deoxys-attack"))
+        case AssetFamily.TRAINER, TrainerCategory.FRONT:
+            return Support(min_gen=3, max_gen=3, version="rse")
         case _:
-            return ()
-
-
-def supports(request: SpriteRequest) -> bool:
-    """Return whether Emerald contains the requested sprite."""
-    match request:
-        case PokemonRequest():
-            return (
-                request.asset.generation <= 3
-                and request.category in categories(request.family)
-                and request.asset.slug not in ("deoxys-defense", "deoxys-attack")
-            )
-        case TrainerRequest():
-            return (
-                request.asset.generation == 3
-                and "rse" in request.asset.versions
-                and request.category in categories(request.family)
-            )
-        case _:
-            return False
+            return None
 
 
 def _render_trainer(
@@ -103,7 +84,7 @@ def _render_trainer(
     return RenderedSprite(output.getvalue())
 
 
-@require_supported(supports)
+@require_supported(support_for)
 def render(
     request: SpriteRequest,
     pokeemerald: Path,
