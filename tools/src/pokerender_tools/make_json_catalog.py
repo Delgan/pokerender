@@ -1,4 +1,4 @@
-"""Build the Pokémon catalog from PokeAPI data and trainer sprites from pokeemerald."""
+"""Build the Pokémon catalog from PokeAPI and pret game-source data."""
 
 import csv
 import io
@@ -20,6 +20,14 @@ from rich.progress import (
 _POKEAPI_CSV_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv"
 _POKEEMERALD_COMMIT = "5eff78649e7170a877b961ef0b3da13b81a16038"
 _POKEFIRERED_COMMIT = "c75f352304d529f6ba92d4f74b9cf8b5c3810788"
+_POKEGOLD_SPACEWORLD_COMMIT = "29e349ae10601714b11c6cc4fc8a962356c2a5d3"
+_SPACEWORLD_POKEMON_URL = (
+    "https://api.github.com/repos/pret/pokegold-spaceworld/contents/"
+    f"gfx/pokemon?ref={_POKEGOLD_SPACEWORLD_COMMIT}"
+)
+_SPACEWORLD_NON_POKEMON_GFX_NAMES = {"egg"}
+_SPACEWORLD_SLUG_ALIASES = {"mrmime": "mr-mime"}
+_LAST_GEN2_DEX_NUMBER = 251
 _TRAINER_SOURCE_URLS = {
     "rse": (
         "https://api.github.com/repos/pret/pokeemerald/contents/"
@@ -85,6 +93,32 @@ def _iter_species(max_dex_number: int) -> Iterator[tuple[dict[str, Any], list[di
             },
             varieties_by_species.get(species["id"], []),
         )
+
+
+def _spaceworld_slug(name: str) -> str:
+    """Normalize a Spaceworld graphics directory to a catalog slug."""
+    slug = name.replace("_", "-")
+    return _SPACEWORLD_SLUG_ALIASES.get(slug, slug)
+
+
+def _spaceworld_pokemon() -> list[str]:
+    """Return Pokémon slugs represented in the Spaceworld 1997 graphics."""
+    response = requests.get(_SPACEWORLD_POKEMON_URL, timeout=30)
+    response.raise_for_status()
+    graphics = response.json()
+    if not isinstance(graphics, list):
+        raise ValueError("Spaceworld response did not include a Pokémon graphics listing")
+
+    return sorted(
+        {
+            _spaceworld_slug(name)
+            for graphic in graphics
+            if isinstance(graphic, dict)
+            and graphic.get("type") == "dir"
+            and isinstance(name := graphic.get("name"), str)
+            and name not in _SPACEWORLD_NON_POKEMON_GFX_NAMES
+        }
+    )
 
 
 def _trainers() -> list[dict[str, Any]]:
@@ -170,7 +204,7 @@ def _catalog_entries(
 
 
 def make_json_catalog(destination: Path, max_dex_number: int = 386) -> None:
-    """Write a Gen 3 Pokémon and trainer catalog from PokeAPI and game sources."""
+    """Write the Gen 3, Spaceworld prototype, and trainer catalog."""
     entries: list[dict[str, Any]] = []
     trainers = _trainers()
     seen_slugs: set[str] = set()
@@ -186,9 +220,12 @@ def make_json_catalog(destination: Path, max_dex_number: int = 386) -> None:
         version_group_generations = {
             row["id"]: int(row["generation_id"]) for row in _csv_rows("version_groups")
         }
-        species_data = list(_iter_species(max_dex_number))
+        # Always inspect the complete Gen 1/2 catalog.  A smaller output limit
+        # must not make an official Gen 2 name look like a prototype species.
+        species_data = list(_iter_species(max(max_dex_number, _LAST_GEN2_DEX_NUMBER)))
         progress.remove_task(loading_task)
 
+        official_gen1_and_2_slugs: set[str] = set()
         task = progress.add_task("Building catalog", total=len(species_data))
         for current_species, varieties in species_data:
             for entry in _catalog_entries(
@@ -196,12 +233,40 @@ def make_json_catalog(destination: Path, max_dex_number: int = 386) -> None:
                 varieties,
                 version_group_generations,
             ):
-                if entry["slug"] not in seen_slugs:
+                if entry["generation"] <= 2:
+                    official_gen1_and_2_slugs.add(entry["slug"])
+                if entry["dex_number"] <= max_dex_number and entry["slug"] not in seen_slugs:
                     entries.append(entry)
                     seen_slugs.add(entry["slug"])
             progress.advance(task)
 
-    entries.sort(key=lambda entry: (entry["dex_number"], entry["slug"]))
+    # The Spaceworld source has one directory per Unown glyph.  Compare its
+    # normalized directory names against all Gen 1/2 PokeAPI catalog slugs,
+    # rather than only species names, so those official forms are not added as
+    # prototype species.
+    for slug in _spaceworld_pokemon():
+        if slug in official_gen1_and_2_slugs:
+            continue
+        entries.append(
+            {
+                "slug": slug,
+                "dex_number": 0,
+                "species": slug,
+                "variant": None,
+                "generation": 2,
+                "is_prototype": True,
+            }
+        )
+
+    # Prototype Pokémon have no National Dex number.  Keep their sentinel value
+    # while presenting them after the official Pokédex entries.
+    entries.sort(
+        key=lambda entry: (
+            entry.get("is_prototype", False),
+            entry["dex_number"],
+            entry["slug"],
+        )
+    )
     catalog = {"pokemon": entries, "trainers": trainers}
     destination.write_text(
         json.dumps(catalog, indent=2, ensure_ascii=False) + "\n",
@@ -222,7 +287,7 @@ def make_json_catalog(destination: Path, max_dex_number: int = 386) -> None:
     help="Only include species up to this National Dex number.",
 )
 def command(destination: Path, max_dex_number: int) -> None:
-    """Build a Gen 3 Pokémon and trainer JSON catalog."""
+    """Build the JSON catalog that references all supported sprites."""
     try:
         make_json_catalog(destination, max_dex_number)
     except (OSError, ValueError, requests.RequestException) as error:

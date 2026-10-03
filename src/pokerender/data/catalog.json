@@ -2946,6 +2946,550 @@
       "species": "deoxys",
       "variant": "speed",
       "generation": 3
+    },
+    {
+      "slug": "animon",
+      "dex_number": 0,
+      "species": "animon",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "aqua",
+      "dex_number": 0,
+      "species": "aqua",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "aquaria",
+      "dex_number": 0,
+      "species": "aquaria",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "baririna",
+      "dex_number": 0,
+      "species": "baririna",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "berurun",
+      "dex_number": 0,
+      "species": "berurun",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "betbaby",
+      "dex_number": 0,
+      "species": "betbaby",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "bobo",
+      "dex_number": 0,
+      "species": "bobo",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "bombseeker",
+      "dex_number": 0,
+      "species": "bombseeker",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "cruise",
+      "dex_number": 0,
+      "species": "cruise",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "devil",
+      "dex_number": 0,
+      "species": "devil",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "dynabear",
+      "dex_number": 0,
+      "species": "dynabear",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "elebaby",
+      "dex_number": 0,
+      "species": "elebaby",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "en",
+      "dex_number": 0,
+      "species": "en",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "gift",
+      "dex_number": 0,
+      "species": "gift",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "gong",
+      "dex_number": 0,
+      "species": "gong",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "grotesque",
+      "dex_number": 0,
+      "species": "grotesque",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "gyopin",
+      "dex_number": 0,
+      "species": "gyopin",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "hanamogura",
+      "dex_number": 0,
+      "species": "hanamogura",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "hanaryu",
+      "dex_number": 0,
+      "species": "hanaryu",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "haneei",
+      "dex_number": 0,
+      "species": "haneei",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "haneko",
+      "dex_number": 0,
+      "species": "haneko",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "happa",
+      "dex_number": 0,
+      "species": "happa",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "happy",
+      "dex_number": 0,
+      "species": "happy",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "hinazu",
+      "dex_number": 0,
+      "species": "hinazu",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "honoguma",
+      "dex_number": 0,
+      "species": "honoguma",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "ikari",
+      "dex_number": 0,
+      "species": "ikari",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "jaranra",
+      "dex_number": 0,
+      "species": "jaranra",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "kokumo",
+      "dex_number": 0,
+      "species": "kokumo",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "kotora",
+      "dex_number": 0,
+      "species": "kotora",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "kounya",
+      "dex_number": 0,
+      "species": "kounya",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "kyonpan",
+      "dex_number": 0,
+      "species": "kyonpan",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "leafy",
+      "dex_number": 0,
+      "species": "leafy",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "lip",
+      "dex_number": 0,
+      "species": "lip",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "madame",
+      "dex_number": 0,
+      "species": "madame",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "manbo1",
+      "dex_number": 0,
+      "species": "manbo1",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "mikon",
+      "dex_number": 0,
+      "species": "mikon",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "mitsuboshi",
+      "dex_number": 0,
+      "species": "mitsuboshi",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "mizuuo",
+      "dex_number": 0,
+      "species": "mizuuo",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "monja",
+      "dex_number": 0,
+      "species": "monja",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "nameil",
+      "dex_number": 0,
+      "species": "nameil",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "norowara",
+      "dex_number": 0,
+      "species": "norowara",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "pachimee",
+      "dex_number": 0,
+      "species": "pachimee",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "painter",
+      "dex_number": 0,
+      "species": "painter",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "paon",
+      "dex_number": 0,
+      "species": "paon",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "para",
+      "dex_number": 0,
+      "species": "para",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "plucks",
+      "dex_number": 0,
+      "species": "plucks",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "poponeko",
+      "dex_number": 0,
+      "species": "poponeko",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "puchicorn",
+      "dex_number": 0,
+      "species": "puchicorn",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "pudie",
+      "dex_number": 0,
+      "species": "pudie",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "puku",
+      "dex_number": 0,
+      "species": "puku",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "rai",
+      "dex_number": 0,
+      "species": "rai",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "raitora",
+      "dex_number": 0,
+      "species": "raitora",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "rinrin",
+      "dex_number": 0,
+      "species": "rinrin",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "scissors",
+      "dex_number": 0,
+      "species": "scissors",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "shibirefugu",
+      "dex_number": 0,
+      "species": "shibirefugu",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "sui",
+      "dex_number": 0,
+      "species": "sui",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "sunny",
+      "dex_number": 0,
+      "species": "sunny",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "tail",
+      "dex_number": 0,
+      "species": "tail",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "tsubomitto",
+      "dex_number": 0,
+      "species": "tsubomitto",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "turban",
+      "dex_number": 0,
+      "species": "turban",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "twinz",
+      "dex_number": 0,
+      "species": "twinz",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "twohead",
+      "dex_number": 0,
+      "species": "twohead",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "volbear",
+      "dex_number": 0,
+      "species": "volbear",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "warwolf",
+      "dex_number": 0,
+      "species": "warwolf",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "wataneko",
+      "dex_number": 0,
+      "species": "wataneko",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "wolfman",
+      "dex_number": 0,
+      "species": "wolfman",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "x-ing",
+      "dex_number": 0,
+      "species": "x-ing",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
+    },
+    {
+      "slug": "yoroidori",
+      "dex_number": 0,
+      "species": "yoroidori",
+      "variant": null,
+      "generation": 2,
+      "is_prototype": true
     }
   ],
   "trainers": [

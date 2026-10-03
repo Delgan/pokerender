@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import singledispatchmethod
 
 from .assets import AssetCategory, AssetFamily, PokemonCategory, SpriteRequest, TrainerCategory
 from .catalog import Pokemon, Trainer
@@ -18,14 +19,30 @@ class Support:
     max_gen: int | None = None
     version: str | None = None
     exclude: tuple[str, ...] = ()
+    include_prototypes: bool = False
 
+    @singledispatchmethod
     def matches(self, asset: Pokemon | Trainer) -> bool:
         """Return whether an asset satisfies these constraints."""
+        raise TypeError(f"unsupported asset type: {type(asset).__name__}")
+
+    @matches.register(Pokemon)
+    def _matches_pokemon(self, asset: Pokemon) -> bool:
+        if not self.include_prototypes and asset.is_prototype:
+            return False
         if self.min_gen is not None and asset.generation < self.min_gen:
             return False
         if self.max_gen is not None and asset.generation > self.max_gen:
             return False
-        if self.version and self.version not in getattr(asset, "versions", []):
+        return asset.slug not in self.exclude
+
+    @matches.register(Trainer)
+    def _matches_trainer(self, asset: Trainer) -> bool:
+        if self.version and self.version not in asset.versions:
+            return False
+        if self.min_gen is not None and asset.generation < self.min_gen:
+            return False
+        if self.max_gen is not None and asset.generation > self.max_gen:
             return False
         return asset.slug not in self.exclude
 

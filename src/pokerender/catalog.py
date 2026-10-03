@@ -16,6 +16,7 @@ class Pokemon:
     species: str
     variant: str | None
     generation: int
+    is_prototype: bool = False
 
 
 @dataclass(frozen=True, slots=True)
