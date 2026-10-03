@@ -3,7 +3,6 @@
 from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
-from typing import cast
 
 from PIL import Image, ImagePalette
 
@@ -16,13 +15,30 @@ from .._rendering import (
     sbit_555,
 )
 from .._support import Support, support_spec_from_matcher
-from ..assets import AssetCategory, AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
+from ..assets import (
+    AssetCategory,
+    AssetFamily,
+    PokemonCategory,
+    SpriteRequest,
+    TrainerCategory,
+    TrainerRequest,
+)
 from ._palette import read_jasc_palette
 
 
 @support_spec_from_matcher
 def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | None:
     """Return the support constraints for a family/category, or None if unsupported."""
+    # fmt: off
+    excluded_trainers = (
+        "aqua-leader-archie", "arena-tycoon-greta", "champion-wallace", "dome-ace-tucker",
+        "elite-four-drake", "elite-four-glacia", "elite-four-phoebe", "elite-four-sidney",
+        "factory-head-noland", "leader-brawly", "leader-flannery", "leader-juan",
+        "leader-norman", "leader-roxanne", "leader-tate-and-liza", "leader-wattson",
+        "leader-winona", "leaf", "magma-leader-maxie", "palace-maven-spenser",
+        "pike-queen-lucy", "pyramid-king-brandon", "red", "salon-maiden-anabel",
+    )
+    # fmt: on
     match family, category:
         case AssetFamily.POKEMON, (
             PokemonCategory.FRONT_REGULAR
@@ -31,8 +47,47 @@ def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | 
             | PokemonCategory.BACK_SHINY
         ):
             return Support(max_gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))
+        case AssetFamily.TRAINER, TrainerCategory.FRONT:
+            return Support(min_gen=3, max_gen=3, version="rse", exclude=excluded_trainers)
         case _:
             return None
+
+
+def _render_trainer(
+    request: TrainerRequest,
+    pokeruby: Path,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> RenderedSprite:
+    sprite_name = request.asset.slug.replace("-", "_")
+    if sprite_name == "leader_wallace":
+        sprite_name = "wallace"
+    source_path = pokeruby / "graphics" / "trainers" / f"{sprite_name}.png"
+
+    output = BytesIO()
+    with Image.open(source_path) as source:
+        source.load()
+        source_palette = source.getpalette()
+        if source_palette is None or len(source_palette) < 48:
+            raise ValueError(f"trainer sprite has no 16-color palette: {source_path}")
+        colors = tuple(
+            (
+                source_palette[index],
+                source_palette[index + 1],
+                source_palette[index + 2],
+            )
+            for index in range(0, 48, 3)
+        )
+        colors = tuple(
+            rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
+        )
+        source.putpalette(
+            ImagePalette.ImagePalette(
+                "RGB", bytes(component for color in colors for component in color)
+            )
+        )
+        source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
+
+    return RenderedSprite(output.getvalue())
 
 
 @require_supported(get_support_spec)
@@ -43,7 +98,9 @@ def render(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Ruby/Sapphire sprite."""
-    request = cast(PokemonRequest, request)
+    if isinstance(request, TrainerRequest):
+        return _render_trainer(request, pokeruby, rgb555_conversion_method)
+
     category = request.category
     pokemon = request.asset
     species = pokemon.species.replace("-", "_")
