@@ -5,7 +5,13 @@ from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import assert_never
 
-from ._registry import RendererVersion, get_generation, get_renderer
+from ._registry import (
+    RendererGeneration,
+    RendererVersion,
+    get_generation,
+    get_pokedex_generation,
+    get_renderer,
+)
 from .assets import (
     AssetCategory,
     AssetFamily,
@@ -26,8 +32,8 @@ class SpriteTask:
     request: SpriteRequest
 
     @property
-    def generation(self) -> int:
-        """Return the generation containing this task's renderer."""
+    def generation(self) -> RendererGeneration:
+        """Return the renderer generation containing this task."""
         return get_generation(self.version)
 
     @property
@@ -53,7 +59,7 @@ class SpriteTask:
     @property
     def path(self) -> str:
         """Return the task's canonical path used by selection filters."""
-        return f"gen{self.generation}/{self.version}/{self.family}/{self.category}/{self.slug}"
+        return f"{self.generation}/{self.version}/{self.family}/{self.category}/{self.slug}"
 
 
 def filter_sprite_tasks(tasks: Iterable[SpriteTask], patterns: tuple[str, ...]):
@@ -75,16 +81,16 @@ def filter_sprite_tasks(tasks: Iterable[SpriteTask], patterns: tuple[str, ...]):
             yield task
 
 
-def supported_generations():
+def supported_generations() -> tuple[RendererGeneration, ...]:
     """Return the supported generations."""
     return tuple(sorted({get_generation(version) for version in RendererVersion}))
 
 
-def supported_versions(generation: int) -> tuple[RendererVersion, ...]:
+def supported_versions(generation: RendererGeneration) -> tuple[RendererVersion, ...]:
     """Return the supported versions for a generation."""
     if generation not in supported_generations():
         raise ValueError(f"unsupported generation: {generation}")
-    return tuple(version for version in RendererVersion if get_generation(version) == generation)
+    return tuple(version for version in RendererVersion if get_generation(version) is generation)
 
 
 def supported_families(version: RendererVersion) -> tuple[AssetFamily, ...]:
@@ -118,6 +124,8 @@ def plan_category_sprites(
     if category not in support_spec.categories(family):
         raise ValueError(f"unsupported category for {version}/{family}: {category}")
 
+    pokedex_generation = get_pokedex_generation(version)
+
     if family is AssetFamily.POKEMON:
         if not isinstance(category, PokemonCategory):
             raise ValueError(f"unsupported category for {version}/{family}: {category}")
@@ -125,7 +133,7 @@ def plan_category_sprites(
             pokemon = by_slug(catalog.pokemon, slug)
             yield SpriteTask(version, PokemonRequest(pokemon, category))
             return
-        for pokemon in up_to(catalog.pokemon, get_generation(version)):
+        for pokemon in up_to(catalog.pokemon, pokedex_generation):
             request = PokemonRequest(pokemon, category)
             if support_spec.supports(request):
                 yield SpriteTask(version, request)
@@ -138,7 +146,7 @@ def plan_category_sprites(
             trainer = by_slug(catalog.trainers, slug)
             yield SpriteTask(version, TrainerRequest(trainer, category))
             return
-        for trainer in up_to(catalog.trainers, get_generation(version)):
+        for trainer in up_to(catalog.trainers, pokedex_generation):
             request = TrainerRequest(trainer, category)
             if support_spec.supports(request):
                 yield SpriteTask(version, request)
@@ -165,7 +173,7 @@ def plan_version_sprites(*, catalog: Catalog, version: RendererVersion):
         yield from plan_family_sprites(catalog=catalog, version=version, family=family)
 
 
-def plan_gen_sprites(*, catalog: Catalog, generation: int):
+def plan_gen_sprites(*, catalog: Catalog, generation: RendererGeneration):
     """Yield tasks for every version in one generation."""
     for version in supported_versions(generation):
         yield from plan_version_sprites(catalog=catalog, version=version)

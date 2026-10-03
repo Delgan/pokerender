@@ -25,7 +25,7 @@ from ._planning import (
     supported_versions,
 )
 from ._progress import create_progress
-from ._registry import RendererVersion
+from ._registry import RendererGeneration, RendererVersion
 from ._rendering import Rgb555ConversionMethod
 from ._sources import Source, prefetch_all_sources
 from .assets import AssetCategory, AssetFamily
@@ -90,6 +90,7 @@ def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
         "pokered_path": Source.POKERED,
         "pokeyellow_path": Source.POKEYELLOW,
         "pokegold_path": Source.POKEGOLD,
+        "pokegold_spaceworld_path": Source.POKEGOLD_SPACEWORLD,
         "pokesilver_path": Source.POKESILVER_JP,
         "pokecrystal_path": Source.POKECRYSTAL,
         "pokeruby_path": Source.POKERUBY,
@@ -211,13 +212,16 @@ def _version_command(version: RendererVersion) -> click.Group:
     return group
 
 
-def _generation_command(generation: int) -> click.Group:
+def _generation_command(generation: RendererGeneration) -> click.Group:
     @click.group(
-        name=f"gen{generation}",
+        name=str(generation),
         invoke_without_command=True,
         subcommand_metavar="VERSION",
-        help=f"Render every sprite in generation {generation}, or choose a VERSION.",
-        short_help="Render sprites from this generation.",
+        help=f"Render every sprite in {generation}, or choose a VERSION.",
+        short_help=(
+            "Render sprites from "
+            f"{'the prototypes' if generation is RendererGeneration.PROTO else 'this generation'}."
+        ),
     )
     @click.pass_context
     def group(ctx: click.Context) -> None:
@@ -355,6 +359,11 @@ def _main_command() -> click.Group:
         "--pokeemerald-path",
         type=click.Path(exists=True, file_okay=False, path_type=Path),
         help="Use a local pokeemerald checkout instead of downloading it.",
+    )
+    @click.option(
+        "--pokegold-spaceworld-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokegold-spaceworld checkout instead of downloading it.",
     )
     @click.pass_context
     def main(

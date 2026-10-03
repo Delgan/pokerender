@@ -6,7 +6,7 @@ from typing import assert_never
 
 from rich.progress import Progress
 
-from . import gen1, gen2, gen3
+from . import gen1, gen2, gen3, proto
 from ._planning import SpriteTask
 from ._registry import RendererVersion
 from ._rendering import RenderedSprite, Rgb555ConversionMethod
@@ -24,6 +24,8 @@ def _source_for(version: RendererVersion, japanese_variant: bool) -> Source:
             return Source.POKESILVER_JP
         case RendererVersion.GOLD | RendererVersion.SILVER, False:
             return Source.POKEGOLD
+        case RendererVersion.GOLD_SILVER_SW97, _:
+            return Source.POKEGOLD_SPACEWORLD
         case RendererVersion.CRYSTAL, _:
             return Source.POKECRYSTAL
         case RendererVersion.EMERALD, _:
@@ -72,6 +74,11 @@ def _render_one(
                 japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
+            )
+        case RendererVersion.GOLD_SILVER_SW97:
+            result = proto.gold_silver_sw97.render(
+                task.request,
+                pokegold_spaceworld=sources[Source.POKEGOLD_SPACEWORLD],
             )
         case RendererVersion.SILVER:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
