@@ -130,10 +130,14 @@ def _trainers() -> list[dict[str, Any]]:
             if not isinstance(filename, str) or not filename.endswith(".png"):
                 continue
             sprite_name = filename.removesuffix(".png")
+            if version == "rse" and sprite_name == "magma_admin":
+                sprite_name = "magma_admin_m"
             if version == "frlg":
                 if not sprite_name.endswith("_front_pic"):
                     continue
                 sprite_name = sprite_name.removesuffix("_front_pic")
+                if sprite_name.startswith("ruby_sapphire_"):
+                    sprite_name = sprite_name.removeprefix("ruby_sapphire_")
                 if sprite_name.startswith("rs_"):
                     continue
             slug = sprite_name.replace("_", "-")
@@ -142,6 +146,9 @@ def _trainers() -> list[dict[str, Any]]:
                 continue
             versions_by_slug.setdefault(slug, set()).add(version)
 
+    # Ruby/Sapphire has sprites absent from Emerald's listing.
+    versions_by_slug.setdefault("magma-admin-f", set()).add("rse")
+    versions_by_slug.setdefault("leader-wallace", set()).add("rse")
     return [
         {
             "slug": slug,

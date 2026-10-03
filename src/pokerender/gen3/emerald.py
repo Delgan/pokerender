@@ -38,7 +38,12 @@ def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | 
         ):
             return Support(max_gen=3, exclude=("deoxys-defense", "deoxys-attack"))
         case AssetFamily.TRAINER, TrainerCategory.FRONT:
-            return Support(min_gen=3, max_gen=3, version="rse")
+            return Support(
+                min_gen=3,
+                max_gen=3,
+                version="rse",
+                exclude=("magma-admin-f", "leader-wallace"),
+            )
         case _:
             return None
 
@@ -49,6 +54,8 @@ def _render_trainer(
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     sprite_name = request.asset.slug.replace("cool-trainer-", "cooltrainer-").replace("-", "_")
+    if sprite_name == "magma_admin_m":
+        sprite_name = "magma_admin"
     source_path = pokeemerald / "graphics" / "trainers" / "front_pics" / f"{sprite_name}.png"
     palette_path = pokeemerald / "graphics" / "trainers" / "palettes" / f"{sprite_name}.pal"
 
