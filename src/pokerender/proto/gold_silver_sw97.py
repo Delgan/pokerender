@@ -1,6 +1,7 @@
 """Renderer for the 1997 Gold and Silver Spaceworld prototype."""
 
-from io import BytesIO
+import struct
+import zlib
 from pathlib import Path
 from typing import cast
 
@@ -9,6 +10,36 @@ from PIL import Image
 from .._rendering import RenderedSprite, require_supported
 from .._support import Support, support_spec_from_matcher
 from ..assets import AssetCategory, AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
+
+
+def _encode_grayscale_2bit_png(image: Image.Image) -> bytes:
+    """Encode a grayscale image as a 2-bit grayscale PNG."""
+    width, height = image.size
+    pixels = image.convert("L").tobytes()
+    scanlines = bytearray()
+    for y in range(height):
+        scanlines.append(0)
+        for x in range(0, width, 4):
+            packed = 0
+            for position in range(4):
+                if x + position < width:
+                    value = pixels[y * width + x + position]
+                    level = (value * 3 + 127) // 255
+                    packed |= level << (6 - position * 2)
+            scanlines.append(packed)
+
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        contents = kind + data
+        checksum = zlib.crc32(contents) & 0xFFFFFFFF
+        return struct.pack(">I", len(data)) + contents + struct.pack(">I", checksum)
+
+    header = struct.pack(">IIBBBBB", width, height, 2, 0, 0, 0, 0)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", header)
+        + chunk(b"IDAT", zlib.compress(scanlines, level=9))
+        + chunk(b"IEND", b"")
+    )
 
 
 @support_spec_from_matcher
@@ -56,10 +87,7 @@ def render(request: SpriteRequest, pokegold_spaceworld: Path) -> RenderedSprite:
             if offset is None or source.width != source.height:
                 raise ValueError(f"unsupported front sprite dimensions: {source_path}")
 
-        canvas = Image.new("RGB", (56, 56), (255, 255, 255))
-        canvas.paste(source.convert("RGB"), offset)
+        canvas = Image.new("L", (56, 56), 255)
+        canvas.paste(source.convert("L"), offset)
 
-        output = BytesIO()
-        canvas.save(output, format="PNG", compress_level=9)
-
-    return RenderedSprite(output.getvalue())
+    return RenderedSprite(_encode_grayscale_2bit_png(canvas))
