@@ -183,7 +183,7 @@ def render(
         palette_path = source_dir.parent / "unown" / "shiny.pal"
 
     japanese_jynx = japanese_variant and pokemon.species == "jynx"
-    jynx_data = files("pokerender").joinpath("data", "gen2-crystal-japanese-jynx")
+    jynx_data = files("pokerender").joinpath("_data", "gen2-crystal-japanese-jynx")
     if japanese_jynx and shiny:
         palette_path = jynx_data.joinpath("shiny.pal")
 
@@ -191,7 +191,7 @@ def render(
     mask_category = "back" if is_back else "front"
     mask_root = "crystal-japanese" if japanese_jynx else "crystal"
     mask_path = files("pokerender").joinpath(
-        "data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
+        "_data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
     )
 
     with Image.open(source_path) as source:

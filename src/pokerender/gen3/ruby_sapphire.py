@@ -84,7 +84,7 @@ def render(
         image.load()
         if pokemon.species == "spinda" and category.startswith("front-"):
             spots_pattern = files("pokerender").joinpath(
-                "data", "gen3-spinda-masks", "ruby-sapphire.png"
+                "_data", "gen3-spinda-masks", "ruby-sapphire.png"
             )
             with spots_pattern.open("rb") as mask_file, Image.open(mask_file) as mask:
                 image.paste(mask, mask=mask.convert("RGBA"))

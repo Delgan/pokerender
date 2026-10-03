@@ -48,7 +48,7 @@ select = [
 convention = "google"
 
 [tool.typos.files]
-extend-exclude = ["src/pokerender/data/**"]
+extend-exclude = ["src/pokerender/_data/**"]
 
 [dependency-groups]
 dev = ["pre-commit>=4.6.2", "ty>=0.0.82"]

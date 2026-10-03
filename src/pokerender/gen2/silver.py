@@ -74,12 +74,12 @@ def render(
     mask_category = "back" if is_back else "front"
     mask_root = "silver-japanese" if japanese_variant else "silver"
     mask_path = files("pokerender").joinpath(
-        "data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
+        "_data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
     )
     # Japanese mask overrides are only needed where the regional silhouette changed.
     if not mask_path.is_file() and japanese_variant:
         mask_path = files("pokerender").joinpath(
-            "data", "gen2-transparency-masks", "silver", mask_category, f"{mask_name}.png"
+            "_data", "gen2-transparency-masks", "silver", mask_category, f"{mask_name}.png"
         )
 
     with Image.open(source_path) as source:

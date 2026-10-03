@@ -38,7 +38,7 @@ class Catalog:
 
 def load_catalog() -> Catalog:
     """Load and return the embedded asset catalog."""
-    catalog = files("pokerender").joinpath("data", "catalog.json")
+    catalog = files("pokerender").joinpath("_data", "catalog.json")
     data = json.loads(catalog.read_text(encoding="utf-8"))
     return Catalog(
         pokemon=[Pokemon(**entry) for entry in data["pokemon"]],
