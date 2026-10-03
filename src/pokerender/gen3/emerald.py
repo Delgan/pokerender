@@ -56,6 +56,8 @@ def _render_trainer(
     sprite_name = request.asset.slug.replace("cool-trainer-", "cooltrainer-").replace("-", "_")
     if sprite_name == "magma_admin_m":
         sprite_name = "magma_admin"
+    elif sprite_name == "champion_steven":
+        sprite_name = "steven"
     source_path = pokeemerald / "graphics" / "trainers" / "front_pics" / f"{sprite_name}.png"
     palette_path = pokeemerald / "graphics" / "trainers" / "palettes" / f"{sprite_name}.pal"
 

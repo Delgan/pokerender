@@ -3637,7 +3637,8 @@
       "slug": "champion-steven",
       "generation": 3,
       "versions": [
-        "frlg"
+        "frlg",
+        "rse"
       ]
     },
     {
@@ -4366,13 +4367,6 @@
       "generation": 3,
       "versions": [
         "frlg",
-        "rse"
-      ]
-    },
-    {
-      "slug": "steven",
-      "generation": 3,
-      "versions": [
         "rse"
       ]
     },

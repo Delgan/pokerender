@@ -61,6 +61,8 @@ def _render_trainer(
     sprite_name = request.asset.slug.replace("-", "_")
     if sprite_name == "leader_wallace":
         sprite_name = "wallace"
+    elif sprite_name == "champion_steven":
+        sprite_name = "steven"
     source_path = pokeruby / "graphics" / "trainers" / f"{sprite_name}.png"
 
     output = BytesIO()

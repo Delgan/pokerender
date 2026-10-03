@@ -33,6 +33,7 @@ _TRAINER_SOURCE_URLS = {
 _TRAINER_SLUG_ALIASES = {
     "cooltrainer-f": "cool-trainer-f",
     "cooltrainer-m": "cool-trainer-m",
+    "steven": "champion-steven",
 }
 
 
