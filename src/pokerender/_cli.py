@@ -7,7 +7,7 @@ from pathlib import Path
 import click
 from rich.console import Console
 
-from ._catalog_display import show_catalog
+from ._cli_display import show_catalog, show_tree
 from ._downloader import clear_cache
 from ._errors import SourceResolutionError
 from ._pipeline import run
@@ -28,7 +28,6 @@ from ._progress import create_progress
 from ._registry import RendererVersion
 from ._rendering import Rgb555ConversionMethod
 from ._sources import Source, prefetch_all_sources
-from ._tree_display import show_tree
 from .assets import AssetCategory, AssetFamily
 from .catalog import Catalog, load_catalog
 
