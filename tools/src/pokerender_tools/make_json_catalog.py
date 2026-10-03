@@ -9,13 +9,6 @@ from typing import Any
 
 import click
 import requests
-from rich.progress import (
-    BarColumn,
-    MofNCompleteColumn,
-    Progress,
-    TextColumn,
-    TimeRemainingColumn,
-)
 
 _POKEAPI_CSV_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv"
 _POKEEMERALD_COMMIT = "5eff78649e7170a877b961ef0b3da13b81a16038"
@@ -27,7 +20,6 @@ _SPACEWORLD_POKEMON_URL = (
 )
 _SPACEWORLD_NON_POKEMON_GFX_NAMES = {"egg"}
 _SPACEWORLD_SLUG_ALIASES = {"mrmime": "mr-mime"}
-_LAST_GEN2_DEX_NUMBER = 251
 _TRAINER_SOURCE_URLS = {
     "rse": (
         "https://api.github.com/repos/pret/pokeemerald/contents/"
@@ -60,7 +52,7 @@ def _form_generation(
     return version_group_generations.get(version_group_id)
 
 
-def _iter_species(max_dex_number: int) -> Iterator[tuple[dict[str, Any], list[dict[str, Any]]]]:
+def _iter_species() -> Iterator[tuple[dict[str, Any], list[dict[str, Any]]]]:
     species_rows = _csv_rows("pokemon_species")
     dex_numbers = {
         row["species_id"]: int(row["pokedex_number"])
@@ -83,7 +75,7 @@ def _iter_species(max_dex_number: int) -> Iterator[tuple[dict[str, Any], list[di
     for species in species_rows:
         dex_number = dex_numbers.get(species["id"])
         generation = int(species["generation_id"])
-        if dex_number is None or dex_number > max_dex_number:
+        if dex_number is None:
             continue
         yield (
             {
@@ -203,42 +195,29 @@ def _catalog_entries(
             }
 
 
-def make_json_catalog(destination: Path, max_dex_number: int = 386) -> None:
+def make_json_catalog(destination: Path) -> None:
     """Write the Gen 3, Spaceworld prototype, and trainer catalog."""
     entries: list[dict[str, Any]] = []
     trainers = _trainers()
     seen_slugs: set[str] = set()
 
-    progress_columns = (
-        TextColumn("[progress.description]{task.description}"),
-        BarColumn(),
-        MofNCompleteColumn(),
-        TimeRemainingColumn(),
-    )
-    with Progress(*progress_columns) as progress:
-        loading_task = progress.add_task("Downloading PokeAPI CSV data", total=None)
-        version_group_generations = {
-            row["id"]: int(row["generation_id"]) for row in _csv_rows("version_groups")
-        }
-        # Always inspect the complete Gen 1/2 catalog.  A smaller output limit
-        # must not make an official Gen 2 name look like a prototype species.
-        species_data = list(_iter_species(max(max_dex_number, _LAST_GEN2_DEX_NUMBER)))
-        progress.remove_task(loading_task)
+    version_group_generations = {
+        row["id"]: int(row["generation_id"]) for row in _csv_rows("version_groups")
+    }
+    species_data = list(_iter_species())
 
-        official_gen1_and_2_slugs: set[str] = set()
-        task = progress.add_task("Building catalog", total=len(species_data))
-        for current_species, varieties in species_data:
-            for entry in _catalog_entries(
-                current_species,
-                varieties,
-                version_group_generations,
-            ):
-                if entry["generation"] <= 2:
-                    official_gen1_and_2_slugs.add(entry["slug"])
-                if entry["dex_number"] <= max_dex_number and entry["slug"] not in seen_slugs:
-                    entries.append(entry)
-                    seen_slugs.add(entry["slug"])
-            progress.advance(task)
+    official_gen1_and_2_slugs: set[str] = set()
+    for current_species, varieties in species_data:
+        for entry in _catalog_entries(
+            current_species,
+            varieties,
+            version_group_generations,
+        ):
+            if entry["generation"] <= 2:
+                official_gen1_and_2_slugs.add(entry["slug"])
+            if entry["slug"] not in seen_slugs:
+                entries.append(entry)
+                seen_slugs.add(entry["slug"])
 
     # The Spaceworld source has one directory per Unown glyph.  Compare its
     # normalized directory names against all Gen 1/2 PokeAPI catalog slugs,
@@ -279,16 +258,9 @@ def make_json_catalog(destination: Path, max_dex_number: int = 386) -> None:
     "destination",
     type=click.Path(dir_okay=False, path_type=Path),
 )
-@click.option(
-    "--max-dex-number",
-    default=386,
-    show_default=True,
-    type=click.IntRange(min=1),
-    help="Only include species up to this National Dex number.",
-)
-def command(destination: Path, max_dex_number: int) -> None:
+def command(destination: Path) -> None:
     """Build the JSON catalog that references all supported sprites."""
     try:
-        make_json_catalog(destination, max_dex_number)
+        make_json_catalog(destination)
     except (OSError, ValueError, requests.RequestException) as error:
         raise click.ClickException(str(error)) from error
