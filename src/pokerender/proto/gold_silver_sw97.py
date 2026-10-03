@@ -1,13 +1,21 @@
 """Renderer for the 1997 Gold and Silver Spaceworld prototype."""
 
+import re
 import struct
 import zlib
+from io import BytesIO
 from pathlib import Path
 from typing import cast
 
 from PIL import Image
 
-from .._rendering import RenderedSprite, require_supported
+from .._rendering import (
+    RenderedSprite,
+    Rgb555ConversionMethod,
+    require_supported,
+    rgb555_to_rgb888,
+    sbit_555,
+)
 from .._support import Support, support_spec_from_matcher
 from ..assets import AssetCategory, AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
 
@@ -42,6 +50,74 @@ def _encode_grayscale_2bit_png(image: Image.Image) -> bytes:
     )
 
 
+def _sgb_palette_tables(
+    source_root: Path,
+) -> tuple[dict[str, str], dict[str, tuple[tuple[int, int, int], ...]]]:
+    """Read Pokémon palette assignments and RGB555 palettes from the source."""
+    pokemon_palettes: dict[str, str] = {}
+    palette_source = source_root / "data" / "pokemon" / "palettes.asm"
+    for line in palette_source.read_text(encoding="ascii").splitlines():
+        instruction, separator, comment = line.partition(";")
+        match = re.fullmatch(r"\s*db\s+PAL_([A-Z0-9_]+)\s*", instruction)
+        if separator and match:
+            pokemon_palettes[comment.strip().split()[0]] = match.group(1)
+
+    super_palettes: dict[str, tuple[tuple[int, int, int], ...]] = {}
+    palette_source = source_root / "data" / "sgb" / "super_palettes.asm"
+    for line in palette_source.read_text(encoding="ascii").splitlines():
+        instruction, separator, comment = line.partition(";")
+        if not separator or not instruction.lstrip().startswith("RGB "):
+            continue
+        label = comment.strip().split()[0]
+        values = tuple(int(value) for value in re.findall(r"\d+", instruction))
+        if len(values) != 12 or any(not 0 <= value <= 31 for value in values):
+            raise ValueError(f"invalid RGB555 palette: {palette_source}")
+        super_palettes[label] = tuple(
+            (values[index], values[index + 1], values[index + 2]) for index in range(0, 12, 3)
+        )
+
+    return pokemon_palettes, super_palettes
+
+
+def _sgb_palette_for_species(source_root: Path, species: str) -> tuple[tuple[int, int, int], ...]:
+    pokemon_palettes, super_palettes = _sgb_palette_tables(source_root)
+    palette_name = pokemon_palettes.get(species)
+    if palette_name is None:
+        raise ValueError(f"no SGB palette assignment found for Pokémon species: {species}")
+    palette = super_palettes.get(palette_name)
+    if palette is None:
+        raise ValueError(f"SGB palette {palette_name} not defined for Pokémon species: {species}")
+    return palette
+
+
+def _encode_sgb_png(
+    image: Image.Image,
+    offset: tuple[int, int],
+    palette: tuple[tuple[int, int, int], ...],
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> bytes:
+    """Encode source pixel indices with the RGB555 SGB palette."""
+    grayscale = image.convert("L")
+    colors = grayscale.getcolors(maxcolors=256)
+    if colors is None or any(value not in (0, 85, 170, 255) for _, value in colors):
+        raise ValueError("expected source sprite pixels at the four DMG grayscale levels")
+
+    # The source's grayscale brightness order is opposite to its 2bpp palette indices.
+    indices = grayscale.point([3 - value // 85 for value in range(256)])
+    canvas = Image.new("P", (56, 56), 0)
+    rgb_palette = bytes(
+        channel
+        for color in palette
+        for channel in rgb555_to_rgb888(color, rgb555_conversion_method)
+    )
+    canvas.putpalette(rgb_palette)
+    canvas.paste(indices, offset)
+
+    output = BytesIO()
+    canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
+    return output.getvalue()
+
+
 @support_spec_from_matcher
 def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | None:
     """Return support constraints for a family/category, or None if unsupported."""
@@ -66,15 +142,32 @@ def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | 
 
 
 @require_supported(get_support_spec)
-def render(request: SpriteRequest, pokegold_spaceworld: Path) -> RenderedSprite:
-    """Render one front or back sprite from the Spaceworld source graphics."""
+def render(
+    request: SpriteRequest,
+    pokegold_spaceworld: Path,
+    *,
+    sgb_color: bool = False,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+) -> RenderedSprite:
+    """Render one Silver/Gold SpaceWorld 97' sprite.
+
+    Args:
+        request: The Pokémon sprite request.
+        pokegold_spaceworld: Path to the Spaceworld source repository.
+        sgb_color: Apply the source game's SGB palette when enabled.
+        rgb555_conversion_method: Method for expanding RGB555 palette channels.
+    """
     request = cast(PokemonRequest, request)
     is_back = request.category is PokemonCategory.BACK_REGULAR
     species = request.asset.species.replace("-", "_")
+    palette_species = species.upper()
     if species == "unown":
         species = f"unown_{request.asset.variant or 'a'}"
     elif species == "mr_mime":
         species = "mrmime"
+        palette_species = "MRMIME"
+    elif species == "cleffa":
+        palette_species = "PY"  # The palette table retains its prototype name.
     sprite_name = "back" if is_back else "front"
     source_path = pokegold_spaceworld / "gfx" / "pokemon" / species / f"{sprite_name}.png"
 
@@ -86,6 +179,12 @@ def render(request: SpriteRequest, pokegold_spaceworld: Path) -> RenderedSprite:
             offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}.get(source.width)
             if offset is None or source.width != source.height:
                 raise ValueError(f"unsupported front sprite dimensions: {source_path}")
+
+        if sgb_color:
+            palette = _sgb_palette_for_species(pokegold_spaceworld, palette_species)
+            return RenderedSprite(
+                _encode_sgb_png(source, offset, palette, rgb555_conversion_method)
+            )
 
         canvas = Image.new("L", (56, 56), 255)
         canvas.paste(source.convert("L"), offset)

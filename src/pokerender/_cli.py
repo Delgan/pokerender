@@ -44,6 +44,7 @@ class CliContext:
     japanese_variant: bool
     animated: bool
     no_added_transparency: bool
+    no_sgb_colors: bool
 
 
 def _run_planner(
@@ -55,6 +56,7 @@ def _run_planner(
     strip_components: int,
     output_as_file: bool = False,
     no_added_transparency: bool = False,
+    no_sgb_colors: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod,
     japanese_variant: bool,
     animated: bool,
@@ -74,6 +76,7 @@ def _run_planner(
                 strip_components=strip_components,
                 output_as_file=output_as_file,
                 no_added_transparency=no_added_transparency,
+                no_sgb_colors=no_sgb_colors,
                 progress=progress,
                 rgb555_conversion_method=rgb555_conversion_method,
                 japanese_variant=japanese_variant,
@@ -137,6 +140,7 @@ def _category_command(
             strip_components=4,
             output_as_file=slug is not None,
             no_added_transparency=state.no_added_transparency,
+            no_sgb_colors=state.no_sgb_colors,
             rgb555_conversion_method=state.rgb555_conversion_method,
             japanese_variant=state.japanese_variant,
             animated=state.animated,
@@ -169,6 +173,7 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
                 output=state.output,
                 strip_components=3,
                 no_added_transparency=state.no_added_transparency,
+                no_sgb_colors=state.no_sgb_colors,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
                 animated=state.animated,
@@ -202,6 +207,7 @@ def _version_command(version: RendererVersion) -> click.Group:
                 output=state.output,
                 strip_components=2,
                 no_added_transparency=state.no_added_transparency,
+                no_sgb_colors=state.no_sgb_colors,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
                 animated=state.animated,
@@ -238,6 +244,7 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
                 output=state.output,
                 strip_components=1,
                 no_added_transparency=state.no_added_transparency,
+                no_sgb_colors=state.no_sgb_colors,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
                 animated=state.animated,
@@ -295,6 +302,11 @@ def _main_command() -> click.Group:
         "--no-added-transparency",
         is_flag=True,
         help="Keep older-generation sprite backgrounds white and opaque.",
+    )
+    @click.option(
+        "--no-sgb-colors",
+        is_flag=True,
+        help="Render SW97 sprites in grayscale instead of using their SGB palettes.",
     )
     @click.option(
         "--show-tree",
@@ -378,6 +390,7 @@ def _main_command() -> click.Group:
         japanese_variant: bool,
         animated: bool,
         no_added_transparency: bool,
+        no_sgb_colors: bool,
         **paths: Path | None,
     ) -> None:
         if clear_cache_action:
@@ -409,6 +422,7 @@ def _main_command() -> click.Group:
             japanese_variant=japanese_variant,
             animated=animated,
             no_added_transparency=no_added_transparency,
+            no_sgb_colors=no_sgb_colors,
         )
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(
@@ -421,6 +435,7 @@ def _main_command() -> click.Group:
                 output=ctx.obj.output,
                 strip_components=0,
                 no_added_transparency=ctx.obj.no_added_transparency,
+                no_sgb_colors=ctx.obj.no_sgb_colors,
                 rgb555_conversion_method=ctx.obj.rgb555_conversion_method,
                 japanese_variant=ctx.obj.japanese_variant,
                 animated=ctx.obj.animated,

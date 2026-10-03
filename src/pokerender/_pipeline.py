@@ -45,6 +45,7 @@ def _render_one(
     animated: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
     no_added_transparency: bool,
+    no_sgb_colors: bool,
 ) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""
     match task.version:
@@ -79,6 +80,8 @@ def _render_one(
             result = proto.gold_silver_sw97.render(
                 task.request,
                 pokegold_spaceworld=sources[Source.POKEGOLD_SPACEWORLD],
+                sgb_color=not no_sgb_colors,
+                rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.SILVER:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
@@ -158,6 +161,7 @@ def run(
     strip_components: int = 0,
     output_as_file: bool = False,
     no_added_transparency: bool = False,
+    no_sgb_colors: bool = False,
 ):
     """Resolve sources before executing tasks sequentially."""
     task_list = list(tasks)
@@ -191,6 +195,7 @@ def run(
             animated,
             rgb555_conversion_method,
             no_added_transparency,
+            no_sgb_colors,
         )
         destination.parent.mkdir(parents=True, exist_ok=True)
         result.save_to(destination)
