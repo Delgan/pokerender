@@ -121,6 +121,7 @@ def _render_to_file(
     }
     if generation == 2:
         options["no_added_transparency"] = no_added_transparency
+        options["no_added_padding"] = no_added_transparency
     if animated:
         options["animated"] = True
 
