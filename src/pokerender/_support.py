@@ -1,4 +1,4 @@
-"""Declarative, per-category description of what a renderer supports."""
+"""Declarative descriptions of renderer sprite support."""
 
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -7,6 +7,7 @@ from .assets import AssetCategory, AssetFamily, PokemonCategory, SpriteRequest, 
 from .catalog import Pokemon, Trainer
 
 type SupportFor = Callable[[AssetFamily, AssetCategory], "Support | None"]
+type SupportSpecGetter = Callable[[], "SupportSpec"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,34 +30,51 @@ class Support:
         return asset.slug not in self.exclude
 
 
-def category_enum_for(family: AssetFamily) -> type[AssetCategory]:
+@dataclass(frozen=True, slots=True)
+class SupportSpec:
+    """Public query interface for a renderer's sprite support."""
+
+    _support_for: SupportFor
+
+    def families(self) -> tuple[AssetFamily, ...]:
+        """Return the families with at least one supported category."""
+        return tuple(
+            family
+            for family in AssetFamily
+            if any(
+                self._support_for(family, category) is not None
+                for category in _categories_for(family)
+            )
+        )
+
+    def categories(self, family: AssetFamily) -> tuple[AssetCategory, ...]:
+        """Return the categories supported for a family."""
+        return tuple(
+            category
+            for category in _categories_for(family)
+            if self._support_for(family, category) is not None
+        )
+
+    def supports(self, request: SpriteRequest) -> bool:
+        """Return whether a request is supported."""
+        support = self._support_for(request.family, request.category)
+        return support is not None and support.matches(request.asset)
+
+
+def support_spec_from_matcher(support_for: SupportFor) -> SupportSpecGetter:
+    """Turn a family/category support matcher into a cached support-spec getter."""
+    spec = SupportSpec(support_for)
+
+    def get_support_spec() -> SupportSpec:
+        return spec
+
+    return get_support_spec
+
+
+def _categories_for(family: AssetFamily) -> type[AssetCategory]:
     """Return the category enum associated with a family."""
     match family:
         case AssetFamily.POKEMON:
             return PokemonCategory
         case AssetFamily.TRAINER:
             return TrainerCategory
-
-
-def families(support_for: SupportFor) -> tuple[AssetFamily, ...]:
-    """Return the families with at least one supported category."""
-    return tuple(
-        family
-        for family in AssetFamily
-        if any(support_for(family, category) is not None for category in category_enum_for(family))
-    )
-
-
-def categories(support_for: SupportFor, family: AssetFamily) -> tuple[AssetCategory, ...]:
-    """Return the categories supported for a family."""
-    return tuple(
-        category
-        for category in category_enum_for(family)
-        if support_for(family, category) is not None
-    )
-
-
-def supports(support_for: SupportFor, request: SpriteRequest) -> bool:
-    """Return whether a request is supported."""
-    support = support_for(request.family, request.category)
-    return support is not None and support.matches(request.asset)

@@ -14,7 +14,7 @@ from .._rendering import (
     rgb888_to_rgb555,
     sbit_555,
 )
-from .._support import Support
+from .._support import Support, support_spec_from_matcher
 from ..assets import (
     AssetCategory,
     AssetFamily,
@@ -26,7 +26,8 @@ from ..assets import (
 from ._palette import read_jasc_palette
 
 
-def support_for(family: AssetFamily, category: AssetCategory) -> Support | None:
+@support_spec_from_matcher
+def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | None:
     """Return the support constraints for a family/category, or None if unsupported."""
     match family, category:
         case AssetFamily.POKEMON, (
@@ -84,7 +85,7 @@ def _render_trainer(
     return RenderedSprite(output.getvalue())
 
 
-@require_supported(support_for)
+@require_supported(get_support_spec)
 def render(
     request: SpriteRequest,
     pokeemerald: Path,

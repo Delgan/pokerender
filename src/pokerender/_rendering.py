@@ -12,7 +12,7 @@ from PIL.Image import Image as PILImage
 from PIL.PngImagePlugin import PngInfo
 
 from ._errors import SpriteUnavailableError
-from ._support import SupportFor
+from ._support import SupportSpecGetter
 from .assets import SpriteRequest
 
 type SupportedRenderer[**P, R] = Callable[Concatenate[SpriteRequest, P], R]
@@ -86,18 +86,18 @@ class RenderedSprite:
 
 
 def require_supported[**P, R](
-    support_for: SupportFor,
+    get_support_spec: SupportSpecGetter,
 ) -> Callable[[SupportedRenderer[P, R]], SupportedRenderer[P, R]]:
     """Decorate a renderer with its version-specific availability check."""
 
     def decorator(render: SupportedRenderer[P, R]) -> SupportedRenderer[P, R]:
+        support_spec = get_support_spec()
         *_, gen, version = render.__module__.split(".")[-2:]
         version = version.replace("_", "-")
 
         @wraps(render)
         def wrapped(request: SpriteRequest, *args: P.args, **kwargs: P.kwargs) -> R:
-            support = support_for(request.family, request.category)
-            if support is None or not support.matches(request.asset):
+            if not support_spec.supports(request):
                 raise SpriteUnavailableError(
                     f"sprite unavailable: "
                     f"{gen}/{version}/{request.family}/{request.category}/{request.asset.slug}"

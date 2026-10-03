@@ -4,15 +4,14 @@ from enum import StrEnum
 from typing import Protocol, assert_never
 
 from . import gen1, gen2, gen3
-from ._support import Support
-from .assets import AssetCategory, AssetFamily
+from ._support import SupportSpec
 
 
 class Renderer(Protocol):
     """Interface implemented by each game-version renderer module."""
 
-    def support_for(self, family: AssetFamily, category: AssetCategory) -> Support | None:
-        """Return the support constraints for a family/category, or None if unsupported."""
+    def get_support_spec(self) -> SupportSpec:
+        """Return the renderer's sprite-support specification."""
         ...
 
 

@@ -5,7 +5,6 @@ from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import assert_never
 
-from . import _support
 from ._registry import RendererVersion, get_generation, get_renderer
 from .assets import (
     AssetCategory,
@@ -90,17 +89,17 @@ def supported_versions(generation: int) -> tuple[RendererVersion, ...]:
 
 def supported_families(version: RendererVersion) -> tuple[AssetFamily, ...]:
     """Return the asset families supported by a renderer version."""
-    return _support.families(get_renderer(version).support_for)
+    return get_renderer(version).get_support_spec().families()
 
 
 def supported_categories(
     version: RendererVersion, family: AssetFamily
 ) -> tuple[AssetCategory, ...]:
     """Return the categories supported for a family and renderer version."""
-    renderer = get_renderer(version)
-    if family not in _support.families(renderer.support_for):
+    support_spec = get_renderer(version).get_support_spec()
+    if family not in support_spec.families():
         raise ValueError(f"unsupported family for {version}: {family}")
-    return _support.categories(renderer.support_for, family)
+    return support_spec.categories(family)
 
 
 def plan_category_sprites(
@@ -113,9 +112,10 @@ def plan_category_sprites(
 ):
     """Yield tasks for one family-specific category."""
     renderer = get_renderer(version)
-    if family not in _support.families(renderer.support_for):
+    support_spec = renderer.get_support_spec()
+    if family not in support_spec.families():
         raise ValueError(f"unsupported family for {version}: {family}")
-    if category not in _support.categories(renderer.support_for, family):
+    if category not in support_spec.categories(family):
         raise ValueError(f"unsupported category for {version}/{family}: {category}")
 
     if family is AssetFamily.POKEMON:
@@ -127,7 +127,7 @@ def plan_category_sprites(
             return
         for pokemon in up_to(catalog.pokemon, get_generation(version)):
             request = PokemonRequest(pokemon, category)
-            if _support.supports(renderer.support_for, request):
+            if support_spec.supports(request):
                 yield SpriteTask(version, request)
         return
 
@@ -140,7 +140,7 @@ def plan_category_sprites(
             return
         for trainer in up_to(catalog.trainers, get_generation(version)):
             request = TrainerRequest(trainer, category)
-            if _support.supports(renderer.support_for, request):
+            if support_spec.supports(request):
                 yield SpriteTask(version, request)
         return
 
