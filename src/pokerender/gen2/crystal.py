@@ -109,6 +109,7 @@ def _animated_frames(
     mask: Image.Image | None,
     palette: ImagePalette.ImagePalette,
     animation: list[tuple[int, int]],
+    no_added_padding: bool = False,
 ) -> list[Image.Image]:
     """Build the 56x56 frames selected by a Crystal animation script."""
     if source.width not in (40, 48, 56) or source.height % source.width:
@@ -118,7 +119,7 @@ def _animated_frames(
             f"expected a {source.width}x{source.height} transparency mask for animated sprite"
         )
 
-    offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
+    offset = (0, 0) if no_added_padding else {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
     frame_count = source.height // source.width
     frames: list[Image.Image] = []
     for frame_id, _ in animation:
@@ -127,9 +128,10 @@ def _animated_frames(
         sprite = source.crop(
             (0, frame_id * source.width, source.width, (frame_id + 1) * source.width)
         )
-        canvas = Image.new("P", (56, 56), 4)
+        canvas = sprite.copy() if no_added_padding else Image.new("P", (56, 56), 4)
         canvas.putpalette(palette)
-        canvas.paste(sprite, offset)
+        if not no_added_padding:
+            canvas.paste(sprite, offset)
         if mask is not None:
             frame_mask = mask.crop(
                 (0, frame_id * source.width, source.width, (frame_id + 1) * source.width)
@@ -154,6 +156,7 @@ def render(
     animated: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_transparency: bool = False,
+    no_added_padding: bool = False,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
     request = cast(PokemonRequest, request)
@@ -196,6 +199,8 @@ def render(
 
     with Image.open(source_path) as source:
         source.load()
+        if no_added_padding:
+            offset = (0, 0)
         mask = None
         if not no_added_transparency:
             with mask_path.open("rb") as mask_file, Image.open(mask_file) as mask_image:
@@ -235,7 +240,7 @@ def render(
             duration_ticks.append(60)
 
             palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
-            frames = _animated_frames(source, mask, palette, animation)
+            frames = _animated_frames(source, mask, palette, animation, no_added_padding)
             output = BytesIO()
             frames[0].save(
                 output,
@@ -257,7 +262,11 @@ def render(
             else:
                 if source.width not in (40, 48, 56) or source.height % source.width:
                     raise ValueError(f"unsupported front sprite dimensions: {source_path}")
-                offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
+                offset = (
+                    (0, 0)
+                    if no_added_padding
+                    else {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
+                )
                 sprite = source.crop((0, 0, source.width, source.width))
                 if mask is not None:
                     mask = mask.crop((0, 0, source.width, source.width))
@@ -268,9 +277,10 @@ def render(
                 )
 
             palette = build_palette(sprite, shiny, palette_path, rgb555_conversion_method)
-            canvas = Image.new("P", (56, 56), 4)
+            canvas = sprite.copy() if no_added_padding else Image.new("P", (56, 56), 4)
             canvas.putpalette(palette)
-            canvas.paste(sprite, offset)
+            if not no_added_padding:
+                canvas.paste(sprite, offset)
             if mask is not None:
                 canvas.paste(
                     4,

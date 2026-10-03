@@ -45,6 +45,7 @@ def _render_one(
     animated: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
     no_added_transparency: bool,
+    no_added_padding: bool,
     no_sgb_colors: bool,
 ) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""
@@ -75,6 +76,7 @@ def _render_one(
                 japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
+                no_added_padding=no_added_padding,
             )
         case RendererVersion.GOLD_SILVER_SW97:
             result = proto.gold_silver_sw97.render(
@@ -82,6 +84,7 @@ def _render_one(
                 pokegold_spaceworld=sources[Source.POKEGOLD_SPACEWORLD],
                 sgb_color=not no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
+                no_added_padding=no_added_padding,
             )
         case RendererVersion.SILVER:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
@@ -91,6 +94,7 @@ def _render_one(
                 japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
+                no_added_padding=no_added_padding,
             )
         case RendererVersion.CRYSTAL:
             result = gen2.crystal.render(
@@ -100,6 +104,7 @@ def _render_one(
                 animated=animated,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
+                no_added_padding=no_added_padding,
             )
         case RendererVersion.EMERALD:
             result = gen3.emerald.render(
@@ -161,6 +166,7 @@ def run(
     strip_components: int = 0,
     output_as_file: bool = False,
     no_added_transparency: bool = False,
+    no_added_padding: bool = False,
     no_sgb_colors: bool = False,
 ):
     """Resolve sources before executing tasks sequentially."""
@@ -195,6 +201,7 @@ def run(
             animated,
             rgb555_conversion_method,
             no_added_transparency,
+            no_added_padding,
             no_sgb_colors,
         )
         destination.parent.mkdir(parents=True, exist_ok=True)

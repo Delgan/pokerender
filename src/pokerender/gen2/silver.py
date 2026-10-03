@@ -41,6 +41,7 @@ def render(
     japanese_variant: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_transparency: bool = False,
+    no_added_padding: bool = False,
 ) -> RenderedSprite:
     """Render one Silver sprite."""
     request = cast(PokemonRequest, request)
@@ -84,7 +85,9 @@ def render(
 
     with Image.open(source_path) as source:
         source.load()
-        if not is_back:
+        if no_added_padding:
+            offset = (0, 0)
+        elif not is_back:
             offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}.get(source.width)
             if offset is None or source.width != source.height:
                 raise ValueError(f"unsupported front sprite dimensions: {source_path}")
@@ -100,9 +103,10 @@ def render(
                 mask = mask_image.copy()
 
         palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
-        canvas = Image.new("P", (56, 56), 4)
+        canvas = source.copy() if no_added_padding else Image.new("P", (56, 56), 4)
         canvas.putpalette(palette)
-        canvas.paste(source, offset)
+        if not no_added_padding:
+            canvas.paste(source, offset)
         if mask is not None:
             canvas.paste(
                 4,

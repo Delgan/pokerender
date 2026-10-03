@@ -44,6 +44,7 @@ class CliContext:
     japanese_variant: bool
     animated: bool
     no_added_transparency: bool
+    no_added_padding: bool
     no_sgb_colors: bool
 
 
@@ -56,6 +57,7 @@ def _run_planner(
     strip_components: int,
     output_as_file: bool = False,
     no_added_transparency: bool = False,
+    no_added_padding: bool = False,
     no_sgb_colors: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod,
     japanese_variant: bool,
@@ -76,6 +78,7 @@ def _run_planner(
                 strip_components=strip_components,
                 output_as_file=output_as_file,
                 no_added_transparency=no_added_transparency,
+                no_added_padding=no_added_padding,
                 no_sgb_colors=no_sgb_colors,
                 progress=progress,
                 rgb555_conversion_method=rgb555_conversion_method,
@@ -140,6 +143,7 @@ def _category_command(
             strip_components=4,
             output_as_file=slug is not None,
             no_added_transparency=state.no_added_transparency,
+            no_added_padding=state.no_added_padding,
             no_sgb_colors=state.no_sgb_colors,
             rgb555_conversion_method=state.rgb555_conversion_method,
             japanese_variant=state.japanese_variant,
@@ -173,6 +177,7 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
                 output=state.output,
                 strip_components=3,
                 no_added_transparency=state.no_added_transparency,
+                no_added_padding=state.no_added_padding,
                 no_sgb_colors=state.no_sgb_colors,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
@@ -207,6 +212,7 @@ def _version_command(version: RendererVersion) -> click.Group:
                 output=state.output,
                 strip_components=2,
                 no_added_transparency=state.no_added_transparency,
+                no_added_padding=state.no_added_padding,
                 no_sgb_colors=state.no_sgb_colors,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
@@ -244,6 +250,7 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
                 output=state.output,
                 strip_components=1,
                 no_added_transparency=state.no_added_transparency,
+                no_added_padding=state.no_added_padding,
                 no_sgb_colors=state.no_sgb_colors,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
@@ -302,6 +309,11 @@ def _main_command() -> click.Group:
         "--no-added-transparency",
         is_flag=True,
         help="Keep older-generation sprite backgrounds white and opaque.",
+    )
+    @click.option(
+        "--no-added-padding",
+        is_flag=True,
+        help="Keep sprites at their original dimensions without placement padding.",
     )
     @click.option(
         "--no-sgb-colors",
@@ -390,6 +402,7 @@ def _main_command() -> click.Group:
         japanese_variant: bool,
         animated: bool,
         no_added_transparency: bool,
+        no_added_padding: bool,
         no_sgb_colors: bool,
         **paths: Path | None,
     ) -> None:
@@ -422,6 +435,7 @@ def _main_command() -> click.Group:
             japanese_variant=japanese_variant,
             animated=animated,
             no_added_transparency=no_added_transparency,
+            no_added_padding=no_added_padding,
             no_sgb_colors=no_sgb_colors,
         )
         if ctx.invoked_subcommand is None:
@@ -435,6 +449,7 @@ def _main_command() -> click.Group:
                 output=ctx.obj.output,
                 strip_components=0,
                 no_added_transparency=ctx.obj.no_added_transparency,
+                no_added_padding=ctx.obj.no_added_padding,
                 no_sgb_colors=ctx.obj.no_sgb_colors,
                 rgb555_conversion_method=ctx.obj.rgb555_conversion_method,
                 japanese_variant=ctx.obj.japanese_variant,

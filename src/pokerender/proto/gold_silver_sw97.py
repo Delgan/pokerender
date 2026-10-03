@@ -95,6 +95,7 @@ def _encode_sgb_png(
     offset: tuple[int, int],
     palette: tuple[tuple[int, int, int], ...],
     rgb555_conversion_method: Rgb555ConversionMethod,
+    no_added_padding: bool = False,
 ) -> bytes:
     """Encode source pixel indices with the RGB555 SGB palette."""
     grayscale = image.convert("L")
@@ -104,14 +105,16 @@ def _encode_sgb_png(
 
     # The source's grayscale brightness order is opposite to its 2bpp palette indices.
     indices = grayscale.point([3 - value // 85 for value in range(256)])
-    canvas = Image.new("P", (56, 56), 0)
+    size = image.size if no_added_padding else (56, 56)
+    canvas = Image.new("P", size, 0)
     rgb_palette = bytes(
         channel
         for color in palette
         for channel in rgb555_to_rgb888(color, rgb555_conversion_method)
     )
     canvas.putpalette(rgb_palette)
-    canvas.paste(indices, offset)
+    if not no_added_padding:
+        canvas.paste(indices, offset)
 
     output = BytesIO()
     canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
@@ -148,6 +151,7 @@ def render(
     *,
     sgb_color: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    no_added_padding: bool = False,
 ) -> RenderedSprite:
     """Render one Silver/Gold SpaceWorld 97' sprite.
 
@@ -156,6 +160,7 @@ def render(
         pokegold_spaceworld: Path to the Spaceworld source repository.
         sgb_color: Apply the source game's SGB palette when enabled.
         rgb555_conversion_method: Method for expanding RGB555 palette channels.
+        no_added_padding: Keep the source sprite dimensions without placement padding.
     """
     request = cast(PokemonRequest, request)
     is_back = request.category is PokemonCategory.BACK_REGULAR
@@ -173,7 +178,9 @@ def render(
 
     with Image.open(source_path) as source:
         source.load()
-        if is_back:
+        if no_added_padding:
+            offset = (0, 0)
+        elif is_back:
             offset = (8, 8)
         else:
             offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}.get(source.width)
@@ -183,10 +190,13 @@ def render(
         if sgb_color:
             palette = _sgb_palette_for_species(pokegold_spaceworld, palette_species)
             return RenderedSprite(
-                _encode_sgb_png(source, offset, palette, rgb555_conversion_method)
+                _encode_sgb_png(source, offset, palette, rgb555_conversion_method, no_added_padding)
             )
 
-        canvas = Image.new("L", (56, 56), 255)
-        canvas.paste(source.convert("L"), offset)
+        if no_added_padding:
+            canvas = source.convert("L")
+        else:
+            canvas = Image.new("L", (56, 56), 255)
+            canvas.paste(source.convert("L"), offset)
 
     return RenderedSprite(_encode_grayscale_2bit_png(canvas))
