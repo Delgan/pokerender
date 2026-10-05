@@ -67,10 +67,7 @@ def _pokemon_filename(pokemon: Pokemon) -> str:
 
     filename = str(pokemon.dex_number)
     if pokemon.species == "unown" and pokemon.variant is not None:
-        variant = {"exclamation": "exclamation", "question": "question"}.get(
-            pokemon.variant, pokemon.variant
-        )
-        filename += f"-{variant}"
+        filename += f"-{pokemon.variant}"
     return filename
 
 
