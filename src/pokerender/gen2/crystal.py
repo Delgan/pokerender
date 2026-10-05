@@ -153,7 +153,7 @@ def render(
     pokecrystal: Path,
     *,
     japanese_variant: bool = False,
-    animated: bool = False,
+    no_animation: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
@@ -229,7 +229,7 @@ def render(
                         )
                     source.putpalette(jynx_palette)
 
-        if animated and not is_back:
+        if not no_animation and not is_back:
             animation = [
                 *_animate(source_dir / "anim.asm"),
                 (0, 18),

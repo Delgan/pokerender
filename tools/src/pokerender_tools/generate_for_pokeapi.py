@@ -56,6 +56,7 @@ class _RenderTask:
     destination: Path
     generation: int
     animated: bool = False
+    no_animation: bool | None = None
     no_added_transparency: bool = False
 
 
@@ -105,7 +106,7 @@ def _render_to_file(
     destination: Path,
     *,
     generation: int,
-    animated: bool = False,
+    no_animation: bool | None = None,
     no_added_transparency: bool = False,
 ) -> bool:
     """Render one sprite, returning False when the renderer does not provide it."""
@@ -119,8 +120,8 @@ def _render_to_file(
     if generation == 2:
         options["no_added_transparency"] = no_added_transparency
         options["no_added_padding"] = no_added_transparency
-    if animated:
-        options["animated"] = True
+    if no_animation is not None:
+        options["no_animation"] = no_animation
 
     try:
         sprite = render(request, source, **options)
@@ -183,6 +184,7 @@ def generate_for_pokeapi(
                                 source,
                                 target,
                                 generation,
+                                no_animation=True if version == "crystal" else None,
                                 no_added_transparency=no_added_transparency,
                             )
                         )
@@ -208,6 +210,7 @@ def generate_for_pokeapi(
                             target,
                             generation,
                             animated=True,
+                            no_animation=False,
                         )
                     )
 
@@ -226,7 +229,7 @@ def generate_for_pokeapi(
                 task.source,
                 task.destination,
                 generation=task.generation,
-                animated=task.animated,
+                no_animation=task.no_animation,
                 no_added_transparency=task.no_added_transparency,
             )
             if task.animated and rendered:

@@ -42,7 +42,7 @@ class CliContext:
     output: Path | None
     rgb555_conversion_method: Rgb555ConversionMethod
     japanese_variant: bool
-    animated: bool
+    no_animation: bool
     no_added_transparency: bool
     no_added_padding: bool
     no_sgb_colors: bool
@@ -61,7 +61,7 @@ def _run_planner(
     no_sgb_colors: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod,
     japanese_variant: bool,
-    animated: bool,
+    no_animation: bool,
 ) -> None:
     """Plan, filter, and run tasks, converting planning errors for the CLI."""
     try:
@@ -83,7 +83,7 @@ def _run_planner(
                 progress=progress,
                 rgb555_conversion_method=rgb555_conversion_method,
                 japanese_variant=japanese_variant,
-                animated=animated,
+                no_animation=no_animation,
             )
     except SourceResolutionError as error:
         message = f"{click.style(error.repository, bold=True)}: {error.detail}"
@@ -147,7 +147,7 @@ def _category_command(
             no_sgb_colors=state.no_sgb_colors,
             rgb555_conversion_method=state.rgb555_conversion_method,
             japanese_variant=state.japanese_variant,
-            animated=state.animated,
+            no_animation=state.no_animation,
         )
 
     return category_command
@@ -181,7 +181,7 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
                 no_sgb_colors=state.no_sgb_colors,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
-                animated=state.animated,
+                no_animation=state.no_animation,
             )
 
     for category in supported_categories(version, family):
@@ -216,7 +216,7 @@ def _version_command(version: RendererVersion) -> click.Group:
                 no_sgb_colors=state.no_sgb_colors,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
-                animated=state.animated,
+                no_animation=state.no_animation,
             )
 
     for family in supported_families(version):
@@ -254,7 +254,7 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
                 no_sgb_colors=state.no_sgb_colors,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
-                animated=state.animated,
+                no_animation=state.no_animation,
             )
 
     for version in supported_versions(generation):
@@ -301,9 +301,9 @@ def _main_command() -> click.Group:
         help="Use Japanese-region data where available.",
     )
     @click.option(
-        "--animated",
+        "--no-animation",
         is_flag=True,
-        help="Render sprites as animations when available.",
+        help="Render static sprites, even when animations are available.",
     )
     @click.option(
         "--no-added-transparency",
@@ -400,7 +400,7 @@ def _main_command() -> click.Group:
         show_tree_action: bool,
         show_catalog_action: bool,
         japanese_variant: bool,
-        animated: bool,
+        no_animation: bool,
         no_added_transparency: bool,
         no_added_padding: bool,
         no_sgb_colors: bool,
@@ -433,7 +433,7 @@ def _main_command() -> click.Group:
             output=output,
             rgb555_conversion_method=rgb555_conversion_method,
             japanese_variant=japanese_variant,
-            animated=animated,
+            no_animation=no_animation,
             no_added_transparency=no_added_transparency,
             no_added_padding=no_added_padding,
             no_sgb_colors=no_sgb_colors,
@@ -453,7 +453,7 @@ def _main_command() -> click.Group:
                 no_sgb_colors=ctx.obj.no_sgb_colors,
                 rgb555_conversion_method=ctx.obj.rgb555_conversion_method,
                 japanese_variant=ctx.obj.japanese_variant,
-                animated=ctx.obj.animated,
+                no_animation=ctx.obj.no_animation,
             )
 
     for generation in supported_generations():
