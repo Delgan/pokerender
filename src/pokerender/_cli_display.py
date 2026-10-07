@@ -18,12 +18,12 @@ from .catalog import Catalog
 
 def show_catalog(catalog: Catalog, console: Console) -> None:
     """Display each asset family's slug entries."""
-    for pokemon in catalog.pokemon:
+    for pokemon in sorted(catalog.pokemon, key=lambda entry: entry.slug):
         line = Text()
         line.append("pokemon ", style="bright_red")
         line.append(pokemon.slug, style="bold white")
         console.print(line)
-    for trainer in catalog.trainers:
+    for trainer in sorted(catalog.trainers, key=lambda entry: entry.slug):
         line = Text()
         line.append("trainer ", style="bright_magenta")
         line.append(trainer.slug, style="bold white")
