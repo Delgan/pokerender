@@ -1,5 +1,6 @@
 """Generation 3 FireRed/LeafGreen renderer."""
 
+from functools import singledispatch
 from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
@@ -43,38 +44,7 @@ def get_support_spec(category: SpriteCategory) -> Support | None:
             return None
 
 
-def _render_trainer(
-    sprite: TrainerSprite,
-    pokefirered: Path,
-    rgb555_conversion_method: Rgb555ConversionMethod,
-) -> RenderedSprite:
-    sprite_name = sprite.asset.slug.replace("-", "_")
-    if sprite_name in {"brendan", "may"}:
-        sprite_name = f"ruby_sapphire_{sprite_name}"
-    source_path = (
-        pokefirered / "graphics" / "trainers" / "front_pics" / f"{sprite_name}_front_pic.png"
-    )
-    palette_path = pokefirered / "graphics" / "trainers" / "palettes" / f"{sprite_name}.pal"
-    colors = read_jasc_palette(palette_path)
-    if len(colors) != 16:
-        raise ValueError(f"expected 16 palette entries, got {len(colors)}")
-
-    colors = tuple(
-        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
-    )
-    palette = ImagePalette.ImagePalette(
-        "RGB", bytes(component for color in colors for component in color)
-    )
-
-    output = BytesIO()
-    with Image.open(source_path) as source:
-        source.load()
-        source.putpalette(palette)
-        source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
-
-    return RenderedSprite(output.getvalue())
-
-
+@singledispatch
 @require_supported(get_support_spec)
 def render(
     sprite: Sprite,
@@ -83,9 +53,16 @@ def render(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one FireRed/LeafGreen sprite."""
-    if isinstance(sprite, TrainerSprite):
-        return _render_trainer(sprite, pokefirered, rgb555_conversion_method)
+    raise NotImplementedError
 
+
+@render.register
+def _(
+    sprite: PokemonSprite,
+    pokefirered: Path,
+    *,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> RenderedSprite:
     category = sprite.category
     pokemon = sprite.asset
     species = pokemon.species.replace("-", "_")
@@ -154,5 +131,39 @@ def render(
                     source.paste(mask, mask=mask.convert("RGBA"))
             source.putpalette(palette)
             source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
+
+    return RenderedSprite(output.getvalue())
+
+
+@render.register
+def _(
+    sprite: TrainerSprite,
+    pokefirered: Path,
+    *,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> RenderedSprite:
+    sprite_name = sprite.asset.slug.replace("-", "_")
+    if sprite_name in {"brendan", "may"}:
+        sprite_name = f"ruby_sapphire_{sprite_name}"
+    source_path = (
+        pokefirered / "graphics" / "trainers" / "front_pics" / f"{sprite_name}_front_pic.png"
+    )
+    palette_path = pokefirered / "graphics" / "trainers" / "palettes" / f"{sprite_name}.pal"
+    colors = read_jasc_palette(palette_path)
+    if len(colors) != 16:
+        raise ValueError(f"expected 16 palette entries, got {len(colors)}")
+
+    colors = tuple(
+        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
+    )
+    palette = ImagePalette.ImagePalette(
+        "RGB", bytes(component for color in colors for component in color)
+    )
+
+    output = BytesIO()
+    with Image.open(source_path) as source:
+        source.load()
+        source.putpalette(palette)
+        source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
 
     return RenderedSprite(output.getvalue())
