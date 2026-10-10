@@ -60,6 +60,14 @@ sprite = gold.render(request, pokegold_repo)
 sprite.save_to(Path("bulbasaur.png"))
 ```
 
+## Contributing
+
+Contributions are very welcome!
+
+If you notice sprite inaccuracies or bugs, or have ideas to discuss, please [open an issue](https://github.com/Delgan/pokerender/issues/new).
+
+Have a fix, an improvement, or a new sprite generation function to share? Please [submit a pull request](https://github.com/Delgan/pokerender/pulls). Your contributions make PokéRender more complete and accurate.
+
 ## Legal
 
 PokéRender is an unofficial project and is not affiliated with or endorsed by the Pokémon rights holders.
