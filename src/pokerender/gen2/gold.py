@@ -15,7 +15,7 @@ from .._rendering import (
 )
 from .._support import Support, support_spec_from_matcher
 from ..assets import AssetCategory, AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
-from ._palette import build_palette
+from ._palette import build_palette, finalize_canvas_palette
 
 
 @support_spec_from_matcher
@@ -113,10 +113,10 @@ def render(
                 (offset[0], offset[1], offset[0] + source.width, offset[1] + source.height),
                 mask,
             )
-            canvas.info["transparency"] = 4
 
+        finalize_canvas_palette(canvas, palette, mask is not None and canvas.histogram()[4] > 0)
         output = BytesIO()
-        # Let Pillow choose the minimum bit depth for the five palette entries.
+        # Let Pillow choose the minimum bit depth for the palette entries.
         canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
 
     return RenderedSprite(output.getvalue())

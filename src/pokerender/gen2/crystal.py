@@ -17,7 +17,7 @@ from .._rendering import (
 )
 from .._support import Support, support_spec_from_matcher
 from ..assets import AssetCategory, AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
-from ._palette import build_palette
+from ._palette import build_palette, finalize_canvas_palette
 
 
 def _animate(src: Path) -> list[tuple[int, int]]:
@@ -141,9 +141,11 @@ def _animated_frames(
                 (offset[0], offset[1], offset[0] + source.width, offset[1] + source.width),
                 frame_mask,
             )
-            # Index 4 is the fifth palette entry and is reserved for transparency.
-            canvas.info["transparency"] = 4
         frames.append(canvas)
+
+    has_transparency = mask is not None and any(frame.histogram()[4] > 0 for frame in frames)
+    for frame in frames:
+        finalize_canvas_palette(frame, palette, has_transparency)
     return frames
 
 
@@ -251,8 +253,6 @@ def render(
                 # Patch the default frame delays afterward as 1/60-second ticks.
                 loop=0,
                 pnginfo=sbit_555(),
-                # Five palette entries (including transparency) require four bits.
-                # bits=4,
                 compress_level=9,
             )
             output = BytesIO(_patch_apng_durations(output.getvalue(), duration_ticks))
@@ -287,8 +287,8 @@ def render(
                     (offset[0], offset[1], offset[0] + sprite.width, offset[1] + sprite.height),
                     mask,
                 )
-                canvas.info["transparency"] = 4
 
+            finalize_canvas_palette(canvas, palette, mask is not None and canvas.histogram()[4] > 0)
             output = BytesIO()
             canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
 

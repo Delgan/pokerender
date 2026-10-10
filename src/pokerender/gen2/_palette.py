@@ -56,3 +56,18 @@ def build_palette(
     return ImagePalette.ImagePalette(
         "RGB", bytes(component for color in (*colors, (255, 255, 255)) for component in color)
     )
+
+
+def finalize_canvas_palette(
+    canvas: Image.Image,
+    palette: ImagePalette.ImagePalette,
+    has_transparency: bool,
+) -> None:
+    """Match the output palette and transparency metadata to the canvas pixels."""
+    canvas.info.pop("transparency", None)
+    if has_transparency:
+        canvas.info["transparency"] = 4
+        return
+
+    canvas.putdata([0 if index == 4 else index for index in canvas.getdata()])
+    canvas.putpalette(palette.palette[:12])
