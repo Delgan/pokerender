@@ -7,7 +7,7 @@ from typing import assert_never
 from rich.progress import Progress
 
 from . import gen1, gen2, gen3, proto
-from ._planning import SpriteTask
+from ._planning import RenderTask
 from ._registry import RendererVersion
 from ._rendering import RenderedSprite, Rgb555ConversionMethod
 from ._sources import Source, resolve_source
@@ -39,7 +39,7 @@ def _source_for(version: RendererVersion, japanese_variant: bool) -> Source:
 
 
 def _render_one(
-    task: SpriteTask,
+    task: RenderTask,
     sources: Mapping[Source, Path],
     japanese_variant: bool,
     no_animation: bool,
@@ -52,26 +52,26 @@ def _render_one(
     match task.version:
         case RendererVersion.RED:
             result = gen1.red.render(
-                task.request,
+                task.sprite,
                 pokered=sources[Source.POKERED],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.BLUE:
             result = gen1.blue.render(
-                task.request,
+                task.sprite,
                 pokered=sources[Source.POKERED],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.YELLOW:
             result = gen1.yellow.render(
-                task.request,
+                task.sprite,
                 pokeyellow=sources[Source.POKEYELLOW],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.GOLD:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
             result = gen2.gold.render(
-                task.request,
+                task.sprite,
                 pokegold=sources[source],
                 japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
@@ -80,7 +80,7 @@ def _render_one(
             )
         case RendererVersion.GOLD_SILVER_SW97:
             result = proto.gold_silver_sw97.render(
-                task.request,
+                task.sprite,
                 pokegold_spaceworld=sources[Source.POKEGOLD_SPACEWORLD],
                 sgb_color=not no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
@@ -89,7 +89,7 @@ def _render_one(
         case RendererVersion.SILVER:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
             result = gen2.silver.render(
-                task.request,
+                task.sprite,
                 pokegold=sources[source],
                 japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
@@ -98,7 +98,7 @@ def _render_one(
             )
         case RendererVersion.CRYSTAL:
             result = gen2.crystal.render(
-                task.request,
+                task.sprite,
                 pokecrystal=sources[Source.POKECRYSTAL],
                 japanese_variant=japanese_variant,
                 no_animation=no_animation,
@@ -108,19 +108,19 @@ def _render_one(
             )
         case RendererVersion.EMERALD:
             result = gen3.emerald.render(
-                task.request,
+                task.sprite,
                 pokeemerald=sources[Source.POKEEMERALD],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.FIRERED_LEAFGREEN:
             result = gen3.firered_leafgreen.render(
-                task.request,
+                task.sprite,
                 pokefirered=sources[Source.POKEFIRERED],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.RUBY_SAPPHIRE:
             result = gen3.ruby_sapphire.render(
-                task.request,
+                task.sprite,
                 pokeruby=sources[Source.POKERUBY],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
@@ -131,7 +131,7 @@ def _render_one(
 
 
 def _destination(
-    task: SpriteTask,
+    task: RenderTask,
     output: Path | None,
     strip_components: int,
     output_as_file: bool,
@@ -155,7 +155,7 @@ def _destination(
 
 
 def run(
-    tasks: Iterable[SpriteTask],
+    tasks: Iterable[RenderTask],
     source_overrides: dict[Source, Path] | None = None,
     *,
     progress: Progress,

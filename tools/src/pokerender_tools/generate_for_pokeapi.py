@@ -16,7 +16,7 @@ from rich.progress import (
 )
 
 from pokerender import RenderedSprite, Rgb555ConversionMethod, SpriteUnavailableError
-from pokerender.assets import PokemonCategory, PokemonRequest
+from pokerender.assets import PokemonCategory, PokemonSprite
 from pokerender.catalog import Pokemon, load_catalog
 from pokerender.gen2 import crystal, gold, silver
 from pokerender.gen3 import emerald, firered_leafgreen, ruby_sapphire
@@ -51,7 +51,7 @@ _FORM_IDS = {
 @dataclass(frozen=True, slots=True)
 class _RenderTask:
     renderer: Callable[..., RenderedSprite]
-    request: PokemonRequest
+    sprite: PokemonSprite
     source: Path
     destination: Path
     generation: int
@@ -101,7 +101,7 @@ def _destination(
 
 def _render_to_file(
     render: Callable[..., RenderedSprite],
-    request: PokemonRequest,
+    sprite: PokemonSprite,
     source: Path,
     destination: Path,
     *,
@@ -124,12 +124,12 @@ def _render_to_file(
         options["no_animation"] = no_animation
 
     try:
-        sprite = render(request, source, **options)
+        rendered = render(sprite, source, **options)
     except SpriteUnavailableError:
         return False
 
     destination.parent.mkdir(parents=True, exist_ok=True)
-    sprite.save_to(destination)
+    rendered.save_to(destination)
     return True
 
 
@@ -166,7 +166,7 @@ def generate_for_pokeapi(
         )
         for pokemon in pokemon_entries:
             for category in categories:
-                request = PokemonRequest(pokemon, category)
+                sprite = PokemonSprite(pokemon, category)
                 if generation == 2:
                     for no_added_transparency in (False, True):
                         target = _destination(
@@ -180,7 +180,7 @@ def generate_for_pokeapi(
                         tasks.append(
                             _RenderTask(
                                 render,
-                                request,
+                                sprite,
                                 source,
                                 target,
                                 generation,
@@ -190,7 +190,7 @@ def generate_for_pokeapi(
                         )
                 else:
                     target = _destination(destination, generation, version_name, pokemon, category)
-                    tasks.append(_RenderTask(render, request, source, target, generation))
+                    tasks.append(_RenderTask(render, sprite, source, target, generation))
 
             if version == "crystal":
                 for category in (PokemonCategory.FRONT_REGULAR, PokemonCategory.FRONT_SHINY):
@@ -205,7 +205,7 @@ def generate_for_pokeapi(
                     tasks.append(
                         _RenderTask(
                             render,
-                            PokemonRequest(pokemon, category),
+                            PokemonSprite(pokemon, category),
                             source,
                             target,
                             generation,
@@ -225,7 +225,7 @@ def generate_for_pokeapi(
         for task in progress.track(tasks, description="Generating sprites"):
             rendered = _render_to_file(
                 task.renderer,
-                task.request,
+                task.sprite,
                 task.source,
                 task.destination,
                 generation=task.generation,

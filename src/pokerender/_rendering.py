@@ -13,9 +13,9 @@ from PIL.PngImagePlugin import PngInfo
 
 from ._errors import SpriteUnavailableError
 from ._support import SupportSpecGetter
-from .assets import SpriteRequest
+from .assets import Sprite
 
-type SupportedRenderer[**P, R] = Callable[Concatenate[SpriteRequest, P], R]
+type SupportedRenderer[**P, R] = Callable[Concatenate[Sprite, P], R]
 
 
 def rgb888_to_rgb555(color: tuple[int, int, int]) -> tuple[int, int, int]:
@@ -96,13 +96,13 @@ def require_supported[**P, R](
         version = version.replace("_", "-")
 
         @wraps(render)
-        def wrapped(request: SpriteRequest, *args: P.args, **kwargs: P.kwargs) -> R:
-            if not support_spec.supports(request):
+        def wrapped(sprite: Sprite, *args: P.args, **kwargs: P.kwargs) -> R:
+            if not support_spec.supports(sprite):
                 raise SpriteUnavailableError(
                     f"sprite unavailable: "
-                    f"{gen}/{version}/{request.family}/{request.category}/{request.asset.slug}"
+                    f"{gen}/{version}/{sprite.family}/{sprite.category}/{sprite.asset.slug}"
                 )
-            return render(request, *args, **kwargs)
+            return render(sprite, *args, **kwargs)
 
         return wrapped
 

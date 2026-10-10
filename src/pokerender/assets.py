@@ -1,7 +1,8 @@
-"""Asset families and family-specific sprite requests."""
+"""Sprite categories and family-specific sprite descriptions."""
 
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import assert_never
 
 from .catalog import Pokemon, Trainer
 
@@ -28,33 +29,50 @@ class TrainerCategory(StrEnum):
     FRONT = "front"
 
 
-type AssetCategory = PokemonCategory | TrainerCategory
+type SpriteCategory = PokemonCategory | TrainerCategory
 
 
 @dataclass(frozen=True, slots=True)
-class PokemonRequest:
-    """A request to render one Pokémon in a particular category."""
-
-    asset: Pokemon
-    category: PokemonCategory
+class _Sprite[T, C: SpriteCategory]:
+    asset: T
+    category: C
 
     @property
     def family(self) -> AssetFamily:
-        """Return the family used in the request's canonical path."""
-        return AssetFamily.POKEMON
+        """Return the family associated with this sprite's category."""
+        return family_for_category(self.category)
 
 
 @dataclass(frozen=True, slots=True)
-class TrainerRequest:
-    """A request to render a trainer in a particular category."""
-
-    asset: Trainer
-    category: TrainerCategory
-
-    @property
-    def family(self) -> AssetFamily:
-        """Return the family used by the request's canonical path."""
-        return AssetFamily.TRAINER
+class PokemonSprite[C: PokemonCategory](_Sprite[Pokemon, C]):
+    """A Pokémon paired with one of its sprite categories."""
 
 
-type SpriteRequest = PokemonRequest | TrainerRequest
+@dataclass(frozen=True, slots=True)
+class TrainerSprite[C: TrainerCategory](_Sprite[Trainer, C]):
+    """A trainer paired with one of its sprite categories."""
+
+
+type Sprite = PokemonSprite | TrainerSprite
+
+
+def family_for_category(category: SpriteCategory) -> AssetFamily:
+    """Return the family associated with a sprite category."""
+    match category:
+        case PokemonCategory():
+            return AssetFamily.POKEMON
+        case TrainerCategory():
+            return AssetFamily.TRAINER
+        case _:
+            assert_never(category)
+
+
+def categories_for_family(family: AssetFamily) -> tuple[SpriteCategory, ...]:
+    """Return all sprite categories belonging to a family."""
+    match family:
+        case AssetFamily.POKEMON:
+            return tuple(PokemonCategory)
+        case AssetFamily.TRAINER:
+            return tuple(TrainerCategory)
+        case _:
+            assert_never(family)

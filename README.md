@@ -41,7 +41,7 @@ The project can also be used as a library:
 ```python
 from pathlib import Path
 
-from pokerender.assets import PokemonCategory, PokemonRequest
+from pokerender.assets import PokemonCategory, PokemonSprite
 from pokerender.catalog import by_slug, load_catalog
 from pokerender.gen2 import gold
 
@@ -51,13 +51,15 @@ catalog = load_catalog().pokemon
 # Game sources needed to generate Gold sprites.
 pokegold_repo = Path("/path/to/pret/pokegold")
 
-# Select one sprite to render.
+# Select one Pokémon to render.
 pokemon = by_slug(catalog, "bulbasaur")
 
-# Generate sprite as PNG binary data.
-request = PokemonRequest(pokemon, PokemonCategory.FRONT_REGULAR)
-sprite = gold.render(request, pokegold_repo)
-sprite.save_to(Path("bulbasaur.png"))
+# Choose the type of sprite.
+sprite = PokemonSprite(pokemon, PokemonCategory.FRONT_REGULAR)
+
+# Generate sprite as a PNG image.
+result = gold.render(sprite, pokegold_repo)
+result.save_to(Path("bulbasaur.png"))
 ```
 
 ## Contributing

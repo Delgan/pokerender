@@ -16,19 +16,18 @@ from .._rendering import (
 )
 from .._support import Support, support_spec_from_matcher
 from ..assets import (
-    AssetCategory,
-    AssetFamily,
     PokemonCategory,
-    SpriteRequest,
+    Sprite,
+    SpriteCategory,
     TrainerCategory,
-    TrainerRequest,
+    TrainerSprite,
 )
 from ._palette import read_jasc_palette
 
 
 @support_spec_from_matcher
-def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | None:
-    """Return the support constraints for a family/category, or None if unsupported."""
+def get_support_spec(category: SpriteCategory) -> Support | None:
+    """Return the support constraints for a category, or None if unsupported."""
     # fmt: off
     excluded_trainers = (
         "aqua-leader-archie", "arena-tycoon-greta", "champion-wallace", "dome-ace-tucker",
@@ -39,26 +38,26 @@ def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | 
         "pike-queen-lucy", "pyramid-king-brandon", "red", "salon-maiden-anabel",
     )
     # fmt: on
-    match family, category:
-        case AssetFamily.POKEMON, (
+    match category:
+        case (
             PokemonCategory.FRONT_REGULAR
             | PokemonCategory.BACK_REGULAR
             | PokemonCategory.FRONT_SHINY
             | PokemonCategory.BACK_SHINY
         ):
             return Support(max_gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))
-        case AssetFamily.TRAINER, TrainerCategory.FRONT:
+        case TrainerCategory.FRONT:
             return Support(min_gen=3, max_gen=3, version="rse", exclude=excluded_trainers)
         case _:
             return None
 
 
 def _render_trainer(
-    request: TrainerRequest,
+    sprite: TrainerSprite,
     pokeruby: Path,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    sprite_name = request.asset.slug.replace("-", "_")
+    sprite_name = sprite.asset.slug.replace("-", "_")
     if sprite_name == "leader_wallace":
         sprite_name = "wallace"
     elif sprite_name == "champion_steven":
@@ -94,17 +93,17 @@ def _render_trainer(
 
 @require_supported(get_support_spec)
 def render(
-    request: SpriteRequest,
+    sprite: Sprite,
     pokeruby: Path,
     *,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Ruby/Sapphire sprite."""
-    if isinstance(request, TrainerRequest):
-        return _render_trainer(request, pokeruby, rgb555_conversion_method)
+    if isinstance(sprite, TrainerSprite):
+        return _render_trainer(sprite, pokeruby, rgb555_conversion_method)
 
-    category = request.category
-    pokemon = request.asset
+    category = sprite.category
+    pokemon = sprite.asset
     species = pokemon.species.replace("-", "_")
     src = pokeruby / "graphics" / "pokemon" / species
 

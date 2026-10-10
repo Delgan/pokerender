@@ -16,39 +16,38 @@ from .._rendering import (
 )
 from .._support import Support, support_spec_from_matcher
 from ..assets import (
-    AssetCategory,
-    AssetFamily,
     PokemonCategory,
-    SpriteRequest,
+    Sprite,
+    SpriteCategory,
     TrainerCategory,
-    TrainerRequest,
+    TrainerSprite,
 )
 from ._palette import read_jasc_palette
 
 
 @support_spec_from_matcher
-def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | None:
-    """Return the support constraints for a family/category, or None if unsupported."""
-    match family, category:
-        case AssetFamily.POKEMON, (
+def get_support_spec(category: SpriteCategory) -> Support | None:
+    """Return the support constraints for a category, or None if unsupported."""
+    match category:
+        case (
             PokemonCategory.FRONT_REGULAR
             | PokemonCategory.BACK_REGULAR
             | PokemonCategory.FRONT_SHINY
             | PokemonCategory.BACK_SHINY
         ):
             return Support(max_gen=3, exclude=("deoxys-speed",))
-        case AssetFamily.TRAINER, TrainerCategory.FRONT:
+        case TrainerCategory.FRONT:
             return Support(min_gen=3, max_gen=3, version="frlg")
         case _:
             return None
 
 
 def _render_trainer(
-    request: TrainerRequest,
+    sprite: TrainerSprite,
     pokefirered: Path,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    sprite_name = request.asset.slug.replace("-", "_")
+    sprite_name = sprite.asset.slug.replace("-", "_")
     if sprite_name in {"brendan", "may"}:
         sprite_name = f"ruby_sapphire_{sprite_name}"
     source_path = (
@@ -77,17 +76,17 @@ def _render_trainer(
 
 @require_supported(get_support_spec)
 def render(
-    request: SpriteRequest,
+    sprite: Sprite,
     pokefirered: Path,
     *,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one FireRed/LeafGreen sprite."""
-    if isinstance(request, TrainerRequest):
-        return _render_trainer(request, pokefirered, rgb555_conversion_method)
+    if isinstance(sprite, TrainerSprite):
+        return _render_trainer(sprite, pokefirered, rgb555_conversion_method)
 
-    category = request.category
-    pokemon = request.asset
+    category = sprite.category
+    pokemon = sprite.asset
     species = pokemon.species.replace("-", "_")
     src = pokefirered / "graphics" / "pokemon" / species
     palette_src = src

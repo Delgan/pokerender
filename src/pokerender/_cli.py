@@ -12,7 +12,7 @@ from ._downloader import clear_cache
 from ._errors import SourceResolutionError
 from ._pipeline import run
 from ._planning import (
-    SpriteTask,
+    RenderTask,
     filter_sprite_tasks,
     plan_all_sprites,
     plan_category_sprites,
@@ -28,7 +28,7 @@ from ._progress import create_progress
 from ._registry import RendererGeneration, RendererVersion
 from ._rendering import Rgb555ConversionMethod
 from ._sources import Source, prefetch_all_sources
-from .assets import AssetCategory, AssetFamily
+from .assets import AssetFamily, SpriteCategory
 from .catalog import Catalog, load_catalog
 
 
@@ -49,7 +49,7 @@ class CliContext:
 
 
 def _run_planner(
-    planner: Iterable[SpriteTask],
+    planner: Iterable[RenderTask],
     source_overrides: dict[Source, Path],
     filters: tuple[str, ...],
     output: Path | None,
@@ -113,8 +113,7 @@ def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
 
 def _category_command(
     version: RendererVersion,
-    family: AssetFamily,
-    category: AssetCategory,
+    category: SpriteCategory,
 ) -> click.Command:
     @click.command(
         name=str(category),
@@ -131,7 +130,6 @@ def _category_command(
         planner = plan_category_sprites(
             catalog=state.catalog,
             version=version,
-            family=family,
             category=category,
             slug=slug,
         )
@@ -185,7 +183,7 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
             )
 
     for category in supported_categories(version, family):
-        group.add_command(_category_command(version, family, category))
+        group.add_command(_category_command(version, category))
     return group
 
 

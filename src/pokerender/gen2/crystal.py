@@ -16,7 +16,7 @@ from .._rendering import (
     sbit_555,
 )
 from .._support import Support, support_spec_from_matcher
-from ..assets import AssetCategory, AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
+from ..assets import PokemonCategory, PokemonSprite, Sprite, SpriteCategory
 from ._palette import build_palette, finalize_canvas_palette
 
 
@@ -55,10 +55,10 @@ def _animate(src: Path) -> list[tuple[int, int]]:
 
 
 @support_spec_from_matcher
-def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | None:
-    """Return the support constraints for a family/category, or None if unsupported."""
-    match family, category:
-        case AssetFamily.POKEMON, (
+def get_support_spec(category: SpriteCategory) -> Support | None:
+    """Return the support constraints for a category, or None if unsupported."""
+    match category:
+        case (
             PokemonCategory.FRONT_REGULAR
             | PokemonCategory.BACK_REGULAR
             | PokemonCategory.FRONT_SHINY
@@ -151,7 +151,7 @@ def _animated_frames(
 
 @require_supported(get_support_spec)
 def render(
-    request: SpriteRequest,
+    sprite: Sprite,
     pokecrystal: Path,
     *,
     japanese_variant: bool = False,
@@ -161,9 +161,9 @@ def render(
     no_added_padding: bool = False,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
-    request = cast(PokemonRequest, request)
-    category = request.category
-    pokemon = request.asset
+    sprite = cast(PokemonSprite, sprite)
+    category = sprite.category
+    pokemon = sprite.asset
     species = {
         "farfetchd": "farfetch_d",
         "mr-mime": "mr__mime",
@@ -258,7 +258,7 @@ def render(
             output = BytesIO(_patch_apng_durations(output.getvalue(), duration_ticks))
         else:
             if is_back:
-                sprite = source
+                image = source
             else:
                 if source.width not in (40, 48, 56) or source.height % source.width:
                     raise ValueError(f"unsupported front sprite dimensions: {source_path}")
@@ -267,24 +267,24 @@ def render(
                     if no_added_padding
                     else {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
                 )
-                sprite = source.crop((0, 0, source.width, source.width))
+                image = source.crop((0, 0, source.width, source.width))
                 if mask is not None:
                     mask = mask.crop((0, 0, source.width, source.width))
 
-            if mask is not None and mask.size != sprite.size:
+            if mask is not None and mask.size != image.size:
                 raise ValueError(
-                    f"expected a {sprite.width}x{sprite.height} transparency mask: {mask_path}"
+                    f"expected a {image.width}x{image.height} transparency mask: {mask_path}"
                 )
 
-            palette = build_palette(sprite, shiny, palette_path, rgb555_conversion_method)
-            canvas = sprite.copy() if no_added_padding else Image.new("P", (56, 56), 4)
+            palette = build_palette(image, shiny, palette_path, rgb555_conversion_method)
+            canvas = image.copy() if no_added_padding else Image.new("P", (56, 56), 4)
             canvas.putpalette(palette)
             if not no_added_padding:
-                canvas.paste(sprite, offset)
+                canvas.paste(image, offset)
             if mask is not None:
                 canvas.paste(
                     4,
-                    (offset[0], offset[1], offset[0] + sprite.width, offset[1] + sprite.height),
+                    (offset[0], offset[1], offset[0] + image.width, offset[1] + image.height),
                     mask,
                 )
 

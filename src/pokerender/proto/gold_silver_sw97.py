@@ -17,7 +17,7 @@ from .._rendering import (
     sbit_555,
 )
 from .._support import Support, support_spec_from_matcher
-from ..assets import AssetCategory, AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
+from ..assets import PokemonCategory, PokemonSprite, Sprite, SpriteCategory
 
 
 def _encode_grayscale_2bit_png(image: Image.Image) -> bytes:
@@ -122,8 +122,8 @@ def _encode_sgb_png(
 
 
 @support_spec_from_matcher
-def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | None:
-    """Return support constraints for a family/category, or None if unsupported."""
+def get_support_spec(category: SpriteCategory) -> Support | None:
+    """Return support constraints for a category, or None if unsupported."""
     # fmt: off
     excluded = (
         "chikorita", "bayleef", "meganium", "cyndaquil", "quilava", "typhlosion", "totodile",
@@ -137,8 +137,8 @@ def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | 
         "suicune", "larvitar", "pupitar", "tyranitar", "lugia", "celebi",
     )
     # fmt: on
-    match family, category:
-        case AssetFamily.POKEMON, PokemonCategory.FRONT_REGULAR | PokemonCategory.BACK_REGULAR:
+    match category:
+        case PokemonCategory.FRONT_REGULAR | PokemonCategory.BACK_REGULAR:
             return Support(max_gen=2, exclude=excluded, include_prototypes=True)
         case _:
             return None
@@ -146,7 +146,7 @@ def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | 
 
 @require_supported(get_support_spec)
 def render(
-    request: SpriteRequest,
+    sprite: Sprite,
     pokegold_spaceworld: Path,
     *,
     sgb_color: bool = False,
@@ -156,18 +156,18 @@ def render(
     """Render one Silver/Gold SpaceWorld 97' sprite.
 
     Args:
-        request: The Pokémon sprite request.
+        sprite: The Pokémon sprite.
         pokegold_spaceworld: Path to the Spaceworld source repository.
         sgb_color: Apply the source game's SGB palette when enabled.
         rgb555_conversion_method: Method for expanding RGB555 palette channels.
         no_added_padding: Keep the source sprite dimensions without placement padding.
     """
-    request = cast(PokemonRequest, request)
-    is_back = request.category is PokemonCategory.BACK_REGULAR
-    species = request.asset.species.replace("-", "_")
+    sprite = cast(PokemonSprite, sprite)
+    is_back = sprite.category is PokemonCategory.BACK_REGULAR
+    species = sprite.asset.species.replace("-", "_")
     palette_species = species.upper()
     if species == "unown":
-        species = f"unown_{request.asset.variant or 'a'}"
+        species = f"unown_{sprite.asset.variant or 'a'}"
     elif species == "mr_mime":
         species = "mrmime"
         palette_species = "MRMIME"

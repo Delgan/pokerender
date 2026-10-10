@@ -14,15 +14,15 @@ from .._rendering import (
     sbit_555,
 )
 from .._support import Support, support_spec_from_matcher
-from ..assets import AssetCategory, AssetFamily, PokemonCategory, PokemonRequest, SpriteRequest
+from ..assets import PokemonCategory, PokemonSprite, Sprite, SpriteCategory
 from ._palette import build_palette, finalize_canvas_palette
 
 
 @support_spec_from_matcher
-def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | None:
-    """Return the support constraints for a family/category, or None if unsupported."""
-    match family, category:
-        case AssetFamily.POKEMON, (
+def get_support_spec(category: SpriteCategory) -> Support | None:
+    """Return the support constraints for a category, or None if unsupported."""
+    match category:
+        case (
             PokemonCategory.FRONT_REGULAR
             | PokemonCategory.BACK_REGULAR
             | PokemonCategory.FRONT_SHINY
@@ -35,7 +35,7 @@ def get_support_spec(family: AssetFamily, category: AssetCategory) -> Support | 
 
 @require_supported(get_support_spec)
 def render(
-    request: SpriteRequest,
+    sprite: Sprite,
     pokegold: Path,
     *,
     japanese_variant: bool = False,
@@ -44,9 +44,9 @@ def render(
     no_added_padding: bool = False,
 ) -> RenderedSprite:
     """Render one Silver sprite."""
-    request = cast(PokemonRequest, request)
-    category = request.category
-    pokemon = request.asset
+    sprite = cast(PokemonSprite, sprite)
+    category = sprite.category
+    pokemon = sprite.asset
     species = {
         "farfetchd": "farfetch_d",
         "mr-mime": "mr__mime",
