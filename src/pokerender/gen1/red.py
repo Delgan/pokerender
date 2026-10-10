@@ -4,10 +4,10 @@ from pathlib import Path
 
 from .._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported
 from .._support import Support, support_spec_from_matcher
-from ..assets import Sprite, SpriteCategory
+from ..assets import PokemonSprite, Sprite, SpriteCategory, TrainerSprite
 
 
-@support_spec_from_matcher
+@support_spec_from_matcher((PokemonSprite, TrainerSprite))
 def get_support_spec(category: SpriteCategory) -> Support | None:
     """Return the support constraints for a category, or None if unsupported."""
     # Red is not implemented yet: register it as providing no sprite at all.

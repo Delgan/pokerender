@@ -17,6 +17,7 @@ from .._rendering import (
 from .._support import Support, support_spec_from_matcher
 from ..assets import (
     PokemonCategory,
+    PokemonSprite,
     Sprite,
     SpriteCategory,
     TrainerCategory,
@@ -25,7 +26,7 @@ from ..assets import (
 from ._palette import read_jasc_palette
 
 
-@support_spec_from_matcher
+@support_spec_from_matcher((PokemonSprite, TrainerSprite))
 def get_support_spec(category: SpriteCategory) -> Support | None:
     """Return the support constraints for a category, or None if unsupported."""
     match category:

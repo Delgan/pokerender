@@ -5,7 +5,6 @@ import struct
 import zlib
 from io import BytesIO
 from pathlib import Path
-from typing import cast
 
 from PIL import Image
 
@@ -17,7 +16,7 @@ from .._rendering import (
     sbit_555,
 )
 from .._support import Support, support_spec_from_matcher
-from ..assets import PokemonCategory, PokemonSprite, Sprite, SpriteCategory
+from ..assets import PokemonCategory, PokemonSprite, SpriteCategory
 
 
 def _encode_grayscale_2bit_png(image: Image.Image) -> bytes:
@@ -121,7 +120,7 @@ def _encode_sgb_png(
     return output.getvalue()
 
 
-@support_spec_from_matcher
+@support_spec_from_matcher((PokemonSprite,))
 def get_support_spec(category: SpriteCategory) -> Support | None:
     """Return support constraints for a category, or None if unsupported."""
     # fmt: off
@@ -146,7 +145,7 @@ def get_support_spec(category: SpriteCategory) -> Support | None:
 
 @require_supported(get_support_spec)
 def render(
-    sprite: Sprite,
+    sprite: PokemonSprite,
     pokegold_spaceworld: Path,
     *,
     sgb_color: bool = False,
@@ -162,7 +161,6 @@ def render(
         rgb555_conversion_method: Method for expanding RGB555 palette channels.
         no_added_padding: Keep the source sprite dimensions without placement padding.
     """
-    sprite = cast(PokemonSprite, sprite)
     is_back = sprite.category is PokemonCategory.BACK_REGULAR
     species = sprite.asset.species.replace("-", "_")
     palette_species = species.upper()

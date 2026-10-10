@@ -3,12 +3,15 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import singledispatchmethod
+from typing import Generic, TypeGuard, TypeVar
 
 from .assets import AssetFamily, Sprite, SpriteCategory, categories_for_family
 from .catalog import Pokemon, Trainer
 
 type SupportFor = Callable[[SpriteCategory], "Support | None"]
-type SupportSpecGetter = Callable[[], "SupportSpec"]
+type SupportSpecGetter[S: Sprite = Sprite] = Callable[[], "SupportSpec[S]"]
+
+SpriteT_co = TypeVar("SpriteT_co", bound=Sprite, default=Sprite, covariant=True)
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,9 +51,10 @@ class Support:
 
 
 @dataclass(frozen=True, slots=True)
-class SupportSpec:
+class SupportSpec(Generic[SpriteT_co]):
     """Public query interface for a renderer's sprite support."""
 
+    _sprite_type: tuple[type[SpriteT_co], ...]
     _support_for: SupportFor
 
     def families(self) -> tuple[AssetFamily, ...]:
@@ -72,17 +76,25 @@ class SupportSpec:
             if self._support_for(category) is not None
         )
 
-    def supports(self, sprite: Sprite) -> bool:
-        """Return whether a sprite is supported."""
+    def supports(self, sprite: Sprite) -> TypeGuard[SpriteT_co]:
+        """Return whether a sprite has the accepted type and support constraints."""
+        if not isinstance(sprite, self._sprite_type):
+            return False
         support = self._support_for(sprite.category)
         return support is not None and support.matches(sprite.asset)
 
 
-def support_spec_from_matcher(support_for: SupportFor) -> SupportSpecGetter:
-    """Turn a category support matcher into a cached support-spec getter."""
-    spec = SupportSpec(support_for)
+def support_spec_from_matcher[S: Sprite](
+    sprite_type: tuple[type[S], ...],
+) -> Callable[[SupportFor], SupportSpecGetter[S]]:
+    """Turn a category support matcher into a cached, typed support-spec getter."""
 
-    def get_support_spec() -> SupportSpec:
-        return spec
+    def decorator(support_for: SupportFor) -> SupportSpecGetter[S]:
+        spec = SupportSpec[S](sprite_type, support_for)
 
-    return get_support_spec
+        def get_support_spec() -> SupportSpec[S]:
+            return spec
+
+        return get_support_spec
+
+    return decorator

@@ -3,7 +3,6 @@
 from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
-from typing import cast
 
 from PIL import Image
 
@@ -14,11 +13,11 @@ from .._rendering import (
     sbit_555,
 )
 from .._support import Support, support_spec_from_matcher
-from ..assets import PokemonCategory, PokemonSprite, Sprite, SpriteCategory
+from ..assets import PokemonCategory, PokemonSprite, SpriteCategory
 from ._palette import build_palette, finalize_canvas_palette
 
 
-@support_spec_from_matcher
+@support_spec_from_matcher((PokemonSprite,))
 def get_support_spec(category: SpriteCategory) -> Support | None:
     """Return the support constraints for a category, or None if unsupported."""
     match category:
@@ -35,7 +34,7 @@ def get_support_spec(category: SpriteCategory) -> Support | None:
 
 @require_supported(get_support_spec)
 def render(
-    sprite: Sprite,
+    sprite: PokemonSprite,
     pokegold: Path,
     *,
     japanese_variant: bool = False,
@@ -44,7 +43,6 @@ def render(
     no_added_padding: bool = False,
 ) -> RenderedSprite:
     """Render one Silver sprite."""
-    sprite = cast(PokemonSprite, sprite)
     category = sprite.category
     pokemon = sprite.asset
     species = {

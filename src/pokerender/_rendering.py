@@ -15,7 +15,7 @@ from ._errors import SpriteUnavailableError
 from ._support import SupportSpecGetter
 from .assets import Sprite
 
-type SupportedRenderer[**P, R] = Callable[Concatenate[Sprite, P], R]
+type SupportedRenderer[S: Sprite, **P, R] = Callable[Concatenate[S, P], R]
 
 
 def rgb888_to_rgb555(color: tuple[int, int, int]) -> tuple[int, int, int]:
@@ -85,12 +85,12 @@ class RenderedSprite:
         return image
 
 
-def require_supported[**P, R](
-    get_support_spec: SupportSpecGetter,
-) -> Callable[[SupportedRenderer[P, R]], SupportedRenderer[P, R]]:
-    """Decorate a renderer with its version-specific availability check."""
+def require_supported[S: Sprite, **P, R](
+    get_support_spec: SupportSpecGetter[S],
+) -> Callable[[SupportedRenderer[S, P, R]], SupportedRenderer[Sprite, P, R]]:
+    """Widen a renderer's sprite input with a typed availability check."""
 
-    def decorator(render: SupportedRenderer[P, R]) -> SupportedRenderer[P, R]:
+    def decorator(render: SupportedRenderer[S, P, R]) -> SupportedRenderer[Sprite, P, R]:
         support_spec = get_support_spec()
         *_, gen, version = render.__module__.split(".")[-2:]
         version = version.replace("_", "-")
