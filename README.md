@@ -54,7 +54,7 @@ pokegold_repo = Path("/path/to/pret/pokegold")
 # Select one Pokémon to render.
 pokemon = by_slug(catalog, "bulbasaur")
 
-# Choose the type of sprite.
+# Choose the type of sprite to render.
 sprite = PokemonSprite(pokemon, PokemonCategory.FRONT_REGULAR)
 
 # Generate sprite as a PNG image.
@@ -66,9 +66,9 @@ result.save_to(Path("bulbasaur.png"))
 
 Contributions are very welcome!
 
-If you notice sprite inaccuracies or bugs, or have ideas to discuss, please [open an issue](https://github.com/Delgan/pokerender/issues/new).
+If you notice sprite inaccuracies or bugs, have ideas to discuss, or would like support for a new kind of sprite in a specific game, please [open an issue](https://github.com/Delgan/pokerender/issues/new) and let me know.
 
-Have a fix, an improvement, or a new sprite generation function to share? Please [submit a pull request](https://github.com/Delgan/pokerender/pulls). Your contributions make PokéRender more complete and accurate.
+Have a fix, an improvement, or a new sprite generation function to share? Please [submit a pull request](https://github.com/Delgan/pokerender/pulls). I'd love to include your work to make PokéRender more complete.
 
 ## Legal
 
