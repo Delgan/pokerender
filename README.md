@@ -59,3 +59,11 @@ request = PokemonRequest(pokemon, PokemonCategory.FRONT_REGULAR)
 sprite = gold.render(request, pokegold_repo)
 sprite.save_to(Path("bulbasaur.png"))
 ```
+
+## Legal
+
+PokéRender is an unofficial project and is not affiliated with or endorsed by the Pokémon rights holders.
+
+PokéRender’s MIT License applies to its original code and documentation only. Pokémon game artwork, whether obtained from external sources or reproduced in generated sprites, remains subject to the rights of its respective owners. This project does not claim ownership of that artwork.
+
+PokéRender does not grant permission to use or distribute Pokémon game artwork or generated sprites. You are responsible for ensuring that your use or distribution complies with applicable law and any applicable license or permission from the rights holders.
