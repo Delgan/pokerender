@@ -1,12 +1,12 @@
 """Generation 3 Emerald renderer."""
 
-from functools import singledispatch
 from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImagePalette
 
+from .. import _dispatch as dispatch
 from .._rendering import (
     RenderedSprite,
     Rgb555ConversionMethod,
@@ -49,7 +49,7 @@ def get_support_spec(category: SpriteCategory) -> Support | None:
             return None
 
 
-@singledispatch
+@dispatch.declare
 @require_supported(get_support_spec)
 def render(
     sprite: Sprite,
@@ -61,7 +61,7 @@ def render(
     raise NotImplementedError
 
 
-@render.register
+@dispatch.register(render)
 def _(
     sprite: PokemonSprite,
     pokeemerald: Path,
@@ -137,7 +137,7 @@ def _(
     return RenderedSprite(output.getvalue())
 
 
-@render.register
+@dispatch.register(render)
 def _(
     sprite: TrainerSprite,
     pokeemerald: Path,
