@@ -1,5 +1,6 @@
 """Registry of renderer implementations."""
 
+from dataclasses import dataclass
 from enum import StrEnum
 from typing import Protocol, assert_never
 
@@ -39,82 +40,37 @@ class RendererVersion(StrEnum):
     GOLD_SILVER_SW97 = "gold-silver-sw97"
 
 
-def get_renderer(version: RendererVersion) -> Renderer:
-    """Return the renderer for a version."""
+@dataclass(frozen=True, slots=True)
+class RendererInfo:
+    """Renderer implementation and generation metadata for a version."""
+
+    renderer: Renderer
+    generation: RendererGeneration
+    pokedex_generation: int
+
+
+def get_renderer_info(version: RendererVersion) -> RendererInfo:
+    """Return the renderer implementation and metadata for a version."""
     match version:
         case RendererVersion.RED:
-            return gen1.red
+            return RendererInfo(gen1.red, RendererGeneration.GEN1, 1)
         case RendererVersion.BLUE:
-            return gen1.blue
+            return RendererInfo(gen1.blue, RendererGeneration.GEN1, 1)
         case RendererVersion.YELLOW:
-            return gen1.yellow
+            return RendererInfo(gen1.yellow, RendererGeneration.GEN1, 1)
         case RendererVersion.GOLD:
-            return gen2.gold
+            return RendererInfo(gen2.gold, RendererGeneration.GEN2, 2)
         case RendererVersion.SILVER:
-            return gen2.silver
+            return RendererInfo(gen2.silver, RendererGeneration.GEN2, 2)
         case RendererVersion.CRYSTAL:
-            return gen2.crystal
+            return RendererInfo(gen2.crystal, RendererGeneration.GEN2, 2)
         case RendererVersion.FIRERED_LEAFGREEN:
-            return gen3.firered_leafgreen
+            return RendererInfo(gen3.firered_leafgreen, RendererGeneration.GEN3, 3)
         case RendererVersion.RUBY_SAPPHIRE:
-            return gen3.ruby_sapphire
+            return RendererInfo(gen3.ruby_sapphire, RendererGeneration.GEN3, 3)
         case RendererVersion.EMERALD:
-            return gen3.emerald
+            return RendererInfo(gen3.emerald, RendererGeneration.GEN3, 3)
         case RendererVersion.GOLD_SILVER_SW97:
-            return proto.gold_silver_sw97
-        case _:
-            assert_never(version)
-
-
-def get_generation(version: RendererVersion) -> RendererGeneration:
-    """Return the renderer generation associated with a version."""
-    match version:
-        case RendererVersion.RED:
-            return RendererGeneration.GEN1
-        case RendererVersion.BLUE:
-            return RendererGeneration.GEN1
-        case RendererVersion.YELLOW:
-            return RendererGeneration.GEN1
-        case RendererVersion.GOLD:
-            return RendererGeneration.GEN2
-        case RendererVersion.SILVER:
-            return RendererGeneration.GEN2
-        case RendererVersion.CRYSTAL:
-            return RendererGeneration.GEN2
-        case RendererVersion.FIRERED_LEAFGREEN:
-            return RendererGeneration.GEN3
-        case RendererVersion.RUBY_SAPPHIRE:
-            return RendererGeneration.GEN3
-        case RendererVersion.EMERALD:
-            return RendererGeneration.GEN3
-        case RendererVersion.GOLD_SILVER_SW97:
-            return RendererGeneration.PROTO
-        case _:
-            assert_never(version)
-
-
-def get_pokedex_generation(version: RendererVersion) -> int:
-    """Return the Pokédex generation associated with a renderer version."""
-    match version:
-        case RendererVersion.RED:
-            return 1
-        case RendererVersion.BLUE:
-            return 1
-        case RendererVersion.YELLOW:
-            return 1
-        case RendererVersion.GOLD:
-            return 2
-        case RendererVersion.SILVER:
-            return 2
-        case RendererVersion.CRYSTAL:
-            return 2
-        case RendererVersion.FIRERED_LEAFGREEN:
-            return 3
-        case RendererVersion.RUBY_SAPPHIRE:
-            return 3
-        case RendererVersion.EMERALD:
-            return 3
-        case RendererVersion.GOLD_SILVER_SW97:
-            return 2
+            return RendererInfo(proto.gold_silver_sw97, RendererGeneration.PROTO, 2)
         case _:
             assert_never(version)

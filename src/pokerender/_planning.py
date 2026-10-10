@@ -8,9 +8,7 @@ from typing import assert_never
 from ._registry import (
     RendererGeneration,
     RendererVersion,
-    get_generation,
-    get_pokedex_generation,
-    get_renderer,
+    get_renderer_info,
 )
 from .assets import (
     AssetFamily,
@@ -35,7 +33,7 @@ class RenderTask:
     @property
     def generation(self) -> RendererGeneration:
         """Return the renderer generation containing this task."""
-        return get_generation(self.version)
+        return get_renderer_info(self.version).generation
 
     @property
     def family(self) -> AssetFamily:
@@ -84,26 +82,30 @@ def filter_sprite_tasks(tasks: Iterable[RenderTask], patterns: tuple[str, ...]):
 
 def supported_generations() -> tuple[RendererGeneration, ...]:
     """Return the supported generations."""
-    return tuple(sorted({get_generation(version) for version in RendererVersion}))
+    return tuple(sorted({get_renderer_info(version).generation for version in RendererVersion}))
 
 
 def supported_versions(generation: RendererGeneration) -> tuple[RendererVersion, ...]:
     """Return the supported versions for a generation."""
     if generation not in supported_generations():
         raise ValueError(f"unsupported generation: {generation}")
-    return tuple(version for version in RendererVersion if get_generation(version) is generation)
+    return tuple(
+        version
+        for version in RendererVersion
+        if get_renderer_info(version).generation is generation
+    )
 
 
 def supported_families(version: RendererVersion) -> tuple[AssetFamily, ...]:
     """Return the asset families supported by a renderer version."""
-    return get_renderer(version).get_support_spec().families()
+    return get_renderer_info(version).renderer.get_support_spec().families()
 
 
 def supported_categories(
     version: RendererVersion, family: AssetFamily
 ) -> tuple[SpriteCategory, ...]:
     """Return the categories supported for a family and renderer version."""
-    support_spec = get_renderer(version).get_support_spec()
+    support_spec = get_renderer_info(version).renderer.get_support_spec()
     if family not in support_spec.families():
         raise ValueError(f"unsupported family for {version}: {family}")
     return support_spec.categories(family)
@@ -117,12 +119,13 @@ def plan_category_sprites(
     slug: str | None,
 ):
     """Yield tasks for one category."""
-    support_spec = get_renderer(version).get_support_spec()
+    renderer_info = get_renderer_info(version)
+    support_spec = renderer_info.renderer.get_support_spec()
     family = family_for_category(category)
     if category not in support_spec.categories(family):
         raise ValueError(f"unsupported category for {version}/{family}: {category}")
 
-    pokedex_generation = get_pokedex_generation(version)
+    pokedex_generation = renderer_info.pokedex_generation
 
     match category, slug:
         case PokemonCategory(), str():
