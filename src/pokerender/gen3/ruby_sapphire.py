@@ -1,34 +1,21 @@
 """Generation 3 Ruby/Sapphire renderer."""
 
-from importlib.resources import files
-from io import BytesIO
-from pathlib import Path
+__all__ = ["get_support_spec", "render"]
 
-from PIL import Image, ImagePalette
+from importlib.resources import files as _files
+from io import BytesIO as _BytesIO
+from pathlib import Path as _Path
 
-from .. import _dispatch as dispatch
-from .._rendering import (
-    RenderedSprite,
-    Rgb555ConversionMethod,
-    require_supported,
-    rgb555_to_rgb888,
-    rgb888_to_rgb555,
-    sbit_555,
-)
-from .._support import Support, support_spec_from_matcher
-from ..assets import (
-    PokemonCategory,
-    PokemonSprite,
-    Sprite,
-    SpriteCategory,
-    TrainerCategory,
-    TrainerSprite,
-)
-from ._palette import read_jasc_palette
+from PIL import Image as _Image
+from PIL import ImagePalette as _ImagePalette
+
+from .. import _dispatch, _rendering, _support
+from .. import assets as _assets
+from . import _palette
 
 
-@support_spec_from_matcher((PokemonSprite, TrainerSprite))
-def get_support_spec(category: SpriteCategory) -> Support | None:
+@_support.support_spec_from_matcher((_assets.PokemonSprite, _assets.TrainerSprite))
+def get_support_spec(category: _assets.SpriteCategory) -> _support.Support | None:
     """Return the support constraints for a category, or None if unsupported."""
     # fmt: off
     excluded_trainers = (
@@ -42,37 +29,41 @@ def get_support_spec(category: SpriteCategory) -> Support | None:
     # fmt: on
     match category:
         case (
-            PokemonCategory.FRONT_REGULAR
-            | PokemonCategory.BACK_REGULAR
-            | PokemonCategory.FRONT_SHINY
-            | PokemonCategory.BACK_SHINY
+            _assets.PokemonCategory.FRONT_REGULAR
+            | _assets.PokemonCategory.BACK_REGULAR
+            | _assets.PokemonCategory.FRONT_SHINY
+            | _assets.PokemonCategory.BACK_SHINY
         ):
-            return Support(max_gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))
-        case TrainerCategory.FRONT:
-            return Support(min_gen=3, max_gen=3, version="rse", exclude=excluded_trainers)
+            return _support.Support(
+                max_gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed")
+            )
+        case _assets.TrainerCategory.FRONT:
+            return _support.Support(min_gen=3, max_gen=3, version="rse", exclude=excluded_trainers)
         case _:
             return None
 
 
-@dispatch.declare
-@require_supported(get_support_spec)
+@_dispatch.declare
+@_rendering.require_supported(get_support_spec)
 def render(
-    sprite: Sprite,
-    pokeruby: Path,
+    sprite: _assets.Sprite,
+    pokeruby: _Path,
     *,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-) -> RenderedSprite:
+    rgb555_conversion_method: _rendering.Rgb555ConversionMethod = (
+        _rendering.Rgb555ConversionMethod.SCALE_ROUND
+    ),
+) -> _rendering.RenderedSprite:
     """Render one Ruby/Sapphire sprite."""
     raise NotImplementedError
 
 
-@dispatch.register(render)
+@_dispatch.register(render)
 def _(
-    sprite: PokemonSprite,
-    pokeruby: Path,
+    sprite: _assets.PokemonSprite,
+    pokeruby: _Path,
     *,
-    rgb555_conversion_method: Rgb555ConversionMethod,
-) -> RenderedSprite:
+    rgb555_conversion_method: _rendering.Rgb555ConversionMethod,
+) -> _rendering.RenderedSprite:
     category = sprite.category
     pokemon = sprite.asset
     species = pokemon.species.replace("-", "_")
@@ -97,39 +88,40 @@ def _(
         palette_suffix = "_shiny" if category.endswith("-shiny") else ""
         palette_name = f"{variant}_form{palette_suffix}"
 
-    colors = read_jasc_palette(src / f"{palette_name}.pal")
+    colors = _palette.read_jasc_palette(src / f"{palette_name}.pal")
     if len(colors) != 16:
         raise ValueError(f"expected 16 palette entries, got {len(colors)}")
 
     colors = tuple(
-        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
+        _rendering.rgb555_to_rgb888(_rendering.rgb888_to_rgb555(color), rgb555_conversion_method)
+        for color in colors
     )
-    palette = ImagePalette.ImagePalette(
+    palette = _ImagePalette.ImagePalette(
         "RGB", bytes(component for color in colors for component in color)
     )
 
-    output = BytesIO()
-    with Image.open(src / f"{template_name}.png") as image:
+    output = _BytesIO()
+    with _Image.open(src / f"{template_name}.png") as image:
         image.load()
         if pokemon.species == "spinda" and category.startswith("front-"):
-            spots_pattern = files("pokerender").joinpath(
+            spots_pattern = _files("pokerender").joinpath(
                 "_data", "gen3-spinda-masks", "ruby-sapphire.png"
             )
-            with spots_pattern.open("rb") as mask_file, Image.open(mask_file) as mask:
+            with spots_pattern.open("rb") as mask_file, _Image.open(mask_file) as mask:
                 image.paste(mask, mask=mask.convert("RGBA"))
         image.putpalette(palette)
-        image.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
+        image.save(output, format="PNG", bits=4, pnginfo=_rendering.sbit_555(), compress_level=9)
 
-    return RenderedSprite(output.getvalue())
+    return _rendering.RenderedSprite(output.getvalue())
 
 
-@dispatch.register(render)
+@_dispatch.register(render)
 def _(
-    sprite: TrainerSprite,
-    pokeruby: Path,
+    sprite: _assets.TrainerSprite,
+    pokeruby: _Path,
     *,
-    rgb555_conversion_method: Rgb555ConversionMethod,
-) -> RenderedSprite:
+    rgb555_conversion_method: _rendering.Rgb555ConversionMethod,
+) -> _rendering.RenderedSprite:
     sprite_name = sprite.asset.slug.replace("-", "_")
     if sprite_name == "leader_wallace":
         sprite_name = "wallace"
@@ -137,8 +129,8 @@ def _(
         sprite_name = "steven"
     source_path = pokeruby / "graphics" / "trainers" / f"{sprite_name}.png"
 
-    output = BytesIO()
-    with Image.open(source_path) as source:
+    output = _BytesIO()
+    with _Image.open(source_path) as source:
         source.load()
         source_palette = source.getpalette()
         if source_palette is None or len(source_palette) < 48:
@@ -152,13 +144,16 @@ def _(
             for index in range(0, 48, 3)
         )
         colors = tuple(
-            rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
+            _rendering.rgb555_to_rgb888(
+                _rendering.rgb888_to_rgb555(color), rgb555_conversion_method
+            )
+            for color in colors
         )
         source.putpalette(
-            ImagePalette.ImagePalette(
+            _ImagePalette.ImagePalette(
                 "RGB", bytes(component for color in colors for component in color)
             )
         )
-        source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
+        source.save(output, format="PNG", bits=4, pnginfo=_rendering.sbit_555(), compress_level=9)
 
-    return RenderedSprite(output.getvalue())
+    return _rendering.RenderedSprite(output.getvalue())

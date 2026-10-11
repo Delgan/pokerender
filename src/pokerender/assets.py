@@ -1,20 +1,33 @@
 """Sprite categories and family-specific sprite descriptions."""
 
-from dataclasses import dataclass
-from enum import StrEnum
-from typing import assert_never
+__all__ = [
+    "AssetFamily",
+    "PokemonCategory",
+    "PokemonSprite",
+    "Sprite",
+    "SpriteCategory",
+    "TrainerCategory",
+    "TrainerSprite",
+    # Below helpers should *not* be exposed in theory. Maybe reconsider some class designs.
+    "categories_for_family",
+    "family_for_category",
+]
 
-from .catalog import Pokemon, Trainer
+import dataclasses as _dataclasses
+import enum as _enum
+import typing as _typing
+
+from . import catalog as _catalog
 
 
-class AssetFamily(StrEnum):
+class AssetFamily(_enum.StrEnum):
     """Kinds of game assets that can have rendered sprites."""
 
     POKEMON = "pokemon"
     TRAINER = "trainer"
 
 
-class PokemonCategory(StrEnum):
+class PokemonCategory(_enum.StrEnum):
     """Rendering categories for Pokémon sprites."""
 
     FRONT_REGULAR = "front-regular"
@@ -23,7 +36,7 @@ class PokemonCategory(StrEnum):
     BACK_SHINY = "back-shiny"
 
 
-class TrainerCategory(StrEnum):
+class TrainerCategory(_enum.StrEnum):
     """Rendering categories for trainer sprites."""
 
     FRONT = "front"
@@ -32,7 +45,7 @@ class TrainerCategory(StrEnum):
 type SpriteCategory = PokemonCategory | TrainerCategory
 
 
-@dataclass(frozen=True, slots=True)
+@_dataclasses.dataclass(frozen=True, slots=True)
 class _Sprite[T, C: SpriteCategory]:
     asset: T
     category: C
@@ -43,13 +56,13 @@ class _Sprite[T, C: SpriteCategory]:
         return family_for_category(self.category)
 
 
-@dataclass(frozen=True, slots=True)
-class PokemonSprite[C: PokemonCategory](_Sprite[Pokemon, C]):
+@_dataclasses.dataclass(frozen=True, slots=True)
+class PokemonSprite[C: PokemonCategory](_Sprite[_catalog.Pokemon, C]):
     """A Pokémon paired with one of its sprite categories."""
 
 
-@dataclass(frozen=True, slots=True)
-class TrainerSprite[C: TrainerCategory](_Sprite[Trainer, C]):
+@_dataclasses.dataclass(frozen=True, slots=True)
+class TrainerSprite[C: TrainerCategory](_Sprite[_catalog.Trainer, C]):
     """A trainer paired with one of its sprite categories."""
 
 
@@ -64,7 +77,7 @@ def family_for_category(category: SpriteCategory) -> AssetFamily:
         case TrainerCategory():
             return AssetFamily.TRAINER
         case _:
-            assert_never(category)
+            _typing.assert_never(category)
 
 
 def categories_for_family(family: AssetFamily) -> tuple[SpriteCategory, ...]:
@@ -75,4 +88,4 @@ def categories_for_family(family: AssetFamily) -> tuple[SpriteCategory, ...]:
         case AssetFamily.TRAINER:
             return tuple(TrainerCategory)
         case _:
-            assert_never(family)
+            _typing.assert_never(family)
