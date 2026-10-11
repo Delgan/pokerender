@@ -1,5 +1,7 @@
 """Rich progress display shared by source downloads and rendering."""
 
+from typing import override
+
 from rich.progress import (
     BarColumn,
     Column,
@@ -16,6 +18,7 @@ from rich.text import Text
 class FailureAwareBarColumn(BarColumn):
     """Render failed progress tasks as static red bars."""
 
+    @override
     def render(self, task: Task) -> ProgressBar:
         if not task.fields.get("failed"):
             return super().render(task)
@@ -38,6 +41,7 @@ class ProgressInfoColumn(ProgressColumn):
     def __init__(self) -> None:
         super().__init__(table_column=Column(width=10, justify="right"))
 
+    @override
     def render(self, task: Task) -> Text:
         if task.fields.get("kind") == "download":
             value = task.fields["downloaded"]

@@ -48,6 +48,9 @@ class CliContext:
     no_sgb_colors: bool
 
 
+_pass_cli_context = click.make_pass_decorator(CliContext)
+
+
 def _run_planner(
     planner: Iterable[RenderTask],
     source_overrides: dict[Source, Path],
@@ -124,9 +127,8 @@ def _category_command(
         short_help="Render sprites from this category.",
     )
     @click.argument("slug", required=False)
-    @click.pass_context
-    def category_command(ctx: click.Context, slug: str | None) -> None:
-        state: CliContext = ctx.find_root().obj
+    @_pass_cli_context
+    def category_command(state: CliContext, slug: str | None) -> None:
         planner = plan_category_sprites(
             catalog=state.catalog,
             version=version,
@@ -159,10 +161,9 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
         help=f"Render every {family} sprite in {version.title()}, or choose a CATEGORY.",
         short_help=f"Render {family} sprites.",
     )
-    @click.pass_context
-    def group(ctx: click.Context) -> None:
-        if ctx.invoked_subcommand is None:
-            state: CliContext = ctx.find_root().obj
+    @_pass_cli_context
+    def group(state: CliContext) -> None:
+        if click.get_current_context().invoked_subcommand is None:
             planner = plan_family_sprites(
                 catalog=state.catalog,
                 version=version,
@@ -195,10 +196,9 @@ def _version_command(version: RendererVersion) -> click.Group:
         help=f"Render every sprite in the {version.title()!r} version, or choose a FAMILY.",
         short_help="Render sprites from this version.",
     )
-    @click.pass_context
-    def group(ctx: click.Context) -> None:
-        if ctx.invoked_subcommand is None:
-            state: CliContext = ctx.find_root().obj
+    @_pass_cli_context
+    def group(state: CliContext) -> None:
+        if click.get_current_context().invoked_subcommand is None:
             planner = plan_version_sprites(
                 catalog=state.catalog,
                 version=version,
@@ -233,10 +233,9 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
             f"{'the prototypes' if generation is RendererGeneration.PROTO else 'this generation'}."
         ),
     )
-    @click.pass_context
-    def group(ctx: click.Context) -> None:
-        if ctx.invoked_subcommand is None:
-            state: CliContext = ctx.find_root().obj
+    @_pass_cli_context
+    def group(state: CliContext) -> None:
+        if click.get_current_context().invoked_subcommand is None:
             planner = plan_gen_sprites(
                 catalog=state.catalog,
                 generation=generation,

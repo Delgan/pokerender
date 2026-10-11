@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from functools import wraps
 from inspect import signature
-from typing import Any, Concatenate, get_type_hints
+from typing import Any, Concatenate, cast, get_type_hints
 
 from .assets import Sprite
 
@@ -20,7 +20,8 @@ def declare[S: Sprite, **P, R](
         registry = _registries[wrapper]
         for cls in type(s).__mro__:
             if cls in registry:
-                return registry[cls](s, *args, **kwargs)
+                handler = cast(Callable[Concatenate[S, P], R], registry[cls])
+                return handler(s, *args, **kwargs)
         return func(s, *args, **kwargs)
 
     _registries[wrapper] = {}

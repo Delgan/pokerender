@@ -47,6 +47,9 @@ select = [
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
+[tool.ty.rules]
+all = "error"
+
 [tool.typos.files]
 extend-exclude = ["src/pokerender/_data/**"]
 

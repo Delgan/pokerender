@@ -57,12 +57,12 @@ class _Sprite[T, C: SpriteCategory]:
 
 
 @_dataclasses.dataclass(frozen=True, slots=True)
-class PokemonSprite[C: PokemonCategory](_Sprite[_catalog.Pokemon, C]):
+class PokemonSprite[C: PokemonCategory = PokemonCategory](_Sprite[_catalog.Pokemon, C]):
     """A Pokémon paired with one of its sprite categories."""
 
 
 @_dataclasses.dataclass(frozen=True, slots=True)
-class TrainerSprite[C: TrainerCategory](_Sprite[_catalog.Trainer, C]):
+class TrainerSprite[C: TrainerCategory = TrainerCategory](_Sprite[_catalog.Trainer, C]):
     """A trainer paired with one of its sprite categories."""
 
 
