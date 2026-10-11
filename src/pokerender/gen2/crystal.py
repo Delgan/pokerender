@@ -50,19 +50,19 @@ def _animate(src: _Path) -> list[tuple[int, int]]:
     return animation
 
 
-@_support.support_spec_from_matcher((_assets.PokemonSprite,))
-def get_support_spec(category: _assets.SpriteCategory) -> _support.Support | None:
-    """Return the support constraints for a category, or None if unsupported."""
-    match category:
-        case (
-            _assets.PokemonCategory.FRONT_REGULAR
-            | _assets.PokemonCategory.BACK_REGULAR
-            | _assets.PokemonCategory.FRONT_SHINY
-            | _assets.PokemonCategory.BACK_SHINY
-        ):
-            return _support.Support(max_gen=2)
-        case _:
-            return None
+def get_support_spec() -> _support.SupportSpec[_assets.PokemonSprite]:
+    """Return the renderer's sprite support specification."""
+    return _support.SupportSpec(
+        _support.PokemonSupport(
+            filter=_support.CatalogFilter(max_gen=2),
+            categories=(
+                _assets.PokemonCategory.FRONT_REGULAR,
+                _assets.PokemonCategory.BACK_REGULAR,
+                _assets.PokemonCategory.FRONT_SHINY,
+                _assets.PokemonCategory.BACK_SHINY,
+            ),
+        )
+    )
 
 
 def _patch_apng_durations(apng: bytes, duration_ticks: list[int]) -> bytes:

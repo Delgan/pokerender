@@ -14,26 +14,25 @@ from .. import assets as _assets
 from . import _palette
 
 
-@_support.support_spec_from_matcher((_assets.PokemonSprite, _assets.TrainerSprite))
-def get_support_spec(category: _assets.SpriteCategory) -> _support.Support | None:
-    """Return the support constraints for a category, or None if unsupported."""
-    match category:
-        case (
-            _assets.PokemonCategory.FRONT_REGULAR
-            | _assets.PokemonCategory.BACK_REGULAR
-            | _assets.PokemonCategory.FRONT_SHINY
-            | _assets.PokemonCategory.BACK_SHINY
-        ):
-            return _support.Support(max_gen=3, exclude=("deoxys-defense", "deoxys-attack"))
-        case _assets.TrainerCategory.FRONT:
-            return _support.Support(
-                min_gen=3,
-                max_gen=3,
-                version="rse",
-                exclude=("magma-admin-f", "leader-wallace"),
-            )
-        case _:
-            return None
+def get_support_spec() -> _support.SupportSpec[_assets.PokemonSprite | _assets.TrainerSprite]:
+    """Return the renderer's sprite support specification."""
+    return _support.SupportSpec(
+        _support.PokemonSupport(
+            filter=_support.CatalogFilter(max_gen=3, exclude=("deoxys-defense", "deoxys-attack")),
+            categories=(
+                _assets.PokemonCategory.FRONT_REGULAR,
+                _assets.PokemonCategory.BACK_REGULAR,
+                _assets.PokemonCategory.FRONT_SHINY,
+                _assets.PokemonCategory.BACK_SHINY,
+            ),
+        ),
+        _support.TrainerSupport(
+            filter=_support.CatalogFilter(
+                min_gen=3, max_gen=3, version="rse", exclude=("magma-admin-f", "leader-wallace")
+            ),
+            categories=(_assets.TrainerCategory.FRONT,),
+        ),
+    )
 
 
 @_dispatch.declare

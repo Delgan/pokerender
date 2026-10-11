@@ -12,7 +12,7 @@ from PIL.Image import Image as PILImage
 from PIL.PngImagePlugin import PngInfo
 
 from ._errors import SpriteUnavailableError
-from ._support import SupportSpecGetter
+from ._support import SupportSpec
 from .assets import Sprite
 
 type SupportedRenderer[S: Sprite, **P, R] = Callable[Concatenate[S, P], R]
@@ -86,7 +86,7 @@ class RenderedSprite:
 
 
 def require_supported[S: Sprite, **P, R](
-    get_support_spec: SupportSpecGetter[S],
+    get_support_spec: Callable[[], SupportSpec[S]],
 ) -> Callable[[SupportedRenderer[S, P, R]], SupportedRenderer[Sprite, P, R]]:
     """Widen a renderer's sprite input with a typed availability check."""
 

@@ -1,22 +1,25 @@
 """Declarative descriptions of renderer sprite support."""
 
-from collections.abc import Callable
 from dataclasses import dataclass
-from functools import singledispatchmethod
-from typing import Generic, TypeGuard, TypeVar
+from typing import Generic, Never, Protocol, TypeGuard, TypeVar, overload
 
-from .assets import AssetFamily, Sprite, SpriteCategory, categories_for_family
-from .catalog import Pokemon, Trainer
-
-type SupportFor = Callable[[SpriteCategory], "Support | None"]
-type SupportSpecGetter[S: Sprite = Sprite] = Callable[[], "SupportSpec[S]"]
+from .assets import (
+    AssetFamily,
+    PokemonCategory,
+    PokemonSprite,
+    Sprite,
+    SpriteCategory,
+    TrainerCategory,
+    TrainerSprite,
+    categories_for_family,
+)
 
 SpriteT_co = TypeVar("SpriteT_co", bound=Sprite, default=Sprite, covariant=True)
 
 
 @dataclass(frozen=True, slots=True)
-class Support:
-    """Constraints an asset must satisfy to be supported in one category."""
+class CatalogFilter:
+    """Conditions selecting eligible entries from the asset catalog."""
 
     min_gen: int | None = None
     max_gen: int | None = None
@@ -24,77 +27,93 @@ class Support:
     exclude: tuple[str, ...] = ()
     include_prototypes: bool = False
 
-    @singledispatchmethod
-    def matches(self, asset: Pokemon | Trainer) -> bool:
-        """Return whether an asset satisfies these constraints."""
-        raise TypeError(f"unsupported asset type: {type(asset).__name__}")
 
-    @matches.register(Pokemon)
-    def _matches_pokemon(self, asset: Pokemon) -> bool:
-        if not self.include_prototypes and asset.is_prototype:
-            return False
-        if self.min_gen is not None and asset.generation < self.min_gen:
-            return False
-        if self.max_gen is not None and asset.generation > self.max_gen:
-            return False
-        return asset.slug not in self.exclude
+class _SupportRule[S: Sprite](Protocol):
+    @property
+    def categories(self) -> tuple[SpriteCategory, ...]: ...
 
-    @matches.register(Trainer)
-    def _matches_trainer(self, asset: Trainer) -> bool:
-        if self.version and self.version not in asset.versions:
+    def supports(self, sprite: Sprite) -> TypeGuard[S]: ...
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PokemonSupport:
+    """One catalog filter applied to a group of Pokémon categories."""
+
+    filter: CatalogFilter
+    categories: tuple[PokemonCategory, ...]
+
+    def supports(self, sprite: Sprite) -> TypeGuard[PokemonSprite]:
+        """Return whether a Pokémon sprite satisfies its category's constraints."""
+        if not isinstance(sprite, PokemonSprite):
             return False
-        if self.min_gen is not None and asset.generation < self.min_gen:
+        if sprite.category not in self.categories:
             return False
-        if self.max_gen is not None and asset.generation > self.max_gen:
+        catalog_filter = self.filter
+        pokemon = sprite.asset
+        if not catalog_filter.include_prototypes and pokemon.is_prototype:
             return False
-        return asset.slug not in self.exclude
+        if catalog_filter.min_gen is not None and pokemon.generation < catalog_filter.min_gen:
+            return False
+        if catalog_filter.max_gen is not None and pokemon.generation > catalog_filter.max_gen:
+            return False
+        return pokemon.slug not in catalog_filter.exclude
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class TrainerSupport:
+    """One catalog filter applied to a group of trainer categories."""
+
+    filter: CatalogFilter
+    categories: tuple[TrainerCategory, ...]
+
+    def supports(self, sprite: Sprite) -> TypeGuard[TrainerSprite]:
+        """Return whether a trainer sprite satisfies its category's constraints."""
+        if not isinstance(sprite, TrainerSprite):
+            return False
+        if sprite.category not in self.categories:
+            return False
+        catalog_filter = self.filter
+        trainer = sprite.asset
+        if catalog_filter.version and catalog_filter.version not in trainer.versions:
+            return False
+        if catalog_filter.min_gen is not None and trainer.generation < catalog_filter.min_gen:
+            return False
+        if catalog_filter.max_gen is not None and trainer.generation > catalog_filter.max_gen:
+            return False
+        return trainer.slug not in catalog_filter.exclude
 
 
 @dataclass(frozen=True, slots=True)
 class SupportSpec(Generic[SpriteT_co]):
-    """Public query interface for a renderer's sprite support."""
+    """Public query interface for a renderer's sprite support.
 
-    _sprite_type: tuple[type[SpriteT_co], ...]
-    _support_for: SupportFor
+    Rules sharing a category are alternatives: any matching filter grants support.
+    """
+
+    rules: tuple[_SupportRule[SpriteT_co], ...]
+
+    @overload
+    def __init__(self: "SupportSpec[Never]") -> None: ...
+
+    @overload
+    def __init__(self, *rules: _SupportRule[SpriteT_co]) -> None: ...
+
+    def __init__(self, *rules: _SupportRule[SpriteT_co]) -> None:
+        """Create a specification from zero or more typed support rules."""
+        object.__setattr__(self, "rules", rules)
 
     def families(self) -> tuple[AssetFamily, ...]:
         """Return the families with at least one supported category."""
-        return tuple(
-            family
-            for family in AssetFamily
-            if any(
-                self._support_for(category) is not None
-                for category in categories_for_family(family)
-            )
-        )
+        return tuple(family for family in AssetFamily if self.categories(family))
 
     def categories(self, family: AssetFamily) -> tuple[SpriteCategory, ...]:
         """Return the categories supported for a family."""
         return tuple(
             category
             for category in categories_for_family(family)
-            if self._support_for(category) is not None
+            if any(category in rule.categories for rule in self.rules)
         )
 
     def supports(self, sprite: Sprite) -> TypeGuard[SpriteT_co]:
-        """Return whether a sprite has the accepted type and support constraints."""
-        if not isinstance(sprite, self._sprite_type):
-            return False
-        support = self._support_for(sprite.category)
-        return support is not None and support.matches(sprite.asset)
-
-
-def support_spec_from_matcher[S: Sprite](
-    sprite_type: tuple[type[S], ...],
-) -> Callable[[SupportFor], SupportSpecGetter[S]]:
-    """Turn a category support matcher into a cached, typed support-spec getter."""
-
-    def decorator(support_for: SupportFor) -> SupportSpecGetter[S]:
-        spec = SupportSpec[S](sprite_type, support_for)
-
-        def get_support_spec() -> SupportSpec[S]:
-            return spec
-
-        return get_support_spec
-
-    return decorator
+        """Return whether any rule supports a sprite, narrowing its type."""
+        return any(rule.supports(sprite) for rule in self.rules)

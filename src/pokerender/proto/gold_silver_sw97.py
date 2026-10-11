@@ -115,27 +115,31 @@ def _encode_sgb_png(
     return output.getvalue()
 
 
-@_support.support_spec_from_matcher((_assets.PokemonSprite,))
-def get_support_spec(category: _assets.SpriteCategory) -> _support.Support | None:
-    """Return support constraints for a category, or None if unsupported."""
+def get_support_spec() -> _support.SupportSpec[_assets.PokemonSprite]:
+    """Return the renderer's sprite support specification."""
     # fmt: off
     excluded = (
         "chikorita", "bayleef", "meganium", "cyndaquil", "quilava", "typhlosion", "totodile",
-        "croconaw", "feraligatr", "sentret", "furret", "noctowl", "ledian", "spinarak", "ariados",
-        "crobat", "chinchou", "lanturn", "togetic", "mareep", "azumarill", "sudowoodo", "hoppip",
-        "skiploom", "jumpluff", "aipom", "sunkern", "sunflora", "yanma", "wooper", "quagsire",
-        "misdreavus", "wobbuffet", "pineco", "forretress", "dunsparce", "gligar", "granbull",
-        "qwilfish", "scizor", "shuckle", "heracross", "teddiursa", "ursaring", "slugma", "magcargo",
-        "swinub", "piloswine", "corsola", "delibird", "mantine", "skarmory", "houndour", "phanpy",
-        "stantler", "smeargle", "tyrogue", "smoochum", "elekid", "blissey", "raikou", "entei",
-        "suicune", "larvitar", "pupitar", "tyranitar", "lugia", "celebi",
+        "croconaw", "feraligatr", "sentret", "furret", "noctowl", "ledian", "spinarak",
+        "ariados", "crobat", "chinchou", "lanturn", "togetic", "mareep", "azumarill",
+        "sudowoodo", "hoppip", "skiploom", "jumpluff", "aipom", "sunkern", "sunflora", "yanma",
+        "wooper", "quagsire", "misdreavus", "wobbuffet", "pineco", "forretress", "dunsparce",
+        "gligar", "granbull", "qwilfish", "scizor", "shuckle", "heracross", "teddiursa",
+        "ursaring", "slugma", "magcargo", "swinub", "piloswine", "corsola", "delibird",
+        "mantine", "skarmory", "houndour", "phanpy", "stantler", "smeargle", "tyrogue",
+        "smoochum", "elekid", "blissey", "raikou", "entei", "suicune", "larvitar", "pupitar",
+        "tyranitar", "lugia", "celebi",
     )
     # fmt: on
-    match category:
-        case _assets.PokemonCategory.FRONT_REGULAR | _assets.PokemonCategory.BACK_REGULAR:
-            return _support.Support(max_gen=2, exclude=excluded, include_prototypes=True)
-        case _:
-            return None
+    return _support.SupportSpec(
+        _support.PokemonSupport(
+            filter=_support.CatalogFilter(max_gen=2, exclude=excluded, include_prototypes=True),
+            categories=(
+                _assets.PokemonCategory.FRONT_REGULAR,
+                _assets.PokemonCategory.BACK_REGULAR,
+            ),
+        )
+    )
 
 
 @_rendering.require_supported(get_support_spec)

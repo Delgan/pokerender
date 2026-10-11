@@ -3,16 +3,15 @@
 __all__ = ["get_support_spec", "render"]
 
 from pathlib import Path as _Path
+from typing import Never as _Never
 
 from .. import _rendering, _support
 from .. import assets as _assets
 
 
-@_support.support_spec_from_matcher((_assets.PokemonSprite, _assets.TrainerSprite))
-def get_support_spec(category: _assets.SpriteCategory) -> _support.Support | None:
-    """Return the support constraints for a category, or None if unsupported."""
-    # Blue is not implemented yet: register it as providing no sprite at all.
-    return None
+def get_support_spec() -> _support.SupportSpec[_Never]:
+    """Return the renderer's sprite support specification."""
+    return _support.SupportSpec()
 
 
 @_rendering.require_supported(get_support_spec)
