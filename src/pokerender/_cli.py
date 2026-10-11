@@ -121,7 +121,7 @@ def _category_command(
     @click.command(
         name=str(category),
         help=(
-            f"Render every sprite in the {category!r} category, "
+            f"Render every sprite in the {str(category)!r} category, "
             "or choose a SLUG to render one sprite."
         ),
         short_help="Render sprites from this category.",
