@@ -135,7 +135,7 @@ def _destination(
     output: Path | None,
     strip_components: int,
     output_as_file: bool,
-):
+) -> Path:
     """Return the PNG destination path for a rendered task."""
     if not 0 <= strip_components <= 4:
         raise ValueError(f"strip_components must be between 0 and 4: {strip_components}")
@@ -168,7 +168,7 @@ def run(
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
     no_sgb_colors: bool = False,
-):
+) -> None:
     """Resolve sources before executing tasks sequentially."""
     task_list = list(tasks)
     overrides = source_overrides or {}

@@ -1,6 +1,6 @@
 """Turn user selections into concrete, renderable sprite tasks."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import assert_never
@@ -61,7 +61,9 @@ class RenderTask:
         return f"{self.generation}/{self.version}/{self.family}/{self.category}/{self.slug}"
 
 
-def filter_sprite_tasks(tasks: Iterable[RenderTask], patterns: tuple[str, ...]):
+def filter_sprite_tasks(
+    tasks: Iterable[RenderTask], patterns: tuple[str, ...]
+) -> Iterator[RenderTask]:
     """Yield tasks matching an include pattern and no exclude pattern."""
     if not patterns:
         yield from tasks
@@ -117,7 +119,7 @@ def plan_category_sprites(
     version: RendererVersion,
     category: SpriteCategory,
     slug: str | None,
-):
+) -> Iterator[RenderTask]:
     """Yield tasks for one category."""
     renderer_info = get_renderer_info(version)
     support_spec = renderer_info.renderer.get_support_spec()
@@ -148,7 +150,9 @@ def plan_category_sprites(
             assert_never(category)
 
 
-def plan_family_sprites(*, catalog: Catalog, version: RendererVersion, family: AssetFamily):
+def plan_family_sprites(
+    *, catalog: Catalog, version: RendererVersion, family: AssetFamily
+) -> Iterator[RenderTask]:
     """Yield tasks for every category in one family and version."""
     for category in supported_categories(version, family):
         yield from plan_category_sprites(
@@ -159,19 +163,19 @@ def plan_family_sprites(*, catalog: Catalog, version: RendererVersion, family: A
         )
 
 
-def plan_version_sprites(*, catalog: Catalog, version: RendererVersion):
+def plan_version_sprites(*, catalog: Catalog, version: RendererVersion) -> Iterator[RenderTask]:
     """Yield tasks for every family in one version."""
     for family in supported_families(version):
         yield from plan_family_sprites(catalog=catalog, version=version, family=family)
 
 
-def plan_gen_sprites(*, catalog: Catalog, generation: RendererGeneration):
+def plan_gen_sprites(*, catalog: Catalog, generation: RendererGeneration) -> Iterator[RenderTask]:
     """Yield tasks for every version in one generation."""
     for version in supported_versions(generation):
         yield from plan_version_sprites(catalog=catalog, version=version)
 
 
-def plan_all_sprites(*, catalog: Catalog):
+def plan_all_sprites(*, catalog: Catalog) -> Iterator[RenderTask]:
     """Yield tasks for every supported generation, version, and family."""
     for generation in supported_generations():
         yield from plan_gen_sprites(catalog=catalog, generation=generation)

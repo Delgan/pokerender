@@ -37,6 +37,7 @@ select = [
     "B",
     "N",
     "D",
+    "ANN",
     "PT",
     "PYI",
     "RET",

@@ -14,7 +14,7 @@ from rich.progress import Progress, TaskID
 class _PoochProgressBar:
     """Adapt a Rich task to Pooch's progress-bar protocol."""
 
-    def __init__(self, progress: Progress, description: str, show_cached: bool):
+    def __init__(self, progress: Progress, description: str, show_cached: bool) -> None:
         self.progress = progress
         self.description = description
         self.show_cached = show_cached

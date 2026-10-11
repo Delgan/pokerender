@@ -37,8 +37,12 @@ def register[S: Sprite, **P, R](
     def wrapper(f: Callable[Concatenate[S, P], R]) -> Callable[Concatenate[S, P], R]:
         parameters = signature(f).parameters
 
-        def adapted(s: S, /, *args: Any, **kwargs: Any) -> R:
-            return f(s, *args, **{key: value for key, value in kwargs.items() if key in parameters})
+        def adapted(s: S, /, *args: P.args, **kwargs: P.kwargs) -> R:
+            return cast(Callable[..., R], f)(
+                s,
+                *args,
+                **{key: value for key, value in kwargs.items() if key in parameters},
+            )
 
         cls = next(iter(get_type_hints(f).values()))
         registry = _registries[dispatcher]

@@ -74,7 +74,7 @@ class RenderedSprite:
         """Return the original encoded bytes."""
         return self._data
 
-    def save_to(self, destination: Path):
+    def save_to(self, destination: Path) -> None:
         """Write the original bytes to the destination."""
         destination.write_bytes(self._data)
 
