@@ -72,18 +72,21 @@ def _run_planner(
     except ValueError as error:
         raise click.ClickException(str(error)) from error
 
+    console = Console()
+
     try:
-        with create_progress() as progress:
+        with create_progress(console) as progress:
             run(
                 tasks,
                 source_overrides,
+                progress=progress,
+                console=console,
                 output=output,
                 strip_components=strip_components,
                 output_as_file=output_as_file,
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
                 no_sgb_colors=no_sgb_colors,
-                progress=progress,
                 rgb555_conversion_method=rgb555_conversion_method,
                 japanese_variant=japanese_variant,
                 no_animation=no_animation,
@@ -407,7 +410,7 @@ def _main_command() -> click.Group:
             clear_cache()
             ctx.exit()
         if prefetch_sources_action:
-            with create_progress() as progress:
+            with create_progress(Console()) as progress:
                 failures = prefetch_all_sources(progress)
             if failures:
                 details = "\n".join(

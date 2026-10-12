@@ -4,7 +4,11 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import assert_never
 
+from rich.console import Console
+from rich.live import Live
 from rich.progress import Progress
+from rich.spinner import Spinner
+from rich.table import Table
 
 from . import gen1, gen2, gen3, proto
 from ._planning import RenderTask
@@ -159,6 +163,7 @@ def run(
     source_overrides: dict[Source, Path] | None = None,
     *,
     progress: Progress,
+    console: Console,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     japanese_variant: bool = False,
     no_animation: bool = False,
@@ -173,20 +178,25 @@ def run(
     task_list = list(tasks)
     overrides = source_overrides or {}
     sources: dict[Source, Path] = {}
-    for task in task_list:
-        source = _source_for(task.version, japanese_variant)
-        if source in sources:
-            continue
-        override = overrides.get(source)
-        if override is not None:
-            if not override.is_dir():
-                raise ValueError(f"source path is not a directory: {override}")
-            sources[source] = override
-        else:
-            sources[source] = resolve_source(source, progress)
 
     if not task_list:
         return
+
+    preparation = Table.grid()
+    preparation.add_row("Preparing game data", Spinner("simpleDots"))
+
+    with Live(preparation, console=console, transient=True):
+        for task in task_list:
+            source = _source_for(task.version, japanese_variant)
+            if source in sources:
+                continue
+            override = overrides.get(source)
+            if override is not None:
+                if not override.is_dir():
+                    raise ValueError(f"source path is not a directory: {override}")
+                sources[source] = override
+            else:
+                sources[source] = resolve_source(source, progress)
 
     render_task = progress.add_task(
         "Rendering sprites", total=len(task_list), kind="render", status=""

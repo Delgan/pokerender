@@ -2,6 +2,7 @@
 
 from typing import override
 
+from rich.console import Console
 from rich.progress import (
     BarColumn,
     Column,
@@ -52,7 +53,7 @@ class ProgressInfoColumn(ProgressColumn):
         return Text(value, justify="right")
 
 
-def create_progress() -> Progress:
+def create_progress(console: Console) -> Progress:
     """Create the shared progress display."""
     return Progress(
         TextColumn("{task.description}", table_column=Column(width=44)),
@@ -60,4 +61,5 @@ def create_progress() -> Progress:
         ProgressInfoColumn(),
         TimeElapsedColumn(),
         TextColumn("{task.fields[status]}", table_column=Column(width=5)),
+        console=console,
     )
