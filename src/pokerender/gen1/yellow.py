@@ -2,25 +2,24 @@
 
 __all__ = ["get_support_spec", "render"]
 
-from pathlib import Path as _Path
-from typing import Never as _Never
+from pathlib import Path
+from typing import Never
 
-from .. import _rendering, _support
-from .. import assets as _assets
+from .._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported
+from .._support import SupportSpec
+from ..assets import Sprite
 
 
-def get_support_spec() -> _support.SupportSpec[_Never]:
+def get_support_spec() -> SupportSpec[Never]:
     """Return the renderer's sprite support specification."""
-    return _support.SupportSpec()
+    return SupportSpec()
 
 
-@_rendering.require_supported(get_support_spec)
+@require_supported(get_support_spec)
 def render(
-    sprite: _assets.Sprite,
-    pokeyellow: _Path,
-    rgb555_conversion_method: _rendering.Rgb555ConversionMethod = (
-        _rendering.Rgb555ConversionMethod.SCALE_ROUND
-    ),
-) -> _rendering.RenderedSprite:
+    sprite: Sprite,
+    pokeyellow: Path,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+) -> RenderedSprite:
     """Render one Yellow sprite."""
     raise NotImplementedError

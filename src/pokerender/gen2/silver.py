@@ -2,44 +2,43 @@
 
 __all__ = ["get_support_spec", "render"]
 
-from importlib.resources import files as _files
-from io import BytesIO as _BytesIO
-from pathlib import Path as _Path
+from importlib.resources import files
+from io import BytesIO
+from pathlib import Path
 
-from PIL import Image as _Image
+from PIL import Image
 
-from .. import _rendering, _support
-from .. import assets as _assets
-from . import _palette
+from .._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported, sbit_555
+from .._support import CatalogFilter, PokemonSupport, SupportSpec
+from ..assets import PokemonCategory, PokemonSprite
+from ._palette import build_palette, finalize_canvas_palette
 
 
-def get_support_spec() -> _support.SupportSpec[_assets.PokemonSprite]:
+def get_support_spec() -> SupportSpec[PokemonSprite]:
     """Return the renderer's sprite support specification."""
-    return _support.SupportSpec(
-        _support.PokemonSupport(
-            filter=_support.CatalogFilter(max_gen=2),
+    return SupportSpec(
+        PokemonSupport(
+            filter=CatalogFilter(max_gen=2),
             categories=(
-                _assets.PokemonCategory.FRONT_REGULAR,
-                _assets.PokemonCategory.BACK_REGULAR,
-                _assets.PokemonCategory.FRONT_SHINY,
-                _assets.PokemonCategory.BACK_SHINY,
+                PokemonCategory.FRONT_REGULAR,
+                PokemonCategory.BACK_REGULAR,
+                PokemonCategory.FRONT_SHINY,
+                PokemonCategory.BACK_SHINY,
             ),
         )
     )
 
 
-@_rendering.require_supported(get_support_spec)
+@require_supported(get_support_spec)
 def render(
-    sprite: _assets.PokemonSprite,
-    pokegold: _Path,
+    sprite: PokemonSprite,
+    pokegold: Path,
     *,
     japanese_variant: bool = False,
-    rgb555_conversion_method: _rendering.Rgb555ConversionMethod = (
-        _rendering.Rgb555ConversionMethod.SCALE_ROUND
-    ),
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
-) -> _rendering.RenderedSprite:
+) -> RenderedSprite:
     """Render one Silver sprite."""
     category = sprite.category
     pokemon = sprite.asset
@@ -70,16 +69,16 @@ def render(
     mask_name = pokemon.slug
     mask_category = "back" if is_back else "front"
     mask_root = "silver-japanese" if japanese_variant else "silver"
-    mask_path = _files("pokerender").joinpath(
+    mask_path = files("pokerender").joinpath(
         "_data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
     )
     # Japanese mask overrides are only needed where the regional silhouette changed.
     if not mask_path.is_file() and japanese_variant:
-        mask_path = _files("pokerender").joinpath(
+        mask_path = files("pokerender").joinpath(
             "_data", "gen2-transparency-masks", "silver", mask_category, f"{mask_name}.png"
         )
 
-    with _Image.open(source_path) as source:
+    with Image.open(source_path) as source:
         source.load()
         if no_added_padding:
             offset = (0, 0)
@@ -90,7 +89,7 @@ def render(
 
         mask = None
         if not no_added_transparency:
-            with mask_path.open("rb") as mask_file, _Image.open(mask_file) as mask_image:
+            with mask_path.open("rb") as mask_file, Image.open(mask_file) as mask_image:
                 mask_image.load()
                 if mask_image.size != source.size:
                     raise ValueError(
@@ -98,8 +97,8 @@ def render(
                     )
                 mask = mask_image.copy()
 
-        palette = _palette.build_palette(source, shiny, palette_path, rgb555_conversion_method)
-        canvas = source.copy() if no_added_padding else _Image.new("P", (56, 56), 4)
+        palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
+        canvas = source.copy() if no_added_padding else Image.new("P", (56, 56), 4)
         canvas.putpalette(palette)
         if not no_added_padding:
             canvas.paste(source, offset)
@@ -110,11 +109,9 @@ def render(
                 mask,
             )
 
-        _palette.finalize_canvas_palette(
-            canvas, palette, mask is not None and canvas.histogram()[4] > 0
-        )
-        output = _BytesIO()
+        finalize_canvas_palette(canvas, palette, mask is not None and canvas.histogram()[4] > 0)
+        output = BytesIO()
         # Let Pillow choose the minimum bit depth for the palette entries.
-        canvas.save(output, format="PNG", pnginfo=_rendering.sbit_555(), compress_level=9)
+        canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
 
-    return _rendering.RenderedSprite(output.getvalue())
+    return RenderedSprite(output.getvalue())

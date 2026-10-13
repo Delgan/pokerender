@@ -2,21 +2,26 @@
 
 __all__ = ["get_support_spec", "render"]
 
-import struct as _struct
-import zlib as _zlib
-from importlib.resources import files as _files
-from io import BytesIO as _BytesIO
-from pathlib import Path as _Path
+import struct
+import zlib
+from importlib.resources import files
+from io import BytesIO
+from pathlib import Path
 
-from PIL import Image as _Image
-from PIL import ImagePalette as _ImagePalette
+from PIL import Image, ImagePalette
 
-from .. import _rendering, _support
-from .. import assets as _assets
-from . import _palette
+from .._rendering import (
+    RenderedSprite,
+    Rgb555ConversionMethod,
+    require_supported,
+    sbit_555,
+)
+from .._support import CatalogFilter, PokemonSupport, SupportSpec
+from ..assets import PokemonCategory, PokemonSprite
+from ._palette import build_palette, finalize_canvas_palette
 
 
-def _animate(src: _Path) -> list[tuple[int, int]]:
+def _animate(src: Path) -> list[tuple[int, int]]:
     """Interpret one of Crystal's Pokémon animation scripts."""
     instructions = [line.strip() for line in src.read_text().splitlines()]
 
@@ -50,16 +55,16 @@ def _animate(src: _Path) -> list[tuple[int, int]]:
     return animation
 
 
-def get_support_spec() -> _support.SupportSpec[_assets.PokemonSprite]:
+def get_support_spec() -> SupportSpec[PokemonSprite]:
     """Return the renderer's sprite support specification."""
-    return _support.SupportSpec(
-        _support.PokemonSupport(
-            filter=_support.CatalogFilter(max_gen=2),
+    return SupportSpec(
+        PokemonSupport(
+            filter=CatalogFilter(max_gen=2),
             categories=(
-                _assets.PokemonCategory.FRONT_REGULAR,
-                _assets.PokemonCategory.BACK_REGULAR,
-                _assets.PokemonCategory.FRONT_SHINY,
-                _assets.PokemonCategory.BACK_SHINY,
+                PokemonCategory.FRONT_REGULAR,
+                PokemonCategory.BACK_REGULAR,
+                PokemonCategory.FRONT_SHINY,
+                PokemonCategory.BACK_SHINY,
             ),
         )
     )
@@ -71,7 +76,7 @@ def _patch_apng_durations(apng: bytes, duration_ticks: list[int]) -> bytes:
     offset = 8  # PNG signature
     frame_index = 0
     while offset < len(patched):
-        length = _struct.unpack_from(">I", patched, offset)[0]
+        length = struct.unpack_from(">I", patched, offset)[0]
         kind = patched[offset + 4 : offset + 8]
         start = offset + 8
         end = start + length
@@ -88,9 +93,9 @@ def _patch_apng_durations(apng: bytes, duration_ticks: list[int]) -> bytes:
             delay_ticks = duration_ticks[frame_index]
             if not 0 <= delay_ticks <= 65535:
                 raise ValueError("APNG frame duration is outside the supported range")
-            _struct.pack_into(">HH", patched, start + 20, delay_ticks, 60)
-            checksum = _zlib.crc32(patched[offset + 4 : end]) & 0xFFFFFFFF
-            _struct.pack_into(">I", patched, end, checksum)
+            struct.pack_into(">HH", patched, start + 20, delay_ticks, 60)
+            checksum = zlib.crc32(patched[offset + 4 : end]) & 0xFFFFFFFF
+            struct.pack_into(">I", patched, end, checksum)
             frame_index += 1
 
         offset = end + 4  # Include CRC
@@ -101,12 +106,12 @@ def _patch_apng_durations(apng: bytes, duration_ticks: list[int]) -> bytes:
 
 
 def _animated_frames(
-    source: _Image.Image,
-    mask: _Image.Image | None,
-    palette: _ImagePalette.ImagePalette,
+    source: Image.Image,
+    mask: Image.Image | None,
+    palette: ImagePalette.ImagePalette,
     animation: list[tuple[int, int]],
     no_added_padding: bool = False,
-) -> list[_Image.Image]:
+) -> list[Image.Image]:
     """Build the 56x56 frames selected by a Crystal animation script."""
     if source.width not in (40, 48, 56) or source.height % source.width:
         raise ValueError(f"unsupported animated front sprite dimensions: {source.size}")
@@ -117,14 +122,14 @@ def _animated_frames(
 
     offset = (0, 0) if no_added_padding else {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
     frame_count = source.height // source.width
-    frames: list[_Image.Image] = []
+    frames: list[Image.Image] = []
     for frame_id, _ in animation:
         if not 0 <= frame_id < frame_count:
             raise ValueError(f"animation frame {frame_id} is not present in the sprite")
         sprite = source.crop(
             (0, frame_id * source.width, source.width, (frame_id + 1) * source.width)
         )
-        canvas = sprite.copy() if no_added_padding else _Image.new("P", (56, 56), 4)
+        canvas = sprite.copy() if no_added_padding else Image.new("P", (56, 56), 4)
         canvas.putpalette(palette)
         if not no_added_padding:
             canvas.paste(sprite, offset)
@@ -141,23 +146,21 @@ def _animated_frames(
 
     has_transparency = mask is not None and any(frame.histogram()[4] > 0 for frame in frames)
     for frame in frames:
-        _palette.finalize_canvas_palette(frame, palette, has_transparency)
+        finalize_canvas_palette(frame, palette, has_transparency)
     return frames
 
 
-@_rendering.require_supported(get_support_spec)
+@require_supported(get_support_spec)
 def render(
-    sprite: _assets.PokemonSprite,
-    pokecrystal: _Path,
+    sprite: PokemonSprite,
+    pokecrystal: Path,
     *,
     japanese_variant: bool = False,
     no_animation: bool = False,
-    rgb555_conversion_method: _rendering.Rgb555ConversionMethod = (
-        _rendering.Rgb555ConversionMethod.SCALE_ROUND
-    ),
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
-) -> _rendering.RenderedSprite:
+) -> RenderedSprite:
     """Render one Crystal sprite."""
     category = sprite.category
     pokemon = sprite.asset
@@ -185,24 +188,24 @@ def render(
         palette_path = source_dir.parent / "unown" / "shiny.pal"
 
     japanese_jynx = japanese_variant and pokemon.species == "jynx"
-    jynx_data = _files("pokerender").joinpath("_data", "gen2-crystal-japanese-jynx")
+    jynx_data = files("pokerender").joinpath("_data", "gen2-crystal-japanese-jynx")
     if japanese_jynx and shiny:
         palette_path = jynx_data.joinpath("shiny.pal")
 
     mask_name = pokemon.slug
     mask_category = "back" if is_back else "front"
     mask_root = "crystal-japanese" if japanese_jynx else "crystal"
-    mask_path = _files("pokerender").joinpath(
+    mask_path = files("pokerender").joinpath(
         "_data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
     )
 
-    with _Image.open(source_path) as source:
+    with Image.open(source_path) as source:
         source.load()
         if no_added_padding:
             offset = (0, 0)
         mask = None
         if not no_added_transparency:
-            with mask_path.open("rb") as mask_file, _Image.open(mask_file) as mask_image:
+            with mask_path.open("rb") as mask_file, Image.open(mask_file) as mask_image:
                 mask_image.load()
                 mask = mask_image.copy()
 
@@ -210,7 +213,7 @@ def render(
             jynx_mask_path = jynx_data.joinpath(f"{'back' if is_back else 'front'}.png")
             with (
                 jynx_mask_path.open("rb") as jynx_mask_file,
-                _Image.open(jynx_mask_file) as jynx_mask,
+                Image.open(jynx_mask_file) as jynx_mask,
             ):
                 jynx_mask.load()
                 if jynx_mask.size != source.size:
@@ -238,9 +241,9 @@ def render(
             animation.append((0, 0))
             duration_ticks.append(60)
 
-            palette = _palette.build_palette(source, shiny, palette_path, rgb555_conversion_method)
+            palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
             frames = _animated_frames(source, mask, palette, animation, no_added_padding)
-            output = _BytesIO()
+            output = BytesIO()
             frames[0].save(
                 output,
                 format="PNG",
@@ -249,10 +252,10 @@ def render(
                 # Omitting duration prevents Pillow from merging identical frames.
                 # Patch the default frame delays afterward as 1/60-second ticks.
                 loop=0,
-                pnginfo=_rendering.sbit_555(),
+                pnginfo=sbit_555(),
                 compress_level=9,
             )
-            output = _BytesIO(_patch_apng_durations(output.getvalue(), duration_ticks))
+            output = BytesIO(_patch_apng_durations(output.getvalue(), duration_ticks))
         else:
             if is_back:
                 image = source
@@ -273,8 +276,8 @@ def render(
                     f"expected a {image.width}x{image.height} transparency mask: {mask_path}"
                 )
 
-            palette = _palette.build_palette(image, shiny, palette_path, rgb555_conversion_method)
-            canvas = image.copy() if no_added_padding else _Image.new("P", (56, 56), 4)
+            palette = build_palette(image, shiny, palette_path, rgb555_conversion_method)
+            canvas = image.copy() if no_added_padding else Image.new("P", (56, 56), 4)
             canvas.putpalette(palette)
             if not no_added_padding:
                 canvas.paste(image, offset)
@@ -285,10 +288,8 @@ def render(
                     mask,
                 )
 
-            _palette.finalize_canvas_palette(
-                canvas, palette, mask is not None and canvas.histogram()[4] > 0
-            )
-            output = _BytesIO()
-            canvas.save(output, format="PNG", pnginfo=_rendering.sbit_555(), compress_level=9)
+            finalize_canvas_palette(canvas, palette, mask is not None and canvas.histogram()[4] > 0)
+            output = BytesIO()
+            canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
 
-    return _rendering.RenderedSprite(output.getvalue())
+    return RenderedSprite(output.getvalue())

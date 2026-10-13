@@ -13,21 +13,21 @@ __all__ = [
     "family_for_category",
 ]
 
-import dataclasses as _dataclasses
-import enum as _enum
-import typing as _typing
+from dataclasses import dataclass
+from enum import StrEnum
+from typing import assert_never
 
-from . import catalog as _catalog
+from .catalog import Pokemon, Trainer
 
 
-class AssetFamily(_enum.StrEnum):
+class AssetFamily(StrEnum):
     """Kinds of game assets that can have rendered sprites."""
 
     POKEMON = "pokemon"
     TRAINER = "trainer"
 
 
-class PokemonCategory(_enum.StrEnum):
+class PokemonCategory(StrEnum):
     """Rendering categories for Pokémon sprites."""
 
     FRONT_REGULAR = "front-regular"
@@ -36,7 +36,7 @@ class PokemonCategory(_enum.StrEnum):
     BACK_SHINY = "back-shiny"
 
 
-class TrainerCategory(_enum.StrEnum):
+class TrainerCategory(StrEnum):
     """Rendering categories for trainer sprites."""
 
     FRONT = "front"
@@ -45,7 +45,7 @@ class TrainerCategory(_enum.StrEnum):
 type SpriteCategory = PokemonCategory | TrainerCategory
 
 
-@_dataclasses.dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True)
 class _Sprite[T, C: SpriteCategory]:
     asset: T
     category: C
@@ -56,13 +56,13 @@ class _Sprite[T, C: SpriteCategory]:
         return family_for_category(self.category)
 
 
-@_dataclasses.dataclass(frozen=True, slots=True)
-class PokemonSprite[C: PokemonCategory = PokemonCategory](_Sprite[_catalog.Pokemon, C]):
+@dataclass(frozen=True, slots=True)
+class PokemonSprite[C: PokemonCategory = PokemonCategory](_Sprite[Pokemon, C]):
     """A Pokémon paired with one of its sprite categories."""
 
 
-@_dataclasses.dataclass(frozen=True, slots=True)
-class TrainerSprite[C: TrainerCategory = TrainerCategory](_Sprite[_catalog.Trainer, C]):
+@dataclass(frozen=True, slots=True)
+class TrainerSprite[C: TrainerCategory = TrainerCategory](_Sprite[Trainer, C]):
     """A trainer paired with one of its sprite categories."""
 
 
@@ -77,7 +77,7 @@ def family_for_category(category: SpriteCategory) -> AssetFamily:
         case TrainerCategory():
             return AssetFamily.TRAINER
         case _:
-            _typing.assert_never(category)
+            assert_never(category)
 
 
 def categories_for_family(family: AssetFamily) -> tuple[SpriteCategory, ...]:
@@ -88,4 +88,4 @@ def categories_for_family(family: AssetFamily) -> tuple[SpriteCategory, ...]:
         case AssetFamily.TRAINER:
             return tuple(TrainerCategory)
         case _:
-            _typing.assert_never(family)
+            assert_never(family)

@@ -2,58 +2,70 @@
 
 __all__ = ["get_support_spec", "render"]
 
-from importlib.resources import files as _files
-from io import BytesIO as _BytesIO
-from pathlib import Path as _Path
+from importlib.resources import files
+from io import BytesIO
+from pathlib import Path
 
-from PIL import Image as _Image
-from PIL import ImagePalette as _ImagePalette
+from PIL import Image, ImagePalette
 
-from .. import _dispatch, _rendering, _support
-from .. import assets as _assets
-from . import _palette
+from .. import _dispatch as dispatch
+from .._rendering import (
+    RenderedSprite,
+    Rgb555ConversionMethod,
+    require_supported,
+    rgb555_to_rgb888,
+    rgb888_to_rgb555,
+    sbit_555,
+)
+from .._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
+from ..assets import (
+    PokemonCategory,
+    PokemonSprite,
+    Sprite,
+    TrainerCategory,
+    TrainerSprite,
+)
+from ._palette import read_jasc_palette
 
 
-def get_support_spec() -> _support.SupportSpec[_assets.PokemonSprite | _assets.TrainerSprite]:
+def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
-    return _support.SupportSpec(
-        _support.PokemonSupport(
-            filter=_support.CatalogFilter(max_gen=3, exclude=("deoxys-speed",)),
+    return SupportSpec(
+        PokemonSupport(
+            filter=CatalogFilter(max_gen=3, exclude=("deoxys-speed",)),
             categories=(
-                _assets.PokemonCategory.FRONT_REGULAR,
-                _assets.PokemonCategory.BACK_REGULAR,
-                _assets.PokemonCategory.FRONT_SHINY,
-                _assets.PokemonCategory.BACK_SHINY,
+                PokemonCategory.FRONT_REGULAR,
+                PokemonCategory.BACK_REGULAR,
+                PokemonCategory.FRONT_SHINY,
+                PokemonCategory.BACK_SHINY,
             ),
         ),
-        _support.TrainerSupport(
-            filter=_support.CatalogFilter(min_gen=3, max_gen=3, version="frlg"),
-            categories=(_assets.TrainerCategory.FRONT,),
+        TrainerSupport(
+            filter=CatalogFilter(min_gen=3, max_gen=3, version="frlg"),
+            categories=(TrainerCategory.FRONT,),
         ),
     )
 
 
-@_dispatch.declare
-@_rendering.require_supported(get_support_spec)
+@dispatch.declare
+@require_supported(get_support_spec)
 def render(
-    sprite: _assets.Sprite,
-    pokefirered: _Path,
+    sprite: Sprite,
+    pokefirered: Path,
     *,
-    rgb555_conversion_method: _rendering.Rgb555ConversionMethod = (
-        _rendering.Rgb555ConversionMethod.SCALE_ROUND
-    ),
-) -> _rendering.RenderedSprite:
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+) -> RenderedSprite:
     """Render one FireRed/LeafGreen sprite."""
     raise NotImplementedError
 
 
-@_dispatch.register(render)
+@dispatch.register(render)
 def _(
-    sprite: _assets.PokemonSprite,
-    pokefirered: _Path,
+    sprite: PokemonSprite,
+    pokefirered: Path,
     *,
-    rgb555_conversion_method: _rendering.Rgb555ConversionMethod,
-) -> _rendering.RenderedSprite:
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> RenderedSprite:
     category = sprite.category
     pokemon = sprite.asset
     species = pokemon.species.replace("-", "_")
@@ -87,20 +99,19 @@ def _(
         elif pokemon.slug == "deoxys-attack":
             deoxys_crop_top = False
 
-    colors = _palette.read_jasc_palette(palette_src / f"{palette_name}.pal")
+    colors = read_jasc_palette(palette_src / f"{palette_name}.pal")
     if len(colors) != 16:
         raise ValueError(f"expected 16 palette entries, got {len(colors)}")
 
     colors = tuple(
-        _rendering.rgb555_to_rgb888(_rendering.rgb888_to_rgb555(color), rgb555_conversion_method)
-        for color in colors
+        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
     )
-    palette = _ImagePalette.ImagePalette(
+    palette = ImagePalette.ImagePalette(
         "RGB", bytes(component for color in colors for component in color)
     )
 
-    output = _BytesIO()
-    with _Image.open(template_src / f"{template_name}.png") as source:
+    output = BytesIO()
+    with Image.open(template_src / f"{template_name}.png") as source:
         source.load()
         if pokemon.species == "deoxys":
             height = source.height // 2
@@ -111,31 +122,29 @@ def _(
                     output,
                     format="PNG",
                     bits=4,
-                    pnginfo=_rendering.sbit_555(),
+                    pnginfo=sbit_555(),
                     compress_level=9,
                 )
         else:
             if pokemon.species == "spinda" and category.startswith("front-"):
-                spots_pattern = _files("pokerender").joinpath(
+                spots_pattern = files("pokerender").joinpath(
                     "_data", "gen3-spinda-masks", "firered-leafgreen.png"
                 )
-                with spots_pattern.open("rb") as mask_file, _Image.open(mask_file) as mask:
+                with spots_pattern.open("rb") as mask_file, Image.open(mask_file) as mask:
                     source.paste(mask, mask=mask.convert("RGBA"))
             source.putpalette(palette)
-            source.save(
-                output, format="PNG", bits=4, pnginfo=_rendering.sbit_555(), compress_level=9
-            )
+            source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
 
-    return _rendering.RenderedSprite(output.getvalue())
+    return RenderedSprite(output.getvalue())
 
 
-@_dispatch.register(render)
+@dispatch.register(render)
 def _(
-    sprite: _assets.TrainerSprite,
-    pokefirered: _Path,
+    sprite: TrainerSprite,
+    pokefirered: Path,
     *,
-    rgb555_conversion_method: _rendering.Rgb555ConversionMethod,
-) -> _rendering.RenderedSprite:
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> RenderedSprite:
     sprite_name = sprite.asset.slug.replace("-", "_")
     if sprite_name in {"brendan", "may"}:
         sprite_name = f"ruby_sapphire_{sprite_name}"
@@ -143,22 +152,21 @@ def _(
         pokefirered / "graphics" / "trainers" / "front_pics" / f"{sprite_name}_front_pic.png"
     )
     palette_path = pokefirered / "graphics" / "trainers" / "palettes" / f"{sprite_name}.pal"
-    colors = _palette.read_jasc_palette(palette_path)
+    colors = read_jasc_palette(palette_path)
     if len(colors) != 16:
         raise ValueError(f"expected 16 palette entries, got {len(colors)}")
 
     colors = tuple(
-        _rendering.rgb555_to_rgb888(_rendering.rgb888_to_rgb555(color), rgb555_conversion_method)
-        for color in colors
+        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
     )
-    palette = _ImagePalette.ImagePalette(
+    palette = ImagePalette.ImagePalette(
         "RGB", bytes(component for color in colors for component in color)
     )
 
-    output = _BytesIO()
-    with _Image.open(source_path) as source:
+    output = BytesIO()
+    with Image.open(source_path) as source:
         source.load()
         source.putpalette(palette)
-        source.save(output, format="PNG", bits=4, pnginfo=_rendering.sbit_555(), compress_level=9)
+        source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
 
-    return _rendering.RenderedSprite(output.getvalue())
+    return RenderedSprite(output.getvalue())
