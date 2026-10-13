@@ -45,6 +45,7 @@ class CliContext:
     no_added_transparency: bool
     no_added_padding: bool
     no_sgb_colors: bool
+    fail_on_partial: bool
 
 
 _pass_cli_context = click.make_pass_decorator(CliContext)
@@ -90,10 +91,15 @@ def _run_planner(
             no_animation=no_animation,
         )
 
+    if source_errors and fail_on_source_error:
+        details = "\n".join(
+            f"- {click.style(error.repository, bold=True)}: {error.detail}"
+            for error in source_errors
+        )
+        raise click.ClickException(f"Could not resolve required game sources:\n{details}")
+
     for error in source_errors:
         message = f"{click.style(error.repository, bold=True)}: {error.detail}"
-        if fail_on_source_error:
-            raise click.ClickException(message)
         click.echo(f"Warning: {message}", err=True)
 
 
@@ -253,6 +259,7 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
                 filters=state.filters,
                 output=state.output,
                 strip_components=1,
+                fail_on_source_error=state.fail_on_partial,
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
                 no_sgb_colors=state.no_sgb_colors,
@@ -290,6 +297,14 @@ def _main_command() -> click.Group:
             "Only render sprites whose canonical path matches GLOB. Canonical paths are of the form"
             " GENERATION/VERSION/FAMILY/CATEGORY/SLUG. Prefix GLOB with ! to exclude matches."
             " Repeat to add patterns."
+        ),
+    )
+    @click.option(
+        "--fail-on-partial",
+        is_flag=True,
+        help=(
+            "Exit non-zero if a source is unavailable when rendering all sprites or "
+            "an entire generation."
         ),
     )
     @click.option(
@@ -399,6 +414,7 @@ def _main_command() -> click.Group:
         filters: tuple[str, ...],
         rgb555_conversion_method: Rgb555ConversionMethod,
         output: Path,
+        fail_on_partial: bool,
         clear_cache_action: bool,
         prefetch_sources_action: bool,
         show_tree_action: bool,
@@ -441,6 +457,7 @@ def _main_command() -> click.Group:
             no_added_transparency=no_added_transparency,
             no_added_padding=no_added_padding,
             no_sgb_colors=no_sgb_colors,
+            fail_on_partial=fail_on_partial,
         )
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(
@@ -452,6 +469,7 @@ def _main_command() -> click.Group:
                 filters=ctx.obj.filters,
                 output=ctx.obj.output,
                 strip_components=0,
+                fail_on_source_error=ctx.obj.fail_on_partial,
                 no_added_transparency=ctx.obj.no_added_transparency,
                 no_added_padding=ctx.obj.no_added_padding,
                 no_sgb_colors=ctx.obj.no_sgb_colors,

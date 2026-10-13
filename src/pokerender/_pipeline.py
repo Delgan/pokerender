@@ -170,7 +170,7 @@ def run(
     no_added_padding: bool = False,
     no_sgb_colors: bool = False,
 ) -> list[SourceResolutionError]:
-    """Resolve sources before executing tasks sequentially."""
+    """Resolve sources before executing available tasks sequentially."""
     task_list = list(tasks)
     overrides = source_overrides or {}
     sources: dict[Source, Path] = {}
