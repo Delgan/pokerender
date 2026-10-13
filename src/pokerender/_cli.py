@@ -80,7 +80,6 @@ def _run_planner(
                 tasks,
                 source_overrides,
                 progress=progress,
-                console=console,
                 output=output,
                 strip_components=strip_components,
                 output_as_file=output_as_file,
