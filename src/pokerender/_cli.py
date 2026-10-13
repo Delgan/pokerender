@@ -9,7 +9,6 @@ from rich.console import Console
 
 from ._cli_display import show_catalog, show_tree
 from ._downloader import clear_cache
-from ._errors import SourceResolutionError
 from ._pipeline import run
 from ._planning import (
     RenderTask,
@@ -65,6 +64,7 @@ def _run_planner(
     rgb555_conversion_method: Rgb555ConversionMethod,
     japanese_variant: bool,
     no_animation: bool,
+    fail_on_source_error: bool = False,
 ) -> None:
     """Plan, filter, and run tasks, converting planning errors for the CLI."""
     try:
@@ -74,25 +74,27 @@ def _run_planner(
 
     console = Console()
 
-    try:
-        with create_progress(console) as progress:
-            run(
-                tasks,
-                source_overrides,
-                progress=progress,
-                output=output,
-                strip_components=strip_components,
-                output_as_file=output_as_file,
-                no_added_transparency=no_added_transparency,
-                no_added_padding=no_added_padding,
-                no_sgb_colors=no_sgb_colors,
-                rgb555_conversion_method=rgb555_conversion_method,
-                japanese_variant=japanese_variant,
-                no_animation=no_animation,
-            )
-    except SourceResolutionError as error:
+    with create_progress(console) as progress:
+        source_errors = run(
+            tasks,
+            source_overrides,
+            progress=progress,
+            output=output,
+            strip_components=strip_components,
+            output_as_file=output_as_file,
+            no_added_transparency=no_added_transparency,
+            no_added_padding=no_added_padding,
+            no_sgb_colors=no_sgb_colors,
+            rgb555_conversion_method=rgb555_conversion_method,
+            japanese_variant=japanese_variant,
+            no_animation=no_animation,
+        )
+
+    for error in source_errors:
         message = f"{click.style(error.repository, bold=True)}: {error.detail}"
-        raise click.ClickException(message) from error
+        if fail_on_source_error:
+            raise click.ClickException(message)
+        click.echo(f"Warning: {message}", err=True)
 
 
 def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
@@ -144,6 +146,7 @@ def _category_command(
             output=state.output,
             strip_components=4,
             output_as_file=slug is not None,
+            fail_on_source_error=True,
             no_added_transparency=state.no_added_transparency,
             no_added_padding=state.no_added_padding,
             no_sgb_colors=state.no_sgb_colors,
@@ -177,6 +180,7 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
                 filters=state.filters,
                 output=state.output,
                 strip_components=3,
+                fail_on_source_error=True,
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
                 no_sgb_colors=state.no_sgb_colors,
@@ -211,6 +215,7 @@ def _version_command(version: RendererVersion) -> click.Group:
                 filters=state.filters,
                 output=state.output,
                 strip_components=2,
+                fail_on_source_error=True,
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
                 no_sgb_colors=state.no_sgb_colors,

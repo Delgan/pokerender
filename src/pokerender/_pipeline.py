@@ -7,6 +7,7 @@ from typing import assert_never
 from rich.progress import Progress
 
 from . import gen1, gen2, gen3, proto
+from ._errors import SourceResolutionError
 from ._planning import RenderTask
 from ._registry import RendererVersion
 from ._rendering import RenderedSprite, Rgb555ConversionMethod
@@ -168,14 +169,14 @@ def run(
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
     no_sgb_colors: bool = False,
-) -> None:
+) -> list[SourceResolutionError]:
     """Resolve sources before executing tasks sequentially."""
     task_list = list(tasks)
     overrides = source_overrides or {}
     sources: dict[Source, Path] = {}
 
     if not task_list:
-        return
+        return []
 
     required_sources = {_source_for(task.version, japanese_variant) for task in task_list}
 
@@ -183,6 +184,7 @@ def run(
         "Preparing game data", total=len(required_sources), kind="source", status=""
     )
 
+    source_errors = []
     for source in required_sources:
         override = overrides.get(source)
         if override is not None:
@@ -190,16 +192,26 @@ def run(
                 raise ValueError(f"source path is not a directory: {override}")
             sources[source] = override
         else:
-            sources[source] = resolve_source(source, progress)
+            try:
+                sources[source] = resolve_source(source, progress)
+            except SourceResolutionError as error:
+                source_errors.append(error)
         progress.advance(source_task)
 
-    progress.update(source_task, status="[green]OK[/green]")
+    status = "[yellow]PARTIAL[/yellow]" if source_errors else "[green]OK[/green]"
+    progress.update(source_task, status=status)
+
+    render_tasks = [
+        task for task in task_list if _source_for(task.version, japanese_variant) in sources
+    ]
+    if not render_tasks:
+        return source_errors
 
     render_task = progress.add_task(
-        "Rendering sprites", total=len(task_list), kind="render", status=""
+        "Rendering sprites", total=len(render_tasks), kind="render", status=""
     )
 
-    for task in task_list:
+    for task in render_tasks:
         destination = _destination(task, output, strip_components, output_as_file)
         result = _render_one(
             task,
@@ -216,3 +228,4 @@ def run(
         progress.advance(render_task)
 
     progress.update(render_task, status="[green]OK[/green]")
+    return source_errors

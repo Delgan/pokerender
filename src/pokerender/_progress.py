@@ -60,6 +60,6 @@ def create_progress(console: Console) -> Progress:
         FailureAwareBarColumn(),
         ProgressInfoColumn(),
         TimeElapsedColumn(),
-        TextColumn("{task.fields[status]}", table_column=Column(width=5)),
+        TextColumn("{task.fields[status]}", table_column=Column(width=7)),
         console=console,
     )
