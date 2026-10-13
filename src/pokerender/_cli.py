@@ -93,13 +93,12 @@ def _run_planner(
 
     if source_errors and fail_on_source_error:
         details = "\n".join(
-            f"- {click.style(error.repository, bold=True)}: {error.detail}"
-            for error in source_errors
+            f"- {click.style(error.source, bold=True)}: {error.detail}" for error in source_errors
         )
         raise click.ClickException(f"Could not resolve required game sources:\n{details}")
 
     for error in source_errors:
-        message = f"{click.style(error.repository, bold=True)}: {error.detail}"
+        message = f"{click.style(error.source, bold=True)}: {error.detail}"
         click.echo(f"Warning: {message}", err=True)
 
 
@@ -115,6 +114,8 @@ def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
         "pokeruby_path": Source.POKERUBY,
         "pokefirered_path": Source.POKEFIRERED,
         "pokeemerald_path": Source.POKEEMERALD,
+        "pokestadium_path": Source.POKESTADIUM,
+        "stadium_n64_path": Source.STADIUM_N64,
     }
     overrides = {}
     for option, source in source_options.items():
@@ -408,6 +409,17 @@ def _main_command() -> click.Group:
         type=click.Path(exists=True, file_okay=False, path_type=Path),
         help="Use a local pokegold-spaceworld checkout instead of downloading it.",
     )
+    @click.option(
+        "--pokestadium-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokestadium checkout instead of downloading it.",
+    )
+    @click.option(
+        "--stadium-n64-path",
+        type=click.Path(exists=True, dir_okay=False, path_type=Path),
+        metavar="ROM",
+        help="Path to a local Pokémon Stadium (N64) ROM dump.",
+    )
     @click.pass_context
     def main(
         ctx: click.Context,
@@ -434,7 +446,7 @@ def _main_command() -> click.Group:
                 failures = prefetch_all_sources(progress)
             if failures:
                 details = "\n".join(
-                    f"- {click.style(error.repository, bold=True)}: {error.detail}"
+                    f"- {click.style(error.source, bold=True)}: {error.detail}"
                     for error in failures
                 )
                 raise click.ClickException(f"Could not prefetch sources:\n{details}")

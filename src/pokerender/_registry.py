@@ -31,6 +31,7 @@ class RendererVersion(StrEnum):
     RED = "red"
     BLUE = "blue"
     YELLOW = "yellow"
+    STADIUM = "stadium"
     GOLD = "gold"
     SILVER = "silver"
     CRYSTAL = "crystal"
@@ -58,6 +59,8 @@ def get_renderer_info(version: RendererVersion) -> RendererInfo:
             return RendererInfo(gen1.blue, RendererGeneration.GEN1, 1)
         case RendererVersion.YELLOW:
             return RendererInfo(gen1.yellow, RendererGeneration.GEN1, 1)
+        case RendererVersion.STADIUM:
+            return RendererInfo(gen1.stadium, RendererGeneration.GEN1, 1)
         case RendererVersion.GOLD:
             return RendererInfo(gen2.gold, RendererGeneration.GEN2, 2)
         case RendererVersion.SILVER:

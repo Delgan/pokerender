@@ -1,5 +1,6 @@
-"""Resolve source repositories used by the game-version renderers."""
+"""Resolve repositories and local ROMs used by the game-version renderers."""
 
+import hashlib
 from dataclasses import dataclass
 from enum import Enum, auto
 from pathlib import Path
@@ -12,8 +13,9 @@ from ._errors import SourceResolutionError
 
 
 class Source(Enum):
-    """Identities for source repositories used by renderer versions."""
+    """Identities for sources used by renderer versions."""
 
+    # Repositories.
     POKERED = auto()
     POKEYELLOW = auto()
     POKEGOLD = auto()
@@ -23,15 +25,14 @@ class Source(Enum):
     POKERUBY = auto()
     POKEFIRERED = auto()
     POKEEMERALD = auto()
+    POKESTADIUM = auto()
 
-    @property
-    def slug(self) -> str:
-        """Return the source's canonical name."""
-        return self.name.lower()
+    # Roms.
+    STADIUM_N64 = auto()
 
 
 @dataclass(frozen=True, slots=True)
-class _SourceSpec:
+class _GithubRepo:
     """Metadata for a renderer source repository."""
 
     repository: str
@@ -39,96 +40,159 @@ class _SourceSpec:
     sha256: str
 
 
-def _source_spec(source: Source) -> _SourceSpec:
-    """Return repository metadata for a source."""
+@dataclass(frozen=True, slots=True)
+class _LocalRom:
+    """Metadata for a renderer source ROM."""
+
+    sha256: str
+
+
+def _source_spec(source: Source) -> _GithubRepo | _LocalRom:
+    """Return metadata for a source."""
     match source:
         case Source.POKERED:
-            return _SourceSpec(
+            return _GithubRepo(
                 repository="pret/pokered",
                 commit="a1a22aaf84d1675bcdbaeb194592379d586d838e",
                 sha256="be0520c19c43ef2396e6e91ae7bdb46fd7e7b5ea3a76a5f285e2231c0f32ce3c",
             )
         case Source.POKEYELLOW:
-            return _SourceSpec(
+            return _GithubRepo(
                 repository="pret/pokeyellow",
                 commit="e89ead154b9968aa50eed9328ff2b38b6c194382",
                 sha256="2abfabd0f83420ce5d3f04d120729d2b3c4f5960ac23a89f1c66fd95477842ff",
             )
         case Source.POKEGOLD:
-            return _SourceSpec(
+            return _GithubRepo(
                 repository="pret/pokegold",
                 commit="656583c939d30f920a316177311a502dd222b57c",
                 sha256="dbed7124580157069b0b8c46756573beefffd61d1a5493759040900c17e7ba32",
             )
         case Source.POKEGOLD_SPACEWORLD:
-            return _SourceSpec(
+            return _GithubRepo(
                 repository="pret/pokegold-spaceworld",
                 commit="29e349ae10601714b11c6cc4fc8a962356c2a5d3",
                 sha256="d3ad9ab182985b7ba007cc4f1ede95668679d30f5881a8a801892cb6831c9067",
             )
         case Source.POKESILVER_JP:
-            return _SourceSpec(
+            return _GithubRepo(
                 repository="Narishma-gb/pokesilver",
                 commit="edbe53978ef1777fc5c41019e17b7544070eab92",
                 sha256="fb5e42fe0132bf259add0da673656b23bea70684811f284e5a0357ebeae0451a",
             )
         case Source.POKECRYSTAL:
-            return _SourceSpec(
+            return _GithubRepo(
                 repository="pret/pokecrystal",
                 commit="7a7881d0d62e0ddbd82dcf10e7116807487ac651",
                 sha256="e5fee6761305e73e10742482fc2a97a9c2162ce132d821babef72f5dd40a4798",
             )
         case Source.POKERUBY:
-            return _SourceSpec(
+            return _GithubRepo(
                 repository="pret/pokeruby",
                 commit="63a8cbf0016b351a4e68f7036fa0b77e23d2f2c1",
                 sha256="fb2bb0fd2947da6b045dee833c683067de4d058b0e07d89585c78e843e9506a4",
             )
         case Source.POKEFIRERED:
-            return _SourceSpec(
+            return _GithubRepo(
                 repository="pret/pokefirered",
                 commit="c75f352304d529f6ba92d4f74b9cf8b5c3810788",
                 sha256="72686d411c84e7c847b678ea88c0a0b76a9f4ef615b63b24938dc3cd77f42ecd",
             )
         case Source.POKEEMERALD:
-            return _SourceSpec(
+            return _GithubRepo(
                 repository="pret/pokeemerald",
                 commit="5eff78649e7170a877b961ef0b3da13b81a16038",
                 sha256="1a112b43069ce03571cf09dd3c7d368c2eaa05d04acc6275e4426d5fce98fe56",
+            )
+        case Source.POKESTADIUM:
+            return _GithubRepo(
+                repository="pret/pokestadium",
+                commit="6995f32445e344c03f9b0c774eabcd157559f867",
+                sha256="8c26e54da3519b49994139cc38fd2625190b61024f87b1452b17ba6af254b7e3",
+            )
+        case Source.STADIUM_N64:
+            return _LocalRom(
+                sha256="502f6082a6436012a8b61419435dec1388869a90ed870e87e2d7bee88f831519",
             )
         case _:
             assert_never(source)
 
 
-def resolve_source(source: Source, progress: Progress, *, show_cached: bool = False) -> Path:
-    """Return a local source checkout, downloading it when necessary."""
-    spec = _source_spec(source)
-    source_name = f"{source.slug}-{spec.commit}-{spec.sha256}"
+def _resolve_github_repo(
+    source: Source,
+    spec: _GithubRepo,
+    source_path: Path | None,
+    progress: Progress,
+    show_cached: bool,
+) -> Path:
+    """Return a local checkout, downloading it when necessary."""
+    if source_path is not None:
+        if not source_path.is_dir():
+            raise ValueError(f"source path is not a directory: {source_path}")
+        return source_path
+
+    source_name = f"{source.name.lower()}-{spec.commit}-{spec.sha256}"
     archive_name = f"{source_name}.tar.gz"
-    try:
-        source_dir = download_archive(
-            url=f"https://github.com/{spec.repository}/archive/{spec.commit}.tar.gz",
-            known_hash=spec.sha256,
-            archive_name=archive_name,
-            extract_dir=source_name,
-            progress=progress,
-            description=spec.repository,
-            show_cached=show_cached,
+    source_dir = download_archive(
+        url=f"https://github.com/{spec.repository}/archive/{spec.commit}.tar.gz",
+        known_hash=spec.sha256,
+        archive_name=archive_name,
+        extract_dir=source_name,
+        progress=progress,
+        description=spec.repository,
+        show_cached=show_cached,
+    )
+    roots = [path for path in source_dir.iterdir() if path.is_dir()]
+    if len(roots) != 1:
+        raise ValueError(f"could not identify extracted source root for {source.name.lower()}")
+    return roots[0]
+
+
+def _resolve_local_rom(source: Source, spec: _LocalRom, source_path: Path | None) -> Path:
+    """Verify and return a user-provided local ROM."""
+    if source_path is None:
+        option = source.name.lower().replace("_", "-")
+        raise ValueError(f"local ROM was not provided (use --{option}-path)")
+    if not source_path.is_file():
+        raise ValueError(f"ROM path is not a file: {source_path}")
+    with source_path.open("rb") as rom:
+        actual_hash = hashlib.file_digest(rom, "sha256").hexdigest()
+    if actual_hash != spec.sha256:
+        raise ValueError(
+            f"SHA-256 mismatch for {source_path}: expected {spec.sha256}, got {actual_hash}"
         )
-        roots = [path for path in source_dir.iterdir() if path.is_dir()]
-        if len(roots) != 1:
-            raise ValueError(f"could not identify extracted source root for {source.slug}")
-        return roots[0]
+    return source_path
+
+
+def resolve_source(
+    source: Source,
+    progress: Progress,
+    *,
+    source_path: Path | None = None,
+    show_cached: bool = False,
+) -> Path:
+    """Resolve a source, downloading repositories or verifying local ROMs."""
+    spec = _source_spec(source)
+    try:
+        match spec:
+            case _GithubRepo():
+                return _resolve_github_repo(source, spec, source_path, progress, show_cached)
+            case _LocalRom():
+                return _resolve_local_rom(source, spec, source_path)
     except Exception as error:
-        raise SourceResolutionError(spec.repository, str(error)) from error
+        raise SourceResolutionError(source.name.lower(), str(error)) from error
 
 
 def prefetch_all_sources(progress: Progress) -> list[SourceResolutionError]:
-    """Download every game source and return any failures."""
+    """Download every remote game source and return any failures."""
     failures = []
     for source in Source:
         try:
-            resolve_source(source, progress, show_cached=True)
+            match _source_spec(source):
+                case _LocalRom():
+                    continue
+                case _GithubRepo():
+                    resolve_source(source, progress, show_cached=True)
         except SourceResolutionError as error:
             failures.append(error)
     return failures

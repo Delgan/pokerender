@@ -14,27 +14,29 @@ from ._rendering import RenderedSprite, Rgb555ConversionMethod
 from ._sources import Source, resolve_source
 
 
-def _source_for(version: RendererVersion, japanese_variant: bool) -> Source:
-    """Return the source required by a version and its rendering variant."""
+def _sources_for(version: RendererVersion, japanese_variant: bool) -> tuple[Source, ...]:
+    """Return the sources required by a version and its rendering variant."""
     match version, japanese_variant:
         case RendererVersion.RED | RendererVersion.BLUE, _:
-            return Source.POKERED
+            return (Source.POKERED,)
         case RendererVersion.YELLOW, _:
-            return Source.POKEYELLOW
+            return (Source.POKEYELLOW,)
+        case RendererVersion.STADIUM, _:
+            return (Source.POKESTADIUM, Source.STADIUM_N64)
         case RendererVersion.GOLD | RendererVersion.SILVER, True:
-            return Source.POKESILVER_JP
+            return (Source.POKESILVER_JP,)
         case RendererVersion.GOLD | RendererVersion.SILVER, False:
-            return Source.POKEGOLD
+            return (Source.POKEGOLD,)
         case RendererVersion.GOLD_SILVER_SW97, _:
-            return Source.POKEGOLD_SPACEWORLD
+            return (Source.POKEGOLD_SPACEWORLD,)
         case RendererVersion.CRYSTAL, _:
-            return Source.POKECRYSTAL
+            return (Source.POKECRYSTAL,)
         case RendererVersion.EMERALD, _:
-            return Source.POKEEMERALD
+            return (Source.POKEEMERALD,)
         case RendererVersion.FIRERED_LEAFGREEN, _:
-            return Source.POKEFIRERED
+            return (Source.POKEFIRERED,)
         case RendererVersion.RUBY_SAPPHIRE, _:
-            return Source.POKERUBY
+            return (Source.POKERUBY,)
         case _:
             assert_never((version, japanese_variant))
 
@@ -67,6 +69,13 @@ def _render_one(
             result = gen1.yellow.render(
                 task.sprite,
                 pokeyellow=sources[Source.POKEYELLOW],
+                rgb555_conversion_method=rgb555_conversion_method,
+            )
+        case RendererVersion.STADIUM:
+            result = gen1.stadium.render(
+                task.sprite,
+                pokestadium=sources[Source.POKESTADIUM],
+                stadium_n64=sources[Source.STADIUM_N64],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.GOLD:
@@ -178,7 +187,9 @@ def run(
     if not task_list:
         return []
 
-    required_sources = {_source_for(task.version, japanese_variant) for task in task_list}
+    required_sources = {
+        source for task in task_list for source in _sources_for(task.version, japanese_variant)
+    }
 
     source_task = progress.add_task(
         "Preparing game data", total=len(required_sources), kind="source", status=""
@@ -186,23 +197,20 @@ def run(
 
     source_errors = []
     for source in required_sources:
-        override = overrides.get(source)
-        if override is not None:
-            if not override.is_dir():
-                raise ValueError(f"source path is not a directory: {override}")
-            sources[source] = override
-        else:
-            try:
-                sources[source] = resolve_source(source, progress)
-            except SourceResolutionError as error:
-                source_errors.append(error)
+        try:
+            source_path = overrides.get(source)
+            sources[source] = resolve_source(source, progress, source_path=source_path)
+        except SourceResolutionError as error:
+            source_errors.append(error)
         progress.advance(source_task)
 
     status = "[yellow]PARTIAL[/yellow]" if source_errors else "[green]OK[/green]"
     progress.update(source_task, status=status)
 
     render_tasks = [
-        task for task in task_list if _source_for(task.version, japanese_variant) in sources
+        task
+        for task in task_list
+        if all(source in sources for source in _sources_for(task.version, japanese_variant))
     ]
     if not render_tasks:
         return source_errors

@@ -6,9 +6,9 @@ class SpriteUnavailableError(ValueError):
 
 
 class SourceResolutionError(RuntimeError):
-    """A source repository could not be downloaded or resolved."""
+    """A game source could not be resolved."""
 
-    def __init__(self, repository: str, detail: str) -> None:
-        self.repository = repository
+    def __init__(self, source: str, detail: str) -> None:
+        self.source = source
         self.detail = detail
-        super().__init__(f"{repository}: {detail}")
+        super().__init__(f"{source}: {detail}")
