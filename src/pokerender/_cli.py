@@ -93,13 +93,19 @@ def _run_planner(
 
     if source_errors and fail_on_source_error:
         details = "\n".join(
-            f"- {click.style(error.source, bold=True)}: {error.detail}" for error in source_errors
+            f"- {click.style(error.source, fg='red', bold=True)}: "
+            f"{click.style(error.detail, fg='red')}"
+            for error in source_errors
         )
         raise click.ClickException(f"Could not resolve required game sources:\n{details}")
 
     for error in source_errors:
-        message = f"{click.style(error.source, bold=True)}: {error.detail}"
-        click.echo(f"Warning: {message}", err=True)
+        message = (
+            f"{click.style('Warning:', fg='yellow')} "
+            f"{click.style(error.source, fg='yellow', bold=True)}: "
+            f"{click.style(error.detail, fg='yellow')}"
+        )
+        click.echo(message, err=True)
 
 
 def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
@@ -446,7 +452,8 @@ def _main_command() -> click.Group:
                 failures = prefetch_all_sources(progress)
             if failures:
                 details = "\n".join(
-                    f"- {click.style(error.source, bold=True)}: {error.detail}"
+                    f"- {click.style(error.source, fg='red', bold=True)}: "
+                    f"{click.style(error.detail, fg='red')}"
                     for error in failures
                 )
                 raise click.ClickException(f"Could not prefetch sources:\n{details}")
