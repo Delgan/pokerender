@@ -6,7 +6,6 @@ import struct
 from io import BytesIO
 from pathlib import Path
 
-import yaml
 from PIL import Image
 
 from .._rendering import (
@@ -70,14 +69,6 @@ def render(
 
 
 def _get_icon_data_offset(stadium_n64: Path) -> int:
-    segmentation_manifest = stadium_n64 / "yamls" / "us" / "rom.yaml"
-    with segmentation_manifest.open() as file:
-        segments = yaml.safe_load(file)
-    pokemon_icons = next(
-        segment
-        for segment in segments
-        if isinstance(segment, dict) and segment.get("name") == "pokemon_icons"
-    )
-    icon_data_start = pokemon_icons["start"]
-    assert isinstance(icon_data_start, int)
-    return icon_data_start
+    # Technically, the value should be extracted from "rom.yaml" at `pokemon_icons` entry.
+    # However, parsing this file is **super** slow. Therefore, we just hardcode the value here.
+    return 0x820000
