@@ -68,7 +68,7 @@ def render(
     return RenderedSprite(buffer.getvalue())
 
 
-def _get_icon_data_offset(stadium_n64: Path) -> int:
+def _get_icon_data_offset(pokestadium: Path) -> int:
     # Technically, the value should be extracted from "rom.yaml" at `pokemon_icons` entry.
     # However, parsing this file is **super** slow. Therefore, we just hardcode the value here.
     return 0x820000
