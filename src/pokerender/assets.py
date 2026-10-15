@@ -34,6 +34,7 @@ class PokemonCategory(StrEnum):
     BACK_REGULAR = "back-regular"
     FRONT_SHINY = "front-shiny"
     BACK_SHINY = "back-shiny"
+    ICON = "icon"
 
 
 class TrainerCategory(StrEnum):

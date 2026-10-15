@@ -61,6 +61,13 @@ def sbit_555() -> PngInfo:
     return info
 
 
+def sbit_5551() -> PngInfo:
+    """Return PNG metadata declaring RGB555 precision and 1-bit alpha."""
+    info = PngInfo()
+    info.add(b"sBIT", bytes((5, 5, 5, 1)))
+    return info
+
+
 class RenderedSprite:
     """A rendered sprite stored as encoded PNG data."""
 
