@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import cast
 
 import pooch
-from pooch.typing import Downloader
+from pooch.typing import Action, Downloader
 from rich import filesize
 from rich.progress import Progress, TaskID
 
@@ -22,6 +22,7 @@ class _PoochProgressBar:
         self.total = 0
         self.completed = 0
         self.finalizing = False
+        self.download_succeeded = False
         if show_cached:
             self._start_task()
 
@@ -60,6 +61,7 @@ class _PoochProgressBar:
 
     def complete(self, downloaded: int) -> None:
         """Mark the task complete, including when the archive was cached."""
+        self.download_succeeded = True
         if self.task_id is None:
             return
         self.completed = downloaded
@@ -73,6 +75,8 @@ class _PoochProgressBar:
 
     def fail(self) -> None:
         """Mark the download task as failed."""
+        if self.download_succeeded:
+            return
         self._start_task()
         assert self.task_id is not None
         total = max(self.total, self.completed, 1)
@@ -115,6 +119,11 @@ def download_archive(
     progress_bar = _PoochProgressBar(progress, description, show_cached)
     downloader = pooch.HTTPDownloader(progressbar=progress_bar)
 
+    def extract_archive(fname: str, action: Action, pooch_instance: pooch.Pooch | None) -> None:
+        progress_bar.complete(Path(fname).stat().st_size)
+        processor = pooch.Untar(extract_dir=extract_dir)
+        processor(fname, action, pooch_instance)
+
     logger.setLevel(logging.WARNING)
     try:
         pooch.retrieve(
@@ -122,7 +131,7 @@ def download_archive(
             known_hash=known_hash,
             fname=archive_name,
             path=root,
-            processor=pooch.Untar(extract_dir=extract_dir),
+            processor=extract_archive,
             downloader=cast(Downloader, downloader),
         )
         progress_bar.complete((root / archive_name).stat().st_size)
