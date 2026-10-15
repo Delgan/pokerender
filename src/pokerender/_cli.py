@@ -9,6 +9,7 @@ from rich.console import Console
 
 from ._cli_display import show_catalog, show_tree
 from ._downloader import clear_cache
+from ._errors import SourceResolutionError
 from ._pipeline import run
 from ._planning import (
     RenderTask,
@@ -51,6 +52,20 @@ class CliContext:
 _pass_cli_context = click.make_pass_decorator(CliContext)
 
 
+def _echo_source_errors(
+    errors: Iterable[SourceResolutionError],
+    *,
+    summary: str,
+    severity: str,
+    color: str,
+) -> None:
+    """Display a summary followed by one line per source-resolution issue."""
+    click.echo(f"{click.style(f'{severity}: ', fg=color, bold=True)}{summary}", err=True)
+    for error in errors:
+        detail = " ".join(error.detail.split())
+        click.echo(f"  - {click.style(error.source, bold=True)}: {detail}", err=True)
+
+
 def _run_planner(
     planner: Iterable[RenderTask],
     source_overrides: dict[Source, Path],
@@ -91,21 +106,16 @@ def _run_planner(
             no_animation=no_animation,
         )
 
-    if source_errors and fail_on_source_error:
-        details = "\n".join(
-            f"- {click.style(error.source, fg='red', bold=True)}: "
-            f"{click.style(error.detail, fg='red')}"
-            for error in source_errors
+    if source_errors:
+        severity, color = ("Error", "red") if fail_on_source_error else ("Warning", "yellow")
+        _echo_source_errors(
+            source_errors,
+            summary="Not all sprites could be rendered due to the following issues:",
+            severity=severity,
+            color=color,
         )
-        raise click.ClickException(f"Could not resolve required game sources:\n{details}")
-
-    for error in source_errors:
-        message = (
-            f"{click.style('Warning:', fg='yellow')} "
-            f"{click.style(error.source, fg='yellow', bold=True)}: "
-            f"{click.style(error.detail, fg='yellow')}"
-        )
-        click.echo(message, err=True)
+        if fail_on_source_error:
+            raise click.exceptions.Exit(1)
 
 
 def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
@@ -451,12 +461,13 @@ def _main_command() -> click.Group:
             with create_progress(Console()) as progress:
                 failures = prefetch_all_sources(progress)
             if failures:
-                details = "\n".join(
-                    f"- {click.style(error.source, fg='red', bold=True)}: "
-                    f"{click.style(error.detail, fg='red')}"
-                    for error in failures
+                _echo_source_errors(
+                    failures,
+                    summary="Not all sources could be prefetched due to the following issues:",
+                    severity="Error",
+                    color="red",
                 )
-                raise click.ClickException(f"Could not prefetch sources:\n{details}")
+                raise click.exceptions.Exit(1)
             ctx.exit()
         catalog = load_catalog()
         if show_catalog_action:

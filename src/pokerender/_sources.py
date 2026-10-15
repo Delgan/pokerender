@@ -148,11 +148,10 @@ def _resolve_github_repo(
     return roots[0]
 
 
-def _resolve_local_rom(source: Source, spec: _LocalRom, source_path: Path | None) -> Path:
+def _resolve_local_rom(spec: _LocalRom, source_path: Path | None) -> Path:
     """Verify and return a user-provided local ROM."""
     if source_path is None:
-        option = source.name.lower().replace("_", "-")
-        raise ValueError(f"local ROM was not provided (use --{option}-path)")
+        raise ValueError("a local ROM path is required to render these sprites")
     if not source_path.is_file():
         raise ValueError(f"ROM path is not a file: {source_path}")
     with source_path.open("rb") as rom:
@@ -178,7 +177,7 @@ def resolve_source(
             case _GithubRepo():
                 return _resolve_github_repo(source, spec, source_path, progress, show_cached)
             case _LocalRom():
-                return _resolve_local_rom(source, spec, source_path)
+                return _resolve_local_rom(spec, source_path)
     except Exception as error:
         raise SourceResolutionError(source.name.lower(), str(error)) from error
 
