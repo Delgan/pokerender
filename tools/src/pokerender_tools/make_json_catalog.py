@@ -10,7 +10,10 @@ from typing import Any
 import click
 import requests
 
-_POKEAPI_CSV_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv"
+_POKEAPI_COMMIT = "81d20919845b6a445969b9265aab5cec6b04cece"
+_POKEAPI_CSV_URL = (
+    f"https://raw.githubusercontent.com/PokeAPI/pokeapi/{_POKEAPI_COMMIT}/data/v2/csv"
+)
 _POKEEMERALD_COMMIT = "5eff78649e7170a877b961ef0b3da13b81a16038"
 _POKEFIRERED_COMMIT = "c75f352304d529f6ba92d4f74b9cf8b5c3810788"
 _POKEGOLD_SPACEWORLD_COMMIT = "29e349ae10601714b11c6cc4fc8a962356c2a5d3"
