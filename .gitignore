@@ -17,3 +17,6 @@ htmlcov/
 
 # Configuration
 config.toml
+
+# Environment variables
+.env

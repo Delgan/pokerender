@@ -292,6 +292,7 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
 
 def _main_command() -> click.Group:
     @click.group(
+        context_settings={"auto_envvar_prefix": "POKERENDER"},
         invoke_without_command=True,
         subcommand_metavar="GENERATION",
         help="Render every available sprite, or choose a GENERATION.",
@@ -435,6 +436,7 @@ def _main_command() -> click.Group:
         type=click.Path(exists=True, dir_okay=False, path_type=Path),
         metavar="ROM",
         help="Path to a local Pokémon Stadium (N64) ROM dump.",
+        show_envvar=True,
     )
     @click.pass_context
     def main(
