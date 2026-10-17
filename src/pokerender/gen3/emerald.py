@@ -200,7 +200,7 @@ def _(
         "auroraticket": "AURORA_TICKET",
         "dowsing-machine": "ITEMFINDER",
         "mysticticket": "MYSTIC_TICKET",
-        "parcel": "DEVON_GOODS",
+        "parcel": "OAKS_PARCEL",
         "rm-1-key": "ROOM_1_KEY",
         "rm-2-key": "ROOM_2_KEY",
         "rm-4-key": "ROOM_4_KEY",
