@@ -3,8 +3,6 @@
 __all__ = ["get_support_spec", "render"]
 
 import re
-import struct
-import zlib
 from io import BytesIO
 from pathlib import Path
 
@@ -23,32 +21,10 @@ from ..assets import PokemonCategory, PokemonSprite
 
 def _encode_grayscale_2bit_png(image: Image.Image) -> bytes:
     """Encode a grayscale image as a 2-bit grayscale PNG."""
-    width, height = image.size
-    pixels = image.convert("L").tobytes()
-    scanlines = bytearray()
-    for y in range(height):
-        scanlines.append(0)
-        for x in range(0, width, 4):
-            packed = 0
-            for position in range(4):
-                if x + position < width:
-                    value = pixels[y * width + x + position]
-                    level = (value * 3 + 127) // 255
-                    packed |= level << (6 - position * 2)
-            scanlines.append(packed)
-
-    def chunk(kind: bytes, data: bytes) -> bytes:
-        contents = kind + data
-        checksum = zlib.crc32(contents) & 0xFFFFFFFF
-        return struct.pack(">I", len(data)) + contents + struct.pack(">I", checksum)
-
-    header = struct.pack(">IIBBBBB", width, height, 2, 0, 0, 0, 0)
-    return (
-        b"\x89PNG\r\n\x1a\n"
-        + chunk(b"IHDR", header)
-        + chunk(b"IDAT", zlib.compress(scanlines, level=9))
-        + chunk(b"IEND", b"")
-    )
+    grayscale = image.convert("L")
+    output = BytesIO()
+    grayscale.save(output, format="PNG", bits=2, compress_level=9)
+    return output.getvalue()
 
 
 def _sgb_palette_tables(
@@ -118,7 +94,7 @@ def _encode_sgb_png(
         canvas.paste(indices, offset)
 
     output = BytesIO()
-    canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
+    canvas.save(output, format="PNG", pnginfo=sbit_555(), bits=2, compress_level=9)
     return output.getvalue()
 
 

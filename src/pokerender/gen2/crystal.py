@@ -244,6 +244,7 @@ def render(
             palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
             frames = _animated_frames(source, mask, palette, animation, no_added_padding)
             output = BytesIO()
+            bit_detph = 2 if no_added_transparency else 4
             frames[0].save(
                 output,
                 format="PNG",
@@ -252,6 +253,7 @@ def render(
                 # Omitting duration prevents Pillow from merging identical frames.
                 # Patch the default frame delays afterward as 1/60-second ticks.
                 loop=0,
+                bits=bit_detph,
                 pnginfo=sbit_555(),
                 compress_level=9,
             )
@@ -290,6 +292,7 @@ def render(
 
             finalize_canvas_palette(canvas, palette, mask is not None and canvas.histogram()[4] > 0)
             output = BytesIO()
-            canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
+            bit_detph = 2 if no_added_transparency else 4
+            canvas.save(output, format="PNG", bits=bit_detph, pnginfo=sbit_555(), compress_level=9)
 
     return RenderedSprite(output.getvalue())

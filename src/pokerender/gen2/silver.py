@@ -111,7 +111,7 @@ def render(
 
         finalize_canvas_palette(canvas, palette, mask is not None and canvas.histogram()[4] > 0)
         output = BytesIO()
-        # Let Pillow choose the minimum bit depth for the palette entries.
-        canvas.save(output, format="PNG", pnginfo=sbit_555(), compress_level=9)
+        bit_detph = 2 if no_added_transparency else 4
+        canvas.save(output, format="PNG", bits=bit_detph, pnginfo=sbit_555(), compress_level=9)
 
     return RenderedSprite(output.getvalue())
