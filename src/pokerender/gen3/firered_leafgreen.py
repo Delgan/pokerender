@@ -17,18 +17,21 @@ from .._rendering import (
     rgb888_to_rgb555,
     sbit_555,
 )
-from .._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
+from .._support import CatalogFilter, ItemSupport, PokemonSupport, SupportSpec, TrainerSupport
 from ..assets import (
+    ItemCategory,
+    ItemSprite,
     PokemonCategory,
     PokemonSprite,
     Sprite,
     TrainerCategory,
     TrainerSprite,
 )
+from ._item_icons import item_icon_paths
 from ._palette import read_jasc_palette
 
 
-def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
+def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite]:
     """Return the renderer's sprite support specification."""
     return SupportSpec(
         PokemonSupport(
@@ -43,6 +46,10 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         TrainerSupport(
             filter=CatalogFilter(min_gen=3, max_gen=3, version="frlg"),
             categories=(TrainerCategory.FRONT,),
+        ),
+        ItemSupport(
+            filter=CatalogFilter(max_gen=3, exclude=("magma-emblem", "old-sea-map")),
+            categories=(ItemCategory.ICON,),
         ),
     )
 
@@ -165,6 +172,49 @@ def _(
 
     output = BytesIO()
     with Image.open(source_path) as source:
+        source.load()
+        source.putpalette(palette)
+        source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
+
+    return RenderedSprite(output.getvalue())
+
+
+@dispatch.register(render)
+def _(
+    sprite: ItemSprite,
+    pokefirered: Path,
+    *,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> RenderedSprite:
+    # Catalog slugs differ from FireRed/LeafGreen item IDs for these legacy names.
+    aliases = {
+        "auroraticket": "AURORA_TICKET",
+        "dowsing-machine": "ITEMFINDER",
+        "mysticticket": "MYSTIC_TICKET",
+        "parcel": "OAKS_PARCEL",
+        "rm-1-key": "ROOM_1_KEY",
+        "rm-2-key": "ROOM_2_KEY",
+        "rm-4-key": "ROOM_4_KEY",
+        "rm-6-key": "ROOM_6_KEY",
+        "x-defense": "X_DEFEND",
+        "x-sp-atk": "X_SPECIAL",
+    }
+    stem = sprite.asset.slug.replace("-", "_")
+    item_id = aliases.get(sprite.asset.slug, stem.upper())
+    icon_path, palette_path = item_icon_paths(pokefirered, item_id)
+    colors = read_jasc_palette(palette_path)
+    if len(colors) != 16:
+        raise ValueError(f"expected 16 palette entries, got {len(colors)}")
+
+    colors = tuple(
+        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
+    )
+    palette = ImagePalette.ImagePalette(
+        "RGB", bytes(component for color in colors for component in color)
+    )
+
+    output = BytesIO()
+    with Image.open(icon_path) as source:
         source.load()
         source.putpalette(palette)
         source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)

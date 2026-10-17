@@ -2,7 +2,6 @@
 
 __all__ = ["get_support_spec", "render"]
 
-import re
 from importlib.resources import files
 from io import BytesIO
 from pathlib import Path
@@ -28,6 +27,7 @@ from ..assets import (
     TrainerCategory,
     TrainerSprite,
 )
+from ._item_icons import item_icon_paths
 from ._palette import read_jasc_palette
 
 
@@ -51,32 +51,6 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite
         ),
         ItemSupport(filter=CatalogFilter(max_gen=3), categories=(ItemCategory.ICON,)),
     )
-
-
-def _item_icon_paths(pokeemerald: Path) -> dict[str, tuple[Path, Path]]:
-    """Read Emerald's item-to-icon and icon-to-file tables."""
-    table = (pokeemerald / "src" / "data" / "item_icon_table.h").read_text(encoding="ascii")
-    graphics = (pokeemerald / "src" / "data" / "graphics" / "items.h").read_text(encoding="ascii")
-    graphics_path_pattern: re.Pattern[str] = re.compile(
-        r"const u32 (gItemIcon(?:Palette)?_[A-Za-z0-9_]+)\[\] = "
-        r'INCGFX_U32\("([^"]+)"'
-    )
-    graphics_paths = {
-        match.group(1): match.group(2) for match in graphics_path_pattern.finditer(graphics)
-    }
-    item_table_pattern: re.Pattern[str] = re.compile(
-        r"\[ITEM_([A-Za-z0-9_]+)\]\s*=\s*"
-        r"\{\s*(gItemIcon_[A-Za-z0-9_]+),\s*"
-        r"(gItemIconPalette_[A-Za-z0-9_]+)\s*\}"
-    )
-    icon_paths: dict[str, tuple[Path, Path]] = {}
-    for match in item_table_pattern.finditer(table):
-        item_id, icon, palette = match.groups()
-        icon_paths[item_id] = (
-            pokeemerald / graphics_paths[icon],
-            pokeemerald / graphics_paths[palette],
-        )
-    return icon_paths
 
 
 @dispatch.declare
@@ -236,7 +210,7 @@ def _(
     }
     stem = sprite.asset.slug.replace("-", "_")
     item_id = aliases.get(sprite.asset.slug, stem.upper())
-    icon_path, palette_path = _item_icon_paths(pokeemerald)[item_id]
+    icon_path, palette_path = item_icon_paths(pokeemerald, item_id)
     colors = read_jasc_palette(palette_path)
     if len(colors) != 16:
         raise ValueError(f"expected 16 palette entries, got {len(colors)}")
