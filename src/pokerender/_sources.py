@@ -119,7 +119,6 @@ def _source_spec(source: Source) -> _GithubRepo | _LocalRom:
 
 
 def _resolve_github_repo(
-    source: Source,
     spec: _GithubRepo,
     source_path: Path | None,
     progress: Progress,
@@ -131,7 +130,8 @@ def _resolve_github_repo(
             raise ValueError(f"source path is not a directory: {source_path}")
         return source_path
 
-    source_name = f"{source.name.lower()}-{spec.commit}-{spec.sha256}"
+    repository_name = spec.repository.replace("/", "-").lower()
+    source_name = f"{repository_name}-{spec.commit}-{spec.sha256}"
     archive_name = f"{source_name}.tar.gz"
     source_dir = download_archive(
         url=f"https://github.com/{spec.repository}/archive/{spec.commit}.tar.gz",
@@ -144,7 +144,7 @@ def _resolve_github_repo(
     )
     roots = [path for path in source_dir.iterdir() if path.is_dir()]
     if len(roots) != 1:
-        raise ValueError(f"could not identify extracted source root for {source.name.lower()}")
+        raise ValueError(f"could not identify extracted source root for {spec.repository}")
     return roots[0]
 
 
@@ -175,7 +175,7 @@ def resolve_source(
     try:
         match spec:
             case _GithubRepo():
-                return _resolve_github_repo(source, spec, source_path, progress, show_cached)
+                return _resolve_github_repo(spec, source_path, progress, show_cached)
             case _LocalRom():
                 return _resolve_local_rom(spec, source_path)
     except Exception as error:
