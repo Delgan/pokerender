@@ -28,6 +28,11 @@ def show_catalog(catalog: Catalog, console: Console) -> None:
         line.append("trainer ", style="bright_magenta")
         line.append(trainer.slug, style="bold white")
         console.print(line)
+    for item in sorted(catalog.items, key=lambda entry: entry.slug):
+        line = Text()
+        line.append("item ", style="bright_yellow")
+        line.append(item.slug, style="bold white")
+        console.print(line)
 
 
 def show_tree(catalog: Catalog, console: Console) -> None:

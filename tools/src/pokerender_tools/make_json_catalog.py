@@ -1,4 +1,4 @@
-"""Build the Pokémon catalog from PokeAPI and pret game-source data."""
+"""Build the Pokémon, trainer, and item catalogs from PokeAPI and pret game sources."""
 
 import csv
 import io
@@ -38,6 +38,7 @@ _TRAINER_SLUG_ALIASES = {
     "cooltrainer-m": "cool-trainer-m",
     "steven": "champion-steven",
 }
+_ITEM_GENERATION_OVERRIDES = {"oaks-parcel": (1, 3)}
 
 
 def _csv_rows(filename: str) -> list[dict[str, str]]:
@@ -163,6 +164,25 @@ def _trainers() -> list[dict[str, Any]]:
     ]
 
 
+def _items() -> list[dict[str, Any]]:
+    """Build item generation hints from PokeAPI game indices and known data fixes."""
+    items = _csv_rows("items")
+    generations_by_item_id: dict[str, set[int]] = {}
+    for row in _csv_rows("item_game_indices"):
+        generation = int(row["generation_id"])
+        if 1 <= generation <= 3:
+            generations_by_item_id.setdefault(row["item_id"], set()).add(generation)
+
+    entries = []
+    for item in items:
+        generations = generations_by_item_id.get(item["id"], set()).copy()
+        generations.update(_ITEM_GENERATION_OVERRIDES.get(item["identifier"], ()))
+        if not generations:
+            continue
+        entries.append({"slug": item["identifier"], "generations": sorted(generations)})
+    return sorted(entries, key=lambda entry: entry["slug"])
+
+
 def _catalog_entries(
     species: dict[str, Any],
     varieties: list[dict[str, Any]],
@@ -207,9 +227,10 @@ def _catalog_entries(
 
 
 def make_json_catalog(destination: Path) -> None:
-    """Write the Gen 3, Spaceworld prototype, and trainer catalog."""
+    """Write the Gen 3, Spaceworld prototype, trainer, and item catalogs."""
     entries: list[dict[str, Any]] = []
     trainers = _trainers()
+    items = _items()
     seen_slugs: set[str] = set()
 
     version_group_generations = {
@@ -257,7 +278,7 @@ def make_json_catalog(destination: Path) -> None:
             entry["slug"],
         )
     )
-    catalog = {"pokemon": entries, "trainers": trainers}
+    catalog = {"pokemon": entries, "trainers": trainers, "items": items}
     destination.write_text(
         json.dumps(catalog, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

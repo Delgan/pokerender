@@ -4464,5 +4464,2378 @@
         "rse"
       ]
     }
+  ],
+  "items": [
+    {
+      "slug": "acro-bike",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "aguav-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "amulet-coin",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "antidote",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "apicot-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "aspear-berry",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "auroraticket",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "awakening",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "basement-key",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "bead-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "belue-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "berry-juice",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "berry-pouch",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "bicycle",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "big-mushroom",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "big-pearl",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "bike-voucher",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "black-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "black-belt",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "black-flute",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "black-glasses",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "blue-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "blue-card",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "blue-flute",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "blue-orb",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "blue-scarf",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "blue-shard",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "bluk-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "bright-powder",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "burn-heal",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "calcium",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "carbos",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "card-key",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "charcoal",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "cheri-berry",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "chesto-berry",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "choice-band",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "claw-fossil",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "cleanse-tag",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "clear-bell",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "coin-case",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "contest-pass",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "cornn-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "deep-sea-scale",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "deep-sea-tooth",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "devon-goods",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "devon-scope",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "dire-hit",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "dive-ball",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "dome-fossil",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "dowsing-machine",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "dragon-fang",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "dragon-scale",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "dream-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "durin-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "elixir",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "energy-powder",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "energy-root",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "enigma-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "eon-ticket",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "escape-rope",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "ether",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "everstone",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "exp-share",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "fab-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "fame-checker",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "fast-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "figy-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "fire-stone",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "fluffy-tail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "focus-band",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "fresh-water",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "friend-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "full-heal",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "full-restore",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "ganlon-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "glitter-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "go-goggles",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "gold-leaf",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "gold-teeth",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "good-rod",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "great-ball",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "green-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "green-scarf",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "green-shard",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "grepa-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "guard-spec",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "harbor-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "hard-stone",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "heal-powder",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "heart-scale",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "heavy-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "helix-fossil",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "hm01",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "hm02",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "hm03",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "hm04",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "hm05",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "hm06",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "hm07",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "hm08",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "hondew-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "hp-up",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "hyper-potion",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "iapapa-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "ice-heal",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "iron",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "kelpsy-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "kings-rock",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "lansat-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "lava-cookie",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "lax-incense",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "leaf-stone",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "leftovers",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "lemonade",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "leppa-berry",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "letter",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "level-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "liechi-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "lift-key",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "light-ball",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "lost-item",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "love-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "lucky-egg",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "lucky-punch",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "lum-berry",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "lure-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "luxury-ball",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "mach-bike",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "machine-part",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "macho-brace",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "magma-emblem",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "magnet",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "mago-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "magost-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "master-ball",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "max-elixir",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "max-ether",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "max-potion",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "max-repel",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "max-revive",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "mech-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "mental-herb",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "metal-coat",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "metal-powder",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "meteorite",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "miracle-seed",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "moomoo-milk",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "moon-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "moon-stone",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "mystery-egg",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "mystic-water",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "mysticticket",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "nanab-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "nest-ball",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "net-ball",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "never-melt-ice",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "nomel-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "nugget",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "oaks-parcel",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "old-amber",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "old-rod",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "old-sea-map",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "oran-berry",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "orange-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "pamtre-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "paralyze-heal",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "parcel",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "park-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "pass",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "pearl",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "pecha-berry",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "persim-berry",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "petaya-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "pinap-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "pink-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "pink-scarf",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "poison-barb",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "poke-ball",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "poke-doll",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "poke-flute",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "pokeblock-case",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "pomeg-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "potion",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "powder-jar",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "pp-max",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "pp-up",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "premier-ball",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "protein",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "qualot-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "quick-claw",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "rabuta-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "rage-candy-bar",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "rainbow-pass",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "rainbow-wing",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "rare-candy",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "rawst-berry",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "razz-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "red-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "red-flute",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "red-orb",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "red-scale",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "red-scarf",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "red-shard",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "repeat-ball",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "repel",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "retro-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "revival-herb",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "revive",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "rm-1-key",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "rm-2-key",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "rm-4-key",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "rm-6-key",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "root-fossil",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "ruby",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "sacred-ash",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "safari-ball",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "salac-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "sapphire",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "scanner",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "scope-lens",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "sea-incense",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "secret-key",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "secret-potion",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "shadow-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "sharp-beak",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "shell-bell",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "shoal-salt",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "shoal-shell",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "silk-scarf",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "silph-scope",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "silver-leaf",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "silver-powder",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "silver-wing",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "sitrus-berry",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "slowpoke-tail",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "smoke-ball",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "soda-pop",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "soft-sand",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "soot-sack",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "soothe-bell",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "soul-dew",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "spell-tag",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "spelon-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "squirt-bottle",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "ss-ticket",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "star-piece",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "stardust",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "starf-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "stick",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "storage-key",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "sun-stone",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "super-potion",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "super-repel",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "super-rod",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tamato-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "tea",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "teachy-tv",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "thick-club",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "thunder-stone",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "timer-ball",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "tiny-mushroom",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm-case",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "tm01",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm02",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm03",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm04",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm05",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm06",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm07",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm08",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm09",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm10",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm11",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm12",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm13",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm14",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm15",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm16",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm17",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm18",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm19",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm20",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm21",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm22",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm23",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm24",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm25",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm26",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm27",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm28",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm29",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm30",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm31",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm32",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm33",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm34",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm35",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm36",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm37",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm38",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm39",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm40",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm41",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm42",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm43",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm44",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm45",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm46",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm47",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm48",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm49",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm50",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "tm51",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "tm52",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "tm53",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "tm54",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "tm55",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "town-map",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "slug": "tri-pass",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "tropic-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "twisted-spoon",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "ultra-ball",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "up-grade",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "vs-seeker",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "wailmer-pail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "water-stone",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "watmel-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "wave-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "wepear-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "white-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "white-flute",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "white-herb",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "wiki-berry",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "wood-mail",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "x-accuracy",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "x-attack",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "x-defense",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "x-sp-atk",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "x-speed",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "yellow-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "yellow-flute",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "yellow-scarf",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "yellow-shard",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "zinc",
+      "generations": [
+        3
+      ]
+    }
   ]
 }

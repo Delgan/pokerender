@@ -5,6 +5,8 @@ from typing import Generic, Never, Protocol, TypeGuard, TypeVar, overload
 
 from .assets import (
     AssetFamily,
+    ItemCategory,
+    ItemSprite,
     PokemonCategory,
     PokemonSprite,
     Sprite,
@@ -60,6 +62,30 @@ class PokemonSupport:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class ItemSupport:
+    """One catalog filter applied to a group of item categories."""
+
+    filter: CatalogFilter
+    categories: tuple[ItemCategory, ...]
+
+    def supports(self, sprite: Sprite) -> TypeGuard[ItemSprite]:
+        """Return whether an item sprite satisfies its category's constraints."""
+        if not isinstance(sprite, ItemSprite):
+            return False
+        if sprite.category not in self.categories:
+            return False
+        catalog_filter = self.filter
+        if sprite.asset.slug in catalog_filter.exclude:
+            return False
+        generations = sprite.asset.generations
+        return bool(generations) and any(
+            (catalog_filter.min_gen is None or generation >= catalog_filter.min_gen)
+            and (catalog_filter.max_gen is None or generation <= catalog_filter.max_gen)
+            for generation in generations
+        )
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class TrainerSupport:
     """One catalog filter applied to a group of trainer categories."""
 
@@ -111,7 +137,11 @@ class SupportSpec(Generic[SpriteT_co]):
         return tuple(
             category
             for category in categories_for_family(family)
-            if any(category in rule.categories for rule in self.rules)
+            if any(
+                category is supported_category
+                for rule in self.rules
+                for supported_category in rule.categories
+            )
         )
 
     def supports(self, sprite: Sprite) -> TypeGuard[SpriteT_co]:

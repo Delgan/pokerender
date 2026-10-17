@@ -1,12 +1,18 @@
-"""Access the embedded Pokémon and trainer catalog."""
+"""Access the embedded Pokémon, trainer, and item catalog."""
 
-__all__ = ["Catalog", "Pokemon", "Trainer", "by_slug", "load_catalog", "up_to"]
+__all__ = [
+    "Catalog",
+    "CatalogEntry",
+    "Item",
+    "Pokemon",
+    "Trainer",
+    "by_slug",
+    "load_catalog",
+]
 
 import json
-from collections.abc import Iterator
 from dataclasses import dataclass, field
 from importlib.resources import files
-from typing import Protocol
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,11 +37,23 @@ class Trainer:
 
 
 @dataclass(frozen=True, slots=True)
+class Item:
+    """An item entry from the embedded catalog."""
+
+    slug: str
+    generations: list[int] = field(default_factory=list)
+
+
+type CatalogEntry = Pokemon | Trainer | Item
+
+
+@dataclass(frozen=True, slots=True)
 class Catalog:
-    """Pokémon and trainer entries in the embedded asset catalog."""
+    """Pokémon, trainer, and item entries in the embedded asset catalog."""
 
     pokemon: list[Pokemon]
-    trainers: list[Trainer] = field(default_factory=list)
+    trainers: list[Trainer]
+    items: list[Item]
 
 
 def load_catalog() -> Catalog:
@@ -45,27 +63,13 @@ def load_catalog() -> Catalog:
     return Catalog(
         pokemon=[Pokemon(**entry) for entry in data["pokemon"]],
         trainers=[Trainer(**entry) for entry in data["trainers"]],
+        items=[Item(**entry) for entry in data["items"]],
     )
 
 
-class _CatalogEntry(Protocol):
-    @property
-    def slug(self) -> str: ...
-
-    @property
-    def generation(self) -> int: ...
-
-
-def by_slug[T: _CatalogEntry](catalog: list[T], slug: str) -> T:
+def by_slug[T: CatalogEntry](catalog: list[T], slug: str) -> T:
     """Return the catalog entry matching ``slug``."""
     for entry in catalog:
         if entry.slug == slug:
             return entry
     raise ValueError(f"unknown asset: {slug}")
-
-
-def up_to[T: _CatalogEntry](catalog: list[T], generation: int) -> Iterator[T]:
-    """Yield assets available up to and including a generation."""
-    for entry in catalog:
-        if entry.generation <= generation:
-            yield entry

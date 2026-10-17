@@ -2,6 +2,8 @@
 
 __all__ = [
     "AssetFamily",
+    "ItemCategory",
+    "ItemSprite",
     "PokemonCategory",
     "PokemonSprite",
     "Sprite",
@@ -17,7 +19,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import assert_never
 
-from .catalog import Pokemon, Trainer
+from .catalog import Item, Pokemon, Trainer
 
 
 class AssetFamily(StrEnum):
@@ -25,6 +27,7 @@ class AssetFamily(StrEnum):
 
     POKEMON = "pokemon"
     TRAINER = "trainer"
+    ITEM = "item"
 
 
 class PokemonCategory(StrEnum):
@@ -43,7 +46,13 @@ class TrainerCategory(StrEnum):
     FRONT = "front"
 
 
-type SpriteCategory = PokemonCategory | TrainerCategory
+class ItemCategory(StrEnum):
+    """Rendering categories for item sprites."""
+
+    ICON = "icon"
+
+
+type SpriteCategory = PokemonCategory | TrainerCategory | ItemCategory
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,7 +76,12 @@ class TrainerSprite[C: TrainerCategory = TrainerCategory](_Sprite[Trainer, C]):
     """A trainer paired with one of its sprite categories."""
 
 
-type Sprite = PokemonSprite | TrainerSprite
+@dataclass(frozen=True, slots=True)
+class ItemSprite[C: ItemCategory = ItemCategory](_Sprite[Item, C]):
+    """An item paired with one of its sprite categories."""
+
+
+type Sprite = PokemonSprite | TrainerSprite | ItemSprite
 
 
 def family_for_category(category: SpriteCategory) -> AssetFamily:
@@ -77,6 +91,8 @@ def family_for_category(category: SpriteCategory) -> AssetFamily:
             return AssetFamily.POKEMON
         case TrainerCategory():
             return AssetFamily.TRAINER
+        case ItemCategory():
+            return AssetFamily.ITEM
         case _:
             assert_never(category)
 
@@ -88,5 +104,7 @@ def categories_for_family(family: AssetFamily) -> tuple[SpriteCategory, ...]:
             return tuple(PokemonCategory)
         case AssetFamily.TRAINER:
             return tuple(TrainerCategory)
+        case AssetFamily.ITEM:
+            return tuple(ItemCategory)
         case _:
             assert_never(family)

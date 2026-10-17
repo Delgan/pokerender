@@ -12,6 +12,8 @@ from ._registry import (
 )
 from .assets import (
     AssetFamily,
+    ItemCategory,
+    ItemSprite,
     PokemonCategory,
     PokemonSprite,
     Sprite,
@@ -20,7 +22,7 @@ from .assets import (
     TrainerSprite,
     family_for_category,
 )
-from .catalog import Catalog, by_slug, up_to
+from .catalog import Catalog, Item, Pokemon, Trainer, by_slug
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,6 +115,31 @@ def supported_categories(
     return support_spec.categories(family)
 
 
+def _available_pokemon_in_generation(
+    catalog: Iterable[Pokemon], generation: int
+) -> Iterator[Pokemon]:
+    """Yield Pokémon introduced by a generation."""
+    for pokemon in catalog:
+        if pokemon.generation <= generation:
+            yield pokemon
+
+
+def _available_trainers_in_generation(
+    catalog: Iterable[Trainer], generation: int
+) -> Iterator[Trainer]:
+    """Yield trainers introduced by a generation."""
+    for trainer in catalog:
+        if trainer.generation <= generation:
+            yield trainer
+
+
+def _available_items_in_generation(catalog: Iterable[Item], generation: int) -> Iterator[Item]:
+    """Yield items available in a generation."""
+    for item in catalog:
+        if generation in item.generations:
+            yield item
+
+
 def plan_category_sprites(
     *,
     catalog: Catalog,
@@ -134,7 +161,7 @@ def plan_category_sprites(
             pokemon = by_slug(catalog.pokemon, slug)
             yield RenderTask(version, PokemonSprite(pokemon, category))
         case PokemonCategory(), None:
-            for pokemon in up_to(catalog.pokemon, pokedex_generation):
+            for pokemon in _available_pokemon_in_generation(catalog.pokemon, pokedex_generation):
                 sprite = PokemonSprite(pokemon, category)
                 if support_spec.supports(sprite):
                     yield RenderTask(version, sprite)
@@ -142,8 +169,16 @@ def plan_category_sprites(
             trainer = by_slug(catalog.trainers, slug)
             yield RenderTask(version, TrainerSprite(trainer, category))
         case TrainerCategory(), None:
-            for trainer in up_to(catalog.trainers, pokedex_generation):
+            for trainer in _available_trainers_in_generation(catalog.trainers, pokedex_generation):
                 sprite = TrainerSprite(trainer, category)
+                if support_spec.supports(sprite):
+                    yield RenderTask(version, sprite)
+        case ItemCategory(), str():
+            item = by_slug(catalog.items, slug)
+            yield RenderTask(version, ItemSprite(item, category))
+        case ItemCategory(), None:
+            for item in _available_items_in_generation(catalog.items, pokedex_generation):
+                sprite = ItemSprite(item, category)
                 if support_spec.supports(sprite):
                     yield RenderTask(version, sprite)
         case _:
