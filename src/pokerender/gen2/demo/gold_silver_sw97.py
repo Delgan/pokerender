@@ -143,7 +143,7 @@ def render(
     no_fixed_palette: bool = False,
 ) -> RenderedSprite:
     """Render one Silver/Gold SpaceWorld 97' sprite."""
-    is_back = sprite.category is PokemonCategory.BACK_REGULAR
+    is_back = sprite.category.startswith("back-")
     is_shiny = sprite.category.endswith("-shiny")
     species = sprite.asset.species.replace("-", "_")
     palette_species = species.upper()
