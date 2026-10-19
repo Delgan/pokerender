@@ -57,7 +57,7 @@ def _sgb_palette_tables(
 
 
 def _sgb_palette_for_species(
-    source_root: Path, species: str, shiny: bool
+    source_root: Path, species: str, shiny: bool, no_fixed_palette: bool
 ) -> tuple[tuple[int, int, int], ...]:
     pokemon_palettes, super_palettes = _sgb_palette_tables(source_root)
     palette_name = pokemon_palettes.get(species)
@@ -68,6 +68,8 @@ def _sgb_palette_for_species(
     palette = super_palettes.get(palette_name)
     if palette is None:
         raise ValueError(f"SGB palette {palette_name} not defined for Pokémon species: {species}")
+    if palette_name == "SHINY_PINKMON" and not no_fixed_palette:
+        palette = (palette[0], palette[1], (11, 15, 23), palette[3])
     return palette
 
 
@@ -138,16 +140,9 @@ def render(
     sgb_color: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_padding: bool = False,
+    no_fixed_palette: bool = False,
 ) -> RenderedSprite:
-    """Render one Silver/Gold SpaceWorld 97' sprite.
-
-    Args:
-        sprite: The Pokémon sprite.
-        pokegold_spaceworld: Path to the Spaceworld source repository.
-        sgb_color: Apply the source game's SGB palette when enabled.
-        rgb555_conversion_method: Method for expanding RGB555 palette channels.
-        no_added_padding: Keep the source sprite dimensions without placement padding.
-    """
+    """Render one Silver/Gold SpaceWorld 97' sprite."""
     is_back = sprite.category is PokemonCategory.BACK_REGULAR
     is_shiny = sprite.category.endswith("-shiny")
     species = sprite.asset.species.replace("-", "_")
@@ -174,7 +169,9 @@ def render(
                 raise ValueError(f"unsupported front sprite dimensions: {source_path}")
 
         if sgb_color:
-            palette = _sgb_palette_for_species(pokegold_spaceworld, palette_species, is_shiny)
+            palette = _sgb_palette_for_species(
+                pokegold_spaceworld, palette_species, is_shiny, no_fixed_palette
+            )
             return RenderedSprite(
                 _encode_sgb_png(source, offset, palette, rgb555_conversion_method, no_added_padding)
             )

@@ -48,6 +48,7 @@ class CliContext:
     no_added_transparency: bool
     no_added_padding: bool
     no_sgb_colors: bool
+    no_fixed_palette: bool
     fail_on_partial: bool
 
 
@@ -79,6 +80,7 @@ def _run_planner(
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
     no_sgb_colors: bool = False,
+    no_fixed_palette: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod,
     japanese_variant: bool,
     no_animation: bool,
@@ -103,6 +105,7 @@ def _run_planner(
             no_added_transparency=no_added_transparency,
             no_added_padding=no_added_padding,
             no_sgb_colors=no_sgb_colors,
+            no_fixed_palette=no_fixed_palette,
             rgb555_conversion_method=rgb555_conversion_method,
             japanese_variant=japanese_variant,
             no_animation=no_animation,
@@ -175,6 +178,7 @@ def _category_command(
             no_added_transparency=state.no_added_transparency,
             no_added_padding=state.no_added_padding,
             no_sgb_colors=state.no_sgb_colors,
+            no_fixed_palette=state.no_fixed_palette,
             rgb555_conversion_method=state.rgb555_conversion_method,
             japanese_variant=state.japanese_variant,
             no_animation=state.no_animation,
@@ -209,6 +213,7 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
                 no_sgb_colors=state.no_sgb_colors,
+                no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
                 no_animation=state.no_animation,
@@ -244,6 +249,7 @@ def _version_command(version: RendererVersion) -> click.Group:
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
                 no_sgb_colors=state.no_sgb_colors,
+                no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
                 no_animation=state.no_animation,
@@ -280,6 +286,7 @@ def _series_command(generation: RendererGeneration, series: RendererSeries) -> c
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
                 no_sgb_colors=state.no_sgb_colors,
+                no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
                 no_animation=state.no_animation,
@@ -315,6 +322,7 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
                 no_sgb_colors=state.no_sgb_colors,
+                no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
                 no_animation=state.no_animation,
@@ -391,6 +399,11 @@ def _main_command() -> click.Group:
         "--no-sgb-colors",
         is_flag=True,
         help="Render SW97 sprites in grayscale instead of using their SGB palettes.",
+    )
+    @click.option(
+        "--no-fixed-palette",
+        is_flag=True,
+        help="Disable fixed-palette handling for SW97 sprites.",
     )
     @click.option(
         "--show-tree",
@@ -489,6 +502,7 @@ def _main_command() -> click.Group:
         no_added_transparency: bool,
         no_added_padding: bool,
         no_sgb_colors: bool,
+        no_fixed_palette: bool,
         **paths: Path | None,
     ) -> None:
         if clear_cache_action:
@@ -524,6 +538,7 @@ def _main_command() -> click.Group:
             no_added_transparency=no_added_transparency,
             no_added_padding=no_added_padding,
             no_sgb_colors=no_sgb_colors,
+            no_fixed_palette=no_fixed_palette,
             fail_on_partial=fail_on_partial,
         )
         if ctx.invoked_subcommand is None:
@@ -540,6 +555,7 @@ def _main_command() -> click.Group:
                 no_added_transparency=ctx.obj.no_added_transparency,
                 no_added_padding=ctx.obj.no_added_padding,
                 no_sgb_colors=ctx.obj.no_sgb_colors,
+                no_fixed_palette=ctx.obj.no_fixed_palette,
                 rgb555_conversion_method=ctx.obj.rgb555_conversion_method,
                 japanese_variant=ctx.obj.japanese_variant,
                 no_animation=ctx.obj.no_animation,

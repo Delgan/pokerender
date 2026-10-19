@@ -50,6 +50,7 @@ def _render_one(
     no_added_transparency: bool,
     no_added_padding: bool,
     no_sgb_colors: bool,
+    no_fixed_palette: bool,
 ) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""
     match task.version:
@@ -95,6 +96,7 @@ def _render_one(
                 sgb_color=not no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
+                no_fixed_palette=no_fixed_palette,
             )
         case RendererVersion.SILVER:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
@@ -178,6 +180,7 @@ def run(
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
     no_sgb_colors: bool = False,
+    no_fixed_palette: bool = False,
 ) -> list[SourceResolutionError]:
     """Resolve sources before executing available tasks sequentially."""
     task_list = list(tasks)
@@ -230,6 +233,7 @@ def run(
             no_added_transparency,
             no_added_padding,
             no_sgb_colors,
+            no_fixed_palette,
         )
         destination.parent.mkdir(parents=True, exist_ok=True)
         result.save_to(destination)
