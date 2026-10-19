@@ -10,15 +10,15 @@ from pathlib import Path
 
 from PIL import Image, ImagePalette
 
-from .._rendering import (
+from ..._rendering import (
     RenderedSprite,
     Rgb555ConversionMethod,
     require_supported,
     sbit_555,
 )
-from .._support import CatalogFilter, PokemonSupport, SupportSpec
-from ..assets import PokemonCategory, PokemonSprite
-from ._palette import build_palette, finalize_canvas_palette
+from ..._support import CatalogFilter, PokemonSupport, SupportSpec
+from ...assets import PokemonCategory, PokemonSprite
+from .._palette import build_palette, finalize_canvas_palette
 
 
 def _animate(src: Path) -> list[tuple[int, int]]:

@@ -8,10 +8,10 @@ from pathlib import Path
 
 from PIL import Image
 
-from .._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported, sbit_555
-from .._support import CatalogFilter, PokemonSupport, SupportSpec
-from ..assets import PokemonCategory, PokemonSprite
-from ._palette import build_palette, finalize_canvas_palette
+from ..._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported, sbit_555
+from ..._support import CatalogFilter, PokemonSupport, SupportSpec
+from ...assets import PokemonCategory, PokemonSprite
+from .._palette import build_palette, finalize_canvas_palette
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite]:

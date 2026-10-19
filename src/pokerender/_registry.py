@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import Protocol, assert_never
 
-from . import gen1, gen2, gen3, proto
+from . import gen1, gen2, gen3
 from ._support import SupportSpec
 
 
@@ -17,12 +17,19 @@ class Renderer(Protocol):
 
 
 class RendererGeneration(StrEnum):
-    """Top-level renderer generations, including the prototype collection."""
+    """Top-level renderer generations."""
 
     GEN1 = "gen1"
     GEN2 = "gen2"
     GEN3 = "gen3"
-    PROTO = "proto"
+
+
+class RendererSeries(StrEnum):
+    """Renderer series within a generation."""
+
+    CORE = "core"
+    SIDE = "side"
+    DEMO = "demo"
 
 
 class RendererVersion(StrEnum):
@@ -43,10 +50,11 @@ class RendererVersion(StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class RendererInfo:
-    """Renderer implementation and generation metadata for a version."""
+    """Renderer implementation and classification metadata for a version."""
 
     renderer: Renderer
     generation: RendererGeneration
+    series: RendererSeries
     pokedex_generation: int
 
 
@@ -54,26 +62,32 @@ def get_renderer_info(version: RendererVersion) -> RendererInfo:
     """Return the renderer implementation and metadata for a version."""
     match version:
         case RendererVersion.RED:
-            return RendererInfo(gen1.red, RendererGeneration.GEN1, 1)
+            return RendererInfo(gen1.core.red, RendererGeneration.GEN1, RendererSeries.CORE, 1)
         case RendererVersion.BLUE:
-            return RendererInfo(gen1.blue, RendererGeneration.GEN1, 1)
+            return RendererInfo(gen1.core.blue, RendererGeneration.GEN1, RendererSeries.CORE, 1)
         case RendererVersion.YELLOW:
-            return RendererInfo(gen1.yellow, RendererGeneration.GEN1, 1)
+            return RendererInfo(gen1.core.yellow, RendererGeneration.GEN1, RendererSeries.CORE, 1)
         case RendererVersion.STADIUM:
-            return RendererInfo(gen1.stadium, RendererGeneration.GEN1, 1)
+            return RendererInfo(gen1.side.stadium, RendererGeneration.GEN1, RendererSeries.SIDE, 1)
         case RendererVersion.GOLD:
-            return RendererInfo(gen2.gold, RendererGeneration.GEN2, 2)
+            return RendererInfo(gen2.core.gold, RendererGeneration.GEN2, RendererSeries.CORE, 2)
         case RendererVersion.SILVER:
-            return RendererInfo(gen2.silver, RendererGeneration.GEN2, 2)
+            return RendererInfo(gen2.core.silver, RendererGeneration.GEN2, RendererSeries.CORE, 2)
         case RendererVersion.CRYSTAL:
-            return RendererInfo(gen2.crystal, RendererGeneration.GEN2, 2)
+            return RendererInfo(gen2.core.crystal, RendererGeneration.GEN2, RendererSeries.CORE, 2)
         case RendererVersion.FIRERED_LEAFGREEN:
-            return RendererInfo(gen3.firered_leafgreen, RendererGeneration.GEN3, 3)
+            return RendererInfo(
+                gen3.core.firered_leafgreen, RendererGeneration.GEN3, RendererSeries.CORE, 3
+            )
         case RendererVersion.RUBY_SAPPHIRE:
-            return RendererInfo(gen3.ruby_sapphire, RendererGeneration.GEN3, 3)
+            return RendererInfo(
+                gen3.core.ruby_sapphire, RendererGeneration.GEN3, RendererSeries.CORE, 3
+            )
         case RendererVersion.EMERALD:
-            return RendererInfo(gen3.emerald, RendererGeneration.GEN3, 3)
+            return RendererInfo(gen3.core.emerald, RendererGeneration.GEN3, RendererSeries.CORE, 3)
         case RendererVersion.GOLD_SILVER_SW97:
-            return RendererInfo(proto.gold_silver_sw97, RendererGeneration.PROTO, 2)
+            return RendererInfo(
+                gen2.demo.gold_silver_sw97, RendererGeneration.GEN2, RendererSeries.DEMO, 2
+            )
         case _:
             assert_never(version)

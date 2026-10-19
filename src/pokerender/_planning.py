@@ -7,6 +7,7 @@ from typing import assert_never
 
 from ._registry import (
     RendererGeneration,
+    RendererSeries,
     RendererVersion,
     get_renderer_info,
 )
@@ -38,6 +39,11 @@ class RenderTask:
         return get_renderer_info(self.version).generation
 
     @property
+    def series(self) -> RendererSeries:
+        """Return the renderer series containing this task."""
+        return get_renderer_info(self.version).series
+
+    @property
     def family(self) -> AssetFamily:
         """Return the asset family of this sprite."""
         return self.sprite.family
@@ -60,7 +66,10 @@ class RenderTask:
     @property
     def path(self) -> str:
         """Return the task's canonical path used by selection filters."""
-        return f"{self.generation}/{self.version}/{self.family}/{self.category}/{self.slug}"
+        return (
+            f"{self.generation}/{self.series}/{self.version}/{self.family}/"
+            f"{self.category}/{self.slug}"
+        )
 
 
 def filter_sprite_tasks(
@@ -89,14 +98,32 @@ def supported_generations() -> tuple[RendererGeneration, ...]:
     return tuple(sorted({get_renderer_info(version).generation for version in RendererVersion}))
 
 
-def supported_versions(generation: RendererGeneration) -> tuple[RendererVersion, ...]:
-    """Return the supported versions for a generation."""
+def supported_series(generation: RendererGeneration) -> tuple[RendererSeries, ...]:
+    """Return the supported series for a generation."""
     if generation not in supported_generations():
         raise ValueError(f"unsupported generation: {generation}")
+    return tuple(
+        series
+        for series in RendererSeries
+        if any(
+            get_renderer_info(version).generation is generation
+            and get_renderer_info(version).series is series
+            for version in RendererVersion
+        )
+    )
+
+
+def supported_versions(
+    generation: RendererGeneration, series: RendererSeries
+) -> tuple[RendererVersion, ...]:
+    """Return the supported versions for a generation and series."""
+    if series not in supported_series(generation):
+        raise ValueError(f"unsupported series for {generation}: {series}")
     return tuple(
         version
         for version in RendererVersion
         if get_renderer_info(version).generation is generation
+        and get_renderer_info(version).series is series
     )
 
 
@@ -204,13 +231,21 @@ def plan_version_sprites(*, catalog: Catalog, version: RendererVersion) -> Itera
         yield from plan_family_sprites(catalog=catalog, version=version, family=family)
 
 
-def plan_gen_sprites(*, catalog: Catalog, generation: RendererGeneration) -> Iterator[RenderTask]:
-    """Yield tasks for every version in one generation."""
-    for version in supported_versions(generation):
+def plan_series_sprites(
+    *, catalog: Catalog, generation: RendererGeneration, series: RendererSeries
+) -> Iterator[RenderTask]:
+    """Yield tasks for every version in one series."""
+    for version in supported_versions(generation, series):
         yield from plan_version_sprites(catalog=catalog, version=version)
 
 
+def plan_gen_sprites(*, catalog: Catalog, generation: RendererGeneration) -> Iterator[RenderTask]:
+    """Yield tasks for every series in one generation."""
+    for series in supported_series(generation):
+        yield from plan_series_sprites(catalog=catalog, generation=generation, series=series)
+
+
 def plan_all_sprites(*, catalog: Catalog) -> Iterator[RenderTask]:
-    """Yield tasks for every supported generation, version, and family."""
+    """Yield tasks for every supported generation, series, version, and family."""
     for generation in supported_generations():
         yield from plan_gen_sprites(catalog=catalog, generation=generation)

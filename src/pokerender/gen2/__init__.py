@@ -1,5 +1,5 @@
 """Generation 2 renderers."""
 
-from . import crystal, gold, silver
+from . import core, demo
 
-__all__ = ["crystal", "gold", "silver"]
+__all__ = ["core", "demo"]

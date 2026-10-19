@@ -19,17 +19,18 @@ pip install pokerender
 
 **PokéRender** turns graphics from the original game sources into PNG sprites. The generated sprites aim to accurately match in-game appearance while providing consistent output for projects such as [PokéAPI](https://pokeapi.co/) and [Bulbapedia](https://bulbapedia.bulbagarden.net/).
 
-Commands follow a hierarchy: *generation*, *game version*, *family*, *category*, and finally a *slug*. With no arguments, all available sprites will be created.
+Commands follow a hierarchy: *generation*, *series*, *version*, *family*, *category*, and finally a *slug*. With no arguments, all available sprites will be created.
 
 For example:
 
 ```sh
-pokerender                                            # All sprites
-pokerender gen2                                       # Generation II
-pokerender gen2 gold                                  # Gold version
-pokerender gen2 gold pokemon                          # Pokémon family
-pokerender gen2 gold pokemon front-regular            # Front category
-pokerender gen2 gold pokemon front-regular bulbasaur  # One sprite
+pokerender                                                  # All sprites
+pokerender gen2                                             # Generation II
+pokerender gen2 core                                        # Core series
+pokerender gen2 core gold                                   # Gold version
+pokerender gen2 core gold pokemon                           # Pokémon family
+pokerender gen2 core gold pokemon front-regular             # Front category
+pokerender gen2 core gold pokemon front-regular bulbasaur   # One sprite
 ```
 
 To get an exhaustive overview, type `pokerender --show-tree`.
@@ -43,7 +44,7 @@ from pathlib import Path
 
 from pokerender.assets import PokemonCategory, PokemonSprite
 from pokerender.catalog import by_slug, load_catalog
-from pokerender.gen2 import gold
+from pokerender.gen2.core import gold
 
 # All supported Pokémon species.
 catalog = load_catalog().pokemon

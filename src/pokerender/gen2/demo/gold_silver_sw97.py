@@ -8,15 +8,15 @@ from pathlib import Path
 
 from PIL import Image
 
-from .._rendering import (
+from ..._rendering import (
     RenderedSprite,
     Rgb555ConversionMethod,
     require_supported,
     rgb555_to_rgb888,
     sbit_555,
 )
-from .._support import CatalogFilter, PokemonSupport, SupportSpec
-from ..assets import PokemonCategory, PokemonSprite
+from ..._support import CatalogFilter, PokemonSupport, SupportSpec
+from ...assets import PokemonCategory, PokemonSprite
 
 
 def _encode_grayscale_2bit_png(image: Image.Image) -> bytes:

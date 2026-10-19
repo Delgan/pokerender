@@ -18,8 +18,8 @@ from rich.progress import (
 from pokerender import RenderedSprite, Rgb555ConversionMethod, SpriteUnavailableError
 from pokerender.assets import PokemonCategory, PokemonSprite
 from pokerender.catalog import Pokemon, load_catalog
-from pokerender.gen2 import crystal, gold, silver
-from pokerender.gen3 import emerald, firered_leafgreen, ruby_sapphire
+from pokerender.gen2.core import crystal, gold, silver
+from pokerender.gen3.core import emerald, firered_leafgreen, ruby_sapphire
 
 from .png_to_gif import png_to_gif
 

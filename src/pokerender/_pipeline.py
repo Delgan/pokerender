@@ -6,7 +6,7 @@ from typing import assert_never
 
 from rich.progress import Progress
 
-from . import gen1, gen2, gen3, proto
+from . import gen1, gen2, gen3
 from ._errors import SourceResolutionError
 from ._planning import RenderTask
 from ._registry import RendererVersion
@@ -54,25 +54,25 @@ def _render_one(
     """Render exactly one task using its renderer-specific source."""
     match task.version:
         case RendererVersion.RED:
-            result = gen1.red.render(
+            result = gen1.core.red.render(
                 task.sprite,
                 pokered=sources[Source.POKERED],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.BLUE:
-            result = gen1.blue.render(
+            result = gen1.core.blue.render(
                 task.sprite,
                 pokered=sources[Source.POKERED],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.YELLOW:
-            result = gen1.yellow.render(
+            result = gen1.core.yellow.render(
                 task.sprite,
                 pokeyellow=sources[Source.POKEYELLOW],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.STADIUM:
-            result = gen1.stadium.render(
+            result = gen1.side.stadium.render(
                 task.sprite,
                 pokestadium=sources[Source.POKESTADIUM],
                 stadium_n64=sources[Source.STADIUM_N64],
@@ -80,7 +80,7 @@ def _render_one(
             )
         case RendererVersion.GOLD:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
-            result = gen2.gold.render(
+            result = gen2.core.gold.render(
                 task.sprite,
                 pokegold=sources[source],
                 japanese_variant=japanese_variant,
@@ -89,7 +89,7 @@ def _render_one(
                 no_added_padding=no_added_padding,
             )
         case RendererVersion.GOLD_SILVER_SW97:
-            result = proto.gold_silver_sw97.render(
+            result = gen2.demo.gold_silver_sw97.render(
                 task.sprite,
                 pokegold_spaceworld=sources[Source.POKEGOLD_SPACEWORLD],
                 sgb_color=not no_sgb_colors,
@@ -98,7 +98,7 @@ def _render_one(
             )
         case RendererVersion.SILVER:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
-            result = gen2.silver.render(
+            result = gen2.core.silver.render(
                 task.sprite,
                 pokegold=sources[source],
                 japanese_variant=japanese_variant,
@@ -107,7 +107,7 @@ def _render_one(
                 no_added_padding=no_added_padding,
             )
         case RendererVersion.CRYSTAL:
-            result = gen2.crystal.render(
+            result = gen2.core.crystal.render(
                 task.sprite,
                 pokecrystal=sources[Source.POKECRYSTAL],
                 japanese_variant=japanese_variant,
@@ -117,19 +117,19 @@ def _render_one(
                 no_added_padding=no_added_padding,
             )
         case RendererVersion.EMERALD:
-            result = gen3.emerald.render(
+            result = gen3.core.emerald.render(
                 task.sprite,
                 pokeemerald=sources[Source.POKEEMERALD],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.FIRERED_LEAFGREEN:
-            result = gen3.firered_leafgreen.render(
+            result = gen3.core.firered_leafgreen.render(
                 task.sprite,
                 pokefirered=sources[Source.POKEFIRERED],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.RUBY_SAPPHIRE:
-            result = gen3.ruby_sapphire.render(
+            result = gen3.core.ruby_sapphire.render(
                 task.sprite,
                 pokeruby=sources[Source.POKERUBY],
                 rgb555_conversion_method=rgb555_conversion_method,
@@ -147,8 +147,8 @@ def _destination(
     output_as_file: bool,
 ) -> Path:
     """Return the PNG destination path for a rendered task."""
-    if not 0 <= strip_components <= 4:
-        raise ValueError(f"strip_components must be between 0 and 4: {strip_components}")
+    if not 0 <= strip_components <= 5:
+        raise ValueError(f"strip_components must be between 0 and 5: {strip_components}")
 
     if output_as_file:
         if output is not None:

@@ -18,14 +18,16 @@ from ._planning import (
     plan_category_sprites,
     plan_family_sprites,
     plan_gen_sprites,
+    plan_series_sprites,
     plan_version_sprites,
     supported_categories,
     supported_families,
     supported_generations,
+    supported_series,
     supported_versions,
 )
 from ._progress import create_progress
-from ._registry import RendererGeneration, RendererVersion
+from ._registry import RendererGeneration, RendererSeries, RendererVersion
 from ._rendering import Rgb555ConversionMethod
 from ._sources import Source, prefetch_all_sources
 from .assets import AssetFamily, SpriteCategory
@@ -167,7 +169,7 @@ def _category_command(
             source_overrides=state.source_overrides,
             filters=state.filters,
             output=state.output,
-            strip_components=4,
+            strip_components=5,
             output_as_file=slug is not None,
             fail_on_source_error=True,
             no_added_transparency=state.no_added_transparency,
@@ -202,7 +204,7 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
                 source_overrides=state.source_overrides,
                 filters=state.filters,
                 output=state.output,
-                strip_components=3,
+                strip_components=4,
                 fail_on_source_error=True,
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
@@ -237,7 +239,7 @@ def _version_command(version: RendererVersion) -> click.Group:
                 source_overrides=state.source_overrides,
                 filters=state.filters,
                 output=state.output,
-                strip_components=2,
+                strip_components=3,
                 fail_on_source_error=True,
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
@@ -252,16 +254,49 @@ def _version_command(version: RendererVersion) -> click.Group:
     return group
 
 
+def _series_command(generation: RendererGeneration, series: RendererSeries) -> click.Group:
+    @click.group(
+        name=str(series),
+        invoke_without_command=True,
+        subcommand_metavar="VERSION",
+        help=f"Render every sprite in the {series} series of {generation}, or choose a VERSION.",
+        short_help=f"Render sprites from the {series} series.",
+    )
+    @_pass_cli_context
+    def group(state: CliContext) -> None:
+        if click.get_current_context().invoked_subcommand is None:
+            planner = plan_series_sprites(
+                catalog=state.catalog,
+                generation=generation,
+                series=series,
+            )
+            _run_planner(
+                planner=planner,
+                source_overrides=state.source_overrides,
+                filters=state.filters,
+                output=state.output,
+                strip_components=2,
+                fail_on_source_error=state.fail_on_partial,
+                no_added_transparency=state.no_added_transparency,
+                no_added_padding=state.no_added_padding,
+                no_sgb_colors=state.no_sgb_colors,
+                rgb555_conversion_method=state.rgb555_conversion_method,
+                japanese_variant=state.japanese_variant,
+                no_animation=state.no_animation,
+            )
+
+    for version in supported_versions(generation, series):
+        group.add_command(_version_command(version))
+    return group
+
+
 def _generation_command(generation: RendererGeneration) -> click.Group:
     @click.group(
         name=str(generation),
         invoke_without_command=True,
-        subcommand_metavar="VERSION",
-        help=f"Render every sprite in {generation}, or choose a VERSION.",
-        short_help=(
-            "Render sprites from "
-            f"{'the prototypes' if generation is RendererGeneration.PROTO else 'this generation'}."
-        ),
+        subcommand_metavar="SERIES",
+        help=f"Render every sprite in {generation}, or choose a SERIES.",
+        short_help="Render sprites from this generation.",
     )
     @_pass_cli_context
     def group(state: CliContext) -> None:
@@ -285,8 +320,8 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
                 no_animation=state.no_animation,
             )
 
-    for version in supported_versions(generation):
-        group.add_command(_version_command(version))
+    for series in supported_series(generation):
+        group.add_command(_series_command(generation, series))
     return group
 
 
@@ -313,7 +348,7 @@ def _main_command() -> click.Group:
         metavar="GLOB",
         help=(
             "Only render sprites whose canonical path matches GLOB. Canonical paths are of the form"
-            " GENERATION/VERSION/FAMILY/CATEGORY/SLUG. Prefix GLOB with ! to exclude matches."
+            " GENERATION/SERIE/VERSION/FAMILY/CATEGORY/SLUG. Prefix GLOB with ! to exclude matches."
             " Repeat to add patterns."
         ),
     )

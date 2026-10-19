@@ -1,4 +1,4 @@
-"""Prototype game-version renderers."""
+"""Generation 2 demo renderers."""
 
 from . import gold_silver_sw97
 

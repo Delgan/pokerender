@@ -8,8 +8,8 @@ from pathlib import Path
 
 from PIL import Image, ImagePalette
 
-from .. import _dispatch as dispatch
-from .._rendering import (
+from ... import _dispatch as dispatch
+from ..._rendering import (
     RenderedSprite,
     Rgb555ConversionMethod,
     require_supported,
@@ -17,15 +17,15 @@ from .._rendering import (
     rgb888_to_rgb555,
     sbit_555,
 )
-from .._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
-from ..assets import (
+from ..._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
+from ...assets import (
     PokemonCategory,
     PokemonSprite,
     Sprite,
     TrainerCategory,
     TrainerSprite,
 )
-from ._palette import read_jasc_palette
+from .._palette import read_jasc_palette
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
