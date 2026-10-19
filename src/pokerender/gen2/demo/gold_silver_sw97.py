@@ -56,11 +56,15 @@ def _sgb_palette_tables(
     return pokemon_palettes, super_palettes
 
 
-def _sgb_palette_for_species(source_root: Path, species: str) -> tuple[tuple[int, int, int], ...]:
+def _sgb_palette_for_species(
+    source_root: Path, species: str, shiny: bool
+) -> tuple[tuple[int, int, int], ...]:
     pokemon_palettes, super_palettes = _sgb_palette_tables(source_root)
     palette_name = pokemon_palettes.get(species)
     if palette_name is None:
         raise ValueError(f"no SGB palette assignment found for Pokémon species: {species}")
+    if shiny:
+        palette_name = f"SHINY_{palette_name}"
     palette = super_palettes.get(palette_name)
     if palette is None:
         raise ValueError(f"SGB palette {palette_name} not defined for Pokémon species: {species}")
@@ -119,6 +123,8 @@ def get_support_spec() -> SupportSpec[PokemonSprite]:
             categories=(
                 PokemonCategory.FRONT_REGULAR,
                 PokemonCategory.BACK_REGULAR,
+                PokemonCategory.FRONT_SHINY,
+                PokemonCategory.BACK_SHINY,
             ),
         )
     )
@@ -143,6 +149,7 @@ def render(
         no_added_padding: Keep the source sprite dimensions without placement padding.
     """
     is_back = sprite.category is PokemonCategory.BACK_REGULAR
+    is_shiny = sprite.category.endswith("-shiny")
     species = sprite.asset.species.replace("-", "_")
     palette_species = species.upper()
     if species == "unown":
@@ -167,7 +174,7 @@ def render(
                 raise ValueError(f"unsupported front sprite dimensions: {source_path}")
 
         if sgb_color:
-            palette = _sgb_palette_for_species(pokegold_spaceworld, palette_species)
+            palette = _sgb_palette_for_species(pokegold_spaceworld, palette_species, is_shiny)
             return RenderedSprite(
                 _encode_sgb_png(source, offset, palette, rgb555_conversion_method, no_added_padding)
             )
