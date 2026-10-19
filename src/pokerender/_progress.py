@@ -48,7 +48,7 @@ class ProgressInfoColumn(ProgressColumn):
     """Display downloaded size or completed/total task counts."""
 
     def __init__(self) -> None:
-        super().__init__(table_column=Column(width=10, justify="right"))
+        super().__init__(table_column=Column(width=12, justify="right"))
 
     @override
     def render(self, task: Task) -> Text:
