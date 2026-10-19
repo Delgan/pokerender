@@ -36,6 +36,14 @@ class FailureAwareBarColumn(BarColumn):
         )
 
 
+class CyanTimeElapsedColumn(TimeElapsedColumn):
+    @override
+    def render(self, task: Task) -> Text:
+        text = super().render(task)
+        text.stylize("blue")
+        return text
+
+
 class ProgressInfoColumn(ProgressColumn):
     """Display downloaded size or completed/total task counts."""
 
@@ -59,7 +67,7 @@ def create_progress(console: Console) -> Progress:
         TextColumn("{task.description}", table_column=Column(width=44)),
         FailureAwareBarColumn(),
         ProgressInfoColumn(),
-        TimeElapsedColumn(),
+        CyanTimeElapsedColumn(),
         TextColumn("{task.fields[status]}", table_column=Column(width=7)),
         console=console,
     )
