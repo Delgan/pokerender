@@ -90,8 +90,7 @@ def _encode_sgb_png(
         for channel in rgb555_to_rgb888(color, rgb555_conversion_method)
     )
     canvas.putpalette(rgb_palette)
-    if not no_added_padding:
-        canvas.paste(indices, offset)
+    canvas.paste(indices, offset)
 
     output = BytesIO()
     canvas.save(output, format="PNG", pnginfo=sbit_555(), bits=2, compress_level=9)
