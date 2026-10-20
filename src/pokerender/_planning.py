@@ -129,14 +129,14 @@ def supported_versions(
 
 def supported_families(version: RendererVersion) -> tuple[AssetFamily, ...]:
     """Return the asset families supported by a renderer version."""
-    return get_renderer_info(version).renderer.get_support_spec().families()
+    return get_renderer_info(version).support_spec.families()
 
 
 def supported_categories(
     version: RendererVersion, family: AssetFamily
 ) -> tuple[SpriteCategory, ...]:
     """Return the categories supported for a family and renderer version."""
-    support_spec = get_renderer_info(version).renderer.get_support_spec()
+    support_spec = get_renderer_info(version).support_spec
     if family not in support_spec.families():
         raise ValueError(f"unsupported family for {version}: {family}")
     return support_spec.categories(family)
@@ -176,7 +176,7 @@ def plan_category_sprites(
 ) -> Iterator[RenderTask]:
     """Yield tasks for one category."""
     renderer_info = get_renderer_info(version)
-    support_spec = renderer_info.renderer.get_support_spec()
+    support_spec = renderer_info.support_spec
     family = family_for_category(category)
     if category not in support_spec.categories(family):
         raise ValueError(f"unsupported category for {version}/{family}: {category}")

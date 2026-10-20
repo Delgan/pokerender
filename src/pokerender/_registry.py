@@ -2,18 +2,11 @@
 
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Protocol, assert_never
+from functools import cache
+from typing import assert_never
 
 from . import gen1, gen2, gen3
 from ._support import SupportSpec
-
-
-class Renderer(Protocol):
-    """Interface implemented by each game-version renderer module."""
-
-    def get_support_spec(self) -> SupportSpec:
-        """Return the renderer's sprite-support specification."""
-        ...
 
 
 class RendererGeneration(StrEnum):
@@ -50,44 +43,94 @@ class RendererVersion(StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class RendererInfo:
-    """Renderer implementation and classification metadata for a version."""
+    """Support specification and classification metadata for a version."""
 
-    renderer: Renderer
+    support_spec: SupportSpec
     generation: RendererGeneration
     series: RendererSeries
     pokedex_generation: int
 
 
+@cache
 def get_renderer_info(version: RendererVersion) -> RendererInfo:
-    """Return the renderer implementation and metadata for a version."""
+    """Return the renderer support specification and metadata for a version."""
     match version:
         case RendererVersion.RED:
-            return RendererInfo(gen1.core.red, RendererGeneration.GEN1, RendererSeries.CORE, 1)
+            return RendererInfo(
+                gen1.core.red.get_support_spec(),
+                RendererGeneration.GEN1,
+                RendererSeries.CORE,
+                1,
+            )
         case RendererVersion.BLUE:
-            return RendererInfo(gen1.core.blue, RendererGeneration.GEN1, RendererSeries.CORE, 1)
+            return RendererInfo(
+                gen1.core.blue.get_support_spec(),
+                RendererGeneration.GEN1,
+                RendererSeries.CORE,
+                1,
+            )
         case RendererVersion.YELLOW:
-            return RendererInfo(gen1.core.yellow, RendererGeneration.GEN1, RendererSeries.CORE, 1)
+            return RendererInfo(
+                gen1.core.yellow.get_support_spec(),
+                RendererGeneration.GEN1,
+                RendererSeries.CORE,
+                1,
+            )
         case RendererVersion.STADIUM:
-            return RendererInfo(gen1.side.stadium, RendererGeneration.GEN1, RendererSeries.SIDE, 1)
+            return RendererInfo(
+                gen1.side.stadium.get_support_spec(),
+                RendererGeneration.GEN1,
+                RendererSeries.SIDE,
+                1,
+            )
         case RendererVersion.GOLD:
-            return RendererInfo(gen2.core.gold, RendererGeneration.GEN2, RendererSeries.CORE, 2)
+            return RendererInfo(
+                gen2.core.gold.get_support_spec(),
+                RendererGeneration.GEN2,
+                RendererSeries.CORE,
+                2,
+            )
         case RendererVersion.SILVER:
-            return RendererInfo(gen2.core.silver, RendererGeneration.GEN2, RendererSeries.CORE, 2)
+            return RendererInfo(
+                gen2.core.silver.get_support_spec(),
+                RendererGeneration.GEN2,
+                RendererSeries.CORE,
+                2,
+            )
         case RendererVersion.CRYSTAL:
-            return RendererInfo(gen2.core.crystal, RendererGeneration.GEN2, RendererSeries.CORE, 2)
+            return RendererInfo(
+                gen2.core.crystal.get_support_spec(),
+                RendererGeneration.GEN2,
+                RendererSeries.CORE,
+                2,
+            )
         case RendererVersion.FIRERED_LEAFGREEN:
             return RendererInfo(
-                gen3.core.firered_leafgreen, RendererGeneration.GEN3, RendererSeries.CORE, 3
+                gen3.core.firered_leafgreen.get_support_spec(),
+                RendererGeneration.GEN3,
+                RendererSeries.CORE,
+                3,
             )
         case RendererVersion.RUBY_SAPPHIRE:
             return RendererInfo(
-                gen3.core.ruby_sapphire, RendererGeneration.GEN3, RendererSeries.CORE, 3
+                gen3.core.ruby_sapphire.get_support_spec(),
+                RendererGeneration.GEN3,
+                RendererSeries.CORE,
+                3,
             )
         case RendererVersion.EMERALD:
-            return RendererInfo(gen3.core.emerald, RendererGeneration.GEN3, RendererSeries.CORE, 3)
+            return RendererInfo(
+                gen3.core.emerald.get_support_spec(),
+                RendererGeneration.GEN3,
+                RendererSeries.CORE,
+                3,
+            )
         case RendererVersion.GOLD_SILVER_SW97:
             return RendererInfo(
-                gen2.demo.gold_silver_sw97, RendererGeneration.GEN2, RendererSeries.DEMO, 2
+                gen2.demo.gold_silver_sw97.get_support_spec(),
+                RendererGeneration.GEN2,
+                RendererSeries.DEMO,
+                2,
             )
         case _:
             assert_never(version)
