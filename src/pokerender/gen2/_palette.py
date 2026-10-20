@@ -1,6 +1,7 @@
 """Generation 2 palette helpers."""
 
 from importlib.resources.abc import Traversable
+from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImagePalette
@@ -71,3 +72,25 @@ def finalize_canvas_palette(
 
     canvas.putdata([0 if index == 4 else index for index in canvas.getdata()])
     canvas.putpalette(palette.palette[:12])
+
+
+def encode_dmg_grayscale(canvas: Image.Image) -> bytes:
+    """Encode a Generation 2 sprite with the DMG's four grayscale tones."""
+    grayscale_values = (255, 170, 85, 0, 255) + (255,) * 251
+    grayscale_palette = bytes(
+        component for value in grayscale_values for component in (value, value, value)
+    )
+    grayscale_canvas = canvas.copy()
+    grayscale_canvas.putpalette(grayscale_palette)
+    rgba = grayscale_canvas.convert("RGBA")
+    grayscale = rgba.getchannel("R")
+    has_transparency = "transparency" in grayscale_canvas.info
+    if has_transparency:
+        grayscale.putalpha(rgba.getchannel("A"))
+
+    output = BytesIO()
+    if has_transparency:
+        grayscale.save(output, format="PNG", compress_level=9)
+    else:
+        grayscale.save(output, format="PNG", bits=2, compress_level=9)
+    return output.getvalue()

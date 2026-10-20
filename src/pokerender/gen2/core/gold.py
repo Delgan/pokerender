@@ -11,7 +11,7 @@ from PIL import Image
 from ..._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported, sbit_555
 from ..._support import CatalogFilter, PokemonSupport, SupportSpec
 from ...assets import PokemonCategory, PokemonSprite
-from .._palette import build_palette, finalize_canvas_palette
+from .._palette import build_palette, encode_dmg_grayscale, finalize_canvas_palette
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite]:
@@ -38,6 +38,7 @@ def render(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
+    no_sgb_colors: bool = False,
 ) -> RenderedSprite:
     """Render one Gold sprite."""
     category = sprite.category
@@ -110,6 +111,9 @@ def render(
             )
 
         finalize_canvas_palette(canvas, palette, mask is not None and canvas.histogram()[4] > 0)
+        if no_sgb_colors:
+            return RenderedSprite(encode_dmg_grayscale(canvas))
+
         output = BytesIO()
         bit_detph = 2 if no_added_transparency else 4
         canvas.save(output, format="PNG", bits=bit_detph, pnginfo=sbit_555(), compress_level=9)

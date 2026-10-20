@@ -88,6 +88,7 @@ def _render_one(
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
+                no_sgb_colors=no_sgb_colors,
             )
         case RendererVersion.GOLD_SILVER_SW97:
             result = gen2.demo.gold_silver_sw97.render(
@@ -107,6 +108,7 @@ def _render_one(
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
+                no_sgb_colors=no_sgb_colors,
             )
         case RendererVersion.CRYSTAL:
             result = gen2.core.crystal.render(
