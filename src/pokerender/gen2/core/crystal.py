@@ -19,7 +19,12 @@ from ..._rendering import (
 )
 from ..._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
 from ...assets import PokemonCategory, PokemonSprite, TrainerCategory, TrainerSprite
-from .._palette import build_palette, finalize_canvas_palette
+from .._palette import (
+    build_palette,
+    encode_dmg_grayscale,
+    finalize_canvas_palette,
+    to_dmg_grayscale,
+)
 from ._trainer import render_trainer
 
 
@@ -167,6 +172,7 @@ def render(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
+    no_sgb_colors: bool = False,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
     raise NotImplementedError
@@ -178,8 +184,14 @@ def _(
     pokecrystal: Path,
     *,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    no_sgb_colors: bool = False,
 ) -> RenderedSprite:
-    return render_trainer(sprite, pokecrystal / "gfx" / "trainers", rgb555_conversion_method)
+    return render_trainer(
+        sprite,
+        pokecrystal / "gfx" / "trainers",
+        rgb555_conversion_method,
+        no_sgb_colors=no_sgb_colors,
+    )
 
 
 @dispatch.register(render)
@@ -192,6 +204,7 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
+    no_sgb_colors: bool = False,
 ) -> RenderedSprite:
     category = sprite.category
     pokemon = sprite.asset
@@ -274,6 +287,8 @@ def _(
 
             palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
             frames = _animated_frames(source, mask, palette, animation, no_added_padding)
+            if no_sgb_colors:
+                frames = [to_dmg_grayscale(frame) for frame in frames]
             output = BytesIO()
             bit_detph = 2 if no_added_transparency else 4
             frames[0].save(
@@ -284,8 +299,8 @@ def _(
                 # Omitting duration prevents Pillow from merging identical frames.
                 # Patch the default frame delays afterward as 1/60-second ticks.
                 loop=0,
-                bits=bit_detph,
-                pnginfo=sbit_555(),
+                bits=2 if no_sgb_colors else bit_detph,
+                pnginfo=None if no_sgb_colors else sbit_555(),
                 compress_level=9,
             )
             output = BytesIO(_patch_apng_durations(output.getvalue(), duration_ticks))
@@ -322,6 +337,8 @@ def _(
                 )
 
             finalize_canvas_palette(canvas, palette, mask is not None and canvas.histogram()[4] > 0)
+            if no_sgb_colors:
+                return RenderedSprite(encode_dmg_grayscale(canvas))
             output = BytesIO()
             bit_detph = 2 if no_added_transparency else 4
             canvas.save(output, format="PNG", bits=bit_detph, pnginfo=sbit_555(), compress_level=9)

@@ -398,7 +398,7 @@ def _main_command() -> click.Group:
     @click.option(
         "--no-sgb-colors",
         is_flag=True,
-        help="Render Gold/Silver and SW97 sprites in DMG grayscale instead of using SGB palettes.",
+        help="Render Generation 2 sprites in DMG grayscale instead of using color palettes.",
     )
     @click.option(
         "--no-fixed-palette",

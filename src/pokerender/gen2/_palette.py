@@ -74,8 +74,8 @@ def finalize_canvas_palette(
     canvas.putpalette(palette.palette[:12])
 
 
-def encode_dmg_grayscale(canvas: Image.Image) -> bytes:
-    """Encode a Generation 2 sprite with the DMG's four grayscale tones."""
+def to_dmg_grayscale(canvas: Image.Image) -> Image.Image:
+    """Convert a Generation 2 sprite to the DMG's four grayscale tones."""
     grayscale_values = (255, 170, 85, 0, 255) + (255,) * 251
     grayscale_palette = bytes(
         component for value in grayscale_values for component in (value, value, value)
@@ -84,12 +84,16 @@ def encode_dmg_grayscale(canvas: Image.Image) -> bytes:
     grayscale_canvas.putpalette(grayscale_palette)
     rgba = grayscale_canvas.convert("RGBA")
     grayscale = rgba.getchannel("R")
-    has_transparency = "transparency" in grayscale_canvas.info
-    if has_transparency:
+    if "transparency" in grayscale_canvas.info:
         grayscale.putalpha(rgba.getchannel("A"))
+    return grayscale
 
+
+def encode_dmg_grayscale(canvas: Image.Image) -> bytes:
+    """Encode a Generation 2 sprite with the DMG's four grayscale tones."""
+    grayscale = to_dmg_grayscale(canvas)
     output = BytesIO()
-    if has_transparency:
+    if grayscale.mode == "LA":
         grayscale.save(output, format="PNG", compress_level=9)
     else:
         grayscale.save(output, format="PNG", bits=2, compress_level=9)

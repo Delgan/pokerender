@@ -119,6 +119,7 @@ def _render_one(
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
+                no_sgb_colors=no_sgb_colors,
             )
         case RendererVersion.EMERALD:
             result = gen3.core.emerald.render(
