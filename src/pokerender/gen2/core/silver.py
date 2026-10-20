@@ -11,7 +11,7 @@ from PIL import Image
 from ... import _dispatch as dispatch
 from ..._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported, sbit_555
 from ..._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
-from ...assets import PokemonCategory, PokemonSprite, TrainerCategory, TrainerSprite
+from ...assets import PokemonCategory, PokemonSprite, Sprite, TrainerCategory, TrainerSprite
 from .._palette import build_palette, encode_dmg_grayscale, finalize_canvas_palette
 from ._trainer import render_trainer
 
@@ -35,10 +35,10 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     )
 
 
-@dispatch.declare
 @require_supported(get_support_spec)
+@dispatch.declare
 def render(
-    sprite: PokemonSprite | TrainerSprite,
+    sprite: Sprite,
     pokegold: Path,
     *,
     japanese_variant: bool = False,

@@ -18,7 +18,7 @@ from ..._rendering import (
     sbit_555,
 )
 from ..._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
-from ...assets import PokemonCategory, PokemonSprite, TrainerCategory, TrainerSprite
+from ...assets import PokemonCategory, PokemonSprite, Sprite, TrainerCategory, TrainerSprite
 from .._palette import (
     build_palette,
     encode_dmg_grayscale,
@@ -161,10 +161,10 @@ def _animated_frames(
     return frames
 
 
-@dispatch.declare
 @require_supported(get_support_spec)
+@dispatch.declare
 def render(
-    sprite: PokemonSprite | TrainerSprite,
+    sprite: Sprite,
     pokecrystal: Path,
     *,
     japanese_variant: bool = False,

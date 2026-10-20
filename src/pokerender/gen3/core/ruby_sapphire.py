@@ -59,8 +59,8 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     )
 
 
-@dispatch.declare
 @require_supported(get_support_spec)
+@dispatch.declare
 def render(
     sprite: Sprite,
     pokeruby: Path,

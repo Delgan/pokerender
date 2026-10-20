@@ -33,6 +33,11 @@ def register[S: Sprite, **P, R](
     dispatcher: Callable[..., R],
 ) -> Callable[[Callable[Concatenate[S, P], R]], Callable[Concatenate[S, P], R]]:
     """Register an implementation, dropping keywords absent from its signature."""
+    while dispatcher not in _registries:
+        wrapped = getattr(dispatcher, "__wrapped__", None)
+        if wrapped is None:
+            raise TypeError("dispatcher is not a declared dispatch function")
+        dispatcher = cast(Callable[..., R], wrapped)
 
     def wrapper(f: Callable[Concatenate[S, P], R]) -> Callable[Concatenate[S, P], R]:
         parameters = signature(f).parameters

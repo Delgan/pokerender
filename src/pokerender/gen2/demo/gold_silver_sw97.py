@@ -17,12 +17,7 @@ from ..._rendering import (
     sbit_555,
 )
 from ..._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
-from ...assets import (
-    PokemonCategory,
-    PokemonSprite,
-    TrainerCategory,
-    TrainerSprite,
-)
+from ...assets import PokemonCategory, PokemonSprite, Sprite, TrainerCategory, TrainerSprite
 from ...catalog import load_catalog
 
 
@@ -226,10 +221,10 @@ def _render_trainer(
         return RenderedSprite(_encode_grayscale_2bit_png(source))
 
 
-@dispatch.declare
 @require_supported(get_support_spec)
+@dispatch.declare
 def render(
-    sprite: PokemonSprite | TrainerSprite,
+    sprite: Sprite,
     pokegold_spaceworld: Path,
     *,
     sgb_color: bool = False,
