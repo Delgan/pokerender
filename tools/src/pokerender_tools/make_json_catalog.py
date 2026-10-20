@@ -22,8 +22,31 @@ _SPACEWORLD_POKEMON_URL = (
     "https://api.github.com/repos/pret/pokegold-spaceworld/contents/"
     f"gfx/pokemon?ref={_POKEGOLD_SPACEWORLD_COMMIT}"
 )
+_SPACEWORLD_TRAINER_URL = (
+    "https://api.github.com/repos/pret/pokegold-spaceworld/contents/"
+    f"gfx/trainer?ref={_POKEGOLD_SPACEWORLD_COMMIT}"
+)
 _SPACEWORLD_NON_POKEMON_GFX_NAMES = {"egg"}
+_SPACEWORLD_NON_TRAINER_GFX_NAMES = {"oldman_back", "protagonist_back"}
 _SPACEWORLD_SLUG_ALIASES = {"mrmime": "mr-mime"}
+_SPACEWORLD_TRAINER_SLUG_ALIASES = {
+    "akane": "whitney",
+    "blackbelt": "black-belt",
+    "bug-catcher-boy": "bug-catcher",
+    "enoki": "morty",
+    "fisher": "fisherman",
+    "hayato": "falkner",
+    "kimonogirl": "kimono-girl",
+    "mikan": "jasmine",
+    "oak": "professor-oak",
+    "professional-f": "cool-trainer-f",
+    "professional-m": "cool-trainer-m",
+    "rival": "silver",
+    "rocket-m": "rocket-grunt-m",
+    "schoolboy": "school-kid-m",
+    "supernerd": "super-nerd",
+    "tsukushi": "bugsy",
+}
 _TRAINER_SOURCE_URLS = {
     "rse": (
         "https://api.github.com/repos/pret/pokeemerald/contents/"
@@ -149,10 +172,17 @@ def _trainers() -> list[dict[str, Any]]:
     """Build trainer slugs, their earliest supported generation, and game versions."""
     generation_by_slug: dict[str, int] = {}
     versions_by_slug: dict[str, set[str]] = {}
+    prototype_by_slug: dict[str, bool] = {}
 
-    def add_sprite(slug: str, generation: int, versions: tuple[str, ...]) -> None:
+    def add_sprite(
+        slug: str,
+        generation: int,
+        versions: tuple[str, ...],
+        is_prototype: bool = False,
+    ) -> None:
         generation_by_slug[slug] = min(generation_by_slug.get(slug, generation), generation)
         versions_by_slug.setdefault(slug, set()).update(versions)
+        prototype_by_slug[slug] = prototype_by_slug.get(slug, True) and is_prototype
 
     for version, url in _TRAINER_SOURCE_URLS.items():
         response = requests.get(url, timeout=30)
@@ -208,14 +238,37 @@ def _trainers() -> list[dict[str, Any]]:
     # Ruby/Sapphire has sprites absent from Emerald's listing.
     add_sprite("magma-admin-f", 3, ("rse",))
     add_sprite("leader-wallace", 3, ("rse",))
-    return [
-        {
+
+    response = requests.get(_SPACEWORLD_TRAINER_URL, timeout=30)
+    response.raise_for_status()
+    sprites = response.json()
+    if not isinstance(sprites, list):
+        raise ValueError("Spaceworld response did not include a trainer sprite listing")
+
+    for sprite in sprites:
+        if not isinstance(sprite, dict) or sprite.get("type") != "file":
+            continue
+        filename = sprite.get("name")
+        if not isinstance(filename, str) or not filename.endswith(".png"):
+            continue
+        source_name = filename.removesuffix(".png")
+        if source_name in _SPACEWORLD_NON_TRAINER_GFX_NAMES:
+            continue
+        slug = source_name.replace("_", "-")
+        slug = _SPACEWORLD_TRAINER_SLUG_ALIASES.get(slug, slug)
+        add_sprite(slug, 2, ("sw97",), is_prototype=slug not in generation_by_slug)
+
+    entries = []
+    for slug in sorted(generation_by_slug):
+        entry = {
             "slug": slug,
             "generation": generation_by_slug[slug],
             "versions": sorted(versions_by_slug[slug]),
         }
-        for slug in sorted(generation_by_slug)
-    ]
+        if prototype_by_slug[slug]:
+            entry["is_prototype"] = True
+        entries.append(entry)
+    return entries
 
 
 def _items() -> list[dict[str, Any]]:

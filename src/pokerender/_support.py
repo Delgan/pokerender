@@ -100,6 +100,8 @@ class TrainerSupport:
             return False
         catalog_filter = self.filter
         trainer = sprite.asset
+        if trainer.is_prototype and not catalog_filter.include_prototypes:
+            return False
         if catalog_filter.version is not None and catalog_filter.version not in trainer.versions:
             return False
         if catalog_filter.min_gen is not None and trainer.generation < catalog_filter.min_gen:

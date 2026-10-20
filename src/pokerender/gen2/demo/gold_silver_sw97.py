@@ -8,6 +8,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from ... import _dispatch as dispatch
 from ..._rendering import (
     RenderedSprite,
     Rgb555ConversionMethod,
@@ -15,8 +16,60 @@ from ..._rendering import (
     rgb555_to_rgb888,
     sbit_555,
 )
-from ..._support import CatalogFilter, PokemonSupport, SupportSpec
-from ...assets import PokemonCategory, PokemonSprite
+from ..._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
+from ...assets import (
+    PokemonCategory,
+    PokemonSprite,
+    TrainerCategory,
+    TrainerSprite,
+)
+from ...catalog import load_catalog
+
+
+def _trainer_source_names() -> dict[str, str]:
+    """Return Spaceworld source filenames keyed by catalog trainer slug."""
+    return {
+        "beauty": "beauty",
+        "biker": "biker",
+        "black-belt": "blackbelt",
+        "blue": "blue",
+        "bug-catcher": "bug_catcher_boy",
+        "bugsy": "tsukushi",
+        "burglar": "burglar",
+        "cool-trainer-f": "professional_f",
+        "cool-trainer-m": "professional_m",
+        "engineer": "engineer",
+        "falkner": "hayato",
+        "firebreather": "firebreather",
+        "fledgling": "fledgling",
+        "fisherman": "fisher",
+        "gama": "gama",
+        "green": "green",
+        "jasmine": "mikan",
+        "juggler": "juggler",
+        "kimono-girl": "kimonogirl",
+        "kurt": "kurt",
+        "lass": "lass",
+        "medium": "medium",
+        "morty": "enoki",
+        "okera": "okera",
+        "pokemaniac": "pokemaniac",
+        "professor-oak": "oak",
+        "protagonist": "protagonist",
+        "rocket-grunt-m": "rocket_m",
+        "school-kid-m": "schoolboy",
+        "silver": "rival",
+        "soldier": "soldier",
+        "sportsman": "sportsman",
+        "swimmer-f": "swimmer_f",
+        "swimmer-m": "swimmer_m",
+        "super-nerd": "supernerd",
+        "teacher-f": "teacher_f",
+        "teacher-m": "teacher_m",
+        "twins": "twins",
+        "whitney": "akane",
+        "youngster": "youngster",
+    }
 
 
 def _encode_grayscale_2bit_png(image: Image.Image) -> bytes:
@@ -103,8 +156,9 @@ def _encode_sgb_png(
     return output.getvalue()
 
 
-def get_support_spec() -> SupportSpec[PokemonSprite]:
+def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
+    trainer_source_names = _trainer_source_names()
     # fmt: off
     excluded = (
         "chikorita", "bayleef", "meganium", "cyndaquil", "quilava", "typhlosion", "totodile",
@@ -128,13 +182,54 @@ def get_support_spec() -> SupportSpec[PokemonSprite]:
                 PokemonCategory.FRONT_SHINY,
                 PokemonCategory.BACK_SHINY,
             ),
-        )
+        ),
+        TrainerSupport(
+            filter=CatalogFilter(
+                min_gen=2,
+                max_gen=2,
+                version="sw97",
+                exclude=tuple(
+                    trainer.slug
+                    for trainer in load_catalog().trainers
+                    if "sw97" in trainer.versions and trainer.slug not in trainer_source_names
+                ),
+                include_prototypes=True,
+            ),
+            categories=(TrainerCategory.FRONT,),
+        ),
     )
 
 
+def _render_trainer(
+    sprite: TrainerSprite,
+    source_root: Path,
+    sgb_color: bool,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> RenderedSprite:
+    """Render one Spaceworld trainer portrait."""
+    source_name = _trainer_source_names()[sprite.asset.slug]
+    source_path = source_root / "gfx" / "trainer" / f"{source_name}.png"
+    with Image.open(source_path) as source:
+        source.load()
+        if source.size != (56, 56):
+            raise ValueError(f"expected a 56x56 trainer sprite: {source_path}")
+        if sgb_color:
+            _, super_palettes = _sgb_palette_tables(source_root)
+            return RenderedSprite(
+                _encode_sgb_png(
+                    source,
+                    (0, 0),
+                    super_palettes["MEWMON"],
+                    rgb555_conversion_method,
+                )
+            )
+        return RenderedSprite(_encode_grayscale_2bit_png(source))
+
+
+@dispatch.declare
 @require_supported(get_support_spec)
 def render(
-    sprite: PokemonSprite,
+    sprite: PokemonSprite | TrainerSprite,
     pokegold_spaceworld: Path,
     *,
     sgb_color: bool = False,
@@ -143,6 +238,19 @@ def render(
     no_fixed_palette: bool = False,
 ) -> RenderedSprite:
     """Render one Silver/Gold SpaceWorld 97' sprite."""
+    raise NotImplementedError
+
+
+@dispatch.register(render)
+def _(
+    sprite: PokemonSprite,
+    pokegold_spaceworld: Path,
+    *,
+    sgb_color: bool = False,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    no_added_padding: bool = False,
+    no_fixed_palette: bool = False,
+) -> RenderedSprite:
     is_back = sprite.category.startswith("back-")
     is_shiny = sprite.category.endswith("-shiny")
     species = sprite.asset.species.replace("-", "_")
@@ -183,3 +291,19 @@ def render(
             canvas.paste(source.convert("L"), offset)
 
     return RenderedSprite(_encode_grayscale_2bit_png(canvas))
+
+
+@dispatch.register(render)
+def _(
+    sprite: TrainerSprite,
+    pokegold_spaceworld: Path,
+    *,
+    sgb_color: bool = False,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+) -> RenderedSprite:
+    return _render_trainer(
+        sprite,
+        pokegold_spaceworld,
+        sgb_color,
+        rgb555_conversion_method,
+    )

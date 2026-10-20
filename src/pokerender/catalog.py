@@ -34,6 +34,7 @@ class Trainer:
     slug: str
     generation: int
     versions: list[str] = field(default_factory=list)
+    is_prototype: bool = False
 
 
 @dataclass(frozen=True, slots=True)
