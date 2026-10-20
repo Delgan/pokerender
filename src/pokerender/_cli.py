@@ -364,8 +364,8 @@ def _main_command() -> click.Group:
         "--fail-on-partial",
         is_flag=True,
         help=(
-            "Exit non-zero if a source is unavailable when rendering all sprites or "
-            "an entire generation."
+            "Exit with a non-zero status if a source is unavailable during a bulk render spanning "
+            "multiple versions (single-version commands always treat source errors as fatal)."
         ),
     )
     @click.option(
