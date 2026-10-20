@@ -8,13 +8,15 @@ from pathlib import Path
 
 from PIL import Image
 
+from ... import _dispatch as dispatch
 from ..._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported, sbit_555
-from ..._support import CatalogFilter, PokemonSupport, SupportSpec
-from ...assets import PokemonCategory, PokemonSprite
+from ..._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
+from ...assets import PokemonCategory, PokemonSprite, TrainerCategory, TrainerSprite
 from .._palette import build_palette, encode_dmg_grayscale, finalize_canvas_palette
+from ._trainer import render_trainer
 
 
-def get_support_spec() -> SupportSpec[PokemonSprite]:
+def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
     return SupportSpec(
         PokemonSupport(
@@ -25,13 +27,18 @@ def get_support_spec() -> SupportSpec[PokemonSprite]:
                 PokemonCategory.FRONT_SHINY,
                 PokemonCategory.BACK_SHINY,
             ),
-        )
+        ),
+        TrainerSupport(
+            filter=CatalogFilter(min_gen=2, max_gen=2, version="gsc", exclude=("mysticalman",)),
+            categories=(TrainerCategory.FRONT,),
+        ),
     )
 
 
+@dispatch.declare
 @require_supported(get_support_spec)
 def render(
-    sprite: PokemonSprite,
+    sprite: PokemonSprite | TrainerSprite,
     pokegold: Path,
     *,
     japanese_variant: bool = False,
@@ -41,6 +48,20 @@ def render(
     no_sgb_colors: bool = False,
 ) -> RenderedSprite:
     """Render one Gold sprite."""
+    raise NotImplementedError
+
+
+@dispatch.register(render)
+def _(
+    sprite: PokemonSprite,
+    pokegold: Path,
+    *,
+    japanese_variant: bool = False,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    no_added_transparency: bool = False,
+    no_added_padding: bool = False,
+    no_sgb_colors: bool = False,
+) -> RenderedSprite:
     category = sprite.category
     pokemon = sprite.asset
     species = {
@@ -119,3 +140,19 @@ def render(
         canvas.save(output, format="PNG", bits=bit_detph, pnginfo=sbit_555(), compress_level=9)
 
     return RenderedSprite(output.getvalue())
+
+
+@dispatch.register(render)
+def _(
+    sprite: TrainerSprite,
+    pokegold: Path,
+    *,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    no_sgb_colors: bool = False,
+) -> RenderedSprite:
+    return render_trainer(
+        sprite,
+        pokegold / "gfx" / "trainers",
+        rgb555_conversion_method,
+        no_sgb_colors=no_sgb_colors,
+    )
