@@ -45,7 +45,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite
         ),
         TrainerSupport(
             filter=CatalogFilter(
-                min_gen=3, max_gen=3, version="rse", exclude=("magma-admin-f", "leader-wallace")
+                min_gen=2, max_gen=3, version="rse", exclude=("magma-admin-f", "leader-wallace")
             ),
             categories=(TrainerCategory.FRONT,),
         ),

@@ -44,7 +44,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite
             ),
         ),
         TrainerSupport(
-            filter=CatalogFilter(min_gen=3, max_gen=3, version="frlg"),
+            filter=CatalogFilter(min_gen=2, max_gen=3, version="frlg"),
             categories=(TrainerCategory.FRONT,),
         ),
         ItemSupport(

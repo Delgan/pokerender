@@ -16,6 +16,7 @@ _POKEAPI_CSV_URL = (
 )
 _POKEEMERALD_COMMIT = "5eff78649e7170a877b961ef0b3da13b81a16038"
 _POKEFIRERED_COMMIT = "c75f352304d529f6ba92d4f74b9cf8b5c3810788"
+_POKECRYSTAL_COMMIT = "7a7881d0d62e0ddbd82dcf10e7116807487ac651"
 _POKEGOLD_SPACEWORLD_COMMIT = "29e349ae10601714b11c6cc4fc8a962356c2a5d3"
 _SPACEWORLD_POKEMON_URL = (
     "https://api.github.com/repos/pret/pokegold-spaceworld/contents/"
@@ -33,10 +34,34 @@ _TRAINER_SOURCE_URLS = {
         f"graphics/trainers/front_pics?ref={_POKEFIRERED_COMMIT}"
     ),
 }
+_GEN2_TRAINER_SOURCE_URL = (
+    f"https://api.github.com/repos/pret/pokecrystal/contents/gfx/trainers?ref={_POKECRYSTAL_COMMIT}"
+)
 _TRAINER_SLUG_ALIASES = {
     "cooltrainer-f": "cool-trainer-f",
     "cooltrainer-m": "cool-trainer-m",
     "steven": "champion-steven",
+}
+_GEN2_TRAINER_SLUG_ALIASES = {
+    "blackbelt-t": "black-belt",
+    "blaine": "leader-blaine",
+    "blue": "champion-rival",
+    "brock": "leader-brock",
+    "bruno": "elite-four-bruno",
+    "champion": "elite-four-lance",
+    "erika": "leader-erika",
+    "fisher": "fisherman",
+    "grunt-f": "rocket-grunt-f",
+    "grunt-m": "rocket-grunt-m",
+    "koga": "leader-koga",
+    "lt-surge": "leader-lt-surge",
+    "misty": "leader-misty",
+    "oak": "professor-oak",
+    "psychic-t": "psychic-m",
+    "rival1": "rival-early",
+    "rival2": "rival-late",
+    "sabrina": "leader-sabrina",
+    "schoolboy": "school-kid-m",
 }
 _ITEM_GENERATION_OVERRIDES = {"oaks-parcel": (1, 3)}
 
@@ -119,8 +144,14 @@ def _spaceworld_pokemon() -> list[str]:
 
 
 def _trainers() -> list[dict[str, Any]]:
-    """Build Gen 3 trainer slugs and their supported game versions."""
+    """Build trainer slugs, their earliest supported generation, and game versions."""
+    generation_by_slug: dict[str, int] = {}
     versions_by_slug: dict[str, set[str]] = {}
+
+    def add_sprite(slug: str, generation: int, versions: tuple[str, ...]) -> None:
+        generation_by_slug[slug] = min(generation_by_slug.get(slug, generation), generation)
+        versions_by_slug.setdefault(slug, set()).update(versions)
+
     for version, url in _TRAINER_SOURCE_URLS.items():
         response = requests.get(url, timeout=30)
         response.raise_for_status()
@@ -149,18 +180,35 @@ def _trainers() -> list[dict[str, Any]]:
             slug = _TRAINER_SLUG_ALIASES.get(slug, slug)
             if slug.startswith("ruby-sapphire-") or slug.endswith("-rs"):
                 continue
-            versions_by_slug.setdefault(slug, set()).add(version)
+            add_sprite(slug, 3, (version,))
+
+    response = requests.get(_GEN2_TRAINER_SOURCE_URL, timeout=30)
+    response.raise_for_status()
+    sprites = response.json()
+    if not isinstance(sprites, list):
+        raise ValueError("crystal response did not include a trainer sprite listing")
+
+    for sprite in sprites:
+        if not isinstance(sprite, dict) or sprite.get("type") != "file":
+            continue
+        filename = sprite.get("name")
+        if not isinstance(filename, str) or not filename.endswith(".png"):
+            continue
+        slug = filename.removesuffix(".png").replace("_", "-")
+        slug = _TRAINER_SLUG_ALIASES.get(slug, slug)
+        slug = _GEN2_TRAINER_SLUG_ALIASES.get(slug, slug)
+        add_sprite(slug, 2, ("gsc",))
 
     # Ruby/Sapphire has sprites absent from Emerald's listing.
-    versions_by_slug.setdefault("magma-admin-f", set()).add("rse")
-    versions_by_slug.setdefault("leader-wallace", set()).add("rse")
+    add_sprite("magma-admin-f", 3, ("rse",))
+    add_sprite("leader-wallace", 3, ("rse",))
     return [
         {
             "slug": slug,
-            "generation": 3,
-            "versions": sorted(versions),
+            "generation": generation_by_slug[slug],
+            "versions": sorted(versions_by_slug[slug]),
         }
-        for slug, versions in sorted(versions_by_slug.items())
+        for slug in sorted(generation_by_slug)
     ]
 
 
@@ -227,7 +275,7 @@ def _catalog_entries(
 
 
 def make_json_catalog(destination: Path) -> None:
-    """Write the Gen 3, Spaceworld prototype, trainer, and item catalogs."""
+    """Write the Pokémon, trainer, and item catalogs from supported game sources."""
     entries: list[dict[str, Any]] = []
     trainers = _trainers()
     items = _items()

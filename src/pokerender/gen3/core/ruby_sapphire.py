@@ -53,7 +53,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
             ),
         ),
         TrainerSupport(
-            filter=CatalogFilter(min_gen=3, max_gen=3, version="rse", exclude=excluded_trainers),
+            filter=CatalogFilter(min_gen=2, max_gen=3, version="rse", exclude=excluded_trainers),
             categories=(TrainerCategory.FRONT,),
         ),
     )
