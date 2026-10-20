@@ -38,14 +38,16 @@ _GEN2_TRAINER_SOURCE_URL = (
     f"https://api.github.com/repos/pret/pokecrystal/contents/gfx/trainers?ref={_POKECRYSTAL_COMMIT}"
 )
 _TRAINER_SLUG_ALIASES = {
+    "champion-rival": "blue-champion",
     "cooltrainer-f": "cool-trainer-f",
     "cooltrainer-m": "cool-trainer-m",
+    "rival-early": "blue-early",
+    "rival-late": "blue-late",
     "steven": "champion-steven",
 }
 _GEN2_TRAINER_SLUG_ALIASES = {
     "blackbelt-t": "black-belt",
     "blaine": "leader-blaine",
-    "blue": "champion-rival",
     "brock": "leader-brock",
     "bruno": "elite-four-bruno",
     "champion": "elite-four-lance",
@@ -58,8 +60,8 @@ _GEN2_TRAINER_SLUG_ALIASES = {
     "misty": "leader-misty",
     "oak": "professor-oak",
     "psychic-t": "psychic-m",
-    "rival1": "rival-early",
-    "rival2": "rival-late",
+    "rival1": "silver-early",
+    "rival2": "silver-late",
     "sabrina": "leader-sabrina",
     "schoolboy": "school-kid-m",
 }
@@ -198,6 +200,10 @@ def _trainers() -> list[dict[str, Any]]:
         slug = _TRAINER_SLUG_ALIASES.get(slug, slug)
         slug = _GEN2_TRAINER_SLUG_ALIASES.get(slug, slug)
         add_sprite(slug, 2, ("gsc",))
+
+    # Expose base character slugs alongside the stage-specific rival sprites.
+    add_sprite("blue", 3, ("frlg",))
+    add_sprite("silver", 2, ("gsc",))
 
     # Ruby/Sapphire has sprites absent from Emerald's listing.
     add_sprite("magma-admin-f", 3, ("rse",))

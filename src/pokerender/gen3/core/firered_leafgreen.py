@@ -152,7 +152,14 @@ def _(
     *,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    sprite_name = sprite.asset.slug.replace("-", "_")
+    trainer_slug = sprite.asset.slug
+    trainer_aliases = {
+        "blue": "rival_early",
+        "blue-champion": "champion_rival",
+        "blue-early": "rival_early",
+        "blue-late": "rival_late",
+    }
+    sprite_name = trainer_aliases.get(trainer_slug, trainer_slug.replace("-", "_"))
     if sprite_name in {"brendan", "may"}:
         sprite_name = f"ruby_sapphire_{sprite_name}"
     source_path = (

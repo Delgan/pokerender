@@ -3592,6 +3592,35 @@
       ]
     },
     {
+      "slug": "blue",
+      "generation": 2,
+      "versions": [
+        "frlg",
+        "gsc"
+      ]
+    },
+    {
+      "slug": "blue-champion",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "blue-early",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
+      "slug": "blue-late",
+      "generation": 3,
+      "versions": [
+        "frlg"
+      ]
+    },
+    {
       "slug": "boarder",
       "generation": 2,
       "versions": [
@@ -3652,14 +3681,6 @@
         "frlg",
         "gsc",
         "rse"
-      ]
-    },
-    {
-      "slug": "champion-rival",
-      "generation": 2,
-      "versions": [
-        "frlg",
-        "gsc"
       ]
     },
     {
@@ -4416,22 +4437,6 @@
       ]
     },
     {
-      "slug": "rival-early",
-      "generation": 2,
-      "versions": [
-        "frlg",
-        "gsc"
-      ]
-    },
-    {
-      "slug": "rival-late",
-      "generation": 2,
-      "versions": [
-        "frlg",
-        "gsc"
-      ]
-    },
-    {
       "slug": "rocker",
       "generation": 3,
       "versions": [
@@ -4523,6 +4528,27 @@
       "generation": 2,
       "versions": [
         "frlg",
+        "gsc"
+      ]
+    },
+    {
+      "slug": "silver",
+      "generation": 2,
+      "versions": [
+        "gsc"
+      ]
+    },
+    {
+      "slug": "silver-early",
+      "generation": 2,
+      "versions": [
+        "gsc"
+      ]
+    },
+    {
+      "slug": "silver-late",
+      "generation": 2,
+      "versions": [
         "gsc"
       ]
     },
