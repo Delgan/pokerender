@@ -44,7 +44,7 @@ def show_tree(catalog: Catalog, console: Console) -> None:
 
     tree = Tree(Text(".", style="bold magenta"), guide_style="dim white")
     for generation in supported_generations():
-        generation_branch = tree.add(Text(generation, style="yellow"))
+        generation_branch = tree.add(Text(str(generation), style="yellow"))
         for series in supported_series(generation):
             series_branch = generation_branch.add(Text(series, style="blue"))
             for version in supported_versions(generation, series):

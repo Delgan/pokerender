@@ -181,14 +181,14 @@ def plan_category_sprites(
     if category not in support_spec.categories(family):
         raise ValueError(f"unsupported category for {version}/{family}: {category}")
 
-    pokedex_generation = renderer_info.pokedex_generation
+    generation_number = renderer_info.generation.value
 
     match category, slug:
         case PokemonCategory(), str():
             pokemon = by_slug(catalog.pokemon, slug)
             yield RenderTask(version, PokemonSprite(pokemon, category))
         case PokemonCategory(), None:
-            for pokemon in _available_pokemon_in_generation(catalog.pokemon, pokedex_generation):
+            for pokemon in _available_pokemon_in_generation(catalog.pokemon, generation_number):
                 sprite = PokemonSprite(pokemon, category)
                 if support_spec.supports(sprite):
                     yield RenderTask(version, sprite)
@@ -196,7 +196,7 @@ def plan_category_sprites(
             trainer = by_slug(catalog.trainers, slug)
             yield RenderTask(version, TrainerSprite(trainer, category))
         case TrainerCategory(), None:
-            for trainer in _available_trainers_in_generation(catalog.trainers, pokedex_generation):
+            for trainer in _available_trainers_in_generation(catalog.trainers, generation_number):
                 sprite = TrainerSprite(trainer, category)
                 if support_spec.supports(sprite):
                     yield RenderTask(version, sprite)
@@ -204,7 +204,7 @@ def plan_category_sprites(
             item = by_slug(catalog.items, slug)
             yield RenderTask(version, ItemSprite(item, category))
         case ItemCategory(), None:
-            for item in _available_items_in_generation(catalog.items, pokedex_generation):
+            for item in _available_items_in_generation(catalog.items, generation_number):
                 sprite = ItemSprite(item, category)
                 if support_spec.supports(sprite):
                     yield RenderTask(version, sprite)
