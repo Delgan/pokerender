@@ -18,52 +18,27 @@ from ..._rendering import (
 )
 from ..._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
 from ...assets import PokemonCategory, PokemonSprite, Sprite, TrainerCategory, TrainerSprite
-from ...catalog import load_catalog
 
 
 def _trainer_source_names() -> dict[str, str]:
-    """Return Spaceworld source filenames keyed by catalog trainer slug."""
+    """Return trainer filename overrides for names that differ from their slugs."""
     return {
-        "beauty": "beauty",
-        "biker": "biker",
+        "fisherman": "fisher",
+        "professor-oak": "oak",
+        "school-kid-m": "schoolboy",
         "black-belt": "blackbelt",
-        "blue": "blue",
         "bug-catcher": "bug_catcher_boy",
         "bugsy": "tsukushi",
-        "burglar": "burglar",
         "cool-trainer-f": "professional_f",
         "cool-trainer-m": "professional_m",
-        "engineer": "engineer",
         "falkner": "hayato",
-        "firebreather": "firebreather",
-        "fledgling": "fledgling",
-        "fisherman": "fisher",
-        "gama": "gama",
-        "green": "green",
         "jasmine": "mikan",
-        "juggler": "juggler",
         "kimono-girl": "kimonogirl",
-        "kurt": "kurt",
-        "lass": "lass",
-        "medium": "medium",
         "morty": "enoki",
-        "okera": "okera",
-        "pokemaniac": "pokemaniac",
-        "professor-oak": "oak",
-        "protagonist": "protagonist",
         "rocket-grunt-m": "rocket_m",
-        "school-kid-m": "schoolboy",
         "silver": "rival",
-        "soldier": "soldier",
-        "sportsman": "sportsman",
-        "swimmer-f": "swimmer_f",
-        "swimmer-m": "swimmer_m",
         "super-nerd": "supernerd",
-        "teacher-f": "teacher_f",
-        "teacher-m": "teacher_m",
-        "twins": "twins",
         "whitney": "akane",
-        "youngster": "youngster",
     }
 
 
@@ -153,7 +128,6 @@ def _encode_sgb_png(
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
-    trainer_source_names = _trainer_source_names()
     # fmt: off
     excluded = (
         "chikorita", "bayleef", "meganium", "cyndaquil", "quilava", "typhlosion", "totodile",
@@ -183,11 +157,6 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
                 min_gen=2,
                 max_gen=2,
                 version="sw97",
-                exclude=tuple(
-                    trainer.slug
-                    for trainer in load_catalog().trainers
-                    if "sw97" in trainer.versions and trainer.slug not in trainer_source_names
-                ),
                 include_prototypes=True,
             ),
             categories=(TrainerCategory.FRONT,),
@@ -202,7 +171,9 @@ def _render_trainer(
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     """Render one Spaceworld trainer portrait."""
-    source_name = _trainer_source_names()[sprite.asset.slug]
+    source_name = _trainer_source_names().get(
+        sprite.asset.slug, sprite.asset.slug.replace("-", "_")
+    )
     source_path = source_root / "gfx" / "trainer" / f"{source_name}.png"
     with Image.open(source_path) as source:
         source.load()

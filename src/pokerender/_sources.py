@@ -20,6 +20,7 @@ class Source(Enum):
     POKEYELLOW = auto()
     POKEGOLD = auto()
     POKEGOLD_SPACEWORLD = auto()
+    POKESILVER_SPACEWORLD = auto()
     POKESILVER_JP = auto()
     POKECRYSTAL = auto()
     POKERUBY = auto()
@@ -28,6 +29,8 @@ class Source(Enum):
     POKESTADIUM = auto()
 
     # Roms.
+    GOLD_SW99_GBC = auto()
+    SILVER_SW99_GBC = auto()
     STADIUM_N64 = auto()
 
 
@@ -74,6 +77,12 @@ def _source_spec(source: Source) -> _GithubRepo | _LocalRom:
                 commit="29e349ae10601714b11c6cc4fc8a962356c2a5d3",
                 sha256="d3ad9ab182985b7ba007cc4f1ede95668679d30f5881a8a801892cb6831c9067",
             )
+        case Source.POKESILVER_SPACEWORLD:
+            return _GithubRepo(
+                repository="Narishma-gb/pokesilver",
+                commit="d109e999d8cabaf6a946ac4d806c69b445228377",
+                sha256="8722ea8dc0a9e1d65d4786a1d2f45f01f5cf559c10a5aca74a82f1b3b0a893dc",
+            )
         case Source.POKESILVER_JP:
             return _GithubRepo(
                 repository="Narishma-gb/pokesilver",
@@ -109,6 +118,14 @@ def _source_spec(source: Source) -> _GithubRepo | _LocalRom:
                 repository="pret/pokestadium",
                 commit="6995f32445e344c03f9b0c774eabcd157559f867",
                 sha256="8c26e54da3519b49994139cc38fd2625190b61024f87b1452b17ba6af254b7e3",
+            )
+        case Source.GOLD_SW99_GBC:
+            return _LocalRom(
+                sha256="0cf9f40e853734fc8764fd29686f1a4f4307a26fc2c3df099b743cf0424e89f2",
+            )
+        case Source.SILVER_SW99_GBC:
+            return _LocalRom(
+                sha256="e82a2613519234d446527114220756709e0f701ff63fc90397fb854909254149",
             )
         case Source.STADIUM_N64:
             return _LocalRom(

@@ -130,6 +130,9 @@ def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
         "pokeyellow_path": Source.POKEYELLOW,
         "pokegold_path": Source.POKEGOLD,
         "pokegold_spaceworld_path": Source.POKEGOLD_SPACEWORLD,
+        "pokesilver_spaceworld_path": Source.POKESILVER_SPACEWORLD,
+        "silver_sw99_gbc_path": Source.SILVER_SW99_GBC,
+        "gold_sw99_gbc_path": Source.GOLD_SW99_GBC,
         "pokesilver_path": Source.POKESILVER_JP,
         "pokecrystal_path": Source.POKECRYSTAL,
         "pokeruby_path": Source.POKERUBY,
@@ -473,6 +476,25 @@ def _main_command() -> click.Group:
         "--pokegold-spaceworld-path",
         type=click.Path(exists=True, file_okay=False, path_type=Path),
         help="Use a local pokegold-spaceworld checkout instead of downloading it.",
+    )
+    @click.option(
+        "--pokesilver-spaceworld-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokesilver Spaceworld '99 checkout instead of downloading it.",
+    )
+    @click.option(
+        "--silver-sw99-gbc-path",
+        type=click.Path(exists=True, dir_okay=False, path_type=Path),
+        metavar="ROM",
+        help="Path to a Pokémon Silver Spaceworld '99 ROM dump.",
+        show_envvar=True,
+    )
+    @click.option(
+        "--gold-sw99-gbc-path",
+        type=click.Path(exists=True, dir_okay=False, path_type=Path),
+        metavar="ROM",
+        help="Path to a Pokémon Gold Spaceworld '99 ROM dump.",
+        show_envvar=True,
     )
     @click.option(
         "--pokestadium-path",

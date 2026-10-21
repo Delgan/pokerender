@@ -44,6 +44,8 @@ class RendererVersion(StrEnum):
     RUBY_SAPPHIRE = "ruby-sapphire"
     EMERALD = "emerald"
     GOLD_SILVER_SW97 = "gold-silver-sw97"
+    GOLD_SW99 = "gold-sw99"
+    SILVER_SW99 = "silver-sw99"
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,6 +124,18 @@ def get_renderer_info(version: RendererVersion) -> RendererInfo:
         case RendererVersion.GOLD_SILVER_SW97:
             return RendererInfo(
                 gen2.demo.gold_silver_sw97.get_support_spec(),
+                RendererGeneration.GEN2,
+                RendererSeries.DEMO,
+            )
+        case RendererVersion.GOLD_SW99:
+            return RendererInfo(
+                gen2.demo.gold_sw99.get_support_spec(),
+                RendererGeneration.GEN2,
+                RendererSeries.DEMO,
+            )
+        case RendererVersion.SILVER_SW99:
+            return RendererInfo(
+                gen2.demo.silver_sw99.get_support_spec(),
                 RendererGeneration.GEN2,
                 RendererSeries.DEMO,
             )

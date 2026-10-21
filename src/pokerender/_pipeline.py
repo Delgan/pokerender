@@ -29,6 +29,10 @@ def _sources_for(version: RendererVersion, japanese_variant: bool) -> tuple[Sour
             return (Source.POKEGOLD,)
         case RendererVersion.GOLD_SILVER_SW97, _:
             return (Source.POKEGOLD_SPACEWORLD,)
+        case RendererVersion.GOLD_SW99, _:
+            return (Source.POKESILVER_SPACEWORLD, Source.GOLD_SW99_GBC)
+        case RendererVersion.SILVER_SW99, _:
+            return (Source.POKESILVER_SPACEWORLD, Source.SILVER_SW99_GBC)
         case RendererVersion.CRYSTAL, _:
             return (Source.POKECRYSTAL,)
         case RendererVersion.EMERALD, _:
@@ -98,6 +102,24 @@ def _render_one(
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
                 no_fixed_palette=no_fixed_palette,
+            )
+        case RendererVersion.GOLD_SW99:
+            result = gen2.demo.gold_sw99.render(
+                task.sprite,
+                pokesilver_spaceworld=sources[Source.POKESILVER_SPACEWORLD],
+                gold_sw99_gbc=sources[Source.GOLD_SW99_GBC],
+                sgb_color=not no_sgb_colors,
+                rgb555_conversion_method=rgb555_conversion_method,
+                no_added_padding=no_added_padding,
+            )
+        case RendererVersion.SILVER_SW99:
+            result = gen2.demo.silver_sw99.render(
+                task.sprite,
+                pokesilver_spaceworld=sources[Source.POKESILVER_SPACEWORLD],
+                silver_sw99_gbc=sources[Source.SILVER_SW99_GBC],
+                sgb_color=not no_sgb_colors,
+                rgb555_conversion_method=rgb555_conversion_method,
+                no_added_padding=no_added_padding,
             )
         case RendererVersion.SILVER:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
