@@ -100,6 +100,7 @@ def render(
     sgb_color: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_padding: bool = False,
+    no_fixed_palette: bool = False,
 ) -> RenderedSprite:
     """Render one Gold Spaceworld '99 sprite."""
     raise NotImplementedError
@@ -114,6 +115,7 @@ def _(
     sgb_color: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_padding: bool = False,
+    no_fixed_palette: bool = False,
 ) -> RenderedSprite:
     """Render one decoded Pokémon sprite with its regular or shiny palette."""
     is_back = sprite.category in (
@@ -128,6 +130,7 @@ def _(
         sprite.asset.variant,
         is_back=is_back,
         shiny=shiny,
+        no_fixed_palette=no_fixed_palette,
     )
     size = (width_tiles * 8, height_tiles * 8)
     mode = "P" if sgb_color else "L"

@@ -111,6 +111,7 @@ def _render_one(
                 sgb_color=not no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
+                no_fixed_palette=no_fixed_palette,
             )
         case RendererVersion.SILVER_SW99:
             result = gen2.demo.silver_sw99.render(
@@ -120,6 +121,7 @@ def _render_one(
                 sgb_color=not no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
+                no_fixed_palette=no_fixed_palette,
             )
         case RendererVersion.SILVER:
             source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD

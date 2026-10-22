@@ -406,7 +406,7 @@ def _main_command() -> click.Group:
     @click.option(
         "--no-fixed-palette",
         is_flag=True,
-        help="Disable fixed-palette handling for SW97 sprites.",
+        help="Disable fixed-palette handling for SW97 and SW99 sprites.",
     )
     @click.option(
         "--show-tree",

@@ -234,6 +234,7 @@ def read_pokemon_sprite(
     *,
     is_back: bool,
     shiny: bool,
+    no_fixed_palette: bool = False,
 ) -> tuple[bytes, int, int, tuple[tuple[int, int, int], ...]]:
     """Read one Pokémon's decompressed tiles, dimensions, and RGB555 palette."""
     layout = get_layout()
@@ -280,4 +281,8 @@ def read_pokemon_sprite(
     tiles = tiles[:expected_size]
 
     palettes = read_pokemon_palettes(rom, species_index + 1, species)
-    return tiles, width, height, palettes["shiny" if shiny else "normal"]
+    palette = palettes["shiny" if shiny else "normal"]
+    if species == "chansey" and shiny and not no_fixed_palette:
+        # Restore the light pink and assign its blue replacement to the darker pink slot.
+        palette = (palette[0], (27, 19, 23), palette[1], palette[3])
+    return tiles, width, height, palette
