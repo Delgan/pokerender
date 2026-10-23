@@ -17,7 +17,7 @@ from ..._rendering import (
     rgb888_to_rgb555,
     sbit_555,
 )
-from ..._support import CatalogFilter, PokemonSupport, SupportSpec, TrainerSupport
+from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import (
     PokemonCategory,
     PokemonSprite,
@@ -40,22 +40,14 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         "pike-queen-lucy", "pyramid-king-brandon", "red", "salon-maiden-anabel",
     )
     # fmt: on
+    pokemon_set = PokemonSet(max_gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))
+    trainer_set = TrainerSet(min_gen=2, max_gen=3, version="rse", exclude=excluded_trainers)
     return SupportSpec(
-        PokemonSupport(
-            filter=CatalogFilter(
-                max_gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed")
-            ),
-            categories=(
-                PokemonCategory.FRONT_REGULAR,
-                PokemonCategory.BACK_REGULAR,
-                PokemonCategory.FRONT_SHINY,
-                PokemonCategory.BACK_SHINY,
-            ),
-        ),
-        TrainerSupport(
-            filter=CatalogFilter(min_gen=2, max_gen=3, version="rse", exclude=excluded_trainers),
-            categories=(TrainerCategory.FRONT,),
-        ),
+        Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
+        Support(PokemonCategory.BACK_REGULAR, pokemon_set),
+        Support(PokemonCategory.FRONT_SHINY, pokemon_set),
+        Support(PokemonCategory.BACK_SHINY, pokemon_set),
+        Support(TrainerCategory.FRONT, trainer_set),
     )
 
 

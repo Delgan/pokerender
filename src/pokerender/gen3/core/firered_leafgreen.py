@@ -17,7 +17,7 @@ from ..._rendering import (
     rgb888_to_rgb555,
     sbit_555,
 )
-from ..._support import CatalogFilter, ItemSupport, PokemonSupport, SupportSpec, TrainerSupport
+from ..._support import ItemSet, PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import (
     ItemCategory,
     ItemSprite,
@@ -33,24 +33,16 @@ from .._palette import read_jasc_palette
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite]:
     """Return the renderer's sprite support specification."""
+    pokemon_set = PokemonSet(max_gen=3, exclude=("deoxys-speed",))
+    trainer_set = TrainerSet(min_gen=2, max_gen=3, version="frlg")
+    item_set = ItemSet(max_gen=3, exclude=("magma-emblem", "old-sea-map"))
     return SupportSpec(
-        PokemonSupport(
-            filter=CatalogFilter(max_gen=3, exclude=("deoxys-speed",)),
-            categories=(
-                PokemonCategory.FRONT_REGULAR,
-                PokemonCategory.BACK_REGULAR,
-                PokemonCategory.FRONT_SHINY,
-                PokemonCategory.BACK_SHINY,
-            ),
-        ),
-        TrainerSupport(
-            filter=CatalogFilter(min_gen=2, max_gen=3, version="frlg"),
-            categories=(TrainerCategory.FRONT,),
-        ),
-        ItemSupport(
-            filter=CatalogFilter(max_gen=3, exclude=("magma-emblem", "old-sea-map")),
-            categories=(ItemCategory.ICON,),
-        ),
+        Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
+        Support(PokemonCategory.BACK_REGULAR, pokemon_set),
+        Support(PokemonCategory.FRONT_SHINY, pokemon_set),
+        Support(PokemonCategory.BACK_SHINY, pokemon_set),
+        Support(TrainerCategory.FRONT, trainer_set),
+        Support(ItemCategory.ICON, item_set),
     )
 
 

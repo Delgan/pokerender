@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import assert_never
 
-from .catalog import Item, Pokemon, Trainer
+from .catalog import CatalogEntry, Item, Pokemon, Trainer
 
 
 class AssetFamily(StrEnum):
@@ -56,7 +56,7 @@ type SpriteCategory = PokemonCategory | TrainerCategory | ItemCategory
 
 
 @dataclass(frozen=True, slots=True)
-class _Sprite[T, C: SpriteCategory]:
+class _Sprite[T: CatalogEntry, C: SpriteCategory]:
     asset: T
     category: C
 
@@ -67,17 +67,17 @@ class _Sprite[T, C: SpriteCategory]:
 
 
 @dataclass(frozen=True, slots=True)
-class PokemonSprite[C: PokemonCategory = PokemonCategory](_Sprite[Pokemon, C]):
+class PokemonSprite(_Sprite[Pokemon, PokemonCategory]):
     """A Pokémon paired with one of its sprite categories."""
 
 
 @dataclass(frozen=True, slots=True)
-class TrainerSprite[C: TrainerCategory = TrainerCategory](_Sprite[Trainer, C]):
+class TrainerSprite(_Sprite[Trainer, TrainerCategory]):
     """A trainer paired with one of its sprite categories."""
 
 
 @dataclass(frozen=True, slots=True)
-class ItemSprite[C: ItemCategory = ItemCategory](_Sprite[Item, C]):
+class ItemSprite(_Sprite[Item, ItemCategory]):
     """An item paired with one of its sprite categories."""
 
 

@@ -15,18 +15,13 @@ from ..._rendering import (
     rgb555_to_rgb888,
     sbit_5551,
 )
-from ..._support import CatalogFilter, PokemonSupport, SupportSpec
+from ..._support import PokemonSet, Support, SupportSpec
 from ...assets import PokemonCategory, PokemonSprite
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite]:
     """Return the renderer's sprite support specification."""
-    return SupportSpec(
-        PokemonSupport(
-            filter=CatalogFilter(max_gen=1),
-            categories=(PokemonCategory.ICON,),
-        )
-    )
+    return SupportSpec(Support(PokemonCategory.ICON, PokemonSet(max_gen=1)))
 
 
 @require_supported(get_support_spec)
