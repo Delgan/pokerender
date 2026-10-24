@@ -27,8 +27,13 @@ def _trainer_source_names() -> dict[str, str]:
         "professor-oak": "oak",
         "school-kid-m": "schoolboy",
         "black-belt": "blackbelt",
+        "blue": "green",
         "bug-catcher": "bug_catcher_boy",
+        "bug-catcher-placeholder": "akane",
+        "camper-placeholder": "okera",
         "ethan": "protagonist",
+        "pokefan-m-placeholder": "gama",
+        "pokemaniac-placeholder": "blue",
         "bugsy": "tsukushi",
         "cool-trainer-f": "professional_f",
         "cool-trainer-m": "professional_m",
@@ -39,7 +44,6 @@ def _trainer_source_names() -> dict[str, str]:
         "rocket-grunt-m": "rocket_m",
         "silver": "rival",
         "super-nerd": "supernerd",
-        "whitney": "akane",
     }
 
 
@@ -145,13 +149,13 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         "kyonpan", "purakkusu", "urufuman", "waaurufu", "nameeru", "riifi",
     )
     included_trainers = (
-        "beauty", "biker", "black-belt", "blue", "bug-catcher", "bugsy", "burglar",
-        "cool-trainer-f", "cool-trainer-m", "engineer", "falkner", "firebreather",
-        "fisherman",
-        "fledgling", "gama", "green", "jasmine", "juggler", "kimono-girl", "kurt", "lass",
-        "medium", "morty", "okera", "pokemaniac", "professor-oak", "ethan",
-        "rocket-grunt-m", "school-kid-m", "silver", "soldier", "sportsman", "super-nerd",
-        "swimmer-f", "swimmer-m", "teacher-f", "teacher-m", "twins", "whitney", "youngster",
+        "beauty", "biker", "black-belt", "blue", "bug-catcher", "bug-catcher-placeholder",
+        "bugsy", "burglar", "camper-placeholder", "cool-trainer-f", "cool-trainer-m", "engineer",
+        "ethan", "falkner", "firebreather", "fisherman", "fledgling", "jasmine", "juggler",
+        "kimono-girl", "kurt", "lass", "medium", "morty", "pokefan-m-placeholder", "pokemaniac",
+        "pokemaniac-placeholder", "professor-oak",  "rocket-grunt-m", "school-kid-m",
+        "silver", "soldier", "sportsman", "super-nerd", "swimmer-f", "swimmer-m", "teacher-f",
+        "teacher-m", "twins", "youngster",
     )
     # fmt: on
     pokemon_set = PokemonSet(gen=2, exclude=excluded, include=included)

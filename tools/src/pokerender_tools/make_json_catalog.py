@@ -311,6 +311,26 @@ def _normalize_trainer_slug(name: str) -> str:
     }.get(name, name)
 
 
+def _generate_sw97_trainers_catalog() -> Iterator[dict[str, Any]]:
+    for name, variant in (
+        ("teacher-f", None),
+        ("teacher-m", None),
+        ("bug-catcher", "placeholder"),
+        ("fledgling", None),
+        ("pokefan-m", "placeholder"),
+        ("kurt", None),
+        ("camper", "placeholder"),
+        ("soldier", None),
+        ("sportsman", None),
+        ("pokemaniac", "placeholder"),
+    ):
+        yield {
+            "name": name,
+            "variant": variant,
+            "generations": [],
+        }
+
+
 def _generate_trainers_catalog() -> Iterator[dict[str, Any]]:
     generations_by_trainer: dict[str, set[int]] = defaultdict(set)
     for generation, trainers in (
@@ -330,6 +350,8 @@ def _generate_trainers_catalog() -> Iterator[dict[str, Any]]:
             "variant": variant,
             "generations": sorted(generations),
         }
+
+    yield from _generate_sw97_trainers_catalog()
 
 
 def make_json_catalog(destination: Path) -> None:

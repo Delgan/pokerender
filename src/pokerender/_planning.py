@@ -158,7 +158,9 @@ def _available_trainers_in_generation(
 ) -> Iterator[Trainer]:
     """Yield trainers available in a generation."""
     for trainer in catalog:
-        if any(asset_generation <= generation for asset_generation in trainer.generations):
+        if not trainer.generations or any(
+            asset_generation <= generation for asset_generation in trainer.generations
+        ):
             yield trainer
 
 

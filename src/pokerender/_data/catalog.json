@@ -4093,18 +4093,18 @@
       ]
     },
     {
-      "name": "bill",
-      "variant": null,
-      "generations": [
-        3
-      ]
-    },
-    {
       "name": "biker",
       "variant": null,
       "generations": [
         1,
         2
+      ]
+    },
+    {
+      "name": "bill",
+      "variant": null,
+      "generations": [
+        3
       ]
     },
     {
@@ -4342,14 +4342,14 @@
       ]
     },
     {
-      "name": "dragon-tamer",
+      "name": "daisy",
       "variant": null,
       "generations": [
         3
       ]
     },
     {
-      "name": "daisy",
+      "name": "dragon-tamer",
       "variant": null,
       "generations": [
         3
@@ -5190,6 +5190,56 @@
         2,
         3
       ]
+    },
+    {
+      "name": "teacher-f",
+      "variant": null,
+      "generations": []
+    },
+    {
+      "name": "teacher-m",
+      "variant": null,
+      "generations": []
+    },
+    {
+      "name": "bug-catcher",
+      "variant": "placeholder",
+      "generations": []
+    },
+    {
+      "name": "fledgling",
+      "variant": null,
+      "generations": []
+    },
+    {
+      "name": "pokefan-m",
+      "variant": "placeholder",
+      "generations": []
+    },
+    {
+      "name": "kurt",
+      "variant": null,
+      "generations": []
+    },
+    {
+      "name": "camper",
+      "variant": "placeholder",
+      "generations": []
+    },
+    {
+      "name": "soldier",
+      "variant": null,
+      "generations": []
+    },
+    {
+      "name": "sportsman",
+      "variant": null,
+      "generations": []
+    },
+    {
+      "name": "pokemaniac",
+      "variant": "placeholder",
+      "generations": []
     }
   ],
   "items": [
