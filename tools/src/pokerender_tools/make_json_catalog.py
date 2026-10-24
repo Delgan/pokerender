@@ -299,8 +299,16 @@ def _generate_trainers_catalog() -> Iterator[dict[str, Any]]:
         for name in trainers:
             generations_by_trainer[_normalize_trainer_slug(name)].add(generation)
 
-    for name, generations in sorted(generations_by_trainer.items()):
-        yield {"slug": name, "generations": sorted(generations)}
+    for slug, generations in sorted(generations_by_trainer.items()):
+        name, separator, variant = slug.partition("-")
+        if name not in {"blue", "silver"} or not separator:
+            name, variant = slug, None
+        yield {
+            "slug": slug,
+            "name": name,
+            "variant": variant,
+            "generations": sorted(generations),
+        }
 
 
 def make_json_catalog(destination: Path) -> None:

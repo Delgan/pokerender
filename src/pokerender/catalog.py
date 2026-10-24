@@ -31,6 +31,8 @@ class Trainer:
     """A trainer entry from the embedded catalog."""
 
     slug: str
+    name: str
+    variant: str | None
     generations: list[int] = field(default_factory=list)
 
 

@@ -4480,60 +4480,80 @@
   "trainers": [
     {
       "slug": "agatha",
+      "name": "agatha",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "aqua-admin-f",
+      "name": "aqua-admin-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "aqua-admin-m",
+      "name": "aqua-admin-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "aqua-grunt-f",
+      "name": "aqua-grunt-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "aqua-grunt-m",
+      "name": "aqua-grunt-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "archie",
+      "name": "archie",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "arena-tycoon-greta",
+      "name": "arena-tycoon-greta",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "aroma-lady",
+      "name": "aroma-lady",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "battle-girl",
+      "name": "battle-girl",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "beauty",
+      "name": "beauty",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -4542,6 +4562,8 @@
     },
     {
       "slug": "biker",
+      "name": "biker",
+      "variant": null,
       "generations": [
         1,
         2
@@ -4549,6 +4571,8 @@
     },
     {
       "slug": "bird-keeper",
+      "name": "bird-keeper",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -4557,6 +4581,8 @@
     },
     {
       "slug": "black-belt",
+      "name": "black-belt",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -4565,6 +4591,8 @@
     },
     {
       "slug": "blaine",
+      "name": "blaine",
+      "variant": null,
       "generations": [
         1,
         2
@@ -4572,6 +4600,8 @@
     },
     {
       "slug": "blue",
+      "name": "blue",
+      "variant": null,
       "generations": [
         2,
         3
@@ -4579,42 +4609,56 @@
     },
     {
       "slug": "blue-champion",
+      "name": "blue",
+      "variant": "champion",
       "generations": [
         1
       ]
     },
     {
       "slug": "blue-early",
+      "name": "blue",
+      "variant": "early",
       "generations": [
         1
       ]
     },
     {
       "slug": "blue-late",
+      "name": "blue",
+      "variant": "late",
       "generations": [
         1
       ]
     },
     {
       "slug": "boarder",
+      "name": "boarder",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "brawly",
+      "name": "brawly",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "brendan",
+      "name": "brendan",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "brock",
+      "name": "brock",
+      "variant": null,
       "generations": [
         1,
         2
@@ -4622,6 +4666,8 @@
     },
     {
       "slug": "bruno",
+      "name": "bruno",
+      "variant": null,
       "generations": [
         1,
         2
@@ -4629,6 +4675,8 @@
     },
     {
       "slug": "bug-catcher",
+      "name": "bug-catcher",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -4637,18 +4685,24 @@
     },
     {
       "slug": "bug-maniac",
+      "name": "bug-maniac",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "bugsy",
+      "name": "bugsy",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "burglar",
+      "name": "burglar",
+      "variant": null,
       "generations": [
         1,
         2
@@ -4656,12 +4710,16 @@
     },
     {
       "slug": "cal",
+      "name": "cal",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "camper",
+      "name": "camper",
+      "variant": null,
       "generations": [
         2,
         3
@@ -4669,30 +4727,40 @@
     },
     {
       "slug": "channeler",
+      "name": "channeler",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "chuck",
+      "name": "chuck",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "clair",
+      "name": "clair",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "collector",
+      "name": "collector",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "cool-trainer-f",
+      "name": "cool-trainer-f",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -4701,6 +4769,8 @@
     },
     {
       "slug": "cool-trainer-m",
+      "name": "cool-trainer-m",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -4709,48 +4779,64 @@
     },
     {
       "slug": "cue-ball",
+      "name": "cue-ball",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "cycling-triathlete-f",
+      "name": "cycling-triathlete-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "cycling-triathlete-m",
+      "name": "cycling-triathlete-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "dome-ace-tucker",
+      "name": "dome-ace-tucker",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "dragon-tamer",
+      "name": "dragon-tamer",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "drake",
+      "name": "drake",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "engineer",
+      "name": "engineer",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "erika",
+      "name": "erika",
+      "variant": null,
       "generations": [
         1,
         2
@@ -4758,48 +4844,64 @@
     },
     {
       "slug": "executive-f",
+      "name": "executive-f",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "executive-m",
+      "name": "executive-m",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "expert-f",
+      "name": "expert-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "expert-m",
+      "name": "expert-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "factory-head-noland",
+      "name": "factory-head-noland",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "falkner",
+      "name": "falkner",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "firebreather",
+      "name": "firebreather",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "fisherman",
+      "name": "fisherman",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -4808,18 +4910,24 @@
     },
     {
       "slug": "flannery",
+      "name": "flannery",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "gambler",
+      "name": "gambler",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "gentleman",
+      "name": "gentleman",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -4828,18 +4936,24 @@
     },
     {
       "slug": "giovanni",
+      "name": "giovanni",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "glacia",
+      "name": "glacia",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "guitarist",
+      "name": "guitarist",
+      "variant": null,
       "generations": [
         2,
         3
@@ -4847,12 +4961,16 @@
     },
     {
       "slug": "hex-maniac",
+      "name": "hex-maniac",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "hiker",
+      "name": "hiker",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -4861,48 +4979,64 @@
     },
     {
       "slug": "interviewer",
+      "name": "interviewer",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "janine",
+      "name": "janine",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "jasmine",
+      "name": "jasmine",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "jessie-and-james",
+      "name": "jessie-and-james",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "jr-trainer-f",
+      "name": "jr-trainer-f",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "jr-trainer-m",
+      "name": "jr-trainer-m",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "juan",
+      "name": "juan",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "juggler",
+      "name": "juggler",
+      "variant": null,
       "generations": [
         1,
         2
@@ -4910,24 +5044,32 @@
     },
     {
       "slug": "karen",
+      "name": "karen",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "kimono-girl",
+      "name": "kimono-girl",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "kindler",
+      "name": "kindler",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "koga",
+      "name": "koga",
+      "variant": null,
       "generations": [
         1,
         2
@@ -4935,12 +5077,16 @@
     },
     {
       "slug": "lady",
+      "name": "lady",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "lance",
+      "name": "lance",
+      "variant": null,
       "generations": [
         1,
         2
@@ -4948,6 +5094,8 @@
     },
     {
       "slug": "lass",
+      "name": "lass",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -4956,18 +5104,24 @@
     },
     {
       "slug": "leaf",
+      "name": "leaf",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "lorelei",
+      "name": "lorelei",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "lt-surge",
+      "name": "lt-surge",
+      "variant": null,
       "generations": [
         1,
         2
@@ -4975,48 +5129,64 @@
     },
     {
       "slug": "magma-admin-f",
+      "name": "magma-admin-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "magma-admin-m",
+      "name": "magma-admin-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "magma-grunt-f",
+      "name": "magma-grunt-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "magma-grunt-m",
+      "name": "magma-grunt-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "maxie",
+      "name": "maxie",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "may",
+      "name": "may",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "medium",
+      "name": "medium",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "misty",
+      "name": "misty",
+      "variant": null,
       "generations": [
         1,
         2
@@ -5024,60 +5194,80 @@
     },
     {
       "slug": "morty",
+      "name": "morty",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "mysticalman",
+      "name": "mysticalman",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "ninja-boy",
+      "name": "ninja-boy",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "norman",
+      "name": "norman",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "officer",
+      "name": "officer",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "old-couple",
+      "name": "old-couple",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "palace-maven-spenser",
+      "name": "palace-maven-spenser",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "parasol-lady",
+      "name": "parasol-lady",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "phoebe",
+      "name": "phoebe",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "picnicker",
+      "name": "picnicker",
+      "variant": null,
       "generations": [
         2,
         3
@@ -5085,12 +5275,16 @@
     },
     {
       "slug": "pike-queen-lucy",
+      "name": "pike-queen-lucy",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "pokefan-f",
+      "name": "pokefan-f",
+      "variant": null,
       "generations": [
         2,
         3
@@ -5098,6 +5292,8 @@
     },
     {
       "slug": "pokefan-m",
+      "name": "pokefan-m",
+      "variant": null,
       "generations": [
         2,
         3
@@ -5105,6 +5301,8 @@
     },
     {
       "slug": "pokemaniac",
+      "name": "pokemaniac",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -5113,30 +5311,40 @@
     },
     {
       "slug": "pokemon-breeder-f",
+      "name": "pokemon-breeder-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "pokemon-breeder-m",
+      "name": "pokemon-breeder-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "pokemon-ranger-f",
+      "name": "pokemon-ranger-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "pokemon-ranger-m",
+      "name": "pokemon-ranger-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "professor-oak",
+      "name": "professor-oak",
+      "variant": null,
       "generations": [
         1,
         2
@@ -5144,18 +5352,24 @@
     },
     {
       "slug": "pryce",
+      "name": "pryce",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "psychic-f",
+      "name": "psychic-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "psychic-m",
+      "name": "psychic-m",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -5164,12 +5378,16 @@
     },
     {
       "slug": "pyramid-king-brandon",
+      "name": "pyramid-king-brandon",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "red",
+      "name": "red",
+      "variant": null,
       "generations": [
         2,
         3
@@ -5177,24 +5395,32 @@
     },
     {
       "slug": "rich-boy",
+      "name": "rich-boy",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "rocker",
+      "name": "rocker",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "rocket-grunt-f",
+      "name": "rocket-grunt-f",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "rocket-grunt-m",
+      "name": "rocket-grunt-m",
+      "variant": null,
       "generations": [
         1,
         2
@@ -5202,30 +5428,40 @@
     },
     {
       "slug": "roxanne",
+      "name": "roxanne",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "ruin-maniac",
+      "name": "ruin-maniac",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "running-triathlete-f",
+      "name": "running-triathlete-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "running-triathlete-m",
+      "name": "running-triathlete-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "sabrina",
+      "name": "sabrina",
+      "variant": null,
       "generations": [
         1,
         2
@@ -5233,12 +5469,16 @@
     },
     {
       "slug": "sage",
+      "name": "sage",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "sailor",
+      "name": "sailor",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -5247,18 +5487,24 @@
     },
     {
       "slug": "salon-maiden-anabel",
+      "name": "salon-maiden-anabel",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "school-kid-f",
+      "name": "school-kid-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "school-kid-m",
+      "name": "school-kid-m",
+      "variant": null,
       "generations": [
         2,
         3
@@ -5266,6 +5512,8 @@
     },
     {
       "slug": "scientist",
+      "name": "scientist",
+      "variant": null,
       "generations": [
         1,
         2
@@ -5273,54 +5521,72 @@
     },
     {
       "slug": "sidney",
+      "name": "sidney",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "silver",
+      "name": "silver",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "silver-early",
+      "name": "silver",
+      "variant": "early",
       "generations": [
         2
       ]
     },
     {
       "slug": "silver-late",
+      "name": "silver",
+      "variant": "late",
       "generations": [
         2
       ]
     },
     {
       "slug": "sis-and-bro",
+      "name": "sis-and-bro",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "skier",
+      "name": "skier",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "sr-and-jr",
+      "name": "sr-and-jr",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "steven",
+      "name": "steven",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "super-nerd",
+      "name": "super-nerd",
+      "variant": null,
       "generations": [
         1,
         2
@@ -5328,6 +5594,8 @@
     },
     {
       "slug": "swimmer-f",
+      "name": "swimmer-f",
+      "variant": null,
       "generations": [
         2,
         3
@@ -5335,6 +5603,8 @@
     },
     {
       "slug": "swimmer-m",
+      "name": "swimmer-m",
+      "variant": null,
       "generations": [
         1,
         2,
@@ -5343,48 +5613,64 @@
     },
     {
       "slug": "swimming-triathlete-f",
+      "name": "swimming-triathlete-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "swimming-triathlete-m",
+      "name": "swimming-triathlete-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "tamer",
+      "name": "tamer",
+      "variant": null,
       "generations": [
         1
       ]
     },
     {
       "slug": "tate-and-liza",
+      "name": "tate-and-liza",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "teacher",
+      "name": "teacher",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "tuber-f",
+      "name": "tuber-f",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "tuber-m",
+      "name": "tuber-m",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "twins",
+      "name": "twins",
+      "variant": null,
       "generations": [
         2,
         3
@@ -5392,48 +5678,64 @@
     },
     {
       "slug": "wallace",
+      "name": "wallace",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "wally",
+      "name": "wally",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "wattson",
+      "name": "wattson",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "whitney",
+      "name": "whitney",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "will",
+      "name": "will",
+      "variant": null,
       "generations": [
         2
       ]
     },
     {
       "slug": "winona",
+      "name": "winona",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "young-couple",
+      "name": "young-couple",
+      "variant": null,
       "generations": [
         3
       ]
     },
     {
       "slug": "youngster",
+      "name": "youngster",
+      "variant": null,
       "generations": [
         1,
         2,
