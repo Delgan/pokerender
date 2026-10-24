@@ -62,7 +62,6 @@ def _generate_pokemon_catalog() -> Iterator[dict[str, Any]]:
         name = species["identifier"]
 
         yield {
-            "slug": name,
             "dex_number": dex_number,
             "species": name,
             "variant": None,
@@ -80,7 +79,6 @@ def _generate_pokemon_catalog() -> Iterator[dict[str, Any]]:
                     form_generation = generation_by_version_group[version]
                     assert variant
                     yield {
-                        "slug": f"{name}-{variant}",
                         "species": name,
                         "variant": variant,
                         "dex_number": dex_number,
@@ -99,7 +97,6 @@ def _generate_pokemon_catalog() -> Iterator[dict[str, Any]]:
 
     for mon in spaceworld:
         yield {
-            "slug": mon,
             "species": mon,
             "variant": None,
             "dex_number": None,
@@ -127,7 +124,7 @@ def _generate_items_catalog() -> Iterator[dict[str, Any]]:
 
         name = item["identifier"]
         yield {
-            "slug": name,
+            "name": name,
             "generations": generations,
         }
 
@@ -312,7 +309,6 @@ def _generate_trainers_catalog() -> Iterator[dict[str, Any]]:
         if name not in {"blue", "silver"} or not separator:
             name, variant = slug, None
         yield {
-            "slug": slug,
             "name": name,
             "variant": variant,
             "generations": sorted(generations),

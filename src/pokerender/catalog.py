@@ -19,29 +19,42 @@ from importlib.resources import files
 class Pokemon:
     """A Pokémon entry from the embedded catalog."""
 
-    slug: str
     dex_number: int | None
     species: str
     variant: str | None
     generations: list[int] = field(default_factory=list)
+
+    @property
+    def slug(self) -> str:
+        """Return the Pokémon's slug."""
+        return self.species if self.variant is None else f"{self.species}-{self.variant}"
 
 
 @dataclass(frozen=True, slots=True)
 class Trainer:
     """A trainer entry from the embedded catalog."""
 
-    slug: str
     name: str
     variant: str | None
     generations: list[int] = field(default_factory=list)
+
+    @property
+    def slug(self) -> str:
+        """Return the trainer's slug."""
+        return self.name if self.variant is None else f"{self.name}-{self.variant}"
 
 
 @dataclass(frozen=True, slots=True)
 class Item:
     """An item entry from the embedded catalog."""
 
-    slug: str
+    name: str
     generations: list[int] = field(default_factory=list)
+
+    @property
+    def slug(self) -> str:
+        """Return the item's slug."""
+        return self.name
 
 
 type CatalogEntry = Pokemon | Trainer | Item

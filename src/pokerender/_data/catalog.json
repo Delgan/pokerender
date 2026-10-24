@@ -1,7 +1,6 @@
 {
   "pokemon": [
     {
-      "slug": "bulbasaur",
       "dex_number": 1,
       "species": "bulbasaur",
       "variant": null,
@@ -12,7 +11,6 @@
       ]
     },
     {
-      "slug": "ivysaur",
       "dex_number": 2,
       "species": "ivysaur",
       "variant": null,
@@ -23,7 +21,6 @@
       ]
     },
     {
-      "slug": "venusaur",
       "dex_number": 3,
       "species": "venusaur",
       "variant": null,
@@ -34,7 +31,6 @@
       ]
     },
     {
-      "slug": "charmander",
       "dex_number": 4,
       "species": "charmander",
       "variant": null,
@@ -45,7 +41,6 @@
       ]
     },
     {
-      "slug": "charmeleon",
       "dex_number": 5,
       "species": "charmeleon",
       "variant": null,
@@ -56,7 +51,6 @@
       ]
     },
     {
-      "slug": "charizard",
       "dex_number": 6,
       "species": "charizard",
       "variant": null,
@@ -67,7 +61,6 @@
       ]
     },
     {
-      "slug": "squirtle",
       "dex_number": 7,
       "species": "squirtle",
       "variant": null,
@@ -78,7 +71,6 @@
       ]
     },
     {
-      "slug": "wartortle",
       "dex_number": 8,
       "species": "wartortle",
       "variant": null,
@@ -89,7 +81,6 @@
       ]
     },
     {
-      "slug": "blastoise",
       "dex_number": 9,
       "species": "blastoise",
       "variant": null,
@@ -100,7 +91,6 @@
       ]
     },
     {
-      "slug": "caterpie",
       "dex_number": 10,
       "species": "caterpie",
       "variant": null,
@@ -111,7 +101,6 @@
       ]
     },
     {
-      "slug": "metapod",
       "dex_number": 11,
       "species": "metapod",
       "variant": null,
@@ -122,7 +111,6 @@
       ]
     },
     {
-      "slug": "butterfree",
       "dex_number": 12,
       "species": "butterfree",
       "variant": null,
@@ -133,7 +121,6 @@
       ]
     },
     {
-      "slug": "weedle",
       "dex_number": 13,
       "species": "weedle",
       "variant": null,
@@ -144,7 +131,6 @@
       ]
     },
     {
-      "slug": "kakuna",
       "dex_number": 14,
       "species": "kakuna",
       "variant": null,
@@ -155,7 +141,6 @@
       ]
     },
     {
-      "slug": "beedrill",
       "dex_number": 15,
       "species": "beedrill",
       "variant": null,
@@ -166,7 +151,6 @@
       ]
     },
     {
-      "slug": "pidgey",
       "dex_number": 16,
       "species": "pidgey",
       "variant": null,
@@ -177,7 +161,6 @@
       ]
     },
     {
-      "slug": "pidgeotto",
       "dex_number": 17,
       "species": "pidgeotto",
       "variant": null,
@@ -188,7 +171,6 @@
       ]
     },
     {
-      "slug": "pidgeot",
       "dex_number": 18,
       "species": "pidgeot",
       "variant": null,
@@ -199,7 +181,6 @@
       ]
     },
     {
-      "slug": "rattata",
       "dex_number": 19,
       "species": "rattata",
       "variant": null,
@@ -210,7 +191,6 @@
       ]
     },
     {
-      "slug": "raticate",
       "dex_number": 20,
       "species": "raticate",
       "variant": null,
@@ -221,7 +201,6 @@
       ]
     },
     {
-      "slug": "spearow",
       "dex_number": 21,
       "species": "spearow",
       "variant": null,
@@ -232,7 +211,6 @@
       ]
     },
     {
-      "slug": "fearow",
       "dex_number": 22,
       "species": "fearow",
       "variant": null,
@@ -243,7 +221,6 @@
       ]
     },
     {
-      "slug": "ekans",
       "dex_number": 23,
       "species": "ekans",
       "variant": null,
@@ -254,7 +231,6 @@
       ]
     },
     {
-      "slug": "arbok",
       "dex_number": 24,
       "species": "arbok",
       "variant": null,
@@ -265,7 +241,6 @@
       ]
     },
     {
-      "slug": "pikachu",
       "dex_number": 25,
       "species": "pikachu",
       "variant": null,
@@ -276,7 +251,6 @@
       ]
     },
     {
-      "slug": "raichu",
       "dex_number": 26,
       "species": "raichu",
       "variant": null,
@@ -287,7 +261,6 @@
       ]
     },
     {
-      "slug": "sandshrew",
       "dex_number": 27,
       "species": "sandshrew",
       "variant": null,
@@ -298,7 +271,6 @@
       ]
     },
     {
-      "slug": "sandslash",
       "dex_number": 28,
       "species": "sandslash",
       "variant": null,
@@ -309,7 +281,6 @@
       ]
     },
     {
-      "slug": "nidoran-f",
       "dex_number": 29,
       "species": "nidoran-f",
       "variant": null,
@@ -320,7 +291,6 @@
       ]
     },
     {
-      "slug": "nidorina",
       "dex_number": 30,
       "species": "nidorina",
       "variant": null,
@@ -331,7 +301,6 @@
       ]
     },
     {
-      "slug": "nidoqueen",
       "dex_number": 31,
       "species": "nidoqueen",
       "variant": null,
@@ -342,7 +311,6 @@
       ]
     },
     {
-      "slug": "nidoran-m",
       "dex_number": 32,
       "species": "nidoran-m",
       "variant": null,
@@ -353,7 +321,6 @@
       ]
     },
     {
-      "slug": "nidorino",
       "dex_number": 33,
       "species": "nidorino",
       "variant": null,
@@ -364,7 +331,6 @@
       ]
     },
     {
-      "slug": "nidoking",
       "dex_number": 34,
       "species": "nidoking",
       "variant": null,
@@ -375,7 +341,6 @@
       ]
     },
     {
-      "slug": "clefairy",
       "dex_number": 35,
       "species": "clefairy",
       "variant": null,
@@ -386,7 +351,6 @@
       ]
     },
     {
-      "slug": "clefable",
       "dex_number": 36,
       "species": "clefable",
       "variant": null,
@@ -397,7 +361,6 @@
       ]
     },
     {
-      "slug": "vulpix",
       "dex_number": 37,
       "species": "vulpix",
       "variant": null,
@@ -408,7 +371,6 @@
       ]
     },
     {
-      "slug": "ninetales",
       "dex_number": 38,
       "species": "ninetales",
       "variant": null,
@@ -419,7 +381,6 @@
       ]
     },
     {
-      "slug": "jigglypuff",
       "dex_number": 39,
       "species": "jigglypuff",
       "variant": null,
@@ -430,7 +391,6 @@
       ]
     },
     {
-      "slug": "wigglytuff",
       "dex_number": 40,
       "species": "wigglytuff",
       "variant": null,
@@ -441,7 +401,6 @@
       ]
     },
     {
-      "slug": "zubat",
       "dex_number": 41,
       "species": "zubat",
       "variant": null,
@@ -452,7 +411,6 @@
       ]
     },
     {
-      "slug": "golbat",
       "dex_number": 42,
       "species": "golbat",
       "variant": null,
@@ -463,7 +421,6 @@
       ]
     },
     {
-      "slug": "oddish",
       "dex_number": 43,
       "species": "oddish",
       "variant": null,
@@ -474,7 +431,6 @@
       ]
     },
     {
-      "slug": "gloom",
       "dex_number": 44,
       "species": "gloom",
       "variant": null,
@@ -485,7 +441,6 @@
       ]
     },
     {
-      "slug": "vileplume",
       "dex_number": 45,
       "species": "vileplume",
       "variant": null,
@@ -496,7 +451,6 @@
       ]
     },
     {
-      "slug": "paras",
       "dex_number": 46,
       "species": "paras",
       "variant": null,
@@ -507,7 +461,6 @@
       ]
     },
     {
-      "slug": "parasect",
       "dex_number": 47,
       "species": "parasect",
       "variant": null,
@@ -518,7 +471,6 @@
       ]
     },
     {
-      "slug": "venonat",
       "dex_number": 48,
       "species": "venonat",
       "variant": null,
@@ -529,7 +481,6 @@
       ]
     },
     {
-      "slug": "venomoth",
       "dex_number": 49,
       "species": "venomoth",
       "variant": null,
@@ -540,7 +491,6 @@
       ]
     },
     {
-      "slug": "diglett",
       "dex_number": 50,
       "species": "diglett",
       "variant": null,
@@ -551,7 +501,6 @@
       ]
     },
     {
-      "slug": "dugtrio",
       "dex_number": 51,
       "species": "dugtrio",
       "variant": null,
@@ -562,7 +511,6 @@
       ]
     },
     {
-      "slug": "meowth",
       "dex_number": 52,
       "species": "meowth",
       "variant": null,
@@ -573,7 +521,6 @@
       ]
     },
     {
-      "slug": "persian",
       "dex_number": 53,
       "species": "persian",
       "variant": null,
@@ -584,7 +531,6 @@
       ]
     },
     {
-      "slug": "psyduck",
       "dex_number": 54,
       "species": "psyduck",
       "variant": null,
@@ -595,7 +541,6 @@
       ]
     },
     {
-      "slug": "golduck",
       "dex_number": 55,
       "species": "golduck",
       "variant": null,
@@ -606,7 +551,6 @@
       ]
     },
     {
-      "slug": "mankey",
       "dex_number": 56,
       "species": "mankey",
       "variant": null,
@@ -617,7 +561,6 @@
       ]
     },
     {
-      "slug": "primeape",
       "dex_number": 57,
       "species": "primeape",
       "variant": null,
@@ -628,7 +571,6 @@
       ]
     },
     {
-      "slug": "growlithe",
       "dex_number": 58,
       "species": "growlithe",
       "variant": null,
@@ -639,7 +581,6 @@
       ]
     },
     {
-      "slug": "arcanine",
       "dex_number": 59,
       "species": "arcanine",
       "variant": null,
@@ -650,7 +591,6 @@
       ]
     },
     {
-      "slug": "poliwag",
       "dex_number": 60,
       "species": "poliwag",
       "variant": null,
@@ -661,7 +601,6 @@
       ]
     },
     {
-      "slug": "poliwhirl",
       "dex_number": 61,
       "species": "poliwhirl",
       "variant": null,
@@ -672,7 +611,6 @@
       ]
     },
     {
-      "slug": "poliwrath",
       "dex_number": 62,
       "species": "poliwrath",
       "variant": null,
@@ -683,7 +621,6 @@
       ]
     },
     {
-      "slug": "abra",
       "dex_number": 63,
       "species": "abra",
       "variant": null,
@@ -694,7 +631,6 @@
       ]
     },
     {
-      "slug": "kadabra",
       "dex_number": 64,
       "species": "kadabra",
       "variant": null,
@@ -705,7 +641,6 @@
       ]
     },
     {
-      "slug": "alakazam",
       "dex_number": 65,
       "species": "alakazam",
       "variant": null,
@@ -716,7 +651,6 @@
       ]
     },
     {
-      "slug": "machop",
       "dex_number": 66,
       "species": "machop",
       "variant": null,
@@ -727,7 +661,6 @@
       ]
     },
     {
-      "slug": "machoke",
       "dex_number": 67,
       "species": "machoke",
       "variant": null,
@@ -738,7 +671,6 @@
       ]
     },
     {
-      "slug": "machamp",
       "dex_number": 68,
       "species": "machamp",
       "variant": null,
@@ -749,7 +681,6 @@
       ]
     },
     {
-      "slug": "bellsprout",
       "dex_number": 69,
       "species": "bellsprout",
       "variant": null,
@@ -760,7 +691,6 @@
       ]
     },
     {
-      "slug": "weepinbell",
       "dex_number": 70,
       "species": "weepinbell",
       "variant": null,
@@ -771,7 +701,6 @@
       ]
     },
     {
-      "slug": "victreebel",
       "dex_number": 71,
       "species": "victreebel",
       "variant": null,
@@ -782,7 +711,6 @@
       ]
     },
     {
-      "slug": "tentacool",
       "dex_number": 72,
       "species": "tentacool",
       "variant": null,
@@ -793,7 +721,6 @@
       ]
     },
     {
-      "slug": "tentacruel",
       "dex_number": 73,
       "species": "tentacruel",
       "variant": null,
@@ -804,7 +731,6 @@
       ]
     },
     {
-      "slug": "geodude",
       "dex_number": 74,
       "species": "geodude",
       "variant": null,
@@ -815,7 +741,6 @@
       ]
     },
     {
-      "slug": "graveler",
       "dex_number": 75,
       "species": "graveler",
       "variant": null,
@@ -826,7 +751,6 @@
       ]
     },
     {
-      "slug": "golem",
       "dex_number": 76,
       "species": "golem",
       "variant": null,
@@ -837,7 +761,6 @@
       ]
     },
     {
-      "slug": "ponyta",
       "dex_number": 77,
       "species": "ponyta",
       "variant": null,
@@ -848,7 +771,6 @@
       ]
     },
     {
-      "slug": "rapidash",
       "dex_number": 78,
       "species": "rapidash",
       "variant": null,
@@ -859,7 +781,6 @@
       ]
     },
     {
-      "slug": "slowpoke",
       "dex_number": 79,
       "species": "slowpoke",
       "variant": null,
@@ -870,7 +791,6 @@
       ]
     },
     {
-      "slug": "slowbro",
       "dex_number": 80,
       "species": "slowbro",
       "variant": null,
@@ -881,7 +801,6 @@
       ]
     },
     {
-      "slug": "magnemite",
       "dex_number": 81,
       "species": "magnemite",
       "variant": null,
@@ -892,7 +811,6 @@
       ]
     },
     {
-      "slug": "magneton",
       "dex_number": 82,
       "species": "magneton",
       "variant": null,
@@ -903,7 +821,6 @@
       ]
     },
     {
-      "slug": "farfetchd",
       "dex_number": 83,
       "species": "farfetchd",
       "variant": null,
@@ -914,7 +831,6 @@
       ]
     },
     {
-      "slug": "doduo",
       "dex_number": 84,
       "species": "doduo",
       "variant": null,
@@ -925,7 +841,6 @@
       ]
     },
     {
-      "slug": "dodrio",
       "dex_number": 85,
       "species": "dodrio",
       "variant": null,
@@ -936,7 +851,6 @@
       ]
     },
     {
-      "slug": "seel",
       "dex_number": 86,
       "species": "seel",
       "variant": null,
@@ -947,7 +861,6 @@
       ]
     },
     {
-      "slug": "dewgong",
       "dex_number": 87,
       "species": "dewgong",
       "variant": null,
@@ -958,7 +871,6 @@
       ]
     },
     {
-      "slug": "grimer",
       "dex_number": 88,
       "species": "grimer",
       "variant": null,
@@ -969,7 +881,6 @@
       ]
     },
     {
-      "slug": "muk",
       "dex_number": 89,
       "species": "muk",
       "variant": null,
@@ -980,7 +891,6 @@
       ]
     },
     {
-      "slug": "shellder",
       "dex_number": 90,
       "species": "shellder",
       "variant": null,
@@ -991,7 +901,6 @@
       ]
     },
     {
-      "slug": "cloyster",
       "dex_number": 91,
       "species": "cloyster",
       "variant": null,
@@ -1002,7 +911,6 @@
       ]
     },
     {
-      "slug": "gastly",
       "dex_number": 92,
       "species": "gastly",
       "variant": null,
@@ -1013,7 +921,6 @@
       ]
     },
     {
-      "slug": "haunter",
       "dex_number": 93,
       "species": "haunter",
       "variant": null,
@@ -1024,7 +931,6 @@
       ]
     },
     {
-      "slug": "gengar",
       "dex_number": 94,
       "species": "gengar",
       "variant": null,
@@ -1035,7 +941,6 @@
       ]
     },
     {
-      "slug": "onix",
       "dex_number": 95,
       "species": "onix",
       "variant": null,
@@ -1046,7 +951,6 @@
       ]
     },
     {
-      "slug": "drowzee",
       "dex_number": 96,
       "species": "drowzee",
       "variant": null,
@@ -1057,7 +961,6 @@
       ]
     },
     {
-      "slug": "hypno",
       "dex_number": 97,
       "species": "hypno",
       "variant": null,
@@ -1068,7 +971,6 @@
       ]
     },
     {
-      "slug": "krabby",
       "dex_number": 98,
       "species": "krabby",
       "variant": null,
@@ -1079,7 +981,6 @@
       ]
     },
     {
-      "slug": "kingler",
       "dex_number": 99,
       "species": "kingler",
       "variant": null,
@@ -1090,7 +991,6 @@
       ]
     },
     {
-      "slug": "voltorb",
       "dex_number": 100,
       "species": "voltorb",
       "variant": null,
@@ -1101,7 +1001,6 @@
       ]
     },
     {
-      "slug": "electrode",
       "dex_number": 101,
       "species": "electrode",
       "variant": null,
@@ -1112,7 +1011,6 @@
       ]
     },
     {
-      "slug": "exeggcute",
       "dex_number": 102,
       "species": "exeggcute",
       "variant": null,
@@ -1123,7 +1021,6 @@
       ]
     },
     {
-      "slug": "exeggutor",
       "dex_number": 103,
       "species": "exeggutor",
       "variant": null,
@@ -1134,7 +1031,6 @@
       ]
     },
     {
-      "slug": "cubone",
       "dex_number": 104,
       "species": "cubone",
       "variant": null,
@@ -1145,7 +1041,6 @@
       ]
     },
     {
-      "slug": "marowak",
       "dex_number": 105,
       "species": "marowak",
       "variant": null,
@@ -1156,7 +1051,6 @@
       ]
     },
     {
-      "slug": "hitmonlee",
       "dex_number": 106,
       "species": "hitmonlee",
       "variant": null,
@@ -1167,7 +1061,6 @@
       ]
     },
     {
-      "slug": "hitmonchan",
       "dex_number": 107,
       "species": "hitmonchan",
       "variant": null,
@@ -1178,7 +1071,6 @@
       ]
     },
     {
-      "slug": "lickitung",
       "dex_number": 108,
       "species": "lickitung",
       "variant": null,
@@ -1189,7 +1081,6 @@
       ]
     },
     {
-      "slug": "koffing",
       "dex_number": 109,
       "species": "koffing",
       "variant": null,
@@ -1200,7 +1091,6 @@
       ]
     },
     {
-      "slug": "weezing",
       "dex_number": 110,
       "species": "weezing",
       "variant": null,
@@ -1211,7 +1101,6 @@
       ]
     },
     {
-      "slug": "rhyhorn",
       "dex_number": 111,
       "species": "rhyhorn",
       "variant": null,
@@ -1222,7 +1111,6 @@
       ]
     },
     {
-      "slug": "rhydon",
       "dex_number": 112,
       "species": "rhydon",
       "variant": null,
@@ -1233,7 +1121,6 @@
       ]
     },
     {
-      "slug": "chansey",
       "dex_number": 113,
       "species": "chansey",
       "variant": null,
@@ -1244,7 +1131,6 @@
       ]
     },
     {
-      "slug": "tangela",
       "dex_number": 114,
       "species": "tangela",
       "variant": null,
@@ -1255,7 +1141,6 @@
       ]
     },
     {
-      "slug": "kangaskhan",
       "dex_number": 115,
       "species": "kangaskhan",
       "variant": null,
@@ -1266,7 +1151,6 @@
       ]
     },
     {
-      "slug": "horsea",
       "dex_number": 116,
       "species": "horsea",
       "variant": null,
@@ -1277,7 +1161,6 @@
       ]
     },
     {
-      "slug": "seadra",
       "dex_number": 117,
       "species": "seadra",
       "variant": null,
@@ -1288,7 +1171,6 @@
       ]
     },
     {
-      "slug": "goldeen",
       "dex_number": 118,
       "species": "goldeen",
       "variant": null,
@@ -1299,7 +1181,6 @@
       ]
     },
     {
-      "slug": "seaking",
       "dex_number": 119,
       "species": "seaking",
       "variant": null,
@@ -1310,7 +1191,6 @@
       ]
     },
     {
-      "slug": "staryu",
       "dex_number": 120,
       "species": "staryu",
       "variant": null,
@@ -1321,7 +1201,6 @@
       ]
     },
     {
-      "slug": "starmie",
       "dex_number": 121,
       "species": "starmie",
       "variant": null,
@@ -1332,7 +1211,6 @@
       ]
     },
     {
-      "slug": "mr-mime",
       "dex_number": 122,
       "species": "mr-mime",
       "variant": null,
@@ -1343,7 +1221,6 @@
       ]
     },
     {
-      "slug": "scyther",
       "dex_number": 123,
       "species": "scyther",
       "variant": null,
@@ -1354,7 +1231,6 @@
       ]
     },
     {
-      "slug": "jynx",
       "dex_number": 124,
       "species": "jynx",
       "variant": null,
@@ -1365,7 +1241,6 @@
       ]
     },
     {
-      "slug": "electabuzz",
       "dex_number": 125,
       "species": "electabuzz",
       "variant": null,
@@ -1376,7 +1251,6 @@
       ]
     },
     {
-      "slug": "magmar",
       "dex_number": 126,
       "species": "magmar",
       "variant": null,
@@ -1387,7 +1261,6 @@
       ]
     },
     {
-      "slug": "pinsir",
       "dex_number": 127,
       "species": "pinsir",
       "variant": null,
@@ -1398,7 +1271,6 @@
       ]
     },
     {
-      "slug": "tauros",
       "dex_number": 128,
       "species": "tauros",
       "variant": null,
@@ -1409,7 +1281,6 @@
       ]
     },
     {
-      "slug": "magikarp",
       "dex_number": 129,
       "species": "magikarp",
       "variant": null,
@@ -1420,7 +1291,6 @@
       ]
     },
     {
-      "slug": "gyarados",
       "dex_number": 130,
       "species": "gyarados",
       "variant": null,
@@ -1431,7 +1301,6 @@
       ]
     },
     {
-      "slug": "lapras",
       "dex_number": 131,
       "species": "lapras",
       "variant": null,
@@ -1442,7 +1311,6 @@
       ]
     },
     {
-      "slug": "ditto",
       "dex_number": 132,
       "species": "ditto",
       "variant": null,
@@ -1453,7 +1321,6 @@
       ]
     },
     {
-      "slug": "eevee",
       "dex_number": 133,
       "species": "eevee",
       "variant": null,
@@ -1464,7 +1331,6 @@
       ]
     },
     {
-      "slug": "vaporeon",
       "dex_number": 134,
       "species": "vaporeon",
       "variant": null,
@@ -1475,7 +1341,6 @@
       ]
     },
     {
-      "slug": "jolteon",
       "dex_number": 135,
       "species": "jolteon",
       "variant": null,
@@ -1486,7 +1351,6 @@
       ]
     },
     {
-      "slug": "flareon",
       "dex_number": 136,
       "species": "flareon",
       "variant": null,
@@ -1497,7 +1361,6 @@
       ]
     },
     {
-      "slug": "porygon",
       "dex_number": 137,
       "species": "porygon",
       "variant": null,
@@ -1508,7 +1371,6 @@
       ]
     },
     {
-      "slug": "omanyte",
       "dex_number": 138,
       "species": "omanyte",
       "variant": null,
@@ -1519,7 +1381,6 @@
       ]
     },
     {
-      "slug": "omastar",
       "dex_number": 139,
       "species": "omastar",
       "variant": null,
@@ -1530,7 +1391,6 @@
       ]
     },
     {
-      "slug": "kabuto",
       "dex_number": 140,
       "species": "kabuto",
       "variant": null,
@@ -1541,7 +1401,6 @@
       ]
     },
     {
-      "slug": "kabutops",
       "dex_number": 141,
       "species": "kabutops",
       "variant": null,
@@ -1552,7 +1411,6 @@
       ]
     },
     {
-      "slug": "aerodactyl",
       "dex_number": 142,
       "species": "aerodactyl",
       "variant": null,
@@ -1563,7 +1421,6 @@
       ]
     },
     {
-      "slug": "snorlax",
       "dex_number": 143,
       "species": "snorlax",
       "variant": null,
@@ -1574,7 +1431,6 @@
       ]
     },
     {
-      "slug": "articuno",
       "dex_number": 144,
       "species": "articuno",
       "variant": null,
@@ -1585,7 +1441,6 @@
       ]
     },
     {
-      "slug": "zapdos",
       "dex_number": 145,
       "species": "zapdos",
       "variant": null,
@@ -1596,7 +1451,6 @@
       ]
     },
     {
-      "slug": "moltres",
       "dex_number": 146,
       "species": "moltres",
       "variant": null,
@@ -1607,7 +1461,6 @@
       ]
     },
     {
-      "slug": "dratini",
       "dex_number": 147,
       "species": "dratini",
       "variant": null,
@@ -1618,7 +1471,6 @@
       ]
     },
     {
-      "slug": "dragonair",
       "dex_number": 148,
       "species": "dragonair",
       "variant": null,
@@ -1629,7 +1481,6 @@
       ]
     },
     {
-      "slug": "dragonite",
       "dex_number": 149,
       "species": "dragonite",
       "variant": null,
@@ -1640,7 +1491,6 @@
       ]
     },
     {
-      "slug": "mewtwo",
       "dex_number": 150,
       "species": "mewtwo",
       "variant": null,
@@ -1651,7 +1501,6 @@
       ]
     },
     {
-      "slug": "mew",
       "dex_number": 151,
       "species": "mew",
       "variant": null,
@@ -1662,7 +1511,6 @@
       ]
     },
     {
-      "slug": "chikorita",
       "dex_number": 152,
       "species": "chikorita",
       "variant": null,
@@ -1672,7 +1520,6 @@
       ]
     },
     {
-      "slug": "bayleef",
       "dex_number": 153,
       "species": "bayleef",
       "variant": null,
@@ -1682,7 +1529,6 @@
       ]
     },
     {
-      "slug": "meganium",
       "dex_number": 154,
       "species": "meganium",
       "variant": null,
@@ -1692,7 +1538,6 @@
       ]
     },
     {
-      "slug": "cyndaquil",
       "dex_number": 155,
       "species": "cyndaquil",
       "variant": null,
@@ -1702,7 +1547,6 @@
       ]
     },
     {
-      "slug": "quilava",
       "dex_number": 156,
       "species": "quilava",
       "variant": null,
@@ -1712,7 +1556,6 @@
       ]
     },
     {
-      "slug": "typhlosion",
       "dex_number": 157,
       "species": "typhlosion",
       "variant": null,
@@ -1722,7 +1565,6 @@
       ]
     },
     {
-      "slug": "totodile",
       "dex_number": 158,
       "species": "totodile",
       "variant": null,
@@ -1732,7 +1574,6 @@
       ]
     },
     {
-      "slug": "croconaw",
       "dex_number": 159,
       "species": "croconaw",
       "variant": null,
@@ -1742,7 +1583,6 @@
       ]
     },
     {
-      "slug": "feraligatr",
       "dex_number": 160,
       "species": "feraligatr",
       "variant": null,
@@ -1752,7 +1592,6 @@
       ]
     },
     {
-      "slug": "sentret",
       "dex_number": 161,
       "species": "sentret",
       "variant": null,
@@ -1762,7 +1601,6 @@
       ]
     },
     {
-      "slug": "furret",
       "dex_number": 162,
       "species": "furret",
       "variant": null,
@@ -1772,7 +1610,6 @@
       ]
     },
     {
-      "slug": "hoothoot",
       "dex_number": 163,
       "species": "hoothoot",
       "variant": null,
@@ -1782,7 +1619,6 @@
       ]
     },
     {
-      "slug": "noctowl",
       "dex_number": 164,
       "species": "noctowl",
       "variant": null,
@@ -1792,7 +1628,6 @@
       ]
     },
     {
-      "slug": "ledyba",
       "dex_number": 165,
       "species": "ledyba",
       "variant": null,
@@ -1802,7 +1637,6 @@
       ]
     },
     {
-      "slug": "ledian",
       "dex_number": 166,
       "species": "ledian",
       "variant": null,
@@ -1812,7 +1646,6 @@
       ]
     },
     {
-      "slug": "spinarak",
       "dex_number": 167,
       "species": "spinarak",
       "variant": null,
@@ -1822,7 +1655,6 @@
       ]
     },
     {
-      "slug": "ariados",
       "dex_number": 168,
       "species": "ariados",
       "variant": null,
@@ -1832,7 +1664,6 @@
       ]
     },
     {
-      "slug": "crobat",
       "dex_number": 169,
       "species": "crobat",
       "variant": null,
@@ -1842,7 +1673,6 @@
       ]
     },
     {
-      "slug": "chinchou",
       "dex_number": 170,
       "species": "chinchou",
       "variant": null,
@@ -1852,7 +1682,6 @@
       ]
     },
     {
-      "slug": "lanturn",
       "dex_number": 171,
       "species": "lanturn",
       "variant": null,
@@ -1862,7 +1691,6 @@
       ]
     },
     {
-      "slug": "pichu",
       "dex_number": 172,
       "species": "pichu",
       "variant": null,
@@ -1872,7 +1700,6 @@
       ]
     },
     {
-      "slug": "cleffa",
       "dex_number": 173,
       "species": "cleffa",
       "variant": null,
@@ -1882,7 +1709,6 @@
       ]
     },
     {
-      "slug": "igglybuff",
       "dex_number": 174,
       "species": "igglybuff",
       "variant": null,
@@ -1892,7 +1718,6 @@
       ]
     },
     {
-      "slug": "togepi",
       "dex_number": 175,
       "species": "togepi",
       "variant": null,
@@ -1902,7 +1727,6 @@
       ]
     },
     {
-      "slug": "togetic",
       "dex_number": 176,
       "species": "togetic",
       "variant": null,
@@ -1912,7 +1736,6 @@
       ]
     },
     {
-      "slug": "natu",
       "dex_number": 177,
       "species": "natu",
       "variant": null,
@@ -1922,7 +1745,6 @@
       ]
     },
     {
-      "slug": "xatu",
       "dex_number": 178,
       "species": "xatu",
       "variant": null,
@@ -1932,7 +1754,6 @@
       ]
     },
     {
-      "slug": "mareep",
       "dex_number": 179,
       "species": "mareep",
       "variant": null,
@@ -1942,7 +1763,6 @@
       ]
     },
     {
-      "slug": "flaaffy",
       "dex_number": 180,
       "species": "flaaffy",
       "variant": null,
@@ -1952,7 +1772,6 @@
       ]
     },
     {
-      "slug": "ampharos",
       "dex_number": 181,
       "species": "ampharos",
       "variant": null,
@@ -1962,7 +1781,6 @@
       ]
     },
     {
-      "slug": "bellossom",
       "dex_number": 182,
       "species": "bellossom",
       "variant": null,
@@ -1972,7 +1790,6 @@
       ]
     },
     {
-      "slug": "marill",
       "dex_number": 183,
       "species": "marill",
       "variant": null,
@@ -1982,7 +1799,6 @@
       ]
     },
     {
-      "slug": "azumarill",
       "dex_number": 184,
       "species": "azumarill",
       "variant": null,
@@ -1992,7 +1808,6 @@
       ]
     },
     {
-      "slug": "sudowoodo",
       "dex_number": 185,
       "species": "sudowoodo",
       "variant": null,
@@ -2002,7 +1817,6 @@
       ]
     },
     {
-      "slug": "politoed",
       "dex_number": 186,
       "species": "politoed",
       "variant": null,
@@ -2012,7 +1826,6 @@
       ]
     },
     {
-      "slug": "hoppip",
       "dex_number": 187,
       "species": "hoppip",
       "variant": null,
@@ -2022,7 +1835,6 @@
       ]
     },
     {
-      "slug": "skiploom",
       "dex_number": 188,
       "species": "skiploom",
       "variant": null,
@@ -2032,7 +1844,6 @@
       ]
     },
     {
-      "slug": "jumpluff",
       "dex_number": 189,
       "species": "jumpluff",
       "variant": null,
@@ -2042,7 +1853,6 @@
       ]
     },
     {
-      "slug": "aipom",
       "dex_number": 190,
       "species": "aipom",
       "variant": null,
@@ -2052,7 +1862,6 @@
       ]
     },
     {
-      "slug": "sunkern",
       "dex_number": 191,
       "species": "sunkern",
       "variant": null,
@@ -2062,7 +1871,6 @@
       ]
     },
     {
-      "slug": "sunflora",
       "dex_number": 192,
       "species": "sunflora",
       "variant": null,
@@ -2072,7 +1880,6 @@
       ]
     },
     {
-      "slug": "yanma",
       "dex_number": 193,
       "species": "yanma",
       "variant": null,
@@ -2082,7 +1889,6 @@
       ]
     },
     {
-      "slug": "wooper",
       "dex_number": 194,
       "species": "wooper",
       "variant": null,
@@ -2092,7 +1898,6 @@
       ]
     },
     {
-      "slug": "quagsire",
       "dex_number": 195,
       "species": "quagsire",
       "variant": null,
@@ -2102,7 +1907,6 @@
       ]
     },
     {
-      "slug": "espeon",
       "dex_number": 196,
       "species": "espeon",
       "variant": null,
@@ -2112,7 +1916,6 @@
       ]
     },
     {
-      "slug": "umbreon",
       "dex_number": 197,
       "species": "umbreon",
       "variant": null,
@@ -2122,7 +1925,6 @@
       ]
     },
     {
-      "slug": "murkrow",
       "dex_number": 198,
       "species": "murkrow",
       "variant": null,
@@ -2132,7 +1934,6 @@
       ]
     },
     {
-      "slug": "slowking",
       "dex_number": 199,
       "species": "slowking",
       "variant": null,
@@ -2142,7 +1943,6 @@
       ]
     },
     {
-      "slug": "misdreavus",
       "dex_number": 200,
       "species": "misdreavus",
       "variant": null,
@@ -2152,7 +1952,6 @@
       ]
     },
     {
-      "slug": "unown",
       "dex_number": 201,
       "species": "unown",
       "variant": null,
@@ -2162,7 +1961,6 @@
       ]
     },
     {
-      "slug": "unown-a",
       "species": "unown",
       "variant": "a",
       "dex_number": 201,
@@ -2172,7 +1970,6 @@
       ]
     },
     {
-      "slug": "unown-b",
       "species": "unown",
       "variant": "b",
       "dex_number": 201,
@@ -2182,7 +1979,6 @@
       ]
     },
     {
-      "slug": "unown-c",
       "species": "unown",
       "variant": "c",
       "dex_number": 201,
@@ -2192,7 +1988,6 @@
       ]
     },
     {
-      "slug": "unown-d",
       "species": "unown",
       "variant": "d",
       "dex_number": 201,
@@ -2202,7 +1997,6 @@
       ]
     },
     {
-      "slug": "unown-e",
       "species": "unown",
       "variant": "e",
       "dex_number": 201,
@@ -2212,7 +2006,6 @@
       ]
     },
     {
-      "slug": "unown-f",
       "species": "unown",
       "variant": "f",
       "dex_number": 201,
@@ -2222,7 +2015,6 @@
       ]
     },
     {
-      "slug": "unown-g",
       "species": "unown",
       "variant": "g",
       "dex_number": 201,
@@ -2232,7 +2024,6 @@
       ]
     },
     {
-      "slug": "unown-h",
       "species": "unown",
       "variant": "h",
       "dex_number": 201,
@@ -2242,7 +2033,6 @@
       ]
     },
     {
-      "slug": "unown-i",
       "species": "unown",
       "variant": "i",
       "dex_number": 201,
@@ -2252,7 +2042,6 @@
       ]
     },
     {
-      "slug": "unown-j",
       "species": "unown",
       "variant": "j",
       "dex_number": 201,
@@ -2262,7 +2051,6 @@
       ]
     },
     {
-      "slug": "unown-k",
       "species": "unown",
       "variant": "k",
       "dex_number": 201,
@@ -2272,7 +2060,6 @@
       ]
     },
     {
-      "slug": "unown-l",
       "species": "unown",
       "variant": "l",
       "dex_number": 201,
@@ -2282,7 +2069,6 @@
       ]
     },
     {
-      "slug": "unown-m",
       "species": "unown",
       "variant": "m",
       "dex_number": 201,
@@ -2292,7 +2078,6 @@
       ]
     },
     {
-      "slug": "unown-n",
       "species": "unown",
       "variant": "n",
       "dex_number": 201,
@@ -2302,7 +2087,6 @@
       ]
     },
     {
-      "slug": "unown-o",
       "species": "unown",
       "variant": "o",
       "dex_number": 201,
@@ -2312,7 +2096,6 @@
       ]
     },
     {
-      "slug": "unown-p",
       "species": "unown",
       "variant": "p",
       "dex_number": 201,
@@ -2322,7 +2105,6 @@
       ]
     },
     {
-      "slug": "unown-q",
       "species": "unown",
       "variant": "q",
       "dex_number": 201,
@@ -2332,7 +2114,6 @@
       ]
     },
     {
-      "slug": "unown-r",
       "species": "unown",
       "variant": "r",
       "dex_number": 201,
@@ -2342,7 +2123,6 @@
       ]
     },
     {
-      "slug": "unown-s",
       "species": "unown",
       "variant": "s",
       "dex_number": 201,
@@ -2352,7 +2132,6 @@
       ]
     },
     {
-      "slug": "unown-t",
       "species": "unown",
       "variant": "t",
       "dex_number": 201,
@@ -2362,7 +2141,6 @@
       ]
     },
     {
-      "slug": "unown-u",
       "species": "unown",
       "variant": "u",
       "dex_number": 201,
@@ -2372,7 +2150,6 @@
       ]
     },
     {
-      "slug": "unown-v",
       "species": "unown",
       "variant": "v",
       "dex_number": 201,
@@ -2382,7 +2159,6 @@
       ]
     },
     {
-      "slug": "unown-w",
       "species": "unown",
       "variant": "w",
       "dex_number": 201,
@@ -2392,7 +2168,6 @@
       ]
     },
     {
-      "slug": "unown-x",
       "species": "unown",
       "variant": "x",
       "dex_number": 201,
@@ -2402,7 +2177,6 @@
       ]
     },
     {
-      "slug": "unown-y",
       "species": "unown",
       "variant": "y",
       "dex_number": 201,
@@ -2412,7 +2186,6 @@
       ]
     },
     {
-      "slug": "unown-z",
       "species": "unown",
       "variant": "z",
       "dex_number": 201,
@@ -2422,7 +2195,6 @@
       ]
     },
     {
-      "slug": "unown-exclamation",
       "species": "unown",
       "variant": "exclamation",
       "dex_number": 201,
@@ -2431,7 +2203,6 @@
       ]
     },
     {
-      "slug": "unown-question",
       "species": "unown",
       "variant": "question",
       "dex_number": 201,
@@ -2440,7 +2211,6 @@
       ]
     },
     {
-      "slug": "wobbuffet",
       "dex_number": 202,
       "species": "wobbuffet",
       "variant": null,
@@ -2450,7 +2220,6 @@
       ]
     },
     {
-      "slug": "girafarig",
       "dex_number": 203,
       "species": "girafarig",
       "variant": null,
@@ -2460,7 +2229,6 @@
       ]
     },
     {
-      "slug": "pineco",
       "dex_number": 204,
       "species": "pineco",
       "variant": null,
@@ -2470,7 +2238,6 @@
       ]
     },
     {
-      "slug": "forretress",
       "dex_number": 205,
       "species": "forretress",
       "variant": null,
@@ -2480,7 +2247,6 @@
       ]
     },
     {
-      "slug": "dunsparce",
       "dex_number": 206,
       "species": "dunsparce",
       "variant": null,
@@ -2490,7 +2256,6 @@
       ]
     },
     {
-      "slug": "gligar",
       "dex_number": 207,
       "species": "gligar",
       "variant": null,
@@ -2500,7 +2265,6 @@
       ]
     },
     {
-      "slug": "steelix",
       "dex_number": 208,
       "species": "steelix",
       "variant": null,
@@ -2510,7 +2274,6 @@
       ]
     },
     {
-      "slug": "snubbull",
       "dex_number": 209,
       "species": "snubbull",
       "variant": null,
@@ -2520,7 +2283,6 @@
       ]
     },
     {
-      "slug": "granbull",
       "dex_number": 210,
       "species": "granbull",
       "variant": null,
@@ -2530,7 +2292,6 @@
       ]
     },
     {
-      "slug": "qwilfish",
       "dex_number": 211,
       "species": "qwilfish",
       "variant": null,
@@ -2540,7 +2301,6 @@
       ]
     },
     {
-      "slug": "scizor",
       "dex_number": 212,
       "species": "scizor",
       "variant": null,
@@ -2550,7 +2310,6 @@
       ]
     },
     {
-      "slug": "shuckle",
       "dex_number": 213,
       "species": "shuckle",
       "variant": null,
@@ -2560,7 +2319,6 @@
       ]
     },
     {
-      "slug": "heracross",
       "dex_number": 214,
       "species": "heracross",
       "variant": null,
@@ -2570,7 +2328,6 @@
       ]
     },
     {
-      "slug": "sneasel",
       "dex_number": 215,
       "species": "sneasel",
       "variant": null,
@@ -2580,7 +2337,6 @@
       ]
     },
     {
-      "slug": "teddiursa",
       "dex_number": 216,
       "species": "teddiursa",
       "variant": null,
@@ -2590,7 +2346,6 @@
       ]
     },
     {
-      "slug": "ursaring",
       "dex_number": 217,
       "species": "ursaring",
       "variant": null,
@@ -2600,7 +2355,6 @@
       ]
     },
     {
-      "slug": "slugma",
       "dex_number": 218,
       "species": "slugma",
       "variant": null,
@@ -2610,7 +2364,6 @@
       ]
     },
     {
-      "slug": "magcargo",
       "dex_number": 219,
       "species": "magcargo",
       "variant": null,
@@ -2620,7 +2373,6 @@
       ]
     },
     {
-      "slug": "swinub",
       "dex_number": 220,
       "species": "swinub",
       "variant": null,
@@ -2630,7 +2382,6 @@
       ]
     },
     {
-      "slug": "piloswine",
       "dex_number": 221,
       "species": "piloswine",
       "variant": null,
@@ -2640,7 +2391,6 @@
       ]
     },
     {
-      "slug": "corsola",
       "dex_number": 222,
       "species": "corsola",
       "variant": null,
@@ -2650,7 +2400,6 @@
       ]
     },
     {
-      "slug": "remoraid",
       "dex_number": 223,
       "species": "remoraid",
       "variant": null,
@@ -2660,7 +2409,6 @@
       ]
     },
     {
-      "slug": "octillery",
       "dex_number": 224,
       "species": "octillery",
       "variant": null,
@@ -2670,7 +2418,6 @@
       ]
     },
     {
-      "slug": "delibird",
       "dex_number": 225,
       "species": "delibird",
       "variant": null,
@@ -2680,7 +2427,6 @@
       ]
     },
     {
-      "slug": "mantine",
       "dex_number": 226,
       "species": "mantine",
       "variant": null,
@@ -2690,7 +2436,6 @@
       ]
     },
     {
-      "slug": "skarmory",
       "dex_number": 227,
       "species": "skarmory",
       "variant": null,
@@ -2700,7 +2445,6 @@
       ]
     },
     {
-      "slug": "houndour",
       "dex_number": 228,
       "species": "houndour",
       "variant": null,
@@ -2710,7 +2454,6 @@
       ]
     },
     {
-      "slug": "houndoom",
       "dex_number": 229,
       "species": "houndoom",
       "variant": null,
@@ -2720,7 +2463,6 @@
       ]
     },
     {
-      "slug": "kingdra",
       "dex_number": 230,
       "species": "kingdra",
       "variant": null,
@@ -2730,7 +2472,6 @@
       ]
     },
     {
-      "slug": "phanpy",
       "dex_number": 231,
       "species": "phanpy",
       "variant": null,
@@ -2740,7 +2481,6 @@
       ]
     },
     {
-      "slug": "donphan",
       "dex_number": 232,
       "species": "donphan",
       "variant": null,
@@ -2750,7 +2490,6 @@
       ]
     },
     {
-      "slug": "porygon2",
       "dex_number": 233,
       "species": "porygon2",
       "variant": null,
@@ -2760,7 +2499,6 @@
       ]
     },
     {
-      "slug": "stantler",
       "dex_number": 234,
       "species": "stantler",
       "variant": null,
@@ -2770,7 +2508,6 @@
       ]
     },
     {
-      "slug": "smeargle",
       "dex_number": 235,
       "species": "smeargle",
       "variant": null,
@@ -2780,7 +2517,6 @@
       ]
     },
     {
-      "slug": "tyrogue",
       "dex_number": 236,
       "species": "tyrogue",
       "variant": null,
@@ -2790,7 +2526,6 @@
       ]
     },
     {
-      "slug": "hitmontop",
       "dex_number": 237,
       "species": "hitmontop",
       "variant": null,
@@ -2800,7 +2535,6 @@
       ]
     },
     {
-      "slug": "smoochum",
       "dex_number": 238,
       "species": "smoochum",
       "variant": null,
@@ -2810,7 +2544,6 @@
       ]
     },
     {
-      "slug": "elekid",
       "dex_number": 239,
       "species": "elekid",
       "variant": null,
@@ -2820,7 +2553,6 @@
       ]
     },
     {
-      "slug": "magby",
       "dex_number": 240,
       "species": "magby",
       "variant": null,
@@ -2830,7 +2562,6 @@
       ]
     },
     {
-      "slug": "miltank",
       "dex_number": 241,
       "species": "miltank",
       "variant": null,
@@ -2840,7 +2571,6 @@
       ]
     },
     {
-      "slug": "blissey",
       "dex_number": 242,
       "species": "blissey",
       "variant": null,
@@ -2850,7 +2580,6 @@
       ]
     },
     {
-      "slug": "raikou",
       "dex_number": 243,
       "species": "raikou",
       "variant": null,
@@ -2860,7 +2589,6 @@
       ]
     },
     {
-      "slug": "entei",
       "dex_number": 244,
       "species": "entei",
       "variant": null,
@@ -2870,7 +2598,6 @@
       ]
     },
     {
-      "slug": "suicune",
       "dex_number": 245,
       "species": "suicune",
       "variant": null,
@@ -2880,7 +2607,6 @@
       ]
     },
     {
-      "slug": "larvitar",
       "dex_number": 246,
       "species": "larvitar",
       "variant": null,
@@ -2890,7 +2616,6 @@
       ]
     },
     {
-      "slug": "pupitar",
       "dex_number": 247,
       "species": "pupitar",
       "variant": null,
@@ -2900,7 +2625,6 @@
       ]
     },
     {
-      "slug": "tyranitar",
       "dex_number": 248,
       "species": "tyranitar",
       "variant": null,
@@ -2910,7 +2634,6 @@
       ]
     },
     {
-      "slug": "lugia",
       "dex_number": 249,
       "species": "lugia",
       "variant": null,
@@ -2920,7 +2643,6 @@
       ]
     },
     {
-      "slug": "ho-oh",
       "dex_number": 250,
       "species": "ho-oh",
       "variant": null,
@@ -2930,7 +2652,6 @@
       ]
     },
     {
-      "slug": "celebi",
       "dex_number": 251,
       "species": "celebi",
       "variant": null,
@@ -2940,7 +2661,6 @@
       ]
     },
     {
-      "slug": "treecko",
       "dex_number": 252,
       "species": "treecko",
       "variant": null,
@@ -2949,7 +2669,6 @@
       ]
     },
     {
-      "slug": "grovyle",
       "dex_number": 253,
       "species": "grovyle",
       "variant": null,
@@ -2958,7 +2677,6 @@
       ]
     },
     {
-      "slug": "sceptile",
       "dex_number": 254,
       "species": "sceptile",
       "variant": null,
@@ -2967,7 +2685,6 @@
       ]
     },
     {
-      "slug": "torchic",
       "dex_number": 255,
       "species": "torchic",
       "variant": null,
@@ -2976,7 +2693,6 @@
       ]
     },
     {
-      "slug": "combusken",
       "dex_number": 256,
       "species": "combusken",
       "variant": null,
@@ -2985,7 +2701,6 @@
       ]
     },
     {
-      "slug": "blaziken",
       "dex_number": 257,
       "species": "blaziken",
       "variant": null,
@@ -2994,7 +2709,6 @@
       ]
     },
     {
-      "slug": "mudkip",
       "dex_number": 258,
       "species": "mudkip",
       "variant": null,
@@ -3003,7 +2717,6 @@
       ]
     },
     {
-      "slug": "marshtomp",
       "dex_number": 259,
       "species": "marshtomp",
       "variant": null,
@@ -3012,7 +2725,6 @@
       ]
     },
     {
-      "slug": "swampert",
       "dex_number": 260,
       "species": "swampert",
       "variant": null,
@@ -3021,7 +2733,6 @@
       ]
     },
     {
-      "slug": "poochyena",
       "dex_number": 261,
       "species": "poochyena",
       "variant": null,
@@ -3030,7 +2741,6 @@
       ]
     },
     {
-      "slug": "mightyena",
       "dex_number": 262,
       "species": "mightyena",
       "variant": null,
@@ -3039,7 +2749,6 @@
       ]
     },
     {
-      "slug": "zigzagoon",
       "dex_number": 263,
       "species": "zigzagoon",
       "variant": null,
@@ -3048,7 +2757,6 @@
       ]
     },
     {
-      "slug": "linoone",
       "dex_number": 264,
       "species": "linoone",
       "variant": null,
@@ -3057,7 +2765,6 @@
       ]
     },
     {
-      "slug": "wurmple",
       "dex_number": 265,
       "species": "wurmple",
       "variant": null,
@@ -3066,7 +2773,6 @@
       ]
     },
     {
-      "slug": "silcoon",
       "dex_number": 266,
       "species": "silcoon",
       "variant": null,
@@ -3075,7 +2781,6 @@
       ]
     },
     {
-      "slug": "beautifly",
       "dex_number": 267,
       "species": "beautifly",
       "variant": null,
@@ -3084,7 +2789,6 @@
       ]
     },
     {
-      "slug": "cascoon",
       "dex_number": 268,
       "species": "cascoon",
       "variant": null,
@@ -3093,7 +2797,6 @@
       ]
     },
     {
-      "slug": "dustox",
       "dex_number": 269,
       "species": "dustox",
       "variant": null,
@@ -3102,7 +2805,6 @@
       ]
     },
     {
-      "slug": "lotad",
       "dex_number": 270,
       "species": "lotad",
       "variant": null,
@@ -3111,7 +2813,6 @@
       ]
     },
     {
-      "slug": "lombre",
       "dex_number": 271,
       "species": "lombre",
       "variant": null,
@@ -3120,7 +2821,6 @@
       ]
     },
     {
-      "slug": "ludicolo",
       "dex_number": 272,
       "species": "ludicolo",
       "variant": null,
@@ -3129,7 +2829,6 @@
       ]
     },
     {
-      "slug": "seedot",
       "dex_number": 273,
       "species": "seedot",
       "variant": null,
@@ -3138,7 +2837,6 @@
       ]
     },
     {
-      "slug": "nuzleaf",
       "dex_number": 274,
       "species": "nuzleaf",
       "variant": null,
@@ -3147,7 +2845,6 @@
       ]
     },
     {
-      "slug": "shiftry",
       "dex_number": 275,
       "species": "shiftry",
       "variant": null,
@@ -3156,7 +2853,6 @@
       ]
     },
     {
-      "slug": "taillow",
       "dex_number": 276,
       "species": "taillow",
       "variant": null,
@@ -3165,7 +2861,6 @@
       ]
     },
     {
-      "slug": "swellow",
       "dex_number": 277,
       "species": "swellow",
       "variant": null,
@@ -3174,7 +2869,6 @@
       ]
     },
     {
-      "slug": "wingull",
       "dex_number": 278,
       "species": "wingull",
       "variant": null,
@@ -3183,7 +2877,6 @@
       ]
     },
     {
-      "slug": "pelipper",
       "dex_number": 279,
       "species": "pelipper",
       "variant": null,
@@ -3192,7 +2885,6 @@
       ]
     },
     {
-      "slug": "ralts",
       "dex_number": 280,
       "species": "ralts",
       "variant": null,
@@ -3201,7 +2893,6 @@
       ]
     },
     {
-      "slug": "kirlia",
       "dex_number": 281,
       "species": "kirlia",
       "variant": null,
@@ -3210,7 +2901,6 @@
       ]
     },
     {
-      "slug": "gardevoir",
       "dex_number": 282,
       "species": "gardevoir",
       "variant": null,
@@ -3219,7 +2909,6 @@
       ]
     },
     {
-      "slug": "surskit",
       "dex_number": 283,
       "species": "surskit",
       "variant": null,
@@ -3228,7 +2917,6 @@
       ]
     },
     {
-      "slug": "masquerain",
       "dex_number": 284,
       "species": "masquerain",
       "variant": null,
@@ -3237,7 +2925,6 @@
       ]
     },
     {
-      "slug": "shroomish",
       "dex_number": 285,
       "species": "shroomish",
       "variant": null,
@@ -3246,7 +2933,6 @@
       ]
     },
     {
-      "slug": "breloom",
       "dex_number": 286,
       "species": "breloom",
       "variant": null,
@@ -3255,7 +2941,6 @@
       ]
     },
     {
-      "slug": "slakoth",
       "dex_number": 287,
       "species": "slakoth",
       "variant": null,
@@ -3264,7 +2949,6 @@
       ]
     },
     {
-      "slug": "vigoroth",
       "dex_number": 288,
       "species": "vigoroth",
       "variant": null,
@@ -3273,7 +2957,6 @@
       ]
     },
     {
-      "slug": "slaking",
       "dex_number": 289,
       "species": "slaking",
       "variant": null,
@@ -3282,7 +2965,6 @@
       ]
     },
     {
-      "slug": "nincada",
       "dex_number": 290,
       "species": "nincada",
       "variant": null,
@@ -3291,7 +2973,6 @@
       ]
     },
     {
-      "slug": "ninjask",
       "dex_number": 291,
       "species": "ninjask",
       "variant": null,
@@ -3300,7 +2981,6 @@
       ]
     },
     {
-      "slug": "shedinja",
       "dex_number": 292,
       "species": "shedinja",
       "variant": null,
@@ -3309,7 +2989,6 @@
       ]
     },
     {
-      "slug": "whismur",
       "dex_number": 293,
       "species": "whismur",
       "variant": null,
@@ -3318,7 +2997,6 @@
       ]
     },
     {
-      "slug": "loudred",
       "dex_number": 294,
       "species": "loudred",
       "variant": null,
@@ -3327,7 +3005,6 @@
       ]
     },
     {
-      "slug": "exploud",
       "dex_number": 295,
       "species": "exploud",
       "variant": null,
@@ -3336,7 +3013,6 @@
       ]
     },
     {
-      "slug": "makuhita",
       "dex_number": 296,
       "species": "makuhita",
       "variant": null,
@@ -3345,7 +3021,6 @@
       ]
     },
     {
-      "slug": "hariyama",
       "dex_number": 297,
       "species": "hariyama",
       "variant": null,
@@ -3354,7 +3029,6 @@
       ]
     },
     {
-      "slug": "azurill",
       "dex_number": 298,
       "species": "azurill",
       "variant": null,
@@ -3363,7 +3037,6 @@
       ]
     },
     {
-      "slug": "nosepass",
       "dex_number": 299,
       "species": "nosepass",
       "variant": null,
@@ -3372,7 +3045,6 @@
       ]
     },
     {
-      "slug": "skitty",
       "dex_number": 300,
       "species": "skitty",
       "variant": null,
@@ -3381,7 +3053,6 @@
       ]
     },
     {
-      "slug": "delcatty",
       "dex_number": 301,
       "species": "delcatty",
       "variant": null,
@@ -3390,7 +3061,6 @@
       ]
     },
     {
-      "slug": "sableye",
       "dex_number": 302,
       "species": "sableye",
       "variant": null,
@@ -3399,7 +3069,6 @@
       ]
     },
     {
-      "slug": "mawile",
       "dex_number": 303,
       "species": "mawile",
       "variant": null,
@@ -3408,7 +3077,6 @@
       ]
     },
     {
-      "slug": "aron",
       "dex_number": 304,
       "species": "aron",
       "variant": null,
@@ -3417,7 +3085,6 @@
       ]
     },
     {
-      "slug": "lairon",
       "dex_number": 305,
       "species": "lairon",
       "variant": null,
@@ -3426,7 +3093,6 @@
       ]
     },
     {
-      "slug": "aggron",
       "dex_number": 306,
       "species": "aggron",
       "variant": null,
@@ -3435,7 +3101,6 @@
       ]
     },
     {
-      "slug": "meditite",
       "dex_number": 307,
       "species": "meditite",
       "variant": null,
@@ -3444,7 +3109,6 @@
       ]
     },
     {
-      "slug": "medicham",
       "dex_number": 308,
       "species": "medicham",
       "variant": null,
@@ -3453,7 +3117,6 @@
       ]
     },
     {
-      "slug": "electrike",
       "dex_number": 309,
       "species": "electrike",
       "variant": null,
@@ -3462,7 +3125,6 @@
       ]
     },
     {
-      "slug": "manectric",
       "dex_number": 310,
       "species": "manectric",
       "variant": null,
@@ -3471,7 +3133,6 @@
       ]
     },
     {
-      "slug": "plusle",
       "dex_number": 311,
       "species": "plusle",
       "variant": null,
@@ -3480,7 +3141,6 @@
       ]
     },
     {
-      "slug": "minun",
       "dex_number": 312,
       "species": "minun",
       "variant": null,
@@ -3489,7 +3149,6 @@
       ]
     },
     {
-      "slug": "volbeat",
       "dex_number": 313,
       "species": "volbeat",
       "variant": null,
@@ -3498,7 +3157,6 @@
       ]
     },
     {
-      "slug": "illumise",
       "dex_number": 314,
       "species": "illumise",
       "variant": null,
@@ -3507,7 +3165,6 @@
       ]
     },
     {
-      "slug": "roselia",
       "dex_number": 315,
       "species": "roselia",
       "variant": null,
@@ -3516,7 +3173,6 @@
       ]
     },
     {
-      "slug": "gulpin",
       "dex_number": 316,
       "species": "gulpin",
       "variant": null,
@@ -3525,7 +3181,6 @@
       ]
     },
     {
-      "slug": "swalot",
       "dex_number": 317,
       "species": "swalot",
       "variant": null,
@@ -3534,7 +3189,6 @@
       ]
     },
     {
-      "slug": "carvanha",
       "dex_number": 318,
       "species": "carvanha",
       "variant": null,
@@ -3543,7 +3197,6 @@
       ]
     },
     {
-      "slug": "sharpedo",
       "dex_number": 319,
       "species": "sharpedo",
       "variant": null,
@@ -3552,7 +3205,6 @@
       ]
     },
     {
-      "slug": "wailmer",
       "dex_number": 320,
       "species": "wailmer",
       "variant": null,
@@ -3561,7 +3213,6 @@
       ]
     },
     {
-      "slug": "wailord",
       "dex_number": 321,
       "species": "wailord",
       "variant": null,
@@ -3570,7 +3221,6 @@
       ]
     },
     {
-      "slug": "numel",
       "dex_number": 322,
       "species": "numel",
       "variant": null,
@@ -3579,7 +3229,6 @@
       ]
     },
     {
-      "slug": "camerupt",
       "dex_number": 323,
       "species": "camerupt",
       "variant": null,
@@ -3588,7 +3237,6 @@
       ]
     },
     {
-      "slug": "torkoal",
       "dex_number": 324,
       "species": "torkoal",
       "variant": null,
@@ -3597,7 +3245,6 @@
       ]
     },
     {
-      "slug": "spoink",
       "dex_number": 325,
       "species": "spoink",
       "variant": null,
@@ -3606,7 +3253,6 @@
       ]
     },
     {
-      "slug": "grumpig",
       "dex_number": 326,
       "species": "grumpig",
       "variant": null,
@@ -3615,7 +3261,6 @@
       ]
     },
     {
-      "slug": "spinda",
       "dex_number": 327,
       "species": "spinda",
       "variant": null,
@@ -3624,7 +3269,6 @@
       ]
     },
     {
-      "slug": "trapinch",
       "dex_number": 328,
       "species": "trapinch",
       "variant": null,
@@ -3633,7 +3277,6 @@
       ]
     },
     {
-      "slug": "vibrava",
       "dex_number": 329,
       "species": "vibrava",
       "variant": null,
@@ -3642,7 +3285,6 @@
       ]
     },
     {
-      "slug": "flygon",
       "dex_number": 330,
       "species": "flygon",
       "variant": null,
@@ -3651,7 +3293,6 @@
       ]
     },
     {
-      "slug": "cacnea",
       "dex_number": 331,
       "species": "cacnea",
       "variant": null,
@@ -3660,7 +3301,6 @@
       ]
     },
     {
-      "slug": "cacturne",
       "dex_number": 332,
       "species": "cacturne",
       "variant": null,
@@ -3669,7 +3309,6 @@
       ]
     },
     {
-      "slug": "swablu",
       "dex_number": 333,
       "species": "swablu",
       "variant": null,
@@ -3678,7 +3317,6 @@
       ]
     },
     {
-      "slug": "altaria",
       "dex_number": 334,
       "species": "altaria",
       "variant": null,
@@ -3687,7 +3325,6 @@
       ]
     },
     {
-      "slug": "zangoose",
       "dex_number": 335,
       "species": "zangoose",
       "variant": null,
@@ -3696,7 +3333,6 @@
       ]
     },
     {
-      "slug": "seviper",
       "dex_number": 336,
       "species": "seviper",
       "variant": null,
@@ -3705,7 +3341,6 @@
       ]
     },
     {
-      "slug": "lunatone",
       "dex_number": 337,
       "species": "lunatone",
       "variant": null,
@@ -3714,7 +3349,6 @@
       ]
     },
     {
-      "slug": "solrock",
       "dex_number": 338,
       "species": "solrock",
       "variant": null,
@@ -3723,7 +3357,6 @@
       ]
     },
     {
-      "slug": "barboach",
       "dex_number": 339,
       "species": "barboach",
       "variant": null,
@@ -3732,7 +3365,6 @@
       ]
     },
     {
-      "slug": "whiscash",
       "dex_number": 340,
       "species": "whiscash",
       "variant": null,
@@ -3741,7 +3373,6 @@
       ]
     },
     {
-      "slug": "corphish",
       "dex_number": 341,
       "species": "corphish",
       "variant": null,
@@ -3750,7 +3381,6 @@
       ]
     },
     {
-      "slug": "crawdaunt",
       "dex_number": 342,
       "species": "crawdaunt",
       "variant": null,
@@ -3759,7 +3389,6 @@
       ]
     },
     {
-      "slug": "baltoy",
       "dex_number": 343,
       "species": "baltoy",
       "variant": null,
@@ -3768,7 +3397,6 @@
       ]
     },
     {
-      "slug": "claydol",
       "dex_number": 344,
       "species": "claydol",
       "variant": null,
@@ -3777,7 +3405,6 @@
       ]
     },
     {
-      "slug": "lileep",
       "dex_number": 345,
       "species": "lileep",
       "variant": null,
@@ -3786,7 +3413,6 @@
       ]
     },
     {
-      "slug": "cradily",
       "dex_number": 346,
       "species": "cradily",
       "variant": null,
@@ -3795,7 +3421,6 @@
       ]
     },
     {
-      "slug": "anorith",
       "dex_number": 347,
       "species": "anorith",
       "variant": null,
@@ -3804,7 +3429,6 @@
       ]
     },
     {
-      "slug": "armaldo",
       "dex_number": 348,
       "species": "armaldo",
       "variant": null,
@@ -3813,7 +3437,6 @@
       ]
     },
     {
-      "slug": "feebas",
       "dex_number": 349,
       "species": "feebas",
       "variant": null,
@@ -3822,7 +3445,6 @@
       ]
     },
     {
-      "slug": "milotic",
       "dex_number": 350,
       "species": "milotic",
       "variant": null,
@@ -3831,7 +3453,6 @@
       ]
     },
     {
-      "slug": "castform",
       "dex_number": 351,
       "species": "castform",
       "variant": null,
@@ -3840,7 +3461,6 @@
       ]
     },
     {
-      "slug": "castform-sunny",
       "species": "castform",
       "variant": "sunny",
       "dex_number": 351,
@@ -3849,7 +3469,6 @@
       ]
     },
     {
-      "slug": "castform-rainy",
       "species": "castform",
       "variant": "rainy",
       "dex_number": 351,
@@ -3858,7 +3477,6 @@
       ]
     },
     {
-      "slug": "castform-snowy",
       "species": "castform",
       "variant": "snowy",
       "dex_number": 351,
@@ -3867,7 +3485,6 @@
       ]
     },
     {
-      "slug": "kecleon",
       "dex_number": 352,
       "species": "kecleon",
       "variant": null,
@@ -3876,7 +3493,6 @@
       ]
     },
     {
-      "slug": "shuppet",
       "dex_number": 353,
       "species": "shuppet",
       "variant": null,
@@ -3885,7 +3501,6 @@
       ]
     },
     {
-      "slug": "banette",
       "dex_number": 354,
       "species": "banette",
       "variant": null,
@@ -3894,7 +3509,6 @@
       ]
     },
     {
-      "slug": "duskull",
       "dex_number": 355,
       "species": "duskull",
       "variant": null,
@@ -3903,7 +3517,6 @@
       ]
     },
     {
-      "slug": "dusclops",
       "dex_number": 356,
       "species": "dusclops",
       "variant": null,
@@ -3912,7 +3525,6 @@
       ]
     },
     {
-      "slug": "tropius",
       "dex_number": 357,
       "species": "tropius",
       "variant": null,
@@ -3921,7 +3533,6 @@
       ]
     },
     {
-      "slug": "chimecho",
       "dex_number": 358,
       "species": "chimecho",
       "variant": null,
@@ -3930,7 +3541,6 @@
       ]
     },
     {
-      "slug": "absol",
       "dex_number": 359,
       "species": "absol",
       "variant": null,
@@ -3939,7 +3549,6 @@
       ]
     },
     {
-      "slug": "wynaut",
       "dex_number": 360,
       "species": "wynaut",
       "variant": null,
@@ -3948,7 +3557,6 @@
       ]
     },
     {
-      "slug": "snorunt",
       "dex_number": 361,
       "species": "snorunt",
       "variant": null,
@@ -3957,7 +3565,6 @@
       ]
     },
     {
-      "slug": "glalie",
       "dex_number": 362,
       "species": "glalie",
       "variant": null,
@@ -3966,7 +3573,6 @@
       ]
     },
     {
-      "slug": "spheal",
       "dex_number": 363,
       "species": "spheal",
       "variant": null,
@@ -3975,7 +3581,6 @@
       ]
     },
     {
-      "slug": "sealeo",
       "dex_number": 364,
       "species": "sealeo",
       "variant": null,
@@ -3984,7 +3589,6 @@
       ]
     },
     {
-      "slug": "walrein",
       "dex_number": 365,
       "species": "walrein",
       "variant": null,
@@ -3993,7 +3597,6 @@
       ]
     },
     {
-      "slug": "clamperl",
       "dex_number": 366,
       "species": "clamperl",
       "variant": null,
@@ -4002,7 +3605,6 @@
       ]
     },
     {
-      "slug": "huntail",
       "dex_number": 367,
       "species": "huntail",
       "variant": null,
@@ -4011,7 +3613,6 @@
       ]
     },
     {
-      "slug": "gorebyss",
       "dex_number": 368,
       "species": "gorebyss",
       "variant": null,
@@ -4020,7 +3621,6 @@
       ]
     },
     {
-      "slug": "relicanth",
       "dex_number": 369,
       "species": "relicanth",
       "variant": null,
@@ -4029,7 +3629,6 @@
       ]
     },
     {
-      "slug": "luvdisc",
       "dex_number": 370,
       "species": "luvdisc",
       "variant": null,
@@ -4038,7 +3637,6 @@
       ]
     },
     {
-      "slug": "bagon",
       "dex_number": 371,
       "species": "bagon",
       "variant": null,
@@ -4047,7 +3645,6 @@
       ]
     },
     {
-      "slug": "shelgon",
       "dex_number": 372,
       "species": "shelgon",
       "variant": null,
@@ -4056,7 +3653,6 @@
       ]
     },
     {
-      "slug": "salamence",
       "dex_number": 373,
       "species": "salamence",
       "variant": null,
@@ -4065,7 +3661,6 @@
       ]
     },
     {
-      "slug": "beldum",
       "dex_number": 374,
       "species": "beldum",
       "variant": null,
@@ -4074,7 +3669,6 @@
       ]
     },
     {
-      "slug": "metang",
       "dex_number": 375,
       "species": "metang",
       "variant": null,
@@ -4083,7 +3677,6 @@
       ]
     },
     {
-      "slug": "metagross",
       "dex_number": 376,
       "species": "metagross",
       "variant": null,
@@ -4092,7 +3685,6 @@
       ]
     },
     {
-      "slug": "regirock",
       "dex_number": 377,
       "species": "regirock",
       "variant": null,
@@ -4101,7 +3693,6 @@
       ]
     },
     {
-      "slug": "regice",
       "dex_number": 378,
       "species": "regice",
       "variant": null,
@@ -4110,7 +3701,6 @@
       ]
     },
     {
-      "slug": "registeel",
       "dex_number": 379,
       "species": "registeel",
       "variant": null,
@@ -4119,7 +3709,6 @@
       ]
     },
     {
-      "slug": "latias",
       "dex_number": 380,
       "species": "latias",
       "variant": null,
@@ -4128,7 +3717,6 @@
       ]
     },
     {
-      "slug": "latios",
       "dex_number": 381,
       "species": "latios",
       "variant": null,
@@ -4137,7 +3725,6 @@
       ]
     },
     {
-      "slug": "kyogre",
       "dex_number": 382,
       "species": "kyogre",
       "variant": null,
@@ -4146,7 +3733,6 @@
       ]
     },
     {
-      "slug": "groudon",
       "dex_number": 383,
       "species": "groudon",
       "variant": null,
@@ -4155,7 +3741,6 @@
       ]
     },
     {
-      "slug": "rayquaza",
       "dex_number": 384,
       "species": "rayquaza",
       "variant": null,
@@ -4164,7 +3749,6 @@
       ]
     },
     {
-      "slug": "jirachi",
       "dex_number": 385,
       "species": "jirachi",
       "variant": null,
@@ -4173,7 +3757,6 @@
       ]
     },
     {
-      "slug": "deoxys",
       "dex_number": 386,
       "species": "deoxys",
       "variant": null,
@@ -4182,7 +3765,6 @@
       ]
     },
     {
-      "slug": "deoxys-normal",
       "species": "deoxys",
       "variant": "normal",
       "dex_number": 386,
@@ -4191,7 +3773,6 @@
       ]
     },
     {
-      "slug": "deoxys-attack",
       "species": "deoxys",
       "variant": "attack",
       "dex_number": 386,
@@ -4200,7 +3781,6 @@
       ]
     },
     {
-      "slug": "deoxys-defense",
       "species": "deoxys",
       "variant": "defense",
       "dex_number": 386,
@@ -4209,7 +3789,6 @@
       ]
     },
     {
-      "slug": "deoxys-speed",
       "species": "deoxys",
       "variant": "speed",
       "dex_number": 386,
@@ -4218,259 +3797,222 @@
       ]
     },
     {
-      "slug": "honooguma",
       "species": "honooguma",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "borubeaa",
       "species": "borubeaa",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "dainabea",
       "species": "dainabea",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "kurusu",
       "species": "kurusu",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "akua",
       "species": "akua",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "akueria",
       "species": "akueria",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "mikon",
       "species": "mikon",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "monja",
       "species": "monja",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "jaranra",
       "species": "jaranra",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "shibirefugu",
       "species": "shibirefugu",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "gyopin",
       "species": "gyopin",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "manboo-1",
       "species": "manboo-1",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "ikari",
       "species": "ikari",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "gurotesu",
       "species": "gurotesu",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "para",
       "species": "para",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "animon",
       "species": "animon",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "hinaazu",
       "species": "hinaazu",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "koonya",
       "species": "koonya",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "rinrin",
       "species": "rinrin",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "berurun",
       "species": "berurun",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "puchikoon",
       "species": "puchikoon",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "taaban",
       "species": "taaban",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "betobebii",
       "species": "betobebii",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "pudi",
       "species": "pudi",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "baririina",
       "species": "baririina",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "tsubomitto",
       "species": "tsubomitto",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "bomushikaa",
       "species": "bomushikaa",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "kotora",
       "species": "kotora",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "raitora",
       "species": "raitora",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "madaamu",
       "species": "madaamu",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "norowara",
       "species": "norowara",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "kyonpan",
       "species": "kyonpan",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "purakkusu",
       "species": "purakkusu",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "urufuman",
       "species": "urufuman",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "waaurufu",
       "species": "waaurufu",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "nameeru",
       "species": "nameeru",
       "variant": null,
       "dex_number": null,
       "generations": []
     },
     {
-      "slug": "riifi",
       "species": "riifi",
       "variant": null,
       "dex_number": null,
@@ -4479,7 +4021,6 @@
   ],
   "trainers": [
     {
-      "slug": "agatha",
       "name": "agatha",
       "variant": null,
       "generations": [
@@ -4487,7 +4028,6 @@
       ]
     },
     {
-      "slug": "anabel",
       "name": "anabel",
       "variant": null,
       "generations": [
@@ -4495,7 +4035,6 @@
       ]
     },
     {
-      "slug": "aqua-admin-f",
       "name": "aqua-admin-f",
       "variant": null,
       "generations": [
@@ -4503,7 +4042,6 @@
       ]
     },
     {
-      "slug": "aqua-admin-m",
       "name": "aqua-admin-m",
       "variant": null,
       "generations": [
@@ -4511,7 +4049,6 @@
       ]
     },
     {
-      "slug": "aqua-grunt-f",
       "name": "aqua-grunt-f",
       "variant": null,
       "generations": [
@@ -4519,7 +4056,6 @@
       ]
     },
     {
-      "slug": "aqua-grunt-m",
       "name": "aqua-grunt-m",
       "variant": null,
       "generations": [
@@ -4527,7 +4063,6 @@
       ]
     },
     {
-      "slug": "archie",
       "name": "archie",
       "variant": null,
       "generations": [
@@ -4535,7 +4070,6 @@
       ]
     },
     {
-      "slug": "aroma-lady",
       "name": "aroma-lady",
       "variant": null,
       "generations": [
@@ -4543,7 +4077,6 @@
       ]
     },
     {
-      "slug": "battle-girl",
       "name": "battle-girl",
       "variant": null,
       "generations": [
@@ -4551,7 +4084,6 @@
       ]
     },
     {
-      "slug": "beauty",
       "name": "beauty",
       "variant": null,
       "generations": [
@@ -4561,7 +4093,6 @@
       ]
     },
     {
-      "slug": "biker",
       "name": "biker",
       "variant": null,
       "generations": [
@@ -4570,7 +4101,6 @@
       ]
     },
     {
-      "slug": "bird-keeper",
       "name": "bird-keeper",
       "variant": null,
       "generations": [
@@ -4580,7 +4110,6 @@
       ]
     },
     {
-      "slug": "black-belt",
       "name": "black-belt",
       "variant": null,
       "generations": [
@@ -4590,7 +4119,6 @@
       ]
     },
     {
-      "slug": "blaine",
       "name": "blaine",
       "variant": null,
       "generations": [
@@ -4599,7 +4127,6 @@
       ]
     },
     {
-      "slug": "blue",
       "name": "blue",
       "variant": null,
       "generations": [
@@ -4608,7 +4135,6 @@
       ]
     },
     {
-      "slug": "blue-champion",
       "name": "blue",
       "variant": "champion",
       "generations": [
@@ -4616,7 +4142,6 @@
       ]
     },
     {
-      "slug": "blue-early",
       "name": "blue",
       "variant": "early",
       "generations": [
@@ -4624,7 +4149,6 @@
       ]
     },
     {
-      "slug": "blue-late",
       "name": "blue",
       "variant": "late",
       "generations": [
@@ -4632,7 +4156,6 @@
       ]
     },
     {
-      "slug": "boarder",
       "name": "boarder",
       "variant": null,
       "generations": [
@@ -4640,7 +4163,6 @@
       ]
     },
     {
-      "slug": "brandon",
       "name": "brandon",
       "variant": null,
       "generations": [
@@ -4648,7 +4170,6 @@
       ]
     },
     {
-      "slug": "brawly",
       "name": "brawly",
       "variant": null,
       "generations": [
@@ -4656,7 +4177,6 @@
       ]
     },
     {
-      "slug": "brendan",
       "name": "brendan",
       "variant": null,
       "generations": [
@@ -4664,7 +4184,6 @@
       ]
     },
     {
-      "slug": "brock",
       "name": "brock",
       "variant": null,
       "generations": [
@@ -4673,7 +4192,6 @@
       ]
     },
     {
-      "slug": "bruno",
       "name": "bruno",
       "variant": null,
       "generations": [
@@ -4682,7 +4200,6 @@
       ]
     },
     {
-      "slug": "bug-catcher",
       "name": "bug-catcher",
       "variant": null,
       "generations": [
@@ -4692,7 +4209,6 @@
       ]
     },
     {
-      "slug": "bug-maniac",
       "name": "bug-maniac",
       "variant": null,
       "generations": [
@@ -4700,7 +4216,6 @@
       ]
     },
     {
-      "slug": "bugsy",
       "name": "bugsy",
       "variant": null,
       "generations": [
@@ -4708,7 +4223,6 @@
       ]
     },
     {
-      "slug": "burglar",
       "name": "burglar",
       "variant": null,
       "generations": [
@@ -4717,7 +4231,6 @@
       ]
     },
     {
-      "slug": "cal",
       "name": "cal",
       "variant": null,
       "generations": [
@@ -4725,7 +4238,6 @@
       ]
     },
     {
-      "slug": "camper",
       "name": "camper",
       "variant": null,
       "generations": [
@@ -4734,7 +4246,6 @@
       ]
     },
     {
-      "slug": "channeler",
       "name": "channeler",
       "variant": null,
       "generations": [
@@ -4742,7 +4253,6 @@
       ]
     },
     {
-      "slug": "chuck",
       "name": "chuck",
       "variant": null,
       "generations": [
@@ -4750,7 +4260,6 @@
       ]
     },
     {
-      "slug": "clair",
       "name": "clair",
       "variant": null,
       "generations": [
@@ -4758,7 +4267,6 @@
       ]
     },
     {
-      "slug": "collector",
       "name": "collector",
       "variant": null,
       "generations": [
@@ -4766,7 +4274,6 @@
       ]
     },
     {
-      "slug": "cool-trainer-f",
       "name": "cool-trainer-f",
       "variant": null,
       "generations": [
@@ -4776,7 +4283,6 @@
       ]
     },
     {
-      "slug": "cool-trainer-m",
       "name": "cool-trainer-m",
       "variant": null,
       "generations": [
@@ -4786,7 +4292,6 @@
       ]
     },
     {
-      "slug": "cue-ball",
       "name": "cue-ball",
       "variant": null,
       "generations": [
@@ -4794,7 +4299,6 @@
       ]
     },
     {
-      "slug": "cycling-triathlete-f",
       "name": "cycling-triathlete-f",
       "variant": null,
       "generations": [
@@ -4802,7 +4306,6 @@
       ]
     },
     {
-      "slug": "cycling-triathlete-m",
       "name": "cycling-triathlete-m",
       "variant": null,
       "generations": [
@@ -4810,7 +4313,6 @@
       ]
     },
     {
-      "slug": "dragon-tamer",
       "name": "dragon-tamer",
       "variant": null,
       "generations": [
@@ -4818,7 +4320,6 @@
       ]
     },
     {
-      "slug": "drake",
       "name": "drake",
       "variant": null,
       "generations": [
@@ -4826,7 +4327,6 @@
       ]
     },
     {
-      "slug": "engineer",
       "name": "engineer",
       "variant": null,
       "generations": [
@@ -4834,7 +4334,6 @@
       ]
     },
     {
-      "slug": "erika",
       "name": "erika",
       "variant": null,
       "generations": [
@@ -4843,7 +4342,6 @@
       ]
     },
     {
-      "slug": "executive-f",
       "name": "executive-f",
       "variant": null,
       "generations": [
@@ -4851,7 +4349,6 @@
       ]
     },
     {
-      "slug": "executive-m",
       "name": "executive-m",
       "variant": null,
       "generations": [
@@ -4859,7 +4356,6 @@
       ]
     },
     {
-      "slug": "expert-f",
       "name": "expert-f",
       "variant": null,
       "generations": [
@@ -4867,7 +4363,6 @@
       ]
     },
     {
-      "slug": "expert-m",
       "name": "expert-m",
       "variant": null,
       "generations": [
@@ -4875,7 +4370,6 @@
       ]
     },
     {
-      "slug": "falkner",
       "name": "falkner",
       "variant": null,
       "generations": [
@@ -4883,7 +4377,6 @@
       ]
     },
     {
-      "slug": "firebreather",
       "name": "firebreather",
       "variant": null,
       "generations": [
@@ -4891,7 +4384,6 @@
       ]
     },
     {
-      "slug": "fisherman",
       "name": "fisherman",
       "variant": null,
       "generations": [
@@ -4901,7 +4393,6 @@
       ]
     },
     {
-      "slug": "flannery",
       "name": "flannery",
       "variant": null,
       "generations": [
@@ -4909,7 +4400,6 @@
       ]
     },
     {
-      "slug": "gambler",
       "name": "gambler",
       "variant": null,
       "generations": [
@@ -4917,7 +4407,6 @@
       ]
     },
     {
-      "slug": "gentleman",
       "name": "gentleman",
       "variant": null,
       "generations": [
@@ -4927,7 +4416,6 @@
       ]
     },
     {
-      "slug": "giovanni",
       "name": "giovanni",
       "variant": null,
       "generations": [
@@ -4935,7 +4423,6 @@
       ]
     },
     {
-      "slug": "glacia",
       "name": "glacia",
       "variant": null,
       "generations": [
@@ -4943,7 +4430,6 @@
       ]
     },
     {
-      "slug": "greta",
       "name": "greta",
       "variant": null,
       "generations": [
@@ -4951,7 +4437,6 @@
       ]
     },
     {
-      "slug": "guitarist",
       "name": "guitarist",
       "variant": null,
       "generations": [
@@ -4960,7 +4445,6 @@
       ]
     },
     {
-      "slug": "hex-maniac",
       "name": "hex-maniac",
       "variant": null,
       "generations": [
@@ -4968,7 +4452,6 @@
       ]
     },
     {
-      "slug": "hiker",
       "name": "hiker",
       "variant": null,
       "generations": [
@@ -4978,7 +4461,6 @@
       ]
     },
     {
-      "slug": "interviewer",
       "name": "interviewer",
       "variant": null,
       "generations": [
@@ -4986,7 +4468,6 @@
       ]
     },
     {
-      "slug": "janine",
       "name": "janine",
       "variant": null,
       "generations": [
@@ -4994,7 +4475,6 @@
       ]
     },
     {
-      "slug": "jasmine",
       "name": "jasmine",
       "variant": null,
       "generations": [
@@ -5002,7 +4482,6 @@
       ]
     },
     {
-      "slug": "jessie-and-james",
       "name": "jessie-and-james",
       "variant": null,
       "generations": [
@@ -5010,7 +4489,6 @@
       ]
     },
     {
-      "slug": "jr-trainer-f",
       "name": "jr-trainer-f",
       "variant": null,
       "generations": [
@@ -5018,7 +4496,6 @@
       ]
     },
     {
-      "slug": "jr-trainer-m",
       "name": "jr-trainer-m",
       "variant": null,
       "generations": [
@@ -5026,7 +4503,6 @@
       ]
     },
     {
-      "slug": "juan",
       "name": "juan",
       "variant": null,
       "generations": [
@@ -5034,7 +4510,6 @@
       ]
     },
     {
-      "slug": "juggler",
       "name": "juggler",
       "variant": null,
       "generations": [
@@ -5043,7 +4518,6 @@
       ]
     },
     {
-      "slug": "karen",
       "name": "karen",
       "variant": null,
       "generations": [
@@ -5051,7 +4525,6 @@
       ]
     },
     {
-      "slug": "kimono-girl",
       "name": "kimono-girl",
       "variant": null,
       "generations": [
@@ -5059,7 +4532,6 @@
       ]
     },
     {
-      "slug": "kindler",
       "name": "kindler",
       "variant": null,
       "generations": [
@@ -5067,7 +4539,6 @@
       ]
     },
     {
-      "slug": "koga",
       "name": "koga",
       "variant": null,
       "generations": [
@@ -5076,7 +4547,6 @@
       ]
     },
     {
-      "slug": "lady",
       "name": "lady",
       "variant": null,
       "generations": [
@@ -5084,7 +4554,6 @@
       ]
     },
     {
-      "slug": "lance",
       "name": "lance",
       "variant": null,
       "generations": [
@@ -5093,7 +4562,6 @@
       ]
     },
     {
-      "slug": "lass",
       "name": "lass",
       "variant": null,
       "generations": [
@@ -5103,7 +4571,6 @@
       ]
     },
     {
-      "slug": "leaf",
       "name": "leaf",
       "variant": null,
       "generations": [
@@ -5111,7 +4578,6 @@
       ]
     },
     {
-      "slug": "lorelei",
       "name": "lorelei",
       "variant": null,
       "generations": [
@@ -5119,7 +4585,6 @@
       ]
     },
     {
-      "slug": "lt-surge",
       "name": "lt-surge",
       "variant": null,
       "generations": [
@@ -5128,7 +4593,6 @@
       ]
     },
     {
-      "slug": "lucy",
       "name": "lucy",
       "variant": null,
       "generations": [
@@ -5136,7 +4600,6 @@
       ]
     },
     {
-      "slug": "magma-admin-f",
       "name": "magma-admin-f",
       "variant": null,
       "generations": [
@@ -5144,7 +4607,6 @@
       ]
     },
     {
-      "slug": "magma-admin-m",
       "name": "magma-admin-m",
       "variant": null,
       "generations": [
@@ -5152,7 +4614,6 @@
       ]
     },
     {
-      "slug": "magma-grunt-f",
       "name": "magma-grunt-f",
       "variant": null,
       "generations": [
@@ -5160,7 +4621,6 @@
       ]
     },
     {
-      "slug": "magma-grunt-m",
       "name": "magma-grunt-m",
       "variant": null,
       "generations": [
@@ -5168,7 +4628,6 @@
       ]
     },
     {
-      "slug": "maxie",
       "name": "maxie",
       "variant": null,
       "generations": [
@@ -5176,7 +4635,6 @@
       ]
     },
     {
-      "slug": "may",
       "name": "may",
       "variant": null,
       "generations": [
@@ -5184,7 +4642,6 @@
       ]
     },
     {
-      "slug": "medium",
       "name": "medium",
       "variant": null,
       "generations": [
@@ -5192,7 +4649,6 @@
       ]
     },
     {
-      "slug": "misty",
       "name": "misty",
       "variant": null,
       "generations": [
@@ -5201,7 +4657,6 @@
       ]
     },
     {
-      "slug": "morty",
       "name": "morty",
       "variant": null,
       "generations": [
@@ -5209,7 +4664,6 @@
       ]
     },
     {
-      "slug": "mysticalman",
       "name": "mysticalman",
       "variant": null,
       "generations": [
@@ -5217,7 +4671,6 @@
       ]
     },
     {
-      "slug": "ninja-boy",
       "name": "ninja-boy",
       "variant": null,
       "generations": [
@@ -5225,7 +4678,6 @@
       ]
     },
     {
-      "slug": "noland",
       "name": "noland",
       "variant": null,
       "generations": [
@@ -5233,7 +4685,6 @@
       ]
     },
     {
-      "slug": "norman",
       "name": "norman",
       "variant": null,
       "generations": [
@@ -5241,7 +4692,6 @@
       ]
     },
     {
-      "slug": "officer",
       "name": "officer",
       "variant": null,
       "generations": [
@@ -5249,7 +4699,6 @@
       ]
     },
     {
-      "slug": "old-couple",
       "name": "old-couple",
       "variant": null,
       "generations": [
@@ -5257,7 +4706,6 @@
       ]
     },
     {
-      "slug": "parasol-lady",
       "name": "parasol-lady",
       "variant": null,
       "generations": [
@@ -5265,7 +4713,6 @@
       ]
     },
     {
-      "slug": "phoebe",
       "name": "phoebe",
       "variant": null,
       "generations": [
@@ -5273,7 +4720,6 @@
       ]
     },
     {
-      "slug": "picnicker",
       "name": "picnicker",
       "variant": null,
       "generations": [
@@ -5282,7 +4728,6 @@
       ]
     },
     {
-      "slug": "pokefan-f",
       "name": "pokefan-f",
       "variant": null,
       "generations": [
@@ -5291,7 +4736,6 @@
       ]
     },
     {
-      "slug": "pokefan-m",
       "name": "pokefan-m",
       "variant": null,
       "generations": [
@@ -5300,7 +4744,6 @@
       ]
     },
     {
-      "slug": "pokemaniac",
       "name": "pokemaniac",
       "variant": null,
       "generations": [
@@ -5310,7 +4753,6 @@
       ]
     },
     {
-      "slug": "pokemon-breeder-f",
       "name": "pokemon-breeder-f",
       "variant": null,
       "generations": [
@@ -5318,7 +4760,6 @@
       ]
     },
     {
-      "slug": "pokemon-breeder-m",
       "name": "pokemon-breeder-m",
       "variant": null,
       "generations": [
@@ -5326,7 +4767,6 @@
       ]
     },
     {
-      "slug": "pokemon-ranger-f",
       "name": "pokemon-ranger-f",
       "variant": null,
       "generations": [
@@ -5334,7 +4774,6 @@
       ]
     },
     {
-      "slug": "pokemon-ranger-m",
       "name": "pokemon-ranger-m",
       "variant": null,
       "generations": [
@@ -5342,7 +4781,6 @@
       ]
     },
     {
-      "slug": "professor-oak",
       "name": "professor-oak",
       "variant": null,
       "generations": [
@@ -5351,7 +4789,6 @@
       ]
     },
     {
-      "slug": "pryce",
       "name": "pryce",
       "variant": null,
       "generations": [
@@ -5359,7 +4796,6 @@
       ]
     },
     {
-      "slug": "psychic-f",
       "name": "psychic-f",
       "variant": null,
       "generations": [
@@ -5367,7 +4803,6 @@
       ]
     },
     {
-      "slug": "psychic-m",
       "name": "psychic-m",
       "variant": null,
       "generations": [
@@ -5377,7 +4812,6 @@
       ]
     },
     {
-      "slug": "red",
       "name": "red",
       "variant": null,
       "generations": [
@@ -5386,7 +4820,6 @@
       ]
     },
     {
-      "slug": "rich-boy",
       "name": "rich-boy",
       "variant": null,
       "generations": [
@@ -5394,7 +4827,6 @@
       ]
     },
     {
-      "slug": "rocker",
       "name": "rocker",
       "variant": null,
       "generations": [
@@ -5402,7 +4834,6 @@
       ]
     },
     {
-      "slug": "rocket-grunt-f",
       "name": "rocket-grunt-f",
       "variant": null,
       "generations": [
@@ -5410,7 +4841,6 @@
       ]
     },
     {
-      "slug": "rocket-grunt-m",
       "name": "rocket-grunt-m",
       "variant": null,
       "generations": [
@@ -5419,7 +4849,6 @@
       ]
     },
     {
-      "slug": "roxanne",
       "name": "roxanne",
       "variant": null,
       "generations": [
@@ -5427,7 +4856,6 @@
       ]
     },
     {
-      "slug": "ruin-maniac",
       "name": "ruin-maniac",
       "variant": null,
       "generations": [
@@ -5435,7 +4863,6 @@
       ]
     },
     {
-      "slug": "running-triathlete-f",
       "name": "running-triathlete-f",
       "variant": null,
       "generations": [
@@ -5443,7 +4870,6 @@
       ]
     },
     {
-      "slug": "running-triathlete-m",
       "name": "running-triathlete-m",
       "variant": null,
       "generations": [
@@ -5451,7 +4877,6 @@
       ]
     },
     {
-      "slug": "sabrina",
       "name": "sabrina",
       "variant": null,
       "generations": [
@@ -5460,7 +4885,6 @@
       ]
     },
     {
-      "slug": "sage",
       "name": "sage",
       "variant": null,
       "generations": [
@@ -5468,7 +4892,6 @@
       ]
     },
     {
-      "slug": "sailor",
       "name": "sailor",
       "variant": null,
       "generations": [
@@ -5478,7 +4901,6 @@
       ]
     },
     {
-      "slug": "school-kid-f",
       "name": "school-kid-f",
       "variant": null,
       "generations": [
@@ -5486,7 +4908,6 @@
       ]
     },
     {
-      "slug": "school-kid-m",
       "name": "school-kid-m",
       "variant": null,
       "generations": [
@@ -5495,7 +4916,6 @@
       ]
     },
     {
-      "slug": "scientist",
       "name": "scientist",
       "variant": null,
       "generations": [
@@ -5504,7 +4924,6 @@
       ]
     },
     {
-      "slug": "sidney",
       "name": "sidney",
       "variant": null,
       "generations": [
@@ -5512,7 +4931,6 @@
       ]
     },
     {
-      "slug": "silver",
       "name": "silver",
       "variant": null,
       "generations": [
@@ -5520,7 +4938,6 @@
       ]
     },
     {
-      "slug": "silver-early",
       "name": "silver",
       "variant": "early",
       "generations": [
@@ -5528,7 +4945,6 @@
       ]
     },
     {
-      "slug": "silver-late",
       "name": "silver",
       "variant": "late",
       "generations": [
@@ -5536,7 +4952,6 @@
       ]
     },
     {
-      "slug": "sis-and-bro",
       "name": "sis-and-bro",
       "variant": null,
       "generations": [
@@ -5544,7 +4959,6 @@
       ]
     },
     {
-      "slug": "skier",
       "name": "skier",
       "variant": null,
       "generations": [
@@ -5552,7 +4966,6 @@
       ]
     },
     {
-      "slug": "spenser",
       "name": "spenser",
       "variant": null,
       "generations": [
@@ -5560,7 +4973,6 @@
       ]
     },
     {
-      "slug": "sr-and-jr",
       "name": "sr-and-jr",
       "variant": null,
       "generations": [
@@ -5568,7 +4980,6 @@
       ]
     },
     {
-      "slug": "steven",
       "name": "steven",
       "variant": null,
       "generations": [
@@ -5576,7 +4987,6 @@
       ]
     },
     {
-      "slug": "super-nerd",
       "name": "super-nerd",
       "variant": null,
       "generations": [
@@ -5585,7 +4995,6 @@
       ]
     },
     {
-      "slug": "swimmer-f",
       "name": "swimmer-f",
       "variant": null,
       "generations": [
@@ -5594,7 +5003,6 @@
       ]
     },
     {
-      "slug": "swimmer-m",
       "name": "swimmer-m",
       "variant": null,
       "generations": [
@@ -5604,7 +5012,6 @@
       ]
     },
     {
-      "slug": "swimming-triathlete-f",
       "name": "swimming-triathlete-f",
       "variant": null,
       "generations": [
@@ -5612,7 +5019,6 @@
       ]
     },
     {
-      "slug": "swimming-triathlete-m",
       "name": "swimming-triathlete-m",
       "variant": null,
       "generations": [
@@ -5620,7 +5026,6 @@
       ]
     },
     {
-      "slug": "tamer",
       "name": "tamer",
       "variant": null,
       "generations": [
@@ -5628,7 +5033,6 @@
       ]
     },
     {
-      "slug": "tate-and-liza",
       "name": "tate-and-liza",
       "variant": null,
       "generations": [
@@ -5636,7 +5040,6 @@
       ]
     },
     {
-      "slug": "teacher",
       "name": "teacher",
       "variant": null,
       "generations": [
@@ -5644,7 +5047,6 @@
       ]
     },
     {
-      "slug": "tuber-f",
       "name": "tuber-f",
       "variant": null,
       "generations": [
@@ -5652,7 +5054,6 @@
       ]
     },
     {
-      "slug": "tuber-m",
       "name": "tuber-m",
       "variant": null,
       "generations": [
@@ -5660,7 +5061,6 @@
       ]
     },
     {
-      "slug": "tucker",
       "name": "tucker",
       "variant": null,
       "generations": [
@@ -5668,7 +5068,6 @@
       ]
     },
     {
-      "slug": "twins",
       "name": "twins",
       "variant": null,
       "generations": [
@@ -5677,7 +5076,6 @@
       ]
     },
     {
-      "slug": "wallace",
       "name": "wallace",
       "variant": null,
       "generations": [
@@ -5685,7 +5083,6 @@
       ]
     },
     {
-      "slug": "wally",
       "name": "wally",
       "variant": null,
       "generations": [
@@ -5693,7 +5090,6 @@
       ]
     },
     {
-      "slug": "wattson",
       "name": "wattson",
       "variant": null,
       "generations": [
@@ -5701,7 +5097,6 @@
       ]
     },
     {
-      "slug": "whitney",
       "name": "whitney",
       "variant": null,
       "generations": [
@@ -5709,7 +5104,6 @@
       ]
     },
     {
-      "slug": "will",
       "name": "will",
       "variant": null,
       "generations": [
@@ -5717,7 +5111,6 @@
       ]
     },
     {
-      "slug": "winona",
       "name": "winona",
       "variant": null,
       "generations": [
@@ -5725,7 +5118,6 @@
       ]
     },
     {
-      "slug": "young-couple",
       "name": "young-couple",
       "variant": null,
       "generations": [
@@ -5733,7 +5125,6 @@
       ]
     },
     {
-      "slug": "youngster",
       "name": "youngster",
       "variant": null,
       "generations": [
@@ -5745,7 +5136,7 @@
   ],
   "items": [
     {
-      "slug": "master-ball",
+      "name": "master-ball",
       "generations": [
         1,
         2,
@@ -5753,7 +5144,7 @@
       ]
     },
     {
-      "slug": "ultra-ball",
+      "name": "ultra-ball",
       "generations": [
         1,
         2,
@@ -5761,7 +5152,7 @@
       ]
     },
     {
-      "slug": "great-ball",
+      "name": "great-ball",
       "generations": [
         1,
         2,
@@ -5769,7 +5160,7 @@
       ]
     },
     {
-      "slug": "poke-ball",
+      "name": "poke-ball",
       "generations": [
         1,
         2,
@@ -5777,56 +5168,56 @@
       ]
     },
     {
-      "slug": "safari-ball",
+      "name": "safari-ball",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "net-ball",
+      "name": "net-ball",
       "generations": [
         3
       ]
     },
     {
-      "slug": "dive-ball",
+      "name": "dive-ball",
       "generations": [
         3
       ]
     },
     {
-      "slug": "nest-ball",
+      "name": "nest-ball",
       "generations": [
         3
       ]
     },
     {
-      "slug": "repeat-ball",
+      "name": "repeat-ball",
       "generations": [
         3
       ]
     },
     {
-      "slug": "timer-ball",
+      "name": "timer-ball",
       "generations": [
         3
       ]
     },
     {
-      "slug": "luxury-ball",
+      "name": "luxury-ball",
       "generations": [
         3
       ]
     },
     {
-      "slug": "premier-ball",
+      "name": "premier-ball",
       "generations": [
         3
       ]
     },
     {
-      "slug": "potion",
+      "name": "potion",
       "generations": [
         1,
         2,
@@ -5834,7 +5225,7 @@
       ]
     },
     {
-      "slug": "antidote",
+      "name": "antidote",
       "generations": [
         1,
         2,
@@ -5842,7 +5233,7 @@
       ]
     },
     {
-      "slug": "burn-heal",
+      "name": "burn-heal",
       "generations": [
         1,
         2,
@@ -5850,7 +5241,7 @@
       ]
     },
     {
-      "slug": "ice-heal",
+      "name": "ice-heal",
       "generations": [
         1,
         2,
@@ -5858,7 +5249,7 @@
       ]
     },
     {
-      "slug": "awakening",
+      "name": "awakening",
       "generations": [
         1,
         2,
@@ -5866,7 +5257,7 @@
       ]
     },
     {
-      "slug": "paralyze-heal",
+      "name": "paralyze-heal",
       "generations": [
         1,
         2,
@@ -5874,7 +5265,7 @@
       ]
     },
     {
-      "slug": "full-restore",
+      "name": "full-restore",
       "generations": [
         1,
         2,
@@ -5882,7 +5273,7 @@
       ]
     },
     {
-      "slug": "max-potion",
+      "name": "max-potion",
       "generations": [
         1,
         2,
@@ -5890,7 +5281,7 @@
       ]
     },
     {
-      "slug": "hyper-potion",
+      "name": "hyper-potion",
       "generations": [
         1,
         2,
@@ -5898,7 +5289,7 @@
       ]
     },
     {
-      "slug": "super-potion",
+      "name": "super-potion",
       "generations": [
         1,
         2,
@@ -5906,7 +5297,7 @@
       ]
     },
     {
-      "slug": "full-heal",
+      "name": "full-heal",
       "generations": [
         1,
         2,
@@ -5914,7 +5305,7 @@
       ]
     },
     {
-      "slug": "revive",
+      "name": "revive",
       "generations": [
         1,
         2,
@@ -5922,7 +5313,7 @@
       ]
     },
     {
-      "slug": "max-revive",
+      "name": "max-revive",
       "generations": [
         1,
         2,
@@ -5930,7 +5321,7 @@
       ]
     },
     {
-      "slug": "fresh-water",
+      "name": "fresh-water",
       "generations": [
         1,
         2,
@@ -5938,7 +5329,7 @@
       ]
     },
     {
-      "slug": "soda-pop",
+      "name": "soda-pop",
       "generations": [
         1,
         2,
@@ -5946,7 +5337,7 @@
       ]
     },
     {
-      "slug": "lemonade",
+      "name": "lemonade",
       "generations": [
         1,
         2,
@@ -5954,42 +5345,42 @@
       ]
     },
     {
-      "slug": "moomoo-milk",
+      "name": "moomoo-milk",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "energy-powder",
+      "name": "energy-powder",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "energy-root",
+      "name": "energy-root",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "heal-powder",
+      "name": "heal-powder",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "revival-herb",
+      "name": "revival-herb",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "ether",
+      "name": "ether",
       "generations": [
         1,
         2,
@@ -5997,7 +5388,7 @@
       ]
     },
     {
-      "slug": "max-ether",
+      "name": "max-ether",
       "generations": [
         1,
         2,
@@ -6005,7 +5396,7 @@
       ]
     },
     {
-      "slug": "elixir",
+      "name": "elixir",
       "generations": [
         1,
         2,
@@ -6013,34 +5404,34 @@
       ]
     },
     {
-      "slug": "max-elixir",
+      "name": "max-elixir",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "lava-cookie",
+      "name": "lava-cookie",
       "generations": [
         3
       ]
     },
     {
-      "slug": "berry-juice",
+      "name": "berry-juice",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "sacred-ash",
+      "name": "sacred-ash",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "hp-up",
+      "name": "hp-up",
       "generations": [
         1,
         2,
@@ -6048,7 +5439,7 @@
       ]
     },
     {
-      "slug": "protein",
+      "name": "protein",
       "generations": [
         1,
         2,
@@ -6056,7 +5447,7 @@
       ]
     },
     {
-      "slug": "iron",
+      "name": "iron",
       "generations": [
         1,
         2,
@@ -6064,7 +5455,7 @@
       ]
     },
     {
-      "slug": "carbos",
+      "name": "carbos",
       "generations": [
         1,
         2,
@@ -6072,7 +5463,7 @@
       ]
     },
     {
-      "slug": "calcium",
+      "name": "calcium",
       "generations": [
         1,
         2,
@@ -6080,7 +5471,7 @@
       ]
     },
     {
-      "slug": "rare-candy",
+      "name": "rare-candy",
       "generations": [
         1,
         2,
@@ -6088,7 +5479,7 @@
       ]
     },
     {
-      "slug": "pp-up",
+      "name": "pp-up",
       "generations": [
         1,
         2,
@@ -6096,19 +5487,19 @@
       ]
     },
     {
-      "slug": "zinc",
+      "name": "zinc",
       "generations": [
         3
       ]
     },
     {
-      "slug": "pp-max",
+      "name": "pp-max",
       "generations": [
         3
       ]
     },
     {
-      "slug": "guard-spec",
+      "name": "guard-spec",
       "generations": [
         1,
         2,
@@ -6116,7 +5507,7 @@
       ]
     },
     {
-      "slug": "dire-hit",
+      "name": "dire-hit",
       "generations": [
         1,
         2,
@@ -6124,7 +5515,7 @@
       ]
     },
     {
-      "slug": "x-attack",
+      "name": "x-attack",
       "generations": [
         1,
         2,
@@ -6132,7 +5523,7 @@
       ]
     },
     {
-      "slug": "x-defense",
+      "name": "x-defense",
       "generations": [
         1,
         2,
@@ -6140,7 +5531,7 @@
       ]
     },
     {
-      "slug": "x-speed",
+      "name": "x-speed",
       "generations": [
         1,
         2,
@@ -6148,7 +5539,7 @@
       ]
     },
     {
-      "slug": "x-accuracy",
+      "name": "x-accuracy",
       "generations": [
         1,
         2,
@@ -6156,7 +5547,7 @@
       ]
     },
     {
-      "slug": "x-sp-atk",
+      "name": "x-sp-atk",
       "generations": [
         1,
         2,
@@ -6164,7 +5555,7 @@
       ]
     },
     {
-      "slug": "poke-doll",
+      "name": "poke-doll",
       "generations": [
         1,
         2,
@@ -6172,79 +5563,79 @@
       ]
     },
     {
-      "slug": "fluffy-tail",
+      "name": "fluffy-tail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "blue-flute",
+      "name": "blue-flute",
       "generations": [
         3
       ]
     },
     {
-      "slug": "yellow-flute",
+      "name": "yellow-flute",
       "generations": [
         3
       ]
     },
     {
-      "slug": "red-flute",
+      "name": "red-flute",
       "generations": [
         3
       ]
     },
     {
-      "slug": "black-flute",
+      "name": "black-flute",
       "generations": [
         3
       ]
     },
     {
-      "slug": "white-flute",
+      "name": "white-flute",
       "generations": [
         3
       ]
     },
     {
-      "slug": "shoal-salt",
+      "name": "shoal-salt",
       "generations": [
         3
       ]
     },
     {
-      "slug": "shoal-shell",
+      "name": "shoal-shell",
       "generations": [
         3
       ]
     },
     {
-      "slug": "red-shard",
+      "name": "red-shard",
       "generations": [
         3
       ]
     },
     {
-      "slug": "blue-shard",
+      "name": "blue-shard",
       "generations": [
         3
       ]
     },
     {
-      "slug": "yellow-shard",
+      "name": "yellow-shard",
       "generations": [
         3
       ]
     },
     {
-      "slug": "green-shard",
+      "name": "green-shard",
       "generations": [
         3
       ]
     },
     {
-      "slug": "super-repel",
+      "name": "super-repel",
       "generations": [
         1,
         2,
@@ -6252,7 +5643,7 @@
       ]
     },
     {
-      "slug": "max-repel",
+      "name": "max-repel",
       "generations": [
         1,
         2,
@@ -6260,7 +5651,7 @@
       ]
     },
     {
-      "slug": "escape-rope",
+      "name": "escape-rope",
       "generations": [
         1,
         2,
@@ -6268,7 +5659,7 @@
       ]
     },
     {
-      "slug": "repel",
+      "name": "repel",
       "generations": [
         1,
         2,
@@ -6276,14 +5667,14 @@
       ]
     },
     {
-      "slug": "sun-stone",
+      "name": "sun-stone",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "moon-stone",
+      "name": "moon-stone",
       "generations": [
         1,
         2,
@@ -6291,7 +5682,7 @@
       ]
     },
     {
-      "slug": "fire-stone",
+      "name": "fire-stone",
       "generations": [
         1,
         2,
@@ -6299,7 +5690,7 @@
       ]
     },
     {
-      "slug": "thunder-stone",
+      "name": "thunder-stone",
       "generations": [
         1,
         2,
@@ -6307,7 +5698,7 @@
       ]
     },
     {
-      "slug": "water-stone",
+      "name": "water-stone",
       "generations": [
         1,
         2,
@@ -6315,7 +5706,7 @@
       ]
     },
     {
-      "slug": "leaf-stone",
+      "name": "leaf-stone",
       "generations": [
         1,
         2,
@@ -6323,49 +5714,49 @@
       ]
     },
     {
-      "slug": "tiny-mushroom",
+      "name": "tiny-mushroom",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "big-mushroom",
+      "name": "big-mushroom",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "pearl",
+      "name": "pearl",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "big-pearl",
+      "name": "big-pearl",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "stardust",
+      "name": "stardust",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "star-piece",
+      "name": "star-piece",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "nugget",
+      "name": "nugget",
       "generations": [
         1,
         2,
@@ -6373,333 +5764,333 @@
       ]
     },
     {
-      "slug": "heart-scale",
+      "name": "heart-scale",
       "generations": [
         3
       ]
     },
     {
-      "slug": "root-fossil",
+      "name": "root-fossil",
       "generations": [
         3
       ]
     },
     {
-      "slug": "claw-fossil",
+      "name": "claw-fossil",
       "generations": [
         3
       ]
     },
     {
-      "slug": "helix-fossil",
+      "name": "helix-fossil",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "dome-fossil",
+      "name": "dome-fossil",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "old-amber",
+      "name": "old-amber",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "cheri-berry",
+      "name": "cheri-berry",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "chesto-berry",
+      "name": "chesto-berry",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "pecha-berry",
+      "name": "pecha-berry",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "rawst-berry",
+      "name": "rawst-berry",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "aspear-berry",
+      "name": "aspear-berry",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "leppa-berry",
+      "name": "leppa-berry",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "oran-berry",
+      "name": "oran-berry",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "persim-berry",
+      "name": "persim-berry",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "lum-berry",
+      "name": "lum-berry",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "sitrus-berry",
+      "name": "sitrus-berry",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "figy-berry",
+      "name": "figy-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "wiki-berry",
+      "name": "wiki-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "mago-berry",
+      "name": "mago-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "aguav-berry",
+      "name": "aguav-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "iapapa-berry",
+      "name": "iapapa-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "razz-berry",
+      "name": "razz-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "bluk-berry",
+      "name": "bluk-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "nanab-berry",
+      "name": "nanab-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "wepear-berry",
+      "name": "wepear-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "pinap-berry",
+      "name": "pinap-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "pomeg-berry",
+      "name": "pomeg-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "kelpsy-berry",
+      "name": "kelpsy-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "qualot-berry",
+      "name": "qualot-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "hondew-berry",
+      "name": "hondew-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "grepa-berry",
+      "name": "grepa-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "tamato-berry",
+      "name": "tamato-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "cornn-berry",
+      "name": "cornn-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "magost-berry",
+      "name": "magost-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "rabuta-berry",
+      "name": "rabuta-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "nomel-berry",
+      "name": "nomel-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "spelon-berry",
+      "name": "spelon-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "pamtre-berry",
+      "name": "pamtre-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "watmel-berry",
+      "name": "watmel-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "durin-berry",
+      "name": "durin-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "belue-berry",
+      "name": "belue-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "liechi-berry",
+      "name": "liechi-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "ganlon-berry",
+      "name": "ganlon-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "salac-berry",
+      "name": "salac-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "petaya-berry",
+      "name": "petaya-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "apicot-berry",
+      "name": "apicot-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "lansat-berry",
+      "name": "lansat-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "starf-berry",
+      "name": "starf-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "enigma-berry",
+      "name": "enigma-berry",
       "generations": [
         3
       ]
     },
     {
-      "slug": "bright-powder",
+      "name": "bright-powder",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "white-herb",
+      "name": "white-herb",
       "generations": [
         3
       ]
     },
     {
-      "slug": "macho-brace",
+      "name": "macho-brace",
       "generations": [
         3
       ]
     },
     {
-      "slug": "exp-share",
+      "name": "exp-share",
       "generations": [
         1,
         2,
@@ -6707,329 +6098,329 @@
       ]
     },
     {
-      "slug": "quick-claw",
+      "name": "quick-claw",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "soothe-bell",
+      "name": "soothe-bell",
       "generations": [
         3
       ]
     },
     {
-      "slug": "mental-herb",
+      "name": "mental-herb",
       "generations": [
         3
       ]
     },
     {
-      "slug": "choice-band",
+      "name": "choice-band",
       "generations": [
         3
       ]
     },
     {
-      "slug": "kings-rock",
+      "name": "kings-rock",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "silver-powder",
+      "name": "silver-powder",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "amulet-coin",
+      "name": "amulet-coin",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "cleanse-tag",
+      "name": "cleanse-tag",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "soul-dew",
+      "name": "soul-dew",
       "generations": [
         3
       ]
     },
     {
-      "slug": "deep-sea-tooth",
+      "name": "deep-sea-tooth",
       "generations": [
         3
       ]
     },
     {
-      "slug": "deep-sea-scale",
+      "name": "deep-sea-scale",
       "generations": [
         3
       ]
     },
     {
-      "slug": "smoke-ball",
+      "name": "smoke-ball",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "everstone",
+      "name": "everstone",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "focus-band",
+      "name": "focus-band",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "lucky-egg",
+      "name": "lucky-egg",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "scope-lens",
+      "name": "scope-lens",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "metal-coat",
+      "name": "metal-coat",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "leftovers",
+      "name": "leftovers",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "dragon-scale",
+      "name": "dragon-scale",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "light-ball",
+      "name": "light-ball",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "soft-sand",
+      "name": "soft-sand",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "hard-stone",
+      "name": "hard-stone",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "miracle-seed",
+      "name": "miracle-seed",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "black-glasses",
+      "name": "black-glasses",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "black-belt",
+      "name": "black-belt",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "magnet",
+      "name": "magnet",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "mystic-water",
+      "name": "mystic-water",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "sharp-beak",
+      "name": "sharp-beak",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "poison-barb",
+      "name": "poison-barb",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "never-melt-ice",
+      "name": "never-melt-ice",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "spell-tag",
+      "name": "spell-tag",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "twisted-spoon",
+      "name": "twisted-spoon",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "charcoal",
+      "name": "charcoal",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "dragon-fang",
+      "name": "dragon-fang",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "silk-scarf",
+      "name": "silk-scarf",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "up-grade",
+      "name": "up-grade",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "shell-bell",
+      "name": "shell-bell",
       "generations": [
         3
       ]
     },
     {
-      "slug": "sea-incense",
+      "name": "sea-incense",
       "generations": [
         3
       ]
     },
     {
-      "slug": "lax-incense",
+      "name": "lax-incense",
       "generations": [
         3
       ]
     },
     {
-      "slug": "lucky-punch",
+      "name": "lucky-punch",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "metal-powder",
+      "name": "metal-powder",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "thick-club",
+      "name": "thick-club",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "stick",
+      "name": "stick",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "red-scarf",
+      "name": "red-scarf",
       "generations": [
         3
       ]
     },
     {
-      "slug": "blue-scarf",
+      "name": "blue-scarf",
       "generations": [
         3
       ]
     },
     {
-      "slug": "pink-scarf",
+      "name": "pink-scarf",
       "generations": [
         3
       ]
     },
     {
-      "slug": "green-scarf",
+      "name": "green-scarf",
       "generations": [
         3
       ]
     },
     {
-      "slug": "yellow-scarf",
+      "name": "yellow-scarf",
       "generations": [
         3
       ]
     },
     {
-      "slug": "tm01",
+      "name": "tm01",
       "generations": [
         1,
         2,
@@ -7037,7 +6428,7 @@
       ]
     },
     {
-      "slug": "tm02",
+      "name": "tm02",
       "generations": [
         1,
         2,
@@ -7045,7 +6436,7 @@
       ]
     },
     {
-      "slug": "tm03",
+      "name": "tm03",
       "generations": [
         1,
         2,
@@ -7053,7 +6444,7 @@
       ]
     },
     {
-      "slug": "tm04",
+      "name": "tm04",
       "generations": [
         1,
         2,
@@ -7061,7 +6452,7 @@
       ]
     },
     {
-      "slug": "tm05",
+      "name": "tm05",
       "generations": [
         1,
         2,
@@ -7069,7 +6460,7 @@
       ]
     },
     {
-      "slug": "tm06",
+      "name": "tm06",
       "generations": [
         1,
         2,
@@ -7077,7 +6468,7 @@
       ]
     },
     {
-      "slug": "tm07",
+      "name": "tm07",
       "generations": [
         1,
         2,
@@ -7085,7 +6476,7 @@
       ]
     },
     {
-      "slug": "tm08",
+      "name": "tm08",
       "generations": [
         1,
         2,
@@ -7093,7 +6484,7 @@
       ]
     },
     {
-      "slug": "tm09",
+      "name": "tm09",
       "generations": [
         1,
         2,
@@ -7101,7 +6492,7 @@
       ]
     },
     {
-      "slug": "tm10",
+      "name": "tm10",
       "generations": [
         1,
         2,
@@ -7109,7 +6500,7 @@
       ]
     },
     {
-      "slug": "tm11",
+      "name": "tm11",
       "generations": [
         1,
         2,
@@ -7117,7 +6508,7 @@
       ]
     },
     {
-      "slug": "tm12",
+      "name": "tm12",
       "generations": [
         1,
         2,
@@ -7125,7 +6516,7 @@
       ]
     },
     {
-      "slug": "tm13",
+      "name": "tm13",
       "generations": [
         1,
         2,
@@ -7133,7 +6524,7 @@
       ]
     },
     {
-      "slug": "tm14",
+      "name": "tm14",
       "generations": [
         1,
         2,
@@ -7141,7 +6532,7 @@
       ]
     },
     {
-      "slug": "tm15",
+      "name": "tm15",
       "generations": [
         1,
         2,
@@ -7149,7 +6540,7 @@
       ]
     },
     {
-      "slug": "tm16",
+      "name": "tm16",
       "generations": [
         1,
         2,
@@ -7157,7 +6548,7 @@
       ]
     },
     {
-      "slug": "tm17",
+      "name": "tm17",
       "generations": [
         1,
         2,
@@ -7165,7 +6556,7 @@
       ]
     },
     {
-      "slug": "tm18",
+      "name": "tm18",
       "generations": [
         1,
         2,
@@ -7173,7 +6564,7 @@
       ]
     },
     {
-      "slug": "tm19",
+      "name": "tm19",
       "generations": [
         1,
         2,
@@ -7181,7 +6572,7 @@
       ]
     },
     {
-      "slug": "tm20",
+      "name": "tm20",
       "generations": [
         1,
         2,
@@ -7189,7 +6580,7 @@
       ]
     },
     {
-      "slug": "tm21",
+      "name": "tm21",
       "generations": [
         1,
         2,
@@ -7197,7 +6588,7 @@
       ]
     },
     {
-      "slug": "tm22",
+      "name": "tm22",
       "generations": [
         1,
         2,
@@ -7205,7 +6596,7 @@
       ]
     },
     {
-      "slug": "tm23",
+      "name": "tm23",
       "generations": [
         1,
         2,
@@ -7213,7 +6604,7 @@
       ]
     },
     {
-      "slug": "tm24",
+      "name": "tm24",
       "generations": [
         1,
         2,
@@ -7221,7 +6612,7 @@
       ]
     },
     {
-      "slug": "tm25",
+      "name": "tm25",
       "generations": [
         1,
         2,
@@ -7229,7 +6620,7 @@
       ]
     },
     {
-      "slug": "tm26",
+      "name": "tm26",
       "generations": [
         1,
         2,
@@ -7237,7 +6628,7 @@
       ]
     },
     {
-      "slug": "tm27",
+      "name": "tm27",
       "generations": [
         1,
         2,
@@ -7245,7 +6636,7 @@
       ]
     },
     {
-      "slug": "tm28",
+      "name": "tm28",
       "generations": [
         1,
         2,
@@ -7253,7 +6644,7 @@
       ]
     },
     {
-      "slug": "tm29",
+      "name": "tm29",
       "generations": [
         1,
         2,
@@ -7261,7 +6652,7 @@
       ]
     },
     {
-      "slug": "tm30",
+      "name": "tm30",
       "generations": [
         1,
         2,
@@ -7269,7 +6660,7 @@
       ]
     },
     {
-      "slug": "tm31",
+      "name": "tm31",
       "generations": [
         1,
         2,
@@ -7277,7 +6668,7 @@
       ]
     },
     {
-      "slug": "tm32",
+      "name": "tm32",
       "generations": [
         1,
         2,
@@ -7285,7 +6676,7 @@
       ]
     },
     {
-      "slug": "tm33",
+      "name": "tm33",
       "generations": [
         1,
         2,
@@ -7293,7 +6684,7 @@
       ]
     },
     {
-      "slug": "tm34",
+      "name": "tm34",
       "generations": [
         1,
         2,
@@ -7301,7 +6692,7 @@
       ]
     },
     {
-      "slug": "tm35",
+      "name": "tm35",
       "generations": [
         1,
         2,
@@ -7309,7 +6700,7 @@
       ]
     },
     {
-      "slug": "tm36",
+      "name": "tm36",
       "generations": [
         1,
         2,
@@ -7317,7 +6708,7 @@
       ]
     },
     {
-      "slug": "tm37",
+      "name": "tm37",
       "generations": [
         1,
         2,
@@ -7325,7 +6716,7 @@
       ]
     },
     {
-      "slug": "tm38",
+      "name": "tm38",
       "generations": [
         1,
         2,
@@ -7333,7 +6724,7 @@
       ]
     },
     {
-      "slug": "tm39",
+      "name": "tm39",
       "generations": [
         1,
         2,
@@ -7341,7 +6732,7 @@
       ]
     },
     {
-      "slug": "tm40",
+      "name": "tm40",
       "generations": [
         1,
         2,
@@ -7349,7 +6740,7 @@
       ]
     },
     {
-      "slug": "tm41",
+      "name": "tm41",
       "generations": [
         1,
         2,
@@ -7357,7 +6748,7 @@
       ]
     },
     {
-      "slug": "tm42",
+      "name": "tm42",
       "generations": [
         1,
         2,
@@ -7365,7 +6756,7 @@
       ]
     },
     {
-      "slug": "tm43",
+      "name": "tm43",
       "generations": [
         1,
         2,
@@ -7373,7 +6764,7 @@
       ]
     },
     {
-      "slug": "tm44",
+      "name": "tm44",
       "generations": [
         1,
         2,
@@ -7381,7 +6772,7 @@
       ]
     },
     {
-      "slug": "tm45",
+      "name": "tm45",
       "generations": [
         1,
         2,
@@ -7389,7 +6780,7 @@
       ]
     },
     {
-      "slug": "tm46",
+      "name": "tm46",
       "generations": [
         1,
         2,
@@ -7397,7 +6788,7 @@
       ]
     },
     {
-      "slug": "tm47",
+      "name": "tm47",
       "generations": [
         1,
         2,
@@ -7405,7 +6796,7 @@
       ]
     },
     {
-      "slug": "tm48",
+      "name": "tm48",
       "generations": [
         1,
         2,
@@ -7413,7 +6804,7 @@
       ]
     },
     {
-      "slug": "tm49",
+      "name": "tm49",
       "generations": [
         1,
         2,
@@ -7421,7 +6812,7 @@
       ]
     },
     {
-      "slug": "tm50",
+      "name": "tm50",
       "generations": [
         1,
         2,
@@ -7429,37 +6820,37 @@
       ]
     },
     {
-      "slug": "tm51",
+      "name": "tm51",
       "generations": [
         1
       ]
     },
     {
-      "slug": "tm52",
+      "name": "tm52",
       "generations": [
         1
       ]
     },
     {
-      "slug": "tm53",
+      "name": "tm53",
       "generations": [
         1
       ]
     },
     {
-      "slug": "tm54",
+      "name": "tm54",
       "generations": [
         1
       ]
     },
     {
-      "slug": "tm55",
+      "name": "tm55",
       "generations": [
         1
       ]
     },
     {
-      "slug": "hm01",
+      "name": "hm01",
       "generations": [
         1,
         2,
@@ -7467,7 +6858,7 @@
       ]
     },
     {
-      "slug": "hm02",
+      "name": "hm02",
       "generations": [
         1,
         2,
@@ -7475,7 +6866,7 @@
       ]
     },
     {
-      "slug": "hm03",
+      "name": "hm03",
       "generations": [
         1,
         2,
@@ -7483,7 +6874,7 @@
       ]
     },
     {
-      "slug": "hm04",
+      "name": "hm04",
       "generations": [
         1,
         2,
@@ -7491,7 +6882,7 @@
       ]
     },
     {
-      "slug": "hm05",
+      "name": "hm05",
       "generations": [
         1,
         2,
@@ -7499,49 +6890,41 @@
       ]
     },
     {
-      "slug": "hm06",
+      "name": "hm06",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "hm07",
+      "name": "hm07",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "hm08",
+      "name": "hm08",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "town-map",
+      "name": "town-map",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "vs-seeker",
+      "name": "vs-seeker",
       "generations": [
         3
       ]
     },
     {
-      "slug": "coin-case",
-      "generations": [
-        1,
-        2,
-        3
-      ]
-    },
-    {
-      "slug": "old-rod",
+      "name": "coin-case",
       "generations": [
         1,
         2,
@@ -7549,7 +6932,7 @@
       ]
     },
     {
-      "slug": "good-rod",
+      "name": "old-rod",
       "generations": [
         1,
         2,
@@ -7557,7 +6940,7 @@
       ]
     },
     {
-      "slug": "super-rod",
+      "name": "good-rod",
       "generations": [
         1,
         2,
@@ -7565,7 +6948,7 @@
       ]
     },
     {
-      "slug": "bicycle",
+      "name": "super-rod",
       "generations": [
         1,
         2,
@@ -7573,7 +6956,7 @@
       ]
     },
     {
-      "slug": "ss-ticket",
+      "name": "bicycle",
       "generations": [
         1,
         2,
@@ -7581,135 +6964,7 @@
       ]
     },
     {
-      "slug": "contest-pass",
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "parcel",
-      "generations": [
-        1,
-        3
-      ]
-    },
-    {
-      "slug": "storage-key",
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "secret-potion",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "secret-key",
-      "generations": [
-        1,
-        3
-      ]
-    },
-    {
-      "slug": "squirt-bottle",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "lure-ball",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "level-ball",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "moon-ball",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "heavy-ball",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "fast-ball",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "friend-ball",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "love-ball",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "park-ball",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "red-apricorn",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "blue-apricorn",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "yellow-apricorn",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "green-apricorn",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "pink-apricorn",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "white-apricorn",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "black-apricorn",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "dowsing-machine",
+      "name": "ss-ticket",
       "generations": [
         1,
         2,
@@ -7717,43 +6972,135 @@
       ]
     },
     {
-      "slug": "rage-candy-bar",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "red-orb",
+      "name": "contest-pass",
       "generations": [
         3
       ]
     },
     {
-      "slug": "blue-orb",
+      "name": "parcel",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "storage-key",
       "generations": [
         3
       ]
     },
     {
-      "slug": "blue-card",
+      "name": "secret-potion",
       "generations": [
         2
       ]
     },
     {
-      "slug": "slowpoke-tail",
+      "name": "secret-key",
+      "generations": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "squirt-bottle",
       "generations": [
         2
       ]
     },
     {
-      "slug": "clear-bell",
+      "name": "lure-ball",
       "generations": [
         2
       ]
     },
     {
-      "slug": "card-key",
+      "name": "level-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "moon-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "heavy-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "fast-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "friend-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "love-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "park-ball",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "red-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "blue-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "yellow-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "green-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "pink-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "white-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "black-apricorn",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "dowsing-machine",
       "generations": [
         1,
         2,
@@ -7761,356 +7108,400 @@
       ]
     },
     {
-      "slug": "basement-key",
+      "name": "rage-candy-bar",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "red-orb",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "name": "blue-orb",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "name": "blue-card",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "slowpoke-tail",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "clear-bell",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "name": "card-key",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "basement-key",
       "generations": [
         2,
         3
       ]
     },
     {
-      "slug": "red-scale",
+      "name": "red-scale",
       "generations": [
         2
       ]
     },
     {
-      "slug": "lost-item",
+      "name": "lost-item",
       "generations": [
         2
       ]
     },
     {
-      "slug": "pass",
+      "name": "pass",
       "generations": [
         2
       ]
     },
     {
-      "slug": "machine-part",
+      "name": "machine-part",
       "generations": [
         2
       ]
     },
     {
-      "slug": "silver-wing",
+      "name": "silver-wing",
       "generations": [
         2
       ]
     },
     {
-      "slug": "rainbow-wing",
+      "name": "rainbow-wing",
       "generations": [
         2
       ]
     },
     {
-      "slug": "mystery-egg",
+      "name": "mystery-egg",
       "generations": [
         2
       ]
     },
     {
-      "slug": "orange-mail",
+      "name": "orange-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "harbor-mail",
+      "name": "harbor-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "glitter-mail",
+      "name": "glitter-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "mech-mail",
+      "name": "mech-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "wood-mail",
+      "name": "wood-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "wave-mail",
+      "name": "wave-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "bead-mail",
+      "name": "bead-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "shadow-mail",
+      "name": "shadow-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "tropic-mail",
+      "name": "tropic-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "dream-mail",
+      "name": "dream-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "fab-mail",
+      "name": "fab-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "retro-mail",
+      "name": "retro-mail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "mach-bike",
+      "name": "mach-bike",
       "generations": [
         3
       ]
     },
     {
-      "slug": "acro-bike",
+      "name": "acro-bike",
       "generations": [
         3
       ]
     },
     {
-      "slug": "wailmer-pail",
+      "name": "wailmer-pail",
       "generations": [
         3
       ]
     },
     {
-      "slug": "devon-goods",
+      "name": "devon-goods",
       "generations": [
         3
       ]
     },
     {
-      "slug": "soot-sack",
+      "name": "soot-sack",
       "generations": [
         3
       ]
     },
     {
-      "slug": "pokeblock-case",
+      "name": "pokeblock-case",
       "generations": [
         3
       ]
     },
     {
-      "slug": "letter",
+      "name": "letter",
       "generations": [
         3
       ]
     },
     {
-      "slug": "eon-ticket",
+      "name": "eon-ticket",
       "generations": [
         3
       ]
     },
     {
-      "slug": "scanner",
+      "name": "scanner",
       "generations": [
         3
       ]
     },
     {
-      "slug": "go-goggles",
+      "name": "go-goggles",
       "generations": [
         3
       ]
     },
     {
-      "slug": "meteorite",
+      "name": "meteorite",
       "generations": [
         3
       ]
     },
     {
-      "slug": "rm-1-key",
+      "name": "rm-1-key",
       "generations": [
         3
       ]
     },
     {
-      "slug": "rm-2-key",
+      "name": "rm-2-key",
       "generations": [
         3
       ]
     },
     {
-      "slug": "rm-4-key",
+      "name": "rm-4-key",
       "generations": [
         3
       ]
     },
     {
-      "slug": "rm-6-key",
+      "name": "rm-6-key",
       "generations": [
         3
       ]
     },
     {
-      "slug": "devon-scope",
+      "name": "devon-scope",
       "generations": [
         3
       ]
     },
     {
-      "slug": "oaks-parcel",
+      "name": "oaks-parcel",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "poke-flute",
+      "name": "poke-flute",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "bike-voucher",
+      "name": "bike-voucher",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "gold-teeth",
+      "name": "gold-teeth",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "lift-key",
+      "name": "lift-key",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "silph-scope",
+      "name": "silph-scope",
       "generations": [
         1,
         3
       ]
     },
     {
-      "slug": "fame-checker",
+      "name": "fame-checker",
       "generations": [
         3
       ]
     },
     {
-      "slug": "tm-case",
+      "name": "tm-case",
       "generations": [
         3
       ]
     },
     {
-      "slug": "berry-pouch",
+      "name": "berry-pouch",
       "generations": [
         3
       ]
     },
     {
-      "slug": "teachy-tv",
+      "name": "teachy-tv",
       "generations": [
         3
       ]
     },
     {
-      "slug": "tri-pass",
+      "name": "tri-pass",
       "generations": [
         3
       ]
     },
     {
-      "slug": "rainbow-pass",
+      "name": "rainbow-pass",
       "generations": [
         3
       ]
     },
     {
-      "slug": "tea",
+      "name": "tea",
       "generations": [
         3
       ]
     },
     {
-      "slug": "mysticticket",
+      "name": "mysticticket",
       "generations": [
         3
       ]
     },
     {
-      "slug": "auroraticket",
+      "name": "auroraticket",
       "generations": [
         3
       ]
     },
     {
-      "slug": "powder-jar",
+      "name": "powder-jar",
       "generations": [
         3
       ]
     },
     {
-      "slug": "ruby",
+      "name": "ruby",
       "generations": [
         3
       ]
     },
     {
-      "slug": "sapphire",
+      "name": "sapphire",
       "generations": [
         3
       ]
     },
     {
-      "slug": "magma-emblem",
+      "name": "magma-emblem",
       "generations": [
         3
       ]
     },
     {
-      "slug": "old-sea-map",
+      "name": "old-sea-map",
       "generations": [
         3
       ]
     },
     {
-      "slug": "gold-leaf",
+      "name": "gold-leaf",
       "generations": [
         2
       ]
     },
     {
-      "slug": "silver-leaf",
+      "name": "silver-leaf",
       "generations": [
         2
       ]
