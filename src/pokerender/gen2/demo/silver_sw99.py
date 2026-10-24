@@ -29,6 +29,7 @@ from ._rom_decoding import get_species, get_trainers, read_pokemon_sprite, read_
 def _trainer_source_names() -> dict[str, str]:
     """Return trainer filename overrides for names that differ from their slugs."""
     return {
+        "ethan": "cal",
         "fisherman": "fisher",
         "professor-oak": "oak",
         "school-kid-m": "schoolboy",
@@ -48,7 +49,7 @@ def _trainer_source_names() -> dict[str, str]:
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
     pokemon_set = PokemonSet(gen=2)
-    trainer_set = TrainerSet(gen=2, exclude=("mysticalman",))
+    trainer_set = TrainerSet(gen=2, exclude=("kris", "mysticalman"))
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),

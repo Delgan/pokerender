@@ -242,6 +242,8 @@ def _generate_trainers_catalog_gen2() -> Iterator[str]:
         yield name
 
     yield "silver"
+    yield "ethan"
+    yield "kris"
 
 
 def _generate_trainers_catalog_gen3() -> Iterator[str]:

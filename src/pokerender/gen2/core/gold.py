@@ -19,7 +19,7 @@ from ._trainer import render_trainer
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
     pokemon_set = PokemonSet(gen=2)
-    trainer_set = TrainerSet(gen=2, exclude=("mysticalman",))
+    trainer_set = TrainerSet(gen=2, exclude=("kris", "mysticalman"))
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),

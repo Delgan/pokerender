@@ -4378,6 +4378,13 @@
       ]
     },
     {
+      "name": "ethan",
+      "variant": null,
+      "generations": [
+        2
+      ]
+    },
+    {
       "name": "executive-f",
       "variant": null,
       "generations": [
@@ -4565,6 +4572,13 @@
       "variant": null,
       "generations": [
         1,
+        2
+      ]
+    },
+    {
+      "name": "kris",
+      "variant": null,
+      "generations": [
         2
       ]
     },

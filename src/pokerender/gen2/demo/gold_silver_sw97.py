@@ -28,6 +28,7 @@ def _trainer_source_names() -> dict[str, str]:
         "school-kid-m": "schoolboy",
         "black-belt": "blackbelt",
         "bug-catcher": "bug_catcher_boy",
+        "ethan": "protagonist",
         "bugsy": "tsukushi",
         "cool-trainer-f": "professional_f",
         "cool-trainer-m": "professional_m",
@@ -148,7 +149,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         "cool-trainer-f", "cool-trainer-m", "engineer", "falkner", "firebreather",
         "fisherman",
         "fledgling", "gama", "green", "jasmine", "juggler", "kimono-girl", "kurt", "lass",
-        "medium", "morty", "okera", "pokemaniac", "professor-oak", "protagonist",
+        "medium", "morty", "okera", "pokemaniac", "professor-oak", "ethan",
         "rocket-grunt-m", "school-kid-m", "silver", "soldier", "sportsman", "super-nerd",
         "swimmer-f", "swimmer-m", "teacher-f", "teacher-m", "twins", "whitney", "youngster",
     )
