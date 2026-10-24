@@ -4487,6 +4487,14 @@
       ]
     },
     {
+      "slug": "anabel",
+      "name": "anabel",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
       "slug": "aqua-admin-f",
       "name": "aqua-admin-f",
       "variant": null,
@@ -4521,14 +4529,6 @@
     {
       "slug": "archie",
       "name": "archie",
-      "variant": null,
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "arena-tycoon-greta",
-      "name": "arena-tycoon-greta",
       "variant": null,
       "generations": [
         3
@@ -4637,6 +4637,14 @@
       "variant": null,
       "generations": [
         2
+      ]
+    },
+    {
+      "slug": "brandon",
+      "name": "brandon",
+      "variant": null,
+      "generations": [
+        3
       ]
     },
     {
@@ -4802,14 +4810,6 @@
       ]
     },
     {
-      "slug": "dome-ace-tucker",
-      "name": "dome-ace-tucker",
-      "variant": null,
-      "generations": [
-        3
-      ]
-    },
-    {
       "slug": "dragon-tamer",
       "name": "dragon-tamer",
       "variant": null,
@@ -4869,14 +4869,6 @@
     {
       "slug": "expert-m",
       "name": "expert-m",
-      "variant": null,
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "factory-head-noland",
-      "name": "factory-head-noland",
       "variant": null,
       "generations": [
         3
@@ -4945,6 +4937,14 @@
     {
       "slug": "glacia",
       "name": "glacia",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "greta",
+      "name": "greta",
       "variant": null,
       "generations": [
         3
@@ -5128,6 +5128,14 @@
       ]
     },
     {
+      "slug": "lucy",
+      "name": "lucy",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
       "slug": "magma-admin-f",
       "name": "magma-admin-f",
       "variant": null,
@@ -5217,6 +5225,14 @@
       ]
     },
     {
+      "slug": "noland",
+      "name": "noland",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
       "slug": "norman",
       "name": "norman",
       "variant": null,
@@ -5235,14 +5251,6 @@
     {
       "slug": "old-couple",
       "name": "old-couple",
-      "variant": null,
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "palace-maven-spenser",
-      "name": "palace-maven-spenser",
       "variant": null,
       "generations": [
         3
@@ -5270,14 +5278,6 @@
       "variant": null,
       "generations": [
         2,
-        3
-      ]
-    },
-    {
-      "slug": "pike-queen-lucy",
-      "name": "pike-queen-lucy",
-      "variant": null,
-      "generations": [
         3
       ]
     },
@@ -5373,14 +5373,6 @@
       "generations": [
         1,
         2,
-        3
-      ]
-    },
-    {
-      "slug": "pyramid-king-brandon",
-      "name": "pyramid-king-brandon",
-      "variant": null,
-      "generations": [
         3
       ]
     },
@@ -5486,14 +5478,6 @@
       ]
     },
     {
-      "slug": "salon-maiden-anabel",
-      "name": "salon-maiden-anabel",
-      "variant": null,
-      "generations": [
-        3
-      ]
-    },
-    {
       "slug": "school-kid-f",
       "name": "school-kid-f",
       "variant": null,
@@ -5565,6 +5549,14 @@
       "variant": null,
       "generations": [
         2
+      ]
+    },
+    {
+      "slug": "spenser",
+      "name": "spenser",
+      "variant": null,
+      "generations": [
+        3
       ]
     },
     {
@@ -5662,6 +5654,14 @@
     {
       "slug": "tuber-m",
       "name": "tuber-m",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "tucker",
+      "name": "tucker",
       "variant": null,
       "generations": [
         3

@@ -286,7 +286,15 @@ def _normalize_trainer_slug(name: str) -> str:
     name = {"aqua-leader-archie": "archie", "magma-leader-maxie": "maxie"}.get(name, name)
     for prefix in ("leader-", "elite-four-"):
         name = name.removeprefix(prefix)
-    return name
+    return {
+        "arena-tycoon-greta": "greta",
+        "dome-ace-tucker": "tucker",
+        "factory-head-noland": "noland",
+        "palace-maven-spenser": "spenser",
+        "pike-queen-lucy": "lucy",
+        "pyramid-king-brandon": "brandon",
+        "salon-maiden-anabel": "anabel",
+    }.get(name, name)
 
 
 def _generate_trainers_catalog() -> Iterator[dict[str, Any]]:
