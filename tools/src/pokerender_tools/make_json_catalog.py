@@ -142,7 +142,37 @@ def _generate_trainers_catalog_gen1() -> Iterator[str]:
     if not isinstance(sprites, list):
         raise ValueError("Gen 1 response did not include a trainer sprite listing")
 
-    overrides: dict[str, str] = {}
+    overrides: dict[str, str] = {
+        "agatha": "elite-four-agatha",
+        "birdkeeper": "bird-keeper",
+        "blackbelt": "black-belt",
+        "blaine": "leader-blaine",
+        "brock": "leader-brock",
+        "bruno": "elite-four-bruno",
+        "bugcatcher": "bug-catcher",
+        "cooltrainerf": "cool-trainer-f",
+        "cooltrainerm": "cool-trainer-m",
+        "cueball": "cue-ball",
+        "erika": "leader-erika",
+        "fisher": "fisherman",
+        "giovanni": "leader-giovanni",
+        "lance": "elite-four-lance",
+        "lorelei": "elite-four-lorelei",
+        "lt.surge": "leader-lt-surge",
+        "misty": "leader-misty",
+        "prof.oak": "professor-oak",
+        "psychic": "psychic-m",
+        "rival1": "blue-early",
+        "rival2": "blue-late",
+        "rival3": "blue-champion",
+        "rocket": "rocket-grunt-m",
+        "sabrina": "leader-sabrina",
+        "supernerd": "super-nerd",
+        "swimmer": "swimmer-m",
+        "jessiejames": "jessie-and-james",
+        "jr.trainerf": "jr-trainer-f",
+        "jr.trainerm": "jr-trainer-m",
+    }
 
     for sprite in sprites:
         if not isinstance(sprite, dict) or sprite.get("type") != "file":
@@ -171,18 +201,25 @@ def _generate_trainers_catalog_gen2() -> Iterator[str]:
         "blaine": "leader-blaine",
         "brock": "leader-brock",
         "bruno": "elite-four-bruno",
+        "bugsy": "leader-bugsy",
         "champion": "elite-four-lance",
         "champion-rival": "blue-champion",
+        "chuck": "leader-chuck",
+        "clair": "leader-clair",
         "cooltrainer-f": "cool-trainer-f",
         "cooltrainer-m": "cool-trainer-m",
         "erika": "leader-erika",
+        "falkner": "leader-falkner",
         "fisher": "fisherman",
         "grunt-f": "rocket-grunt-f",
         "grunt-m": "rocket-grunt-m",
-        "koga": "leader-koga",
+        "jasmine": "leader-jasmine",
+        "karen": "elite-four-karen",
         "lt-surge": "leader-lt-surge",
+        "morty": "leader-morty",
         "misty": "leader-misty",
         "oak": "professor-oak",
+        "pryce": "leader-pryce",
         "psychic-t": "psychic-m",
         "rival-early": "blue-early",
         "rival-late": "blue-late",
@@ -190,7 +227,8 @@ def _generate_trainers_catalog_gen2() -> Iterator[str]:
         "rival2": "silver-late",
         "sabrina": "leader-sabrina",
         "schoolboy": "school-kid-m",
-        "steven": "champion-steven",
+        "whitney": "leader-whitney",
+        "will": "elite-four-will",
     }
 
     for sprite in sprites:
@@ -218,13 +256,15 @@ def _generate_trainers_catalog_gen3() -> Iterator[str]:
         raise ValueError("Gen 3 response did not include a trainer sprite listing")
 
     overrides: dict[str, str] = {
+        "brendan-rs": "brendan",
         "champion-rival": "blue-champion",
+        "champion-wallace": "wallace",
         "cooltrainer-f": "cool-trainer-f",
         "cooltrainer-m": "cool-trainer-m",
         "magma-admin": "magma-admin-m",
+        "may-rs": "may",
         "rival-early": "blue-early",
         "rival-late": "blue-late",
-        "steven": "champion-steven",
     }
 
     for sprite in sprites:
@@ -242,19 +282,25 @@ def _generate_trainers_catalog_gen3() -> Iterator[str]:
         yield name
 
 
+def _normalize_trainer_slug(name: str) -> str:
+    name = {"aqua-leader-archie": "archie", "magma-leader-maxie": "maxie"}.get(name, name)
+    for prefix in ("leader-", "elite-four-"):
+        name = name.removeprefix(prefix)
+    return name
+
+
 def _generate_trainers_catalog() -> Iterator[dict[str, Any]]:
-    gen1_trainers = set(_generate_trainers_catalog_gen1())
-    gen2_trainers = set(_generate_trainers_catalog_gen2()) - gen1_trainers
-    gen3_trainers = set(_generate_trainers_catalog_gen3()) - gen1_trainers - gen2_trainers
+    generations_by_trainer: dict[str, set[int]] = defaultdict(set)
+    for generation, trainers in (
+        (1, _generate_trainers_catalog_gen1()),
+        (2, _generate_trainers_catalog_gen2()),
+        (3, _generate_trainers_catalog_gen3()),
+    ):
+        for name in trainers:
+            generations_by_trainer[_normalize_trainer_slug(name)].add(generation)
 
-    for name in sorted(gen1_trainers):
-        yield {"slug": name, "generations": [1]}
-
-    for name in sorted(gen2_trainers):
-        yield {"slug": name, "generations": [2]}
-
-    for name in sorted(gen3_trainers):
-        yield {"slug": name, "generations": [3]}
+    for name, generations in sorted(generations_by_trainer.items()):
+        yield {"slug": name, "generations": sorted(generations)}
 
 
 def make_json_catalog(destination: Path) -> None:

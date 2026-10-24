@@ -32,12 +32,9 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
     # fmt: off
     excluded_trainers = (
-        "aqua-leader-archie", "arena-tycoon-greta", "champion-wallace", "dome-ace-tucker",
-        "elite-four-drake", "elite-four-glacia", "elite-four-phoebe", "elite-four-sidney",
-        "factory-head-noland", "leader-brawly", "leader-flannery", "leader-juan",
-        "leader-norman", "leader-roxanne", "leader-tate-and-liza", "leader-wattson",
-        "leader-winona", "leaf", "magma-leader-maxie", "palace-maven-spenser",
-        "pike-queen-lucy", "pyramid-king-brandon", "red", "salon-maiden-anabel",
+        "arena-tycoon-greta", "blue", "dome-ace-tucker", "factory-head-noland", "juan",
+        "leaf", "palace-maven-spenser", "pike-queen-lucy", "pyramid-king-brandon", "red",
+        "salon-maiden-anabel",
     )
     # fmt: on
     pokemon_set = PokemonSet(gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))
@@ -128,12 +125,6 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     sprite_name = sprite.asset.slug.replace("-", "_")
-    if sprite_name in {"brendan_rs", "may_rs"}:
-        sprite_name = sprite_name.removesuffix("_rs")
-    elif sprite_name == "leader_wallace":
-        sprite_name = "wallace"
-    elif sprite_name == "champion_steven":
-        sprite_name = "steven"
     source_path = pokeruby / "graphics" / "trainers" / f"{sprite_name}.png"
 
     output = BytesIO()

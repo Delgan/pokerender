@@ -4485,618 +4485,6 @@
       ]
     },
     {
-      "slug": "beauty",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "biker",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "birdkeeper",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "blackbelt",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "blaine",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "brock",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "bruno",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "bugcatcher",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "burglar",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "channeler",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "cooltrainerf",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "cooltrainerm",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "cueball",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "engineer",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "erika",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "fisher",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "gambler",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "gentleman",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "giovanni",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "hiker",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "jessiejames",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "jr.trainerf",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "jr.trainerm",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "juggler",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "koga",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "lance",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "lass",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "lorelei",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "lt.surge",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "misty",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "pokemaniac",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "prof.oak",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "psychic",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "rival1",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "rival2",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "rival3",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "rocker",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "rocket",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "sabrina",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "sailor",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "scientist",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "supernerd",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "swimmer",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "tamer",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "youngster",
-      "generations": [
-        1
-      ]
-    },
-    {
-      "slug": "bird-keeper",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "black-belt",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "blue",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "boarder",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "bug-catcher",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "bugsy",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "cal",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "camper",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "chuck",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "clair",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "cool-trainer-f",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "cool-trainer-m",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "elite-four-bruno",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "elite-four-lance",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "executive-f",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "executive-m",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "falkner",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "firebreather",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "fisherman",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "guitarist",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "janine",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "jasmine",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "karen",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "kimono-girl",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "leader-blaine",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "leader-brock",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "leader-erika",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "leader-koga",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "leader-lt-surge",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "leader-misty",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "leader-sabrina",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "medium",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "morty",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "mysticalman",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "officer",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "picnicker",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "pokefan-f",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "pokefan-m",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "professor-oak",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "pryce",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "psychic-m",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "red",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "rocket-grunt-f",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "rocket-grunt-m",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "sage",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "school-kid-m",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "silver",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "silver-early",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "silver-late",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "skier",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "super-nerd",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "swimmer-f",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "swimmer-m",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "teacher",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "twins",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "whitney",
-      "generations": [
-        2
-      ]
-    },
-    {
-      "slug": "will",
-      "generations": [
-        2
-      ]
-    },
-    {
       "slug": "aqua-admin-f",
       "generations": [
         3
@@ -5121,7 +4509,7 @@
       ]
     },
     {
-      "slug": "aqua-leader-archie",
+      "slug": "archie",
       "generations": [
         3
       ]
@@ -5145,14 +4533,105 @@
       ]
     },
     {
+      "slug": "beauty",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "biker",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "bird-keeper",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "black-belt",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "blaine",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "blue",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "blue-champion",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "blue-early",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "blue-late",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "boarder",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "brawly",
+      "generations": [
+        3
+      ]
+    },
+    {
       "slug": "brendan",
       "generations": [
         3
       ]
     },
     {
-      "slug": "brendan-rs",
+      "slug": "brock",
       "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "bruno",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "bug-catcher",
+      "generations": [
+        1,
+        2,
         3
       ]
     },
@@ -5163,21 +4642,75 @@
       ]
     },
     {
-      "slug": "champion-steven",
+      "slug": "bugsy",
       "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "burglar",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "cal",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "camper",
+      "generations": [
+        2,
         3
       ]
     },
     {
-      "slug": "champion-wallace",
+      "slug": "channeler",
       "generations": [
-        3
+        1
+      ]
+    },
+    {
+      "slug": "chuck",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "clair",
+      "generations": [
+        2
       ]
     },
     {
       "slug": "collector",
       "generations": [
         3
+      ]
+    },
+    {
+      "slug": "cool-trainer-f",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "cool-trainer-m",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "cue-ball",
+      "generations": [
+        1
       ]
     },
     {
@@ -5205,27 +4738,34 @@
       ]
     },
     {
-      "slug": "elite-four-drake",
+      "slug": "drake",
       "generations": [
         3
       ]
     },
     {
-      "slug": "elite-four-glacia",
+      "slug": "engineer",
       "generations": [
-        3
+        1
       ]
     },
     {
-      "slug": "elite-four-phoebe",
+      "slug": "erika",
       "generations": [
-        3
+        1,
+        2
       ]
     },
     {
-      "slug": "elite-four-sidney",
+      "slug": "executive-f",
       "generations": [
-        3
+        2
+      ]
+    },
+    {
+      "slug": "executive-m",
+      "generations": [
+        2
       ]
     },
     {
@@ -5247,8 +4787,75 @@
       ]
     },
     {
+      "slug": "falkner",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "firebreather",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "fisherman",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "flannery",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "gambler",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "gentleman",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "giovanni",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "glacia",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "guitarist",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
       "slug": "hex-maniac",
       "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "hiker",
+      "generations": [
+        1,
+        2,
         3
       ]
     },
@@ -5259,9 +4866,71 @@
       ]
     },
     {
+      "slug": "janine",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "jasmine",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "jessie-and-james",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "jr-trainer-f",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "jr-trainer-m",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "juan",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "juggler",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "karen",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "kimono-girl",
+      "generations": [
+        2
+      ]
+    },
+    {
       "slug": "kindler",
       "generations": [
         3
+      ]
+    },
+    {
+      "slug": "koga",
+      "generations": [
+        1,
+        2
       ]
     },
     {
@@ -5271,56 +4940,17 @@
       ]
     },
     {
-      "slug": "leader-brawly",
+      "slug": "lance",
       "generations": [
-        3
+        1,
+        2
       ]
     },
     {
-      "slug": "leader-flannery",
+      "slug": "lass",
       "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "leader-juan",
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "leader-norman",
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "leader-roxanne",
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "leader-tate-and-liza",
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "leader-wallace",
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "leader-wattson",
-      "generations": [
-        3
-      ]
-    },
-    {
-      "slug": "leader-winona",
-      "generations": [
+        1,
+        2,
         3
       ]
     },
@@ -5328,6 +4958,19 @@
       "slug": "leaf",
       "generations": [
         3
+      ]
+    },
+    {
+      "slug": "lorelei",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "lt-surge",
+      "generations": [
+        1,
+        2
       ]
     },
     {
@@ -5355,7 +4998,7 @@
       ]
     },
     {
-      "slug": "magma-leader-maxie",
+      "slug": "maxie",
       "generations": [
         3
       ]
@@ -5367,15 +5010,46 @@
       ]
     },
     {
-      "slug": "may-rs",
+      "slug": "medium",
       "generations": [
-        3
+        2
+      ]
+    },
+    {
+      "slug": "misty",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "morty",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "mysticalman",
+      "generations": [
+        2
       ]
     },
     {
       "slug": "ninja-boy",
       "generations": [
         3
+      ]
+    },
+    {
+      "slug": "norman",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "officer",
+      "generations": [
+        2
       ]
     },
     {
@@ -5397,8 +5071,43 @@
       ]
     },
     {
+      "slug": "phoebe",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "picnicker",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
       "slug": "pike-queen-lucy",
       "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "pokefan-f",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "pokefan-m",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "pokemaniac",
+      "generations": [
+        1,
+        2,
         3
       ]
     },
@@ -5427,8 +5136,29 @@
       ]
     },
     {
+      "slug": "professor-oak",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "pryce",
+      "generations": [
+        2
+      ]
+    },
+    {
       "slug": "psychic-f",
       "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "psychic-m",
+      "generations": [
+        1,
+        2,
         3
       ]
     },
@@ -5439,7 +5169,39 @@
       ]
     },
     {
+      "slug": "red",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
       "slug": "rich-boy",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "rocker",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "rocket-grunt-f",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "rocket-grunt-m",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "roxanne",
       "generations": [
         3
       ]
@@ -5463,6 +5225,27 @@
       ]
     },
     {
+      "slug": "sabrina",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "sage",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "sailor",
+      "generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
       "slug": "salon-maiden-anabel",
       "generations": [
         3
@@ -5475,14 +5258,86 @@
       ]
     },
     {
+      "slug": "school-kid-m",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "scientist",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "sidney",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "silver",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "silver-early",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "silver-late",
+      "generations": [
+        2
+      ]
+    },
+    {
       "slug": "sis-and-bro",
       "generations": [
         3
       ]
     },
     {
+      "slug": "skier",
+      "generations": [
+        2
+      ]
+    },
+    {
       "slug": "sr-and-jr",
       "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "steven",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "super-nerd",
+      "generations": [
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "swimmer-f",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "swimmer-m",
+      "generations": [
+        1,
+        2,
         3
       ]
     },
@@ -5499,6 +5354,24 @@
       ]
     },
     {
+      "slug": "tamer",
+      "generations": [
+        1
+      ]
+    },
+    {
+      "slug": "tate-and-liza",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "teacher",
+      "generations": [
+        2
+      ]
+    },
+    {
       "slug": "tuber-f",
       "generations": [
         3
@@ -5511,7 +5384,44 @@
       ]
     },
     {
+      "slug": "twins",
+      "generations": [
+        2,
+        3
+      ]
+    },
+    {
+      "slug": "wallace",
+      "generations": [
+        3
+      ]
+    },
+    {
       "slug": "wally",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "wattson",
+      "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "whitney",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "will",
+      "generations": [
+        2
+      ]
+    },
+    {
+      "slug": "winona",
       "generations": [
         3
       ]
@@ -5519,6 +5429,14 @@
     {
       "slug": "young-couple",
       "generations": [
+        3
+      ]
+    },
+    {
+      "slug": "youngster",
+      "generations": [
+        1,
+        2,
         3
       ]
     }

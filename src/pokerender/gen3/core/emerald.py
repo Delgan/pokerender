@@ -34,7 +34,7 @@ from .._palette import read_jasc_palette
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite]:
     """Return the renderer's sprite support specification."""
     pokemon_set = PokemonSet(gen=3, exclude=("deoxys-defense", "deoxys-attack"))
-    trainer_set = TrainerSet(gen=3, exclude=("magma-admin-f", "leader-wallace"))
+    trainer_set = TrainerSet(gen=3, exclude=("blue", "magma-admin-f"))
     item_set = ItemSet(gen=3)
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
@@ -141,11 +141,29 @@ def _(
     *,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    sprite_name = sprite.asset.slug.replace("cool-trainer-", "cooltrainer-").replace("-", "_")
+    trainer_source_names = {
+        "archie": "aqua_leader_archie",
+        "brawly": "leader_brawly",
+        "drake": "elite_four_drake",
+        "flannery": "leader_flannery",
+        "glacia": "elite_four_glacia",
+        "juan": "leader_juan",
+        "maxie": "magma_leader_maxie",
+        "norman": "leader_norman",
+        "phoebe": "elite_four_phoebe",
+        "roxanne": "leader_roxanne",
+        "sidney": "elite_four_sidney",
+        "tate-and-liza": "leader_tate_and_liza",
+        "wallace": "champion_wallace",
+        "wattson": "leader_wattson",
+        "winona": "leader_winona",
+    }
+    sprite_name = trainer_source_names.get(
+        sprite.asset.slug,
+        sprite.asset.slug.replace("cool-trainer-", "cooltrainer-").replace("-", "_"),
+    )
     if sprite_name == "magma_admin_m":
         sprite_name = "magma_admin"
-    elif sprite_name == "champion_steven":
-        sprite_name = "steven"
     source_path = pokeemerald / "graphics" / "trainers" / "front_pics" / f"{sprite_name}.png"
     palette_path = pokeemerald / "graphics" / "trainers" / "palettes" / f"{sprite_name}.pal"
 

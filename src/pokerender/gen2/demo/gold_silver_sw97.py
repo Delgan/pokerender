@@ -145,7 +145,8 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     )
     included_trainers = (
         "beauty", "biker", "black-belt", "blue", "bug-catcher", "bugsy", "burglar",
-        "cool-trainer-f", "cool-trainer-m", "engineer", "falkner", "firebreather", "fisherman",
+        "cool-trainer-f", "cool-trainer-m", "engineer", "falkner", "firebreather",
+        "fisherman",
         "fledgling", "gama", "green", "jasmine", "juggler", "kimono-girl", "kurt", "lass",
         "medium", "morty", "okera", "pokemaniac", "professor-oak", "protagonist",
         "rocket-grunt-m", "school-kid-m", "silver", "soldier", "sportsman", "super-nerd",
