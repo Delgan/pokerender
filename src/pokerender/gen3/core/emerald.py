@@ -174,7 +174,10 @@ def _(
     )
     if sprite_name == "magma_admin_m":
         sprite_name = "magma_admin"
-    source_path = pokeemerald / "graphics" / "trainers" / "front_pics" / f"{sprite_name}.png"
+    if sprite.asset.slug == "professor-birch":
+        source_path = pokeemerald / "graphics" / "birch_speech" / "birch.png"
+    else:
+        source_path = pokeemerald / "graphics" / "trainers" / "front_pics" / f"{sprite_name}.png"
     palette_path = pokeemerald / "graphics" / "trainers" / "palettes" / f"{sprite_name}.pal"
 
     output = BytesIO()

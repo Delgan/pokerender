@@ -284,6 +284,7 @@ def _generate_trainers_catalog_gen3() -> Iterator[str]:
         "magma-admin-f",
         "leader-wallace",
         "painter",
+        "professor-birch",
     ):
         yield name
 

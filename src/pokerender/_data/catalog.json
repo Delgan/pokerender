@@ -4797,6 +4797,13 @@
       ]
     },
     {
+      "name": "professor-birch",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
       "name": "professor-oak",
       "variant": null,
       "generations": [

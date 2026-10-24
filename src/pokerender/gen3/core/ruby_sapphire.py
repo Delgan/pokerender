@@ -124,7 +124,10 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     sprite_name = sprite.asset.slug.replace("-", "_")
-    source_path = pokeruby / "graphics" / "trainers" / f"{sprite_name}.png"
+    if sprite.asset.slug == "professor-birch":
+        source_path = pokeruby / "graphics" / "birch_speech" / "birch.png"
+    else:
+        source_path = pokeruby / "graphics" / "trainers" / f"{sprite_name}.png"
 
     output = BytesIO()
     with Image.open(source_path) as source:
@@ -148,6 +151,8 @@ def _(
                 "RGB", bytes(component for color in colors for component in color)
             )
         )
+        if sprite.asset.slug == "professor-birch":
+            source.info["transparency"] = 0
         source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
 
     return RenderedSprite(output.getvalue())
