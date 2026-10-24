@@ -54,6 +54,7 @@ def render(
     sprite: Sprite,
     pokeruby: Path,
     *,
+    japanese_variant: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Ruby/Sapphire sprite."""
@@ -122,6 +123,7 @@ def _(
     sprite: TrainerSprite,
     pokeruby: Path,
     *,
+    japanese_variant: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     sprite_name = sprite.asset.slug.replace("-", "_")
@@ -133,6 +135,23 @@ def _(
     output = BytesIO()
     with Image.open(source_path) as source:
         source.load()
+        if japanese_variant:
+            patch_path = files("pokerender").joinpath(
+                "_data", "gen3-ruby-sapphire-japanese", f"{sprite.asset.slug}.png"
+            )
+            if patch_path.is_file():
+                with patch_path.open("rb") as patch_file, Image.open(patch_file) as patch:
+                    patch.load()
+                    if patch.mode != "P" or patch.size != source.size:
+                        raise ValueError(f"invalid Japanese trainer patch: {patch_path}")
+                    # Patch index 0 is unchanged; index 16 clears a base pixel.
+                    for y in range(source.height):
+                        for x in range(source.width):
+                            patch_index = patch.getpixel((x, y))
+                            if not isinstance(patch_index, int):
+                                raise ValueError(f"invalid Japanese trainer patch: {patch_path}")
+                            if patch_index:
+                                source.putpixel((x, y), 0 if patch_index == 16 else patch_index)
         source_palette = source.getpalette()
         if source_palette is None or len(source_palette) < 48:
             raise ValueError(f"trainer sprite has no 16-color palette: {source_path}")

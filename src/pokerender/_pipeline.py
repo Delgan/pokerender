@@ -161,6 +161,7 @@ def _render_one(
             result = gen3.core.ruby_sapphire.render(
                 task.sprite,
                 pokeruby=sources[Source.POKERUBY],
+                japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case _:
