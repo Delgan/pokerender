@@ -182,6 +182,8 @@ def _generate_trainers_catalog_gen1() -> Iterator[str]:
         assert isinstance(name, str)
         yield name
 
+    yield "blue"
+
 
 def _generate_trainers_catalog_gen2() -> Iterator[str]:
     commit = "7a7881d0d62e0ddbd82dcf10e7116807487ac651"
@@ -275,7 +277,14 @@ def _generate_trainers_catalog_gen3() -> Iterator[str]:
         assert isinstance(name, str)
         yield name
 
-    for name in ("blue", "magma-admin-f", "leader-wallace"):
+    for name in (
+        "cool-couple",
+        "crush-girl",
+        "crush-kin",
+        "magma-admin-f",
+        "leader-wallace",
+        "painter",
+    ):
         yield name
 
 
@@ -284,6 +293,8 @@ def _normalize_trainer_slug(name: str) -> str:
     for prefix in ("leader-", "elite-four-"):
         name = name.removeprefix(prefix)
     return {
+        "jr-trainer-m": "camper",
+        "jr-trainer-f": "picnicker",
         "arena-tycoon-greta": "greta",
         "dome-ace-tucker": "tucker",
         "factory-head-noland": "noland",

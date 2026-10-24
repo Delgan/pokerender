@@ -34,7 +34,33 @@ from .._palette import read_jasc_palette
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite]:
     """Return the renderer's sprite support specification."""
     pokemon_set = PokemonSet(gen=3, exclude=("deoxys-speed",))
-    trainer_set = TrainerSet(gen=1, exclude=("jessie-and-james", "jr-trainer-f", "jr-trainer-m"))
+    trainer_set = TrainerSet(
+        gen=1,
+        exclude=("jessie-and-james",),
+        include=(
+            "aroma-lady",
+            "brendan",
+            "cool-couple",
+            "crush-girl",
+            "crush-kin",
+            "lady",
+            "leaf",
+            "may",
+            "painter",
+            "pokemon-breeder-f",
+            "pokemon-ranger-f",
+            "pokemon-ranger-m",
+            "psychic-f",
+            "red",
+            "rocket-grunt-f",
+            "ruin-maniac",
+            "sis-and-bro",
+            "swimmer-f",
+            "tuber-f",
+            "twins",
+            "young-couple",
+        ),
+    )
     item_set = ItemSet(gen=3, exclude=("magma-emblem", "old-sea-map"))
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
@@ -162,6 +188,7 @@ def _(
         "lorelei": "elite_four_lorelei",
         "lt-surge": "leader_lt_surge",
         "misty": "leader_misty",
+        "pokemon-breeder-f": "pokemon_breeder",
         "sabrina": "leader_sabrina",
     }
     sprite_name = trainer_aliases.get(trainer_slug, trainer_slug.replace("-", "_"))

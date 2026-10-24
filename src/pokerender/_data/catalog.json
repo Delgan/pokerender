@@ -4130,8 +4130,8 @@
       "name": "blue",
       "variant": null,
       "generations": [
-        2,
-        3
+        1,
+        2
       ]
     },
     {
@@ -4241,6 +4241,7 @@
       "name": "camper",
       "variant": null,
       "generations": [
+        1,
         2,
         3
       ]
@@ -4274,6 +4275,13 @@
       ]
     },
     {
+      "name": "cool-couple",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
       "name": "cool-trainer-f",
       "variant": null,
       "generations": [
@@ -4288,6 +4296,20 @@
       "generations": [
         1,
         2,
+        3
+      ]
+    },
+    {
+      "name": "crush-girl",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
+      "name": "crush-kin",
+      "variant": null,
+      "generations": [
         3
       ]
     },
@@ -4483,20 +4505,6 @@
     },
     {
       "name": "jessie-and-james",
-      "variant": null,
-      "generations": [
-        1
-      ]
-    },
-    {
-      "name": "jr-trainer-f",
-      "variant": null,
-      "generations": [
-        1
-      ]
-    },
-    {
-      "name": "jr-trainer-m",
       "variant": null,
       "generations": [
         1
@@ -4706,6 +4714,13 @@
       ]
     },
     {
+      "name": "painter",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
       "name": "parasol-lady",
       "variant": null,
       "generations": [
@@ -4723,6 +4738,7 @@
       "name": "picnicker",
       "variant": null,
       "generations": [
+        1,
         2,
         3
       ]
