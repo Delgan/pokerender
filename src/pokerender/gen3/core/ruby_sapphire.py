@@ -32,8 +32,9 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
     # fmt: off
     excluded_trainers = (
-        "anabel", "blue", "brandon", "cool-couple", "crush-girl", "crush-kin", "greta",
-        "juan", "leaf", "lucy", "noland", "painter", "red", "spenser", "tucker",
+        "anabel", "bill", "blue", "brandon", "cool-couple", "crush-girl", "crush-kin",
+        "daisy", "greta", "juan", "leaf", "lucy", "mr-fuji", "noland", "painter", "red",
+        "spenser", "tucker",
     )
     # fmt: on
     pokemon_set = PokemonSet(gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))

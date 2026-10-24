@@ -39,13 +39,16 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite
         exclude=("jessie-and-james",),
         include=(
             "aroma-lady",
+            "bill",
             "brendan",
             "cool-couple",
             "crush-girl",
             "crush-kin",
+            "daisy",
             "lady",
             "leaf",
             "may",
+            "mr-fuji",
             "painter",
             "pokemon-breeder-f",
             "pokemon-ranger-f",
@@ -194,11 +197,25 @@ def _(
     sprite_name = trainer_aliases.get(trainer_slug, trainer_slug.replace("-", "_"))
     if sprite_name in {"brendan", "may"}:
         sprite_name = f"ruby_sapphire_{sprite_name}"
-    source_path = (
-        pokefirered / "graphics" / "trainers" / "front_pics" / f"{sprite_name}_front_pic.png"
-    )
-    palette_path = pokefirered / "graphics" / "trainers" / "palettes" / f"{sprite_name}.pal"
-    colors = read_jasc_palette(palette_path)
+    if trainer_slug in {"bill", "daisy", "mr-fuji"}:
+        # Fame Checker portraits embed their palettes and are stored outside front_pics.
+        source_path = (
+            pokefirered / "graphics" / "fame_checker" / f"{trainer_slug.replace('-', '_')}.png"
+        )
+        with Image.open(source_path) as source:
+            source_palette = source.getpalette()
+        if source_palette is None or len(source_palette) < 48:
+            raise ValueError(f"expected a 16-colour palette: {source_path}")
+        colors = tuple(
+            (source_palette[index], source_palette[index + 1], source_palette[index + 2])
+            for index in range(0, 48, 3)
+        )
+    else:
+        source_path = (
+            pokefirered / "graphics" / "trainers" / "front_pics" / f"{sprite_name}_front_pic.png"
+        )
+        palette_path = pokefirered / "graphics" / "trainers" / "palettes" / f"{sprite_name}.pal"
+        colors = read_jasc_palette(palette_path)
     if len(colors) != 16:
         raise ValueError(f"expected 16 palette entries, got {len(colors)}")
 

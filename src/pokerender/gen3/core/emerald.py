@@ -36,7 +36,17 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite
     pokemon_set = PokemonSet(gen=3, exclude=("deoxys-defense", "deoxys-attack"))
     trainer_set = TrainerSet(
         gen=3,
-        exclude=("blue", "cool-couple", "crush-girl", "crush-kin", "magma-admin-f", "painter"),
+        exclude=(
+            "bill",
+            "blue",
+            "cool-couple",
+            "crush-girl",
+            "crush-kin",
+            "daisy",
+            "magma-admin-f",
+            "mr-fuji",
+            "painter",
+        ),
     )
     item_set = ItemSet(gen=3)
     return SupportSpec(

@@ -278,10 +278,13 @@ def _generate_trainers_catalog_gen3() -> Iterator[str]:
         yield name
 
     for name in (
+        "bill",
         "cool-couple",
         "crush-girl",
         "crush-kin",
+        "daisy",
         "magma-admin-f",
+        "mr-fuji",
         "leader-wallace",
         "painter",
         "professor-birch",

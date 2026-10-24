@@ -4093,6 +4093,13 @@
       ]
     },
     {
+      "name": "bill",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
       "name": "biker",
       "variant": null,
       "generations": [
@@ -4336,6 +4343,13 @@
     },
     {
       "name": "dragon-tamer",
+      "variant": null,
+      "generations": [
+        3
+      ]
+    },
+    {
+      "name": "daisy",
       "variant": null,
       "generations": [
         3
@@ -4669,6 +4683,13 @@
       "variant": null,
       "generations": [
         2
+      ]
+    },
+    {
+      "name": "mr-fuji",
+      "variant": null,
+      "generations": [
+        3
       ]
     },
     {
