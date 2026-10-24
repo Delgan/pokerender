@@ -64,8 +64,8 @@ def _animate(src: Path) -> list[tuple[int, int]]:
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
-    pokemon_set = PokemonSet(max_gen=2)
-    trainer_set = TrainerSet(min_gen=2, max_gen=2, version="gsc")
+    pokemon_set = PokemonSet(gen=2)
+    trainer_set = TrainerSet(gen=2)
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),

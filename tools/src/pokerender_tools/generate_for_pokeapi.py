@@ -159,8 +159,7 @@ def generate_for_pokeapi(
         pokemon_entries = (
             pokemon
             for pokemon in catalog
-            if pokemon.generation <= generation
-            and not pokemon.is_prototype
+            if generation in pokemon.generations
             # Deoxys-normal duplicates the base-form sprite in the PokéAPI layout.
             and not (pokemon.species == "deoxys" and pokemon.variant == "normal")
         )

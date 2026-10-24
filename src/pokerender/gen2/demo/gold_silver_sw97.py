@@ -19,6 +19,31 @@ from ..._rendering import (
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import PokemonCategory, PokemonSprite, Sprite, TrainerCategory, TrainerSprite
 
+_POKEMON_SOURCE_NAMES = {
+    "honooguma": "honoguma",
+    "borubeaa": "volbear",
+    "dainabea": "dynabear",
+    "kurusu": "cruise",
+    "akua": "aqua",
+    "akueria": "aquaria",
+    "manboo-1": "manbo1",
+    "gurotesu": "grotesque",
+    "hinaazu": "hinazu",
+    "koonya": "kounya",
+    "puchikoon": "puchicorn",
+    "taaban": "tail",
+    "betobebii": "betbaby",
+    "pudi": "pudie",
+    "baririina": "baririna",
+    "bomushikaa": "bombseeker",
+    "madaamu": "madame",
+    "purakkusu": "plucks",
+    "urufuman": "warwolf",
+    "waaurufu": "wolfman",
+    "nameeru": "nameil",
+    "riifi": "leafy",
+}
+
 
 def _trainer_source_names() -> dict[str, str]:
     """Return trainer filename overrides for names that differ from their slugs."""
@@ -141,9 +166,24 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         "smoochum", "elekid", "blissey", "raikou", "entei", "suicune", "larvitar", "pupitar",
         "tyranitar", "lugia", "celebi",
     )
+    included = (
+        "honooguma", "borubeaa", "dainabea", "kurusu", "akua", "akueria", "mikon", "monja",
+        "jaranra", "shibirefugu", "gyopin", "manboo-1", "ikari", "gurotesu", "para", "animon",
+        "hinaazu", "koonya", "rinrin", "berurun", "puchikoon", "taaban", "betobebii", "pudi",
+        "baririina", "tsubomitto", "bomushikaa", "kotora", "raitora", "madaamu", "norowara",
+        "kyonpan", "purakkusu", "urufuman", "waaurufu", "nameeru", "riifi",
+    )
+    included_trainers = (
+        "beauty", "biker", "black-belt", "blue", "bug-catcher", "bugsy", "burglar",
+        "cool-trainer-f", "cool-trainer-m", "engineer", "falkner", "firebreather", "fisherman",
+        "fledgling", "gama", "green", "jasmine", "juggler", "kimono-girl", "kurt", "lass",
+        "medium", "morty", "okera", "pokemaniac", "professor-oak", "protagonist",
+        "rocket-grunt-m", "school-kid-m", "silver", "soldier", "sportsman", "super-nerd",
+        "swimmer-f", "swimmer-m", "teacher-f", "teacher-m", "twins", "whitney", "youngster",
+    )
     # fmt: on
-    pokemon_set = PokemonSet(max_gen=2, exclude=excluded, include_prototypes=True)
-    trainer_set = TrainerSet(min_gen=2, max_gen=2, version="sw97", include_prototypes=True)
+    pokemon_set = PokemonSet(gen=2, exclude=excluded, include=included)
+    trainer_set = TrainerSet(gen=0, include=included_trainers)
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
@@ -208,7 +248,9 @@ def _(
 ) -> RenderedSprite:
     is_back = sprite.category.startswith("back-")
     is_shiny = sprite.category.endswith("-shiny")
-    species = sprite.asset.species.replace("-", "_")
+    species = _POKEMON_SOURCE_NAMES.get(sprite.asset.species, sprite.asset.species).replace(
+        "-", "_"
+    )
     palette_species = species.upper()
     if species == "unown":
         species = f"unown_{sprite.asset.variant or 'a'}"

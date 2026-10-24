@@ -15,53 +15,33 @@ from .assets import (
     TrainerSprite,
     categories_for_family,
 )
-from .catalog import Item, Pokemon, Trainer
+from .catalog import CatalogEntry, Item, Pokemon, Trainer
 
 SpriteT_co = TypeVar("SpriteT_co", bound=Sprite, default=Sprite, covariant=True)
 
 
 @dataclass(frozen=True, slots=True)
-class _AssetSet:
-    min_gen: int | None = None
-    max_gen: int | None = None
-    version: str | None = None
+class _AssetSet[T: CatalogEntry]:
+    gen: int
     exclude: tuple[str, ...] = ()
-    include_prototypes: bool = False
+    include: tuple[str, ...] = ()
+
+    def contains(self, asset: T) -> bool:
+        if asset.slug in self.include:
+            return True
+        return self.gen in asset.generations and asset.slug not in self.exclude
 
 
-class PokemonSet(_AssetSet):
-    def contains(self, asset: Pokemon) -> bool:
-        if asset.is_prototype and not self.include_prototypes:
-            return False
-        if self.min_gen is not None and asset.generation < self.min_gen:
-            return False
-        if self.max_gen is not None and asset.generation > self.max_gen:
-            return False
-        return asset.slug not in self.exclude
+class PokemonSet(_AssetSet[Pokemon]):
+    pass
 
 
-class TrainerSet(_AssetSet):
-    def contains(self, asset: Trainer) -> bool:
-        if asset.is_prototype and not self.include_prototypes:
-            return False
-        if self.version is not None and self.version not in asset.versions:
-            return False
-        if self.min_gen is not None and asset.generation < self.min_gen:
-            return False
-        if self.max_gen is not None and asset.generation > self.max_gen:
-            return False
-        return asset.slug not in self.exclude
+class TrainerSet(_AssetSet[Trainer]):
+    pass
 
 
-class ItemSet(_AssetSet):
-    def contains(self, asset: Item) -> bool:
-        if asset.slug in self.exclude:
-            return False
-        return bool(asset.generations) and any(
-            (self.min_gen is None or generation >= self.min_gen)
-            and (self.max_gen is None or generation <= self.max_gen)
-            for generation in asset.generations
-        )
+class ItemSet(_AssetSet[Item]):
+    pass
 
 
 type SpriteSet = PokemonSet | TrainerSet | ItemSet

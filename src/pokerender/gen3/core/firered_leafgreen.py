@@ -33,9 +33,9 @@ from .._palette import read_jasc_palette
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite]:
     """Return the renderer's sprite support specification."""
-    pokemon_set = PokemonSet(max_gen=3, exclude=("deoxys-speed",))
-    trainer_set = TrainerSet(min_gen=2, max_gen=3, version="frlg")
-    item_set = ItemSet(max_gen=3, exclude=("magma-emblem", "old-sea-map"))
+    pokemon_set = PokemonSet(gen=3, exclude=("deoxys-speed",))
+    trainer_set = TrainerSet(gen=1, exclude=("jessiejames", "jr.trainerf", "jr.trainerm"))
+    item_set = ItemSet(gen=3, exclude=("magma-emblem", "old-sea-map"))
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
@@ -146,10 +146,38 @@ def _(
 ) -> RenderedSprite:
     trainer_slug = sprite.asset.slug
     trainer_aliases = {
+        "agatha": "elite_four_agatha",
+        "birdkeeper": "bird_keeper",
+        "blackbelt": "black_belt",
+        "blaine": "leader_blaine",
         "blue": "rival_early",
         "blue-champion": "champion_rival",
         "blue-early": "rival_early",
         "blue-late": "rival_late",
+        "brock": "leader_brock",
+        "bruno": "elite_four_bruno",
+        "bugcatcher": "bug_catcher",
+        "cooltrainerf": "cool_trainer_f",
+        "cooltrainerm": "cool_trainer_m",
+        "cueball": "cue_ball",
+        "erika": "leader_erika",
+        "fisher": "fisherman",
+        "gambler": "gamer",
+        "giovanni": "leader_giovanni",
+        "koga": "leader_koga",
+        "lance": "elite_four_lance",
+        "lorelei": "elite_four_lorelei",
+        "lt.surge": "leader_lt_surge",
+        "misty": "leader_misty",
+        "prof.oak": "professor_oak",
+        "psychic": "psychic_m",
+        "rival1": "rival_early",
+        "rival2": "rival_late",
+        "rival3": "champion_rival",
+        "rocket": "rocket_grunt_m",
+        "sabrina": "leader_sabrina",
+        "supernerd": "super_nerd",
+        "swimmer": "swimmer_m",
     }
     sprite_name = trainer_aliases.get(trainer_slug, trainer_slug.replace("-", "_"))
     if sprite_name in {"brendan", "may"}:

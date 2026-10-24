@@ -20,11 +20,10 @@ class Pokemon:
     """A Pokémon entry from the embedded catalog."""
 
     slug: str
-    dex_number: int
+    dex_number: int | None
     species: str
     variant: str | None
-    generation: int
-    is_prototype: bool = False
+    generations: list[int] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,9 +31,7 @@ class Trainer:
     """A trainer entry from the embedded catalog."""
 
     slug: str
-    generation: int
-    versions: list[str] = field(default_factory=list)
-    is_prototype: bool = False
+    generations: list[int] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)

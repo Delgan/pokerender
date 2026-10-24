@@ -21,7 +21,7 @@ from ...assets import PokemonCategory, PokemonSprite
 
 def get_support_spec() -> SupportSpec[PokemonSprite]:
     """Return the renderer's sprite support specification."""
-    return SupportSpec(Support(PokemonCategory.ICON, PokemonSet(max_gen=1)))
+    return SupportSpec(Support(PokemonCategory.ICON, PokemonSet(gen=1)))
 
 
 @require_supported(get_support_spec)
@@ -32,6 +32,7 @@ def render(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Stadium icon."""
+    assert sprite.asset.dex_number is not None
     icon_index = sprite.asset.dex_number - 1
 
     icon_data_offset = _get_icon_data_offset(pokestadium)

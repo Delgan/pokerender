@@ -40,8 +40,8 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         "pike-queen-lucy", "pyramid-king-brandon", "red", "salon-maiden-anabel",
     )
     # fmt: on
-    pokemon_set = PokemonSet(max_gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))
-    trainer_set = TrainerSet(min_gen=2, max_gen=3, version="rse", exclude=excluded_trainers)
+    pokemon_set = PokemonSet(gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))
+    trainer_set = TrainerSet(gen=3, exclude=excluded_trainers)
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
@@ -128,7 +128,9 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     sprite_name = sprite.asset.slug.replace("-", "_")
-    if sprite_name == "leader_wallace":
+    if sprite_name in {"brendan_rs", "may_rs"}:
+        sprite_name = sprite_name.removesuffix("_rs")
+    elif sprite_name == "leader_wallace":
         sprite_name = "wallace"
     elif sprite_name == "champion_steven":
         sprite_name = "steven"

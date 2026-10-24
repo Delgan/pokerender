@@ -33,11 +33,9 @@ from .._palette import read_jasc_palette
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite]:
     """Return the renderer's sprite support specification."""
-    pokemon_set = PokemonSet(max_gen=3, exclude=("deoxys-defense", "deoxys-attack"))
-    trainer_set = TrainerSet(
-        min_gen=2, max_gen=3, version="rse", exclude=("magma-admin-f", "leader-wallace")
-    )
-    item_set = ItemSet(max_gen=3)
+    pokemon_set = PokemonSet(gen=3, exclude=("deoxys-defense", "deoxys-attack"))
+    trainer_set = TrainerSet(gen=3, exclude=("magma-admin-f", "leader-wallace"))
+    item_set = ItemSet(gen=3)
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),

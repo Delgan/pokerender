@@ -145,25 +145,25 @@ def supported_categories(
 def _available_pokemon_in_generation(
     catalog: Iterable[Pokemon], generation: int
 ) -> Iterator[Pokemon]:
-    """Yield Pokémon introduced by a generation."""
+    """Yield Pokémon available in a generation."""
     for pokemon in catalog:
-        if pokemon.generation <= generation:
+        if any(asset_generation <= generation for asset_generation in pokemon.generations):
             yield pokemon
 
 
 def _available_trainers_in_generation(
     catalog: Iterable[Trainer], generation: int
 ) -> Iterator[Trainer]:
-    """Yield trainers introduced by a generation."""
+    """Yield trainers available in a generation."""
     for trainer in catalog:
-        if trainer.generation <= generation:
+        if any(asset_generation <= generation for asset_generation in trainer.generations):
             yield trainer
 
 
 def _available_items_in_generation(catalog: Iterable[Item], generation: int) -> Iterator[Item]:
     """Yield items available in a generation."""
     for item in catalog:
-        if generation in item.generations:
+        if any(asset_generation <= generation for asset_generation in item.generations):
             yield item
 
 

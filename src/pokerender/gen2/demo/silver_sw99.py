@@ -55,8 +55,8 @@ def _trainer_source_names() -> dict[str, str]:
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
-    pokemon_set = PokemonSet(max_gen=2)
-    trainer_set = TrainerSet(min_gen=2, max_gen=2, version="gsc", exclude=("mysticalman",))
+    pokemon_set = PokemonSet(gen=2)
+    trainer_set = TrainerSet(gen=2, exclude=("mysticalman",))
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
