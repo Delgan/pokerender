@@ -147,7 +147,9 @@ def _available_pokemon_in_generation(
 ) -> Iterator[Pokemon]:
     """Yield Pokémon available in a generation."""
     for pokemon in catalog:
-        if any(asset_generation <= generation for asset_generation in pokemon.generations):
+        if not pokemon.generations or any(
+            asset_generation <= generation for asset_generation in pokemon.generations
+        ):
             yield pokemon
 
 

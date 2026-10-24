@@ -19,31 +19,6 @@ from ..._rendering import (
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import PokemonCategory, PokemonSprite, Sprite, TrainerCategory, TrainerSprite
 
-_POKEMON_SOURCE_NAMES = {
-    "honooguma": "honoguma",
-    "borubeaa": "volbear",
-    "dainabea": "dynabear",
-    "kurusu": "cruise",
-    "akua": "aqua",
-    "akueria": "aquaria",
-    "manboo-1": "manbo1",
-    "gurotesu": "grotesque",
-    "hinaazu": "hinazu",
-    "koonya": "kounya",
-    "puchikoon": "puchicorn",
-    "taaban": "tail",
-    "betobebii": "betbaby",
-    "pudi": "pudie",
-    "baririina": "baririna",
-    "bomushikaa": "bombseeker",
-    "madaamu": "madame",
-    "purakkusu": "plucks",
-    "urufuman": "warwolf",
-    "waaurufu": "wolfman",
-    "nameeru": "nameil",
-    "riifi": "leafy",
-}
-
 
 def _trainer_source_names() -> dict[str, str]:
     """Return trainer filename overrides for names that differ from their slugs."""
@@ -155,16 +130,11 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
     # fmt: off
     excluded = (
-        "chikorita", "bayleef", "meganium", "cyndaquil", "quilava", "typhlosion", "totodile",
-        "croconaw", "feraligatr", "sentret", "furret", "noctowl", "ledian", "spinarak",
-        "ariados", "crobat", "chinchou", "lanturn", "togetic", "mareep", "azumarill",
-        "sudowoodo", "hoppip", "skiploom", "jumpluff", "aipom", "sunkern", "sunflora", "yanma",
-        "wooper", "quagsire", "misdreavus", "wobbuffet", "pineco", "forretress", "dunsparce",
-        "gligar", "granbull", "qwilfish", "scizor", "shuckle", "heracross", "teddiursa",
-        "ursaring", "slugma", "magcargo", "swinub", "piloswine", "corsola", "delibird",
-        "mantine", "skarmory", "houndour", "phanpy", "stantler", "smeargle", "tyrogue",
-        "smoochum", "elekid", "blissey", "raikou", "entei", "suicune", "larvitar", "pupitar",
-        "tyranitar", "lugia", "celebi",
+        "cyndaquil", "quilava", "typhlosion", "totodile", "croconaw", "feraligatr", "sentret",
+        "furret", "chinchou", "lanturn", "togetic", "azumarill", "sudowoodo", "sunkern", "yanma",
+        "wooper", "misdreavus", "pineco", "forretress", "dunsparce", "gligar", "granbull",
+        "shuckle", "heracross", "teddiursa", "ursaring", "slugma", "magcargo", "swinub",
+        "piloswine", "corsola", "stantler", "larvitar", "pupitar", "tyranitar", "lugia", "celebi",
     )
     included = (
         "honooguma", "borubeaa", "dainabea", "kurusu", "akua", "akueria", "mikon", "monja",
@@ -248,9 +218,25 @@ def _(
 ) -> RenderedSprite:
     is_back = sprite.category.startswith("back-")
     is_shiny = sprite.category.endswith("-shiny")
-    species = _POKEMON_SOURCE_NAMES.get(sprite.asset.species, sprite.asset.species).replace(
-        "-", "_"
-    )
+    # fmt: off
+    pokemon_source_names = {
+        "aipom": "tail", "ariados": "twohead", "bayleef": "hanamogura", "blissey": "happy",
+        "chikorita": "happa", "crobat": "x-ing", "delibird": "gift", "elekid": "elebaby",
+        "entei": "en", "houndour": "devil", "hoppip": "haneko", "jumpluff": "wataneko",
+        "ledian": "mitsuboshi", "mareep": "pachimee", "mantine": "haneei", "meganium": "hanaryu",
+        "noctowl": "bobo", "phanpy": "paon", "qwilfish": "puku", "quagsire": "mizuuo",
+        "raikou": "rai", "scizor": "scissors", "skarmory": "yoroidori", "skiploom": "poponeko",
+        "smeargle": "painter", "smoochum": "lip", "spinarak": "kokumo", "suicune": "sui",
+        "sunflora": "sunny", "tyrogue": "gong", "honooguma": "honoguma", "borubeaa": "volbear",
+        "dainabea": "dynabear", "kurusu": "cruise", "akua": "aqua", "akueria": "aquaria",
+        "manboo-1": "manbo1", "gurotesu": "grotesque", "hinaazu": "hinazu", "koonya": "kounya",
+        "puchikoon": "puchicorn", "taaban": "tail", "betobebii": "betbaby", "pudi": "pudie",
+        "baririina": "baririna", "bomushikaa": "bombseeker", "madaamu": "madame",
+        "purakkusu": "plucks", "urufuman": "warwolf", "waaurufu": "wolfman", "wobbuffet": "twinz",
+        "nameeru": "nameil", "riifi": "leafy",
+    }
+    # fmt: on
+    species = pokemon_source_names.get(sprite.asset.species, sprite.asset.species).replace("-", "_")
     palette_species = species.upper()
     if species == "unown":
         species = f"unown_{sprite.asset.variant or 'a'}"
