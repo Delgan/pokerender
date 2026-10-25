@@ -1,7 +1,7 @@
 """Declarative descriptions of renderer sprite support."""
 
 from dataclasses import dataclass
-from typing import Generic, Never, Protocol, TypeGuard, TypeVar, overload
+from typing import Generic, Never, Protocol, TypeGuard, TypeVar, assert_never, overload
 
 from .assets import (
     AssetFamily,
@@ -13,7 +13,6 @@ from .assets import (
     SpriteCategory,
     TrainerCategory,
     TrainerSprite,
-    categories_for_family,
 )
 from .catalog import CatalogEntry, Item, Pokemon, Trainer
 
@@ -114,9 +113,19 @@ class SupportSpec(Generic[SpriteT_co]):
 
     def categories(self, family: AssetFamily) -> tuple[SpriteCategory, ...]:
         """Return the categories supported for a family."""
+        match family:
+            case AssetFamily.POKEMON:
+                all_categories = tuple(PokemonCategory)
+            case AssetFamily.TRAINER:
+                all_categories = tuple(TrainerCategory)
+            case AssetFamily.ITEM:
+                all_categories = tuple(ItemCategory)
+            case _:
+                assert_never(family)
+
         return tuple(
             category
-            for category in categories_for_family(family)
+            for category in all_categories
             if any(category is rule.category for rule in self.rules)
         )
 

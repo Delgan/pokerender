@@ -151,6 +151,7 @@ def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
 
 def _category_command(
     version: RendererVersion,
+    family: AssetFamily,
     category: SpriteCategory,
 ) -> click.Command:
     @click.command(
@@ -167,6 +168,7 @@ def _category_command(
         planner = plan_category_sprites(
             catalog=state.catalog,
             version=version,
+            family=family,
             category=category,
             slug=slug,
         )
@@ -223,7 +225,7 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
             )
 
     for category in supported_categories(version, family):
-        group.add_command(_category_command(version, category))
+        group.add_command(_category_command(version, family, category))
     return group
 
 

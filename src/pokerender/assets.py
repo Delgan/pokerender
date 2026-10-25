@@ -10,14 +10,11 @@ __all__ = [
     "SpriteCategory",
     "TrainerCategory",
     "TrainerSprite",
-    # Below helpers should *not* be exposed in theory. Maybe reconsider some class designs.
-    "categories_for_family",
-    "family_for_category",
 ]
 
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import assert_never
+from typing import ClassVar, Literal
 
 from .catalog import CatalogEntry, Item, Pokemon, Trainer
 
@@ -56,55 +53,30 @@ type SpriteCategory = PokemonCategory | TrainerCategory | ItemCategory
 
 
 @dataclass(frozen=True, slots=True)
-class _Sprite[T: CatalogEntry, C: SpriteCategory]:
+class _Sprite[T: CatalogEntry, U: SpriteCategory]:
     asset: T
-    category: C
-
-    @property
-    def family(self) -> AssetFamily:
-        """Return the family associated with this sprite's category."""
-        return family_for_category(self.category)
+    category: U
 
 
 @dataclass(frozen=True, slots=True)
 class PokemonSprite(_Sprite[Pokemon, PokemonCategory]):
     """A Pokémon paired with one of its sprite categories."""
 
+    family: ClassVar[Literal[AssetFamily.POKEMON]] = AssetFamily.POKEMON
+
 
 @dataclass(frozen=True, slots=True)
 class TrainerSprite(_Sprite[Trainer, TrainerCategory]):
     """A trainer paired with one of its sprite categories."""
+
+    family: ClassVar[Literal[AssetFamily.TRAINER]] = AssetFamily.TRAINER
 
 
 @dataclass(frozen=True, slots=True)
 class ItemSprite(_Sprite[Item, ItemCategory]):
     """An item paired with one of its sprite categories."""
 
+    family: ClassVar[Literal[AssetFamily.ITEM]] = AssetFamily.ITEM
+
 
 type Sprite = PokemonSprite | TrainerSprite | ItemSprite
-
-
-def family_for_category(category: SpriteCategory) -> AssetFamily:
-    """Return the family associated with a sprite category."""
-    match category:
-        case PokemonCategory():
-            return AssetFamily.POKEMON
-        case TrainerCategory():
-            return AssetFamily.TRAINER
-        case ItemCategory():
-            return AssetFamily.ITEM
-        case _:
-            assert_never(category)
-
-
-def categories_for_family(family: AssetFamily) -> tuple[SpriteCategory, ...]:
-    """Return all sprite categories belonging to a family."""
-    match family:
-        case AssetFamily.POKEMON:
-            return tuple(PokemonCategory)
-        case AssetFamily.TRAINER:
-            return tuple(TrainerCategory)
-        case AssetFamily.ITEM:
-            return tuple(ItemCategory)
-        case _:
-            assert_never(family)

@@ -21,7 +21,6 @@ from .assets import (
     SpriteCategory,
     TrainerCategory,
     TrainerSprite,
-    family_for_category,
 )
 from .catalog import Catalog, Item, Pokemon, Trainer, by_slug
 
@@ -175,13 +174,13 @@ def plan_category_sprites(
     *,
     catalog: Catalog,
     version: RendererVersion,
+    family: AssetFamily,
     category: SpriteCategory,
     slug: str | None,
 ) -> Iterator[RenderTask]:
     """Yield tasks for one category."""
     renderer_info = get_renderer_info(version)
     support_spec = renderer_info.support_spec
-    family = family_for_category(category)
     if category not in support_spec.categories(family):
         raise ValueError(f"unsupported category for {version}/{family}: {category}")
 
@@ -224,6 +223,7 @@ def plan_family_sprites(
         yield from plan_category_sprites(
             catalog=catalog,
             version=version,
+            family=family,
             category=category,
             slug=None,
         )
