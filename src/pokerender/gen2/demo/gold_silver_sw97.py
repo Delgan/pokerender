@@ -134,14 +134,14 @@ def _encode_sgb_png(
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
     # fmt: off
-    excluded = (
+    excluded_pokemon = (
         "cyndaquil", "quilava", "typhlosion", "totodile", "croconaw", "feraligatr", "sentret",
         "furret", "chinchou", "lanturn", "togetic", "azumarill", "sudowoodo", "sunkern", "yanma",
         "wooper", "misdreavus", "pineco", "forretress", "dunsparce", "gligar", "granbull",
         "shuckle", "heracross", "teddiursa", "ursaring", "slugma", "magcargo", "swinub",
         "piloswine", "corsola", "stantler", "larvitar", "pupitar", "tyranitar", "lugia", "celebi",
     )
-    included = (
+    included_pokemon = (
         "honooguma", "borubeaa", "dainabea", "kurusu", "akua", "akueria", "mikon", "monja",
         "jaranra", "shibirefugu", "gyopin", "manboo-1", "ikari", "gurotesu", "para", "animon",
         "hinaazu", "koonya", "rinrin", "berurun", "puchikoon", "taaban", "betobebii", "pudi",
@@ -158,7 +158,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         "teacher-m", "twins", "youngster",
     )
     # fmt: on
-    pokemon_set = PokemonSet(gen=2, exclude=excluded, include=included)
+    pokemon_set = PokemonSet(gen=2, exclude=excluded_pokemon, include=included_pokemon)
     trainer_set = TrainerSet(gen=0, include=included_trainers)
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
@@ -236,7 +236,7 @@ def _(
         "sunflora": "sunny", "tyrogue": "gong", "honooguma": "honoguma", "borubeaa": "volbear",
         "dainabea": "dynabear", "kurusu": "cruise", "akua": "aqua", "akueria": "aquaria",
         "manboo-1": "manbo1", "gurotesu": "grotesque", "hinaazu": "hinazu", "koonya": "kounya",
-        "puchikoon": "puchicorn", "taaban": "tail", "betobebii": "betbaby", "pudi": "pudie",
+        "puchikoon": "puchicorn", "taaban": "turban", "betobebii": "betbaby", "pudi": "pudie",
         "baririina": "baririna", "bomushikaa": "bombseeker", "madaamu": "madame",
         "purakkusu": "plucks", "urufuman": "warwolf", "waaurufu": "wolfman", "wobbuffet": "twinz",
         "nameeru": "nameil", "riifi": "leafy",
