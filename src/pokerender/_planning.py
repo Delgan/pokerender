@@ -58,11 +58,6 @@ class RenderTask:
         return self.sprite.asset.slug
 
     @property
-    def identity(self) -> tuple[RendererVersion, AssetFamily, SpriteCategory, str]:
-        """Return the unique identity of this task."""
-        return self.version, self.family, self.category, self.slug
-
-    @property
     def path(self) -> str:
         """Return the task's canonical path used by selection filters."""
         return (
