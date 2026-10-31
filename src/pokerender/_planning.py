@@ -89,7 +89,12 @@ def filter_sprite_tasks(
 
 def supported_generations() -> tuple[RendererGeneration, ...]:
     """Return the supported generations."""
-    return tuple(sorted({get_renderer_info(version).generation for version in RendererVersion}))
+    return tuple(
+        sorted(
+            {get_renderer_info(version).generation for version in RendererVersion},
+            key=lambda generation: generation.ordinal,
+        )
+    )
 
 
 def supported_series(generation: RendererGeneration) -> tuple[RendererSeries, ...]:
@@ -179,7 +184,7 @@ def plan_category_sprites(
     if category not in support_spec.categories(family):
         raise ValueError(f"unsupported category for {version}/{family}: {category}")
 
-    generation_number = renderer_info.generation.value
+    generation_number = renderer_info.generation.ordinal
 
     match category, slug:
         case PokemonCategory(), str():

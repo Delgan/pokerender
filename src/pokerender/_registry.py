@@ -1,25 +1,25 @@
 """Registry of renderer implementations."""
 
 from dataclasses import dataclass
-from enum import IntEnum, StrEnum
+from enum import StrEnum
 from functools import cache
-from typing import assert_never, override
+from typing import assert_never
 
 from . import gen1, gen2, gen3
 from ._support import SupportSpec
 
 
-class RendererGeneration(IntEnum):
+class RendererGeneration(StrEnum):
     """Top-level renderer generations."""
 
-    GEN1 = 1
-    GEN2 = 2
-    GEN3 = 3
+    GEN1 = "gen1"
+    GEN2 = "gen2"
+    GEN3 = "gen3"
 
-    @override
-    def __str__(self) -> str:
-        """Return the textual generation identifier."""
-        return f"gen{self.value}"
+    @property
+    def ordinal(self) -> int:
+        """Return the numeric generation used by asset catalogs."""
+        return int(self.value.removeprefix("gen"))
 
 
 class RendererSeries(StrEnum):
