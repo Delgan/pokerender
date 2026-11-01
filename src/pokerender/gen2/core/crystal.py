@@ -2,40 +2,281 @@
 
 __all__ = ["get_support_spec", "render"]
 
-import struct
-import zlib
-from importlib.resources import files
-from io import BytesIO
 from pathlib import Path
 
-from PIL import Image, ImagePalette
-
 from ... import _dispatch as dispatch
-from ..._rendering import (
-    RenderedSprite,
-    Rgb555ConversionMethod,
-    require_supported,
-    sbit_555,
+from ..._color import Rgb555ConversionMethod, rgb555_white_to_rgb888
+from ..._image_decoding import read_binary_image, read_grayscale_image, read_indexed_image
+from ..._image_encoding import (
+    encode_animated_grayscale,
+    encode_animated_indexed_rgb555,
+    encode_grayscale,
+    encode_indexed_rgb555,
 )
+from ..._image_ops import (
+    apply_indexed_patch,
+    apply_transparency_mask,
+    convert_grayscale_to_indexed,
+    convert_indexed_to_grayscale,
+    convert_indexed_to_grayscale_alpha,
+    pad_image,
+    recolorize_image,
+    split_stacked_frames,
+)
+from ..._palette import (
+    append_palette_color,
+    get_image_palette,
+    quantize_to_rgb555,
+    read_rgb555_2color_palette,
+)
+from ..._rendering import RenderedSprite, require_supported
+from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import PokemonCategory, PokemonSprite, Sprite, TrainerCategory, TrainerSprite
-from .._palette import (
-    build_palette,
-    encode_dmg_grayscale,
-    finalize_canvas_palette,
-    to_dmg_grayscale,
-)
-from ._trainer import render_trainer
 
 
-def _animate(src: Path) -> list[tuple[int, int]]:
-    """Interpret one of Crystal's Pokémon animation scripts."""
+def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
+    """Return the renderer's sprite support specification."""
+    pokemon_set = PokemonSet(gen=2)
+    trainer_set = TrainerSet(gen=2)
+    return SupportSpec(
+        Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
+        Support(PokemonCategory.BACK_REGULAR, pokemon_set),
+        Support(PokemonCategory.FRONT_SHINY, pokemon_set),
+        Support(PokemonCategory.BACK_SHINY, pokemon_set),
+        Support(TrainerCategory.FRONT, trainer_set),
+    )
+
+
+@require_supported(get_support_spec)
+@dispatch.declare
+def render(
+    sprite: Sprite,
+    pokecrystal: Path,
+    *,
+    japanese_variant: bool = False,
+    no_animation: bool = False,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    no_added_transparency: bool = False,
+    no_added_padding: bool = False,
+    no_sgb_colors: bool = False,
+) -> RenderedSprite:
+    """Render one Crystal sprite."""
+    raise NotImplementedError
+
+
+@dispatch.register(render)
+def _(
+    sprite: PokemonSprite,
+    pokecrystal: Path,
+    *,
+    japanese_variant: bool,
+    no_animation: bool,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+    no_added_transparency: bool,
+    no_added_padding: bool,
+    no_sgb_colors: bool,
+) -> RenderedSprite:
+    pokemon = sprite.asset
+
+    if pokemon.species == "unown":
+        species_src = pokecrystal / "gfx" / "pokemon" / f"unown_{pokemon.variant or 'a'}"
+        palette_src = pokecrystal / "gfx" / "pokemon" / "unown"
+    else:
+        aliases = {"farfetchd": "farfetch_d", "mr-mime": "mr__mime"}
+        sprite_stem = aliases.get(pokemon.species, pokemon.species.replace("-", "_"))
+        species_src = pokecrystal / "gfx" / "pokemon" / sprite_stem
+        palette_src = species_src
+
+    is_shiny = sprite.category in {PokemonCategory.FRONT_SHINY, PokemonCategory.BACK_SHINY}
+    is_back = sprite.category in {PokemonCategory.BACK_REGULAR, PokemonCategory.BACK_SHINY}
+
+    if is_back:
+        source_path = species_src / "back.png"
+        mask_view = "back"
+    else:
+        source_path = species_src / "front.png"
+        mask_view = "front"
+
+    is_japanese_jynx = japanese_variant and pokemon.species == "jynx"
+
+    gen2_masks = get_packaged_data() / "gen2-transparency-masks"
+    mask_set = "crystal-japanese" if is_japanese_jynx else "crystal"
+    mask_path = gen2_masks / mask_set / mask_view / f"{pokemon.slug}.png"
+
+    is_animated = not no_animation and not is_back
+
+    source = read_indexed_image(source_path, drop_transparency=True)
+
+    if is_japanese_jynx:
+        overlay_path = get_packaged_data() / "gen2-crystal-japanese-jynx" / f"{mask_view}.png"
+        overlay = read_indexed_image(overlay_path)
+        source = apply_indexed_patch(source, overlay)
+
+    # Note that in the sources, some palettes are built in "reversed" mode. This is because the
+    # `gbcpal` tool build them in light-to-dark order by default, while a few sprites require the
+    # two palette values in light-to-dark order to match the data in the game binary (remember:
+    # pixels here are just indices in the palette). However, the indexed PNG in the source assets
+    # are already properly ordered, thus we do not need to change them.
+    if is_japanese_jynx:
+        palette_name = "shiny.pal" if is_shiny else "regular.pal"
+        palette_path = get_packaged_data() / "gen2-crystal-japanese-jynx" / palette_name
+        palette = read_rgb555_2color_palette(palette_path, rgb555_conversion_method)
+    elif is_shiny:
+        palette_path = palette_src / "shiny.pal"
+        palette = read_rgb555_2color_palette(palette_path, rgb555_conversion_method)
+    else:
+        palette = quantize_to_rgb555(get_image_palette(source), rgb555_conversion_method)
+
+    if not no_added_transparency:
+        # Add a 5th entry for transparency, to differentiate from non-background white.
+        # Conventionally, the index `0` in the palette is used for transparency.
+        # However, it's preferable here to append the transparency value at the end.
+        # This way, it means the data for non-transparent pixel remains unchanged.
+        # We also use RGB white for the palette value, as a hint it was the background.
+        # Four indexed colors fit on 2 bits, but adding transparency requires a 4-bit image.
+        white = rgb555_white_to_rgb888(rgb555_conversion_method)
+        palette = append_palette_color(palette, white)
+        mask = read_binary_image(mask_path)
+        source = apply_transparency_mask(source, mask, transparency_index=4)
+
+    poses = split_stacked_frames(source)
+
+    for i, pose in enumerate(poses):
+        if not no_added_padding:
+            offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[pose.width]
+            background = 0 if no_added_transparency else 4
+            poses[i] = pad_image(pose, size=(56, 56), offset=offset, background=background)
+
+        # Technically, Pokémon Crystal is **not** compatible with DMG Game Boy.
+        # It could not run on the DMG, thus the grayscale sprites should be unavailable.
+        # However, this was an artificial limitation with a run-time check.
+        # The game embeds the same code as Gold/Silver that disables the SGB palette.
+        # Therefore, we provide a way to render them anyway, just for completeness.
+        # This causes some sprites gray colors to be slightly off, such as Jynx and Spearow.
+        if not no_sgb_colors:
+            poses[i] = recolorize_image(poses[i], palette)
+        elif no_added_transparency:
+            poses[i] = convert_indexed_to_grayscale(poses[i], mapping=[3, 2, 1, 0])
+        else:
+            poses[i] = convert_indexed_to_grayscale_alpha(poses[i], mapping=[3, 2, 1, 0], alpha=3)
+
+    if is_animated:
+        # The animation is split in two files whose in-game usage is contextual.
+        # For example, the "IDLE" one is not played during a battle.
+        # The animation is played in its entirety on the status screen.
+        # The pose #0 is displayed in-game for 18 frames as a transition between the two parts.
+        # We add a final duration of 60 frames to allow a "pause" before the APNG restarts.
+        # Note that pose #0 is NOT always the first frame to be displayed.
+        # Maybe it's possible to configure the APNG to fallback to frame #0 for static mode?
+        # Also, we measure durations as 1/60-second of game frames. This is not the most accurate,
+        # but that makes the APNG data self-comprehensible. Since "perfect timings" are impossible
+        # anyway (not representable in APNG), this is a pragmatic trade-off.
+        first_part = _emulate_animation(species_src / "anim.asm")
+        second_part = _emulate_animation(species_src / "anim_idle.asm")
+        animation = [*first_part, (0, 18), *second_part, (0, 60)]
+        durations = [(ticks, 60) for _, ticks in animation]
+
+        frames = [poses[pose_id] for pose_id, _ in animation]
+
+        match no_sgb_colors, no_added_transparency:
+            case True, True:
+                png_bytes = encode_animated_grayscale(frames, durations, bits=2)
+            case True, False:
+                png_bytes = encode_animated_grayscale(frames, durations, bits=8)
+            case False, True:
+                png_bytes = encode_animated_indexed_rgb555(frames, durations, bits=2)
+            case False, False:
+                png_bytes = encode_animated_indexed_rgb555(frames, durations, bits=4)
+    else:
+        # There are actually three ways to consider adding transparency to our grayscale image:
+        # - using alpha channel paired with 8-bit grayscale levels in the data (color type 4) ;
+        # - using `tRNS` chunk with a unused 4-bit grayscale level in the data (color type 0) ;
+        # - using `tRNS` chunk with 4-bit indexed RGB colors (color type 3).
+        # Here we chose the first option but we may want to change.
+        # In-game uses a mode which does not exist in PNG: indexed grayscale.
+        # All PNG options have trade-offs: indexed palettes are RGB and thus not representative of
+        # the grayscale game source ; grayscale images are 1-channel but lose the in-game indexing
+        # order ; grayscale+alpha requires upsampling to 8-bit and waste memory by doubling the
+        # number of channels ; grayscale+tRNS requires upsampling to 4-bit and add a 5-th imaginary
+        # value to the grayscale pixels data.
+        match no_sgb_colors, no_added_transparency:
+            case True, True:
+                png_bytes = encode_grayscale(poses[0], bits=2)
+            case True, False:
+                png_bytes = encode_grayscale(poses[0], bits=8)
+            case False, True:
+                png_bytes = encode_indexed_rgb555(poses[0], bits=2)
+            case False, False:
+                png_bytes = encode_indexed_rgb555(poses[0], bits=4)
+
+    return RenderedSprite(png_bytes)
+
+
+@dispatch.register(render)
+def _(
+    sprite: TrainerSprite,
+    pokecrystal: Path,
+    *,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+    no_sgb_colors: bool,
+) -> RenderedSprite:
+    trainer = sprite.asset
+
+    aliases = {
+        "black-belt": "blackbelt_t",
+        "ethan": "chris",
+        "cool-trainer-f": "cooltrainer_f",
+        "cool-trainer-m": "cooltrainer_m",
+        "fisherman": "fisher",
+        "lance": "champion",
+        "professor-oak": "oak",
+        "psychic-m": "psychic_t",
+        "rocket-grunt-f": "grunt_f",
+        "rocket-grunt-m": "grunt_m",
+        "school-kid-m": "schoolboy",
+        "silver": "rival1",
+        "silver-early": "rival1",
+        "silver-late": "rival2",
+    }
+
+    sprite_stem = aliases.get(trainer.slug, trainer.slug.replace("-", "_"))
+
+    player_palettes = {"ethan": "cal", "kris": "falkner"}
+    is_player = trainer.slug in player_palettes
+
+    if is_player:
+        source_path = pokecrystal / "gfx" / "player" / f"{sprite_stem}.png"
+        grayscale_source = read_grayscale_image(source_path, bits=2)
+        source = convert_grayscale_to_indexed(grayscale_source, mapping=[3, 2, 1, 0])
+        palette_path = pokecrystal / "gfx" / "trainers" / f"{player_palettes[trainer.slug]}.png"
+        palette_source = read_indexed_image(palette_path)
+        raw_palette = get_image_palette(palette_source)
+    else:
+        source_path = pokecrystal / "gfx" / "trainers" / f"{sprite_stem}.png"
+        source = read_indexed_image(source_path, drop_transparency=True)
+        raw_palette = get_image_palette(source)
+
+    new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
+
+    if not no_sgb_colors:
+        source = recolorize_image(source, new_palette)
+        png_bytes = encode_indexed_rgb555(source, bits=2)
+    else:
+        grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
+        png_bytes = encode_grayscale(grayscale, bits=2)
+
+    return RenderedSprite(png_bytes)
+
+
+def _emulate_animation(src: Path) -> list[tuple[int, int]]:
     instructions = [line.strip() for line in src.read_text().splitlines()]
 
     pc = 0
     repeat_count = 0
     repeat = -1
     animation: list[tuple[int, int]] = []
+
     while True:
         instruction = instructions[pc]
         if instruction == "endanim":
@@ -58,283 +299,6 @@ def _animate(src: Path) -> list[tuple[int, int]]:
             animation.append((frame_id, frame_duration))
             pc += 1
         else:
-            raise ValueError(f"unsupported animation instruction in {src}: {instruction!r}")
+            raise ValueError(f"unknown animation instruction in {src}: {instruction!r}")
+
     return animation
-
-
-def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
-    """Return the renderer's sprite support specification."""
-    pokemon_set = PokemonSet(gen=2)
-    trainer_set = TrainerSet(gen=2)
-    return SupportSpec(
-        Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
-        Support(PokemonCategory.BACK_REGULAR, pokemon_set),
-        Support(PokemonCategory.FRONT_SHINY, pokemon_set),
-        Support(PokemonCategory.BACK_SHINY, pokemon_set),
-        Support(TrainerCategory.FRONT, trainer_set),
-    )
-
-
-def _patch_apng_durations(apng: bytes, duration_ticks: list[int]) -> bytes:
-    """Set APNG frame delays without changing Pillow's encoded frame data."""
-    patched = bytearray(apng)
-    offset = 8  # PNG signature
-    frame_index = 0
-    while offset < len(patched):
-        length = struct.unpack_from(">I", patched, offset)[0]
-        kind = patched[offset + 4 : offset + 8]
-        start = offset + 8
-        end = start + length
-        if end + 4 > len(patched):
-            raise ValueError("invalid PNG chunk length")
-
-        if kind == b"fcTL":
-            if length != 26:
-                raise ValueError("invalid APNG frame control chunk")
-            if frame_index >= len(duration_ticks):
-                raise ValueError("APNG contains more frames than durations")
-
-            # APNG stores delays as fractions of a second in unsigned 16-bit fields.
-            delay_ticks = duration_ticks[frame_index]
-            if not 0 <= delay_ticks <= 65535:
-                raise ValueError("APNG frame duration is outside the supported range")
-            struct.pack_into(">HH", patched, start + 20, delay_ticks, 60)
-            checksum = zlib.crc32(patched[offset + 4 : end]) & 0xFFFFFFFF
-            struct.pack_into(">I", patched, end, checksum)
-            frame_index += 1
-
-        offset = end + 4  # Include CRC
-
-    if frame_index != len(duration_ticks):
-        raise ValueError("APNG frame count does not match the duration count")
-    return bytes(patched)
-
-
-def _animated_frames(
-    source: Image.Image,
-    mask: Image.Image | None,
-    palette: ImagePalette.ImagePalette,
-    animation: list[tuple[int, int]],
-    no_added_padding: bool = False,
-) -> list[Image.Image]:
-    """Build the 56x56 frames selected by a Crystal animation script."""
-    if source.width not in (40, 48, 56) or source.height % source.width:
-        raise ValueError(f"unsupported animated front sprite dimensions: {source.size}")
-    if mask is not None and mask.size != source.size:
-        raise ValueError(
-            f"expected a {source.width}x{source.height} transparency mask for animated sprite"
-        )
-
-    offset = (0, 0) if no_added_padding else {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
-    frame_count = source.height // source.width
-    frames: list[Image.Image] = []
-    for frame_id, _ in animation:
-        if not 0 <= frame_id < frame_count:
-            raise ValueError(f"animation frame {frame_id} is not present in the sprite")
-        sprite = source.crop(
-            (0, frame_id * source.width, source.width, (frame_id + 1) * source.width)
-        )
-        canvas = sprite.copy() if no_added_padding else Image.new("P", (56, 56), 4)
-        canvas.putpalette(palette)
-        if not no_added_padding:
-            canvas.paste(sprite, offset)
-        if mask is not None:
-            frame_mask = mask.crop(
-                (0, frame_id * source.width, source.width, (frame_id + 1) * source.width)
-            )
-            canvas.paste(
-                4,
-                (offset[0], offset[1], offset[0] + source.width, offset[1] + source.width),
-                frame_mask,
-            )
-        frames.append(canvas)
-
-    has_transparency = mask is not None and any(frame.histogram()[4] > 0 for frame in frames)
-    for frame in frames:
-        finalize_canvas_palette(frame, palette, has_transparency)
-    return frames
-
-
-@require_supported(get_support_spec)
-@dispatch.declare
-def render(
-    sprite: Sprite,
-    pokecrystal: Path,
-    *,
-    japanese_variant: bool = False,
-    no_animation: bool = False,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    no_added_transparency: bool = False,
-    no_added_padding: bool = False,
-    no_sgb_colors: bool = False,
-) -> RenderedSprite:
-    """Render one Crystal sprite."""
-    raise NotImplementedError
-
-
-@dispatch.register(render)
-def _(
-    sprite: TrainerSprite,
-    pokecrystal: Path,
-    *,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    no_sgb_colors: bool = False,
-) -> RenderedSprite:
-    return render_trainer(
-        sprite,
-        pokecrystal / "gfx" / "trainers",
-        rgb555_conversion_method,
-        no_sgb_colors=no_sgb_colors,
-    )
-
-
-@dispatch.register(render)
-def _(
-    sprite: PokemonSprite,
-    pokecrystal: Path,
-    *,
-    japanese_variant: bool = False,
-    no_animation: bool = False,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    no_added_transparency: bool = False,
-    no_added_padding: bool = False,
-    no_sgb_colors: bool = False,
-) -> RenderedSprite:
-    category = sprite.category
-    pokemon = sprite.asset
-    species = {
-        "farfetchd": "farfetch_d",
-        "mr-mime": "mr__mime",
-    }.get(pokemon.species, pokemon.species.replace("-", "_"))
-    if pokemon.species == "unown":
-        # The unown entry without a variant is the A form in the source data.
-        species = f"unown_{pokemon.variant or 'a'}"
-
-    source_dir = pokecrystal / "gfx" / "pokemon" / species
-    is_back = category.startswith("back-")
-    shiny = category.startswith(("front-shiny", "back-shiny"))
-
-    offset = (8, 8)
-    if is_back:
-        source_path = source_dir / "back.png"
-    else:
-        source_path = source_dir / "front.png"
-        offset = (0, 0)
-
-    palette_path = source_dir / "shiny.pal"
-    if pokemon.species == "unown":
-        palette_path = source_dir.parent / "unown" / "shiny.pal"
-
-    japanese_jynx = japanese_variant and pokemon.species == "jynx"
-    jynx_data = files("pokerender").joinpath("_data", "gen2-crystal-japanese-jynx")
-    if japanese_jynx and shiny:
-        palette_path = jynx_data.joinpath("shiny.pal")
-
-    mask_name = pokemon.slug
-    mask_category = "back" if is_back else "front"
-    mask_root = "crystal-japanese" if japanese_jynx else "crystal"
-    mask_path = files("pokerender").joinpath(
-        "_data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
-    )
-
-    with Image.open(source_path) as source:
-        source.load()
-        if no_added_padding:
-            offset = (0, 0)
-        mask = None
-        if not no_added_transparency:
-            with mask_path.open("rb") as mask_file, Image.open(mask_file) as mask_image:
-                mask_image.load()
-                mask = mask_image.copy()
-
-        if japanese_jynx:
-            jynx_mask_path = jynx_data.joinpath(f"{'back' if is_back else 'front'}.png")
-            with (
-                jynx_mask_path.open("rb") as jynx_mask_file,
-                Image.open(jynx_mask_file) as jynx_mask,
-            ):
-                jynx_mask.load()
-                if jynx_mask.size != source.size:
-                    raise ValueError(
-                        f"expected a {source.width}x{source.height} Japanese Jynx patch: "
-                        f"{jynx_mask_path}"
-                    )
-                source.paste(jynx_mask, mask=jynx_mask.convert("RGBA"))
-                if not shiny:
-                    # The regular Japanese patch carries its intended palette.
-                    jynx_palette = jynx_mask.getpalette()
-                    if jynx_palette is None:
-                        raise ValueError(
-                            f"expected an indexed Japanese Jynx patch: {jynx_mask_path}"
-                        )
-                    source.putpalette(jynx_palette)
-
-        if not no_animation and not is_back:
-            animation = [
-                *_animate(source_dir / "anim.asm"),
-                (0, 18),
-                *_animate(source_dir / "anim_idle.asm"),
-            ]
-            duration_ticks = [ticks for _, ticks in animation]
-            animation.append((0, 0))
-            duration_ticks.append(60)
-
-            palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
-            frames = _animated_frames(source, mask, palette, animation, no_added_padding)
-            if no_sgb_colors:
-                frames = [to_dmg_grayscale(frame) for frame in frames]
-            output = BytesIO()
-            bit_detph = 2 if no_added_transparency else 4
-            frames[0].save(
-                output,
-                format="PNG",
-                save_all=True,
-                append_images=frames[1:],
-                # Omitting duration prevents Pillow from merging identical frames.
-                # Patch the default frame delays afterward as 1/60-second ticks.
-                loop=0,
-                bits=2 if no_sgb_colors else bit_detph,
-                pnginfo=None if no_sgb_colors else sbit_555(),
-                compress_level=9,
-            )
-            output = BytesIO(_patch_apng_durations(output.getvalue(), duration_ticks))
-        else:
-            if is_back:
-                image = source
-            else:
-                if source.width not in (40, 48, 56) or source.height % source.width:
-                    raise ValueError(f"unsupported front sprite dimensions: {source_path}")
-                offset = (
-                    (0, 0)
-                    if no_added_padding
-                    else {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
-                )
-                image = source.crop((0, 0, source.width, source.width))
-                if mask is not None:
-                    mask = mask.crop((0, 0, source.width, source.width))
-
-            if mask is not None and mask.size != image.size:
-                raise ValueError(
-                    f"expected a {image.width}x{image.height} transparency mask: {mask_path}"
-                )
-
-            palette = build_palette(image, shiny, palette_path, rgb555_conversion_method)
-            canvas = image.copy() if no_added_padding else Image.new("P", (56, 56), 4)
-            canvas.putpalette(palette)
-            if not no_added_padding:
-                canvas.paste(image, offset)
-            if mask is not None:
-                canvas.paste(
-                    4,
-                    (offset[0], offset[1], offset[0] + image.width, offset[1] + image.height),
-                    mask,
-                )
-
-            finalize_canvas_palette(canvas, palette, mask is not None and canvas.histogram()[4] > 0)
-            if no_sgb_colors:
-                return RenderedSprite(encode_dmg_grayscale(canvas))
-            output = BytesIO()
-            bit_detph = 2 if no_added_transparency else 4
-            canvas.save(output, format="PNG", bits=bit_detph, pnginfo=sbit_555(), compress_level=9)
-
-    return RenderedSprite(output.getvalue())

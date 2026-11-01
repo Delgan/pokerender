@@ -5,7 +5,11 @@ __all__ = ["get_support_spec", "render"]
 from pathlib import Path
 from typing import Never
 
-from ..._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported
+from ..._color import Rgb555ConversionMethod
+from ..._rendering import (
+    RenderedSprite,
+    require_supported,
+)
 from ..._support import SupportSpec
 from ...assets import Sprite
 

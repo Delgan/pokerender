@@ -3,18 +3,13 @@
 __all__ = ["get_support_spec", "render"]
 
 import struct
-from io import BytesIO
 from pathlib import Path
 
 from PIL import Image
 
-from ..._rendering import (
-    RenderedSprite,
-    Rgb555ConversionMethod,
-    require_supported,
-    rgb555_to_rgb888,
-    sbit_5551,
-)
+from ..._color import Rgb555ConversionMethod, rgb555_to_rgb888
+from ..._image_encoding import encode_truecolor_rgb5551
+from ..._rendering import RenderedSprite, require_supported
 from ..._support import PokemonSet, Support, SupportSpec
 from ...assets import PokemonCategory, PokemonSprite
 
@@ -35,7 +30,9 @@ def render(
     assert sprite.asset.dex_number is not None
     icon_index = sprite.asset.dex_number - 1
 
-    icon_data_offset = _get_icon_data_offset(pokestadium)
+    # Technically, the value should be extracted from "rom.yaml" at `pokemon_icons` entry.
+    # However, parsing this file is **super** slow. Therefore, we just hardcode the value here.
+    icon_data_offset = 0x820000
 
     with stadium_n64.open("rb") as rom:
         header_size = 0x10
@@ -46,25 +43,21 @@ def render(
         entry = rom.read(8)
 
         icon_offset, icon_size = struct.unpack(">II", entry)
+        assert icon_size == 40 * 40 * 2
 
         rom.seek(icon_data_offset + icon_offset)
         icon_data = rom.read(icon_size)
 
     pixels = bytearray()
     for (pixel,) in struct.iter_unpack(">H", icon_data):
-        color = rgb555_to_rgb888(
-            ((pixel >> 11) & 0x1F, (pixel >> 6) & 0x1F, (pixel >> 1) & 0x1F),
-            rgb555_conversion_method,
-        )
-        pixels.extend((*color, 255 if pixel & 1 else 0))
+        red = (pixel >> 11) & 0x1F
+        green = (pixel >> 6) & 0x1F
+        blue = (pixel >> 1) & 0x1F
+        alpha = 255 if pixel & 1 else 0
+        color = rgb555_to_rgb888((red, green, blue), rgb555_conversion_method)
+        pixels.extend((*color, alpha))
 
     image = Image.frombytes("RGBA", (40, 40), bytes(pixels))
-    buffer = BytesIO()
-    image.save(buffer, format="PNG", pnginfo=sbit_5551(), compress_level=9)
-    return RenderedSprite(buffer.getvalue())
+    png_bytes = encode_truecolor_rgb5551(image)
 
-
-def _get_icon_data_offset(pokestadium: Path) -> int:
-    # Technically, the value should be extracted from "rom.yaml" at `pokemon_icons` entry.
-    # However, parsing this file is **super** slow. Therefore, we just hardcode the value here.
-    return 0x820000
+    return RenderedSprite(png_bytes)

@@ -85,15 +85,13 @@ def _generate_pokemon_catalog() -> Iterator[dict[str, Any]]:
                         "generations": list(range(form_generation, 4)),
                     }
 
-    # fmt: off
     spaceworld = [
         "honooguma", "borubeaa", "dainabea", "kurusu", "akua", "akueria", "mikon", "monja",
         "jaranra", "shibirefugu", "gyopin", "manboo-1", "ikari", "gurotesu", "para", "animon",
         "hinaazu", "koonya", "rinrin", "berurun", "puchikoon", "taaban", "betobebii", "pudi",
         "baririina", "tsubomitto", "bomushikaa", "kotora", "raitora", "madaamu", "norowara",
         "kyonpan", "purakkusu", "urufuman", "waaurufu", "nameeru", "riifi",
-    ]
-    # fmt: on
+    ]  # fmt: skip
 
     for mon in spaceworld:
         yield {

@@ -2,21 +2,16 @@
 
 __all__ = ["get_support_spec", "render"]
 
-from importlib.resources import files
-from io import BytesIO
 from pathlib import Path
 
-from PIL import Image, ImagePalette
-
 from ... import _dispatch as dispatch
-from ..._rendering import (
-    RenderedSprite,
-    Rgb555ConversionMethod,
-    require_supported,
-    rgb555_to_rgb888,
-    rgb888_to_rgb555,
-    sbit_555,
-)
+from ..._color import Rgb555ConversionMethod
+from ..._image_decoding import read_indexed_image
+from ..._image_encoding import encode_indexed_rgb555
+from ..._image_ops import apply_indexed_patch, recolorize_image
+from ..._palette import get_image_palette, quantize_to_rgb555, read_jasc_palette
+from ..._rendering import RenderedSprite, require_supported
+from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import (
     PokemonCategory,
@@ -25,20 +20,23 @@ from ...assets import (
     TrainerCategory,
     TrainerSprite,
 )
-from .._palette import read_jasc_palette
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
-    # fmt: off
     excluded_trainers = (
-        "anabel", "bill", "blue", "brandon", "cool-couple", "crush-girl", "crush-kin",
-        "daisy", "greta", "juan", "leaf", "lucy", "mr-fuji", "noland", "painter", "red",
-        "spenser", "tucker",
-    )
-    # fmt: on
+        # FRLG-exclusive trainers.
+        "bill", "blue", "cool-couple", "crush-girl", "crush-kin", "daisy", "leaf", "mr-fuji",
+        "painter", "red",
+        # Emerald-exclusive Frontier brains.
+        "anabel", "brandon", "greta", "lucy", "noland", "spenser", "tucker",
+        # Emerald-exclusive gym leader.
+        "juan",
+    )  # fmt: skip
+
     pokemon_set = PokemonSet(gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))
     trainer_set = TrainerSet(gen=3, exclude=excluded_trainers)
+
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
@@ -68,54 +66,48 @@ def _(
     *,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    category = sprite.category
     pokemon = sprite.asset
-    species = pokemon.species.replace("-", "_")
-    src = pokeruby / "graphics" / "pokemon" / species
+    species_src = pokeruby / "graphics" / "pokemon" / pokemon.species.replace("-", "_")
 
-    palette_name, template_name = {
-        "front-regular": ("normal", "front"),
-        "back-regular": ("normal", "back"),
-        "front-shiny": ("shiny", "front"),
-        "back-shiny": ("shiny", "back"),
-    }[category]
+    match sprite.category:
+        case PokemonCategory.FRONT_REGULAR:
+            sprite_stem, palette_name = "front", "normal"
+        case PokemonCategory.BACK_REGULAR:
+            sprite_stem, palette_name = "back", "normal"
+        case PokemonCategory.FRONT_SHINY:
+            sprite_stem, palette_name = "front", "shiny"
+        case PokemonCategory.BACK_SHINY:
+            sprite_stem, palette_name = "back", "shiny"
+        case PokemonCategory.ICON:
+            raise ValueError("Unsupported category")
 
-    if pokemon.species == "unown":
-        variant = {
-            "exclamation": "exclamation_mark",
-            "question": "question_mark",
-        }.get(pokemon.variant, pokemon.variant or "a")
-        template_name = f"{template_name}_{variant}"
-    elif pokemon.species == "castform":
-        variant = pokemon.variant or "normal"
-        template_name = f"{template_name}_{variant}_form"
-        palette_suffix = "_shiny" if category.endswith("-shiny") else ""
-        palette_name = f"{variant}_form{palette_suffix}"
+    match pokemon.species, pokemon.variant:
+        case "unown", "exclamation" | "question":
+            sprite_stem += f"_{pokemon.variant}_mark"
+        case "unown", variant:
+            sprite_stem += f"_{variant or 'a'}"
+        case "castform", variant:
+            variant = variant or "normal"
+            palette_suffix = "_shiny" if palette_name == "shiny" else ""
+            sprite_stem += f"_{variant}_form"
+            palette_name = f"{variant}_form{palette_suffix}"
 
-    colors = read_jasc_palette(src / f"{palette_name}.pal")
-    if len(colors) != 16:
-        raise ValueError(f"expected 16 palette entries, got {len(colors)}")
+    source_path = species_src / f"{sprite_stem}.png"
 
-    colors = tuple(
-        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
-    )
-    palette = ImagePalette.ImagePalette(
-        "RGB", bytes(component for color in colors for component in color)
-    )
+    raw_palette = read_jasc_palette(species_src / f"{palette_name}.pal")
+    new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
 
-    output = BytesIO()
-    with Image.open(src / f"{template_name}.png") as image:
-        image.load()
-        if pokemon.species == "spinda" and category.startswith("front-"):
-            spots_pattern = files("pokerender").joinpath(
-                "_data", "gen3-spinda-masks", "ruby-sapphire.png"
-            )
-            with spots_pattern.open("rb") as mask_file, Image.open(mask_file) as mask:
-                image.paste(mask, mask=mask.convert("RGBA"))
-        image.putpalette(palette)
-        image.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
+    source = read_indexed_image(source_path)
 
-    return RenderedSprite(output.getvalue())
+    if pokemon.species == "spinda" and sprite.category.startswith("front-"):
+        overlay_path = get_packaged_data() / "gen3-spinda-masks" / "ruby-sapphire.png"
+        overlay = read_indexed_image(overlay_path)
+        source = apply_indexed_patch(source, overlay)
+
+    source = recolorize_image(source, new_palette)
+    png_bytes = encode_indexed_rgb555(source, bits=4)
+
+    return RenderedSprite(png_bytes)
 
 
 @dispatch.register(render)
@@ -123,56 +115,35 @@ def _(
     sprite: TrainerSprite,
     pokeruby: Path,
     *,
-    japanese_variant: bool = False,
+    japanese_variant: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    sprite_name = sprite.asset.slug.replace("-", "_")
-    if sprite.asset.slug == "professor-birch":
+    trainer = sprite.asset
+    sprite_name = trainer.slug.replace("-", "_")
+
+    if trainer.slug == "professor-birch":
         source_path = pokeruby / "graphics" / "birch_speech" / "birch.png"
     else:
         source_path = pokeruby / "graphics" / "trainers" / f"{sprite_name}.png"
 
-    output = BytesIO()
-    with Image.open(source_path) as source:
-        source.load()
-        if japanese_variant:
-            patch_path = files("pokerender").joinpath(
-                "_data", "gen3-ruby-sapphire-japanese", f"{sprite.asset.slug}.png"
-            )
-            if patch_path.is_file():
-                with patch_path.open("rb") as patch_file, Image.open(patch_file) as patch:
-                    patch.load()
-                    if patch.mode != "P" or patch.size != source.size:
-                        raise ValueError(f"invalid Japanese trainer patch: {patch_path}")
-                    # Patch index 0 is unchanged; index 16 clears a base pixel.
-                    for y in range(source.height):
-                        for x in range(source.width):
-                            patch_index = patch.getpixel((x, y))
-                            if not isinstance(patch_index, int):
-                                raise ValueError(f"invalid Japanese trainer patch: {patch_path}")
-                            if patch_index:
-                                source.putpixel((x, y), 0 if patch_index == 16 else patch_index)
-        source_palette = source.getpalette()
-        if source_palette is None or len(source_palette) < 48:
-            raise ValueError(f"trainer sprite has no 16-color palette: {source_path}")
-        colors = tuple(
-            (
-                source_palette[index],
-                source_palette[index + 1],
-                source_palette[index + 2],
-            )
-            for index in range(0, 48, 3)
-        )
-        colors = tuple(
-            rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
-        )
-        source.putpalette(
-            ImagePalette.ImagePalette(
-                "RGB", bytes(component for color in colors for component in color)
-            )
-        )
-        if sprite.asset.slug == "professor-birch":
-            source.info["transparency"] = 0
-        source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
+    source = read_indexed_image(source_path)
+    raw_palette = get_image_palette(source)
+    new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
 
-    return RenderedSprite(output.getvalue())
+    # See: https://tcrf.net/Pok%C3%A9mon_Ruby_and_Sapphire/Version_Differences#Trainer_Sprites
+    has_japanese_variant = {"cool-trainer-m", "hex-maniac", "psychic-f", "sailor"}
+
+    if japanese_variant and trainer.slug in has_japanese_variant:
+        # Contrary to Spinda masks, note that the image are 8bit indexed PNG,
+        # with synthetic 16th value of the palette used to indicate transparency.
+        patch_path = get_packaged_data() / "gen3-ruby-sapphire-japanese" / f"{trainer.slug}.png"
+        patch = read_indexed_image(patch_path)
+        source = apply_indexed_patch(source, patch)
+
+    if trainer.slug == "professor-birch":
+        source.info["transparency"] = 0
+
+    source = recolorize_image(source, new_palette)
+    png_bytes = encode_indexed_rgb555(source, bits=4)
+
+    return RenderedSprite(png_bytes)

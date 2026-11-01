@@ -7,10 +7,11 @@ from typing import assert_never
 from rich.progress import Progress
 
 from . import gen1, gen2, gen3
+from ._color import Rgb555ConversionMethod
 from ._errors import SourceResolutionError
 from ._planning import RenderTask
 from ._registry import RendererVersion
-from ._rendering import RenderedSprite, Rgb555ConversionMethod
+from ._rendering import RenderedSprite
 from ._sources import Source, resolve_source
 
 
@@ -98,7 +99,7 @@ def _render_one(
             result = gen2.demo.gold_silver_sw97.render(
                 task.sprite,
                 pokegold_spaceworld=sources[Source.POKEGOLD_SPACEWORLD],
-                sgb_color=not no_sgb_colors,
+                no_sgb_colors=no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
                 no_fixed_palette=no_fixed_palette,
@@ -108,7 +109,7 @@ def _render_one(
                 task.sprite,
                 pokesilver_spaceworld=sources[Source.POKESILVER_SPACEWORLD],
                 gold_sw99_gbc=sources[Source.GOLD_SW99_GBC],
-                sgb_color=not no_sgb_colors,
+                no_sgb_colors=no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
                 no_fixed_palette=no_fixed_palette,
@@ -118,7 +119,7 @@ def _render_one(
                 task.sprite,
                 pokesilver_spaceworld=sources[Source.POKESILVER_SPACEWORLD],
                 silver_sw99_gbc=sources[Source.SILVER_SW99_GBC],
-                sgb_color=not no_sgb_colors,
+                no_sgb_colors=no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
                 no_fixed_palette=no_fixed_palette,

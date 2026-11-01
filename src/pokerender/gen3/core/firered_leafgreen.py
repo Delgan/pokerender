@@ -2,21 +2,16 @@
 
 __all__ = ["get_support_spec", "render"]
 
-from importlib.resources import files
-from io import BytesIO
 from pathlib import Path
 
-from PIL import Image, ImagePalette
-
 from ... import _dispatch as dispatch
-from ..._rendering import (
-    RenderedSprite,
-    Rgb555ConversionMethod,
-    require_supported,
-    rgb555_to_rgb888,
-    rgb888_to_rgb555,
-    sbit_555,
-)
+from ..._color import Rgb555ConversionMethod
+from ..._image_decoding import read_indexed_image
+from ..._image_encoding import encode_indexed_rgb555
+from ..._image_ops import apply_indexed_patch, recolorize_image, split_stacked_frames
+from ..._palette import get_image_palette, quantize_to_rgb555, read_jasc_palette
+from ..._rendering import RenderedSprite, require_supported
+from ..._resources import get_packaged_data
 from ..._support import ItemSet, PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import (
     ItemCategory,
@@ -27,44 +22,25 @@ from ...assets import (
     TrainerCategory,
     TrainerSprite,
 )
-from .._item_icons import item_icon_paths
-from .._palette import read_jasc_palette
+from ._item_icons_resolver import resolve_item_icon_paths
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite]:
     """Return the renderer's sprite support specification."""
+    included_trainers = (
+        # The FRLG remakes are not limited to GEN I sprites.
+        # The game sources embed all other RSE sprites, but are unavailable in-game.
+        # May and Brendan can be seen in-game during Link battles.
+        "aroma-lady", "bill",  "brendan", "cool-couple", "crush-girl", "crush-kin", "daisy", "lady",
+        "leaf", "may", "mr-fuji", "painter", "pokemon-breeder-f", "pokemon-ranger-f",
+        "pokemon-ranger-m", "psychic-f", "red", "rocket-grunt-f", "ruin-maniac", "sis-and-bro",
+        "swimmer-f", "tuber-f", "twins", "young-couple",
+    )  # fmt: skip
+
     pokemon_set = PokemonSet(gen=3, exclude=("deoxys-speed",))
-    trainer_set = TrainerSet(
-        gen=1,
-        exclude=("jessie-and-james",),
-        include=(
-            "aroma-lady",
-            "bill",
-            "brendan",
-            "cool-couple",
-            "crush-girl",
-            "crush-kin",
-            "daisy",
-            "lady",
-            "leaf",
-            "may",
-            "mr-fuji",
-            "painter",
-            "pokemon-breeder-f",
-            "pokemon-ranger-f",
-            "pokemon-ranger-m",
-            "psychic-f",
-            "red",
-            "rocket-grunt-f",
-            "ruin-maniac",
-            "sis-and-bro",
-            "swimmer-f",
-            "tuber-f",
-            "twins",
-            "young-couple",
-        ),
-    )
+    trainer_set = TrainerSet(gen=1, exclude=("jessie-and-james",), include=included_trainers)
     item_set = ItemSet(gen=3, exclude=("magma-emblem", "old-sea-map"))
+
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
@@ -94,76 +70,58 @@ def _(
     *,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    category = sprite.category
     pokemon = sprite.asset
-    species = pokemon.species.replace("-", "_")
-    src = pokefirered / "graphics" / "pokemon" / species
-    palette_src = src
-    template_src = src
+    species_src = pokefirered / "graphics" / "pokemon" / pokemon.species.replace("-", "_")
 
-    if pokemon.species == "unown":
-        variant = {
-            "exclamation": "exclamation_mark",
-            "question": "question_mark",
-        }.get(pokemon.variant, pokemon.variant or "a")
-        template_src /= variant
-    elif pokemon.species == "castform":
-        variant_src = src / (pokemon.variant or "normal")
-        palette_src = variant_src
-        template_src = variant_src
+    match pokemon.species, pokemon.variant:
+        case "unown", "exclamation" | "question":
+            palette_src = species_src
+            sprite_src = species_src / f"{pokemon.variant}_mark"
+        case "unown", variant:
+            palette_src = species_src
+            sprite_src = species_src / (variant or "a")
+        case "castform", variant:
+            palette_src = species_src / (variant or "normal")
+            sprite_src = species_src / (variant or "normal")
+        case _:
+            palette_src = species_src
+            sprite_src = species_src
 
-    palette_name, template_name = {
-        "front-regular": ("normal", "front"),
-        "back-regular": ("normal", "back"),
-        "front-shiny": ("shiny", "front"),
-        "back-shiny": ("shiny", "back"),
-    }[category]
+    match sprite.category:
+        case PokemonCategory.FRONT_REGULAR:
+            sprite_stem, palette_name = "front", "normal"
+        case PokemonCategory.BACK_REGULAR:
+            sprite_stem, palette_name = "back", "normal"
+        case PokemonCategory.FRONT_SHINY:
+            sprite_stem, palette_name = "front", "shiny"
+        case PokemonCategory.BACK_SHINY:
+            sprite_stem, palette_name = "back", "shiny"
+        case PokemonCategory.ICON:
+            raise ValueError("Unsupported category")
 
-    deoxys_crop_top = True
+    if pokemon.species == "deoxys" and pokemon.variant == "defense":
+        sprite_stem += "_def"
+
+    source_path = sprite_src / f"{sprite_stem}.png"
+
+    raw_palette = read_jasc_palette(palette_src / f"{palette_name}.pal")
+    new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
+
+    source = read_indexed_image(source_path)
+
     if pokemon.species == "deoxys":
-        if pokemon.slug == "deoxys-defense":
-            template_name += "_def"
-            deoxys_crop_top = False
-        elif pokemon.slug == "deoxys-attack":
-            deoxys_crop_top = False
+        crop_bottom = pokemon.variant in {"defense", "attack"}
+        frames = split_stacked_frames(source)
+        source = frames[1] if crop_bottom else frames[0]
+    elif pokemon.species == "spinda" and sprite.category.startswith("front-"):
+        overlay_path = get_packaged_data() / "gen3-spinda-masks" / "firered-leafgreen.png"
+        overlay = read_indexed_image(overlay_path)
+        source = apply_indexed_patch(source, overlay)
 
-    colors = read_jasc_palette(palette_src / f"{palette_name}.pal")
-    if len(colors) != 16:
-        raise ValueError(f"expected 16 palette entries, got {len(colors)}")
+    source = recolorize_image(source, new_palette)
+    png_bytes = encode_indexed_rgb555(source, bits=4)
 
-    colors = tuple(
-        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
-    )
-    palette = ImagePalette.ImagePalette(
-        "RGB", bytes(component for color in colors for component in color)
-    )
-
-    output = BytesIO()
-    with Image.open(template_src / f"{template_name}.png") as source:
-        source.load()
-        if pokemon.species == "deoxys":
-            height = source.height // 2
-            top = 0 if deoxys_crop_top else height
-            with source.crop((0, top, source.width, top + height)) as image:
-                image.putpalette(palette)
-                image.save(
-                    output,
-                    format="PNG",
-                    bits=4,
-                    pnginfo=sbit_555(),
-                    compress_level=9,
-                )
-        else:
-            if pokemon.species == "spinda" and category.startswith("front-"):
-                spots_pattern = files("pokerender").joinpath(
-                    "_data", "gen3-spinda-masks", "firered-leafgreen.png"
-                )
-                with spots_pattern.open("rb") as mask_file, Image.open(mask_file) as mask:
-                    source.paste(mask, mask=mask.convert("RGBA"))
-            source.putpalette(palette)
-            source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
-
-    return RenderedSprite(output.getvalue())
+    return RenderedSprite(png_bytes)
 
 
 @dispatch.register(render)
@@ -173,14 +131,14 @@ def _(
     *,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    trainer_slug = sprite.asset.slug
-    trainer_aliases = {
+    aliases = {
         "agatha": "elite_four_agatha",
         "blaine": "leader_blaine",
         "blue": "rival_early",
         "blue-champion": "champion_rival",
         "blue-early": "rival_early",
         "blue-late": "rival_late",
+        "brendan": "ruby_sapphire_brendan",
         "brock": "leader_brock",
         "bruno": "elite_four_bruno",
         "erika": "leader_erika",
@@ -190,49 +148,32 @@ def _(
         "lance": "elite_four_lance",
         "lorelei": "elite_four_lorelei",
         "lt-surge": "leader_lt_surge",
+        "may": "ruby_sapphire_may",
         "misty": "leader_misty",
         "pokemon-breeder-f": "pokemon_breeder",
         "sabrina": "leader_sabrina",
     }
-    sprite_name = trainer_aliases.get(trainer_slug, trainer_slug.replace("-", "_"))
-    if sprite_name in {"brendan", "may"}:
-        sprite_name = f"ruby_sapphire_{sprite_name}"
-    if trainer_slug in {"bill", "daisy", "mr-fuji"}:
-        # Fame Checker portraits embed their palettes and are stored outside front_pics.
-        source_path = (
-            pokefirered / "graphics" / "fame_checker" / f"{trainer_slug.replace('-', '_')}.png"
-        )
-        with Image.open(source_path) as source:
-            source_palette = source.getpalette()
-        if source_palette is None or len(source_palette) < 48:
-            raise ValueError(f"expected a 16-colour palette: {source_path}")
-        colors = tuple(
-            (source_palette[index], source_palette[index + 1], source_palette[index + 2])
-            for index in range(0, 48, 3)
-        )
+
+    sprite_stem = aliases.get(sprite.asset.slug, sprite.asset.slug.replace("-", "_"))
+
+    if sprite_stem in {"bill", "daisy", "mr_fuji"}:
+        frame_checker = pokefirered / "graphics" / "fame_checker"
+        source_path = frame_checker / f"{sprite_stem}.png"
+        source = read_indexed_image(source_path)
+        raw_palette = get_image_palette(source)
     else:
-        source_path = (
-            pokefirered / "graphics" / "trainers" / "front_pics" / f"{sprite_name}_front_pic.png"
-        )
-        palette_path = pokefirered / "graphics" / "trainers" / "palettes" / f"{sprite_name}.pal"
-        colors = read_jasc_palette(palette_path)
-    if len(colors) != 16:
-        raise ValueError(f"expected 16 palette entries, got {len(colors)}")
+        trainers = pokefirered / "graphics" / "trainers"
+        source_path = trainers / "front_pics" / f"{sprite_stem}_front_pic.png"
+        palette_path = trainers / "palettes" / f"{sprite_stem}.pal"
+        raw_palette = read_jasc_palette(palette_path)
+        source = read_indexed_image(source_path)
 
-    colors = tuple(
-        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
-    )
-    palette = ImagePalette.ImagePalette(
-        "RGB", bytes(component for color in colors for component in color)
-    )
+    new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
 
-    output = BytesIO()
-    with Image.open(source_path) as source:
-        source.load()
-        source.putpalette(palette)
-        source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
+    source = recolorize_image(source, new_palette)
+    png_bytes = encode_indexed_rgb555(source, bits=4)
 
-    return RenderedSprite(output.getvalue())
+    return RenderedSprite(png_bytes)
 
 
 @dispatch.register(render)
@@ -242,37 +183,29 @@ def _(
     *,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    # Catalog slugs differ from FireRed/LeafGreen item IDs for these legacy names.
     aliases = {
-        "auroraticket": "AURORA_TICKET",
-        "dowsing-machine": "ITEMFINDER",
-        "mysticticket": "MYSTIC_TICKET",
-        "parcel": "OAKS_PARCEL",
-        "rm-1-key": "ROOM_1_KEY",
-        "rm-2-key": "ROOM_2_KEY",
-        "rm-4-key": "ROOM_4_KEY",
-        "rm-6-key": "ROOM_6_KEY",
-        "x-defense": "X_DEFEND",
-        "x-sp-atk": "X_SPECIAL",
+        "auroraticket": "aurora_ticket",
+        "dowsing-machine": "itemfinder",
+        "mysticticket": "mystic_ticket",
+        "parcel": "oaks_parcel",
+        "rm-1-key": "room_1_key",
+        "rm-2-key": "room_2_key",
+        "rm-4-key": "room_4_key",
+        "rm-6-key": "room_6_key",
+        "x-defense": "x_defend",
+        "x-sp-atk": "x_special",
     }
-    stem = sprite.asset.slug.replace("-", "_")
-    item_id = aliases.get(sprite.asset.slug, stem.upper())
-    icon_path, palette_path = item_icon_paths(pokefirered, item_id)
-    colors = read_jasc_palette(palette_path)
-    if len(colors) != 16:
-        raise ValueError(f"expected 16 palette entries, got {len(colors)}")
 
-    colors = tuple(
-        rgb555_to_rgb888(rgb888_to_rgb555(color), rgb555_conversion_method) for color in colors
-    )
-    palette = ImagePalette.ImagePalette(
-        "RGB", bytes(component for color in colors for component in color)
-    )
+    sprite_stem = aliases.get(sprite.asset.slug, sprite.asset.slug.replace("-", "_"))
 
-    output = BytesIO()
-    with Image.open(icon_path) as source:
-        source.load()
-        source.putpalette(palette)
-        source.save(output, format="PNG", bits=4, pnginfo=sbit_555(), compress_level=9)
+    source_path, palette_path = resolve_item_icon_paths(pokefirered, sprite_stem)
 
-    return RenderedSprite(output.getvalue())
+    raw_palette = read_jasc_palette(palette_path)
+    new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
+
+    source = read_indexed_image(source_path)
+
+    source = recolorize_image(source, new_palette)
+    png_bytes = encode_indexed_rgb555(source, bits=4)
+
+    return RenderedSprite(png_bytes)

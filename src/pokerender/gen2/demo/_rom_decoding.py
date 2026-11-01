@@ -1,288 +1,220 @@
 """ROM decoding helpers for the 1999 Gold Spaceworld demo."""
 
 import re
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
+from types import MappingProxyType
+from typing import Literal
+
+from PIL import Image
 
 
-@dataclass(frozen=True)
-class RomLayout:
-    """Offsets and table sizes used by the demo ROM."""
+class _RomLayout:
+    """Offsets and table sizes for the Gold Spaceworld '99 ROM."""
 
-    rom_size: int
-    pic_pointers: int
-    unown_pointers: int
-    trainer_pic_pointers: int
-    pokemon_palettes: int
-    trainer_palettes: int
-    base_data: int
-    base_data_size: int
-    base_pic_size: int
-    bank_remap: Mapping[int, int]
-
-
-def get_layout() -> RomLayout:
-    """Return the Gold Spaceworld '99 ROM layout."""
-    return RomLayout(
-        rom_size=0x100000,
-        pic_pointers=0x48000,
-        unown_pointers=0x7C000,
-        trainer_pic_pointers=0x80000,
-        pokemon_palettes=0xAC64,
-        trainer_palettes=0xB45C,
-        base_data=0x519BA,
-        base_data_size=0x20,
-        base_pic_size=0x11,
-        bank_remap={0x13: 0x1F, 0x14: 0x20, 0x1F: 0x2E},
-    )
+    rom_size = 0x100000
+    pic_pointers = 0x48000
+    unown_pointers = 0x7C000
+    trainer_pic_pointers = 0x80000
+    pokemon_palettes = 0xAC64
+    trainer_palettes = 0xB45C
+    base_data = 0x519BA
+    base_data_size = 0x20
+    base_pic_size = 0x11
+    bank_remap = MappingProxyType({0x13: 0x1F, 0x14: 0x20, 0x1F: 0x2E})
 
 
-def decode_middle_colors(data: bytes) -> tuple[tuple[int, int, int], ...]:
-    """Decode a four-byte palette to RGB555 colors, including white and black."""
-    if len(data) != 4:
-        raise ValueError(f"expected 4 palette bytes, got {len(data)}")
+def get_species_index(source: Path, species: str) -> int:
+    """Return one species' position in the ROM's pointer tables."""
+    base_stats = (source / "data/pokemon/base_stats.asm").read_text()
+    entries = enumerate(re.finditer(r'INCLUDE "data/pokemon/base_stats/([^"/]+)\.asm"', base_stats))
+    species_index = next(i for i, entry in entries if entry.group(1) == species)
 
-    colors = []
-    for i in (0, 2):
-        value = data[i] | (data[i + 1] << 8)
-        red = value & 0x1F
-        green = (value >> 5) & 0x1F
-        blue = (value >> 10) & 0x1F
-        colors.append((red, green, blue))
-    return ((31, 31, 31), *colors, (0, 0, 0))
-
-
-_BIT_REVERSE = bytes(int(f"{value:08b}"[::-1], 2) for value in range(256))
-
-
-def decompress_lz(rom: bytes, offset: int) -> bytes:
-    """Decode one Pokémon LZ stream, terminated by the 0xFF command byte."""
-    out = bytearray()
-    pos = offset
-
-    def read_byte() -> int:
-        nonlocal pos
-        if not 0 <= pos < len(rom):
-            raise ValueError(f"truncated LZ stream at ROM offset 0x{pos:x}")
-        value = rom[pos]
-        pos += 1
-        return value
-
-    while True:
-        command = read_byte()
-        if command == 0xFF:
-            return bytes(out)
-
-        # Short commands store the kind in the top 3 bits and length - 1 in the bottom 5.
-        # Kind 7 instead carries a 3-bit kind and a 10-bit length across two bytes.
-        kind = command >> 5
-        length = (command & 0x1F) + 1
-        if kind == 7:
-            kind = (command & 0x1F) >> 2
-            length = (((command & 3) << 8) | read_byte()) + 1
-
-        # Kinds 0-3: literal bytes, repeated byte, alternating pair, and zero fill.
-        if kind == 0:
-            if pos + length > len(rom):
-                raise ValueError(f"truncated LZ literal at ROM offset 0x{pos:x}")
-            out.extend(rom[pos : pos + length])
-            pos += length
-        elif kind == 1:
-            out.extend((read_byte(),) * length)
-        elif kind == 2:
-            first, second = read_byte(), read_byte()
-            out.extend((first, second)[i & 1] for i in range(length))
-        elif kind == 3:
-            out.extend(bytes(length))
-        # Kinds 4-6 copy from prior output: normal, bit-reversed, or backwards.
-        elif kind in (4, 5, 6):
-            encoded_offset = read_byte()
-            if encoded_offset & 0x80:
-                # Signed 7-bit offset from the current output end; add one because it is biased.
-                source_offset = -((encoded_offset & 0x7F) + 1)
-                source = len(out) + source_offset
-            else:
-                # Positive offsets are 15-bit and relative to the start of the output.
-                source = (encoded_offset << 8) | read_byte()
-
-            for i in range(length):
-                index = source - i if kind == 6 else source + i
-                if not 0 <= index < len(out):
-                    raise ValueError(f"invalid LZ back-reference at ROM offset 0x{pos:x}")
-                value = out[index]
-                out.append(_BIT_REVERSE[value] if kind == 5 else value)
-        else:
-            raise ValueError(f"invalid LZ command {kind} at ROM offset 0x{pos:x}")
-
-
-def read_pic(rom: bytes, entry: int) -> bytes | None:
-    """Read and decompress a banked picture pointer."""
-    if not 0 <= entry <= len(rom) - 3:
-        raise ValueError(f"picture pointer outside ROM at offset 0x{entry:x}")
-    logical_bank = rom[entry]
-    address = rom[entry + 1] | (rom[entry + 2] << 8)
-    if logical_bank == 0xFF and address == 0xFFFF:
-        return None
-    if not 0x4000 <= address < 0x8000:
-        raise ValueError(f"invalid picture pointer bank={logical_bank:#x}, address={address:#x}")
-
-    layout = get_layout()
-    bank = layout.bank_remap.get(logical_bank, logical_bank)
-    offset = bank * 0x4000 + address - 0x4000
-    return decompress_lz(rom, offset)
-
-
-def get_species(source: Path) -> list[str]:
-    """Return the base-stat species order used by the ROM's pointer tables."""
-    base_stats = (source / "data/pokemon/base_stats.asm").read_text(encoding="ascii")
-    species = list(
-        map(
-            str,
-            re.findall(r'^INCLUDE "data/pokemon/base_stats/([^"/]+)\.asm"$', base_stats, re.M),
-        )
-    )
-    if len(species) != 251:
-        raise ValueError(f"expected 251 species in {source}, found {len(species)}")
-    (
-        species[169],
-        species[170],
-        species[189],
-        species[192],
-        species[193],
-        species[194],
-        species[204],
-        species[212],
-        species[217],
-        species[218],
-        species[221],
-    ) = (
-        species[192],
-        species[169],
-        species[194],
-        species[170],
-        species[189],
-        species[193],
-        species[212],
-        species[204],
-        species[218],
-        species[221],
-        species[217],
-    )
-    return species
-
-
-def get_trainers(source: Path) -> list[str]:
-    """Return trainer graphics filenames in the order defined by the pointer table."""
-    pointer_source = (source / "data/trainers/pic_pointers.asm").read_text(encoding="ascii")
-    trainer_labels = list(map(str, re.findall(r"^\s*dba_pic\s+(\w+)$", pointer_source, re.M)))
-    pics_gold = (source / "gfx/pics_gold.asm").read_text(encoding="ascii")
-    trainer_graphics = {
-        str(label): str(graphic)
-        for label, graphic in re.findall(
-            r'^;(\w+):\s+INCBIN "gfx/trainers/([^\"]+)\.2bpp\.lz"$', pics_gold, re.M
-        )
-    }
-    if len(trainer_labels) != 66 or any(label not in trainer_graphics for label in trainer_labels):
-        raise ValueError(f"could not map all 66 trainer picture pointers in {source}")
-    return [trainer_graphics[label] for label in trainer_labels]
-
-
-def read_pokemon_palettes(
-    rom: bytes, species_id: int, name: str
-) -> dict[str, tuple[tuple[int, int, int], ...]]:
-    """Read the normal and shiny RGB555 palettes for a one-based species ID."""
-    if not 1 <= species_id <= 251:
-        raise ValueError(f"{name}: invalid species ID {species_id}")
-    offset = get_layout().pokemon_palettes + (species_id - 1) * 8
-    palette_data = rom[offset : offset + 8]
-    if len(palette_data) != 8:
-        raise ValueError(f"{name}: palette data is truncated")
-    return {
-        "normal": decode_middle_colors(palette_data[:4]),
-        "shiny": decode_middle_colors(palette_data[4:]),
+    # Dex numbers were not yet final.
+    index_remap = {
+        169: 170,
+        170: 192,
+        189: 193,
+        192: 169,
+        193: 194,
+        194: 189,
+        204: 212,
+        212: 204,
+        217: 221,
+        218: 217,
+        221: 218,
     }
 
-
-def read_trainer_sprite(
-    rom: bytes, trainer_names: Sequence[str], trainer_name: str
-) -> tuple[bytes, tuple[tuple[int, int, int], ...]]:
-    """Read one trainer portrait and its RGB555 palette."""
-    layout = get_layout()
-    try:
-        trainer_index = trainer_names.index(trainer_name)
-    except ValueError as exc:
-        raise ValueError(f"unknown trainer picture: {trainer_name}") from exc
-
-    tiles = read_pic(rom, layout.trainer_pic_pointers + trainer_index * 3)
-    if tiles is None or len(tiles) != 7 * 7 * 16:
-        size = 0 if tiles is None else len(tiles)
-        raise ValueError(f"{trainer_name}: trainer picture decoded to {size} bytes; expected 784")
-
-    palette_offset = layout.trainer_palettes + (trainer_index + 1) * 4
-    palette_data = rom[palette_offset : palette_offset + 4]
-    if len(palette_data) != 4:
-        raise ValueError(f"{trainer_name}: trainer palette data is truncated")
-    return tiles, decode_middle_colors(palette_data)
+    return index_remap.get(species_index, species_index)
 
 
-def read_pokemon_sprite(
+def get_trainer_index(source: Path, name: str, version: Literal["gold", "silver"]) -> int:
+    """Return one trainer's position in the ROM pointer table."""
+    pics_source = (source / "gfx" / f"pics_{version}.asm").read_text()
+    pattern = rf';(\w+):\s+INCBIN "gfx/trainers/{re.escape(name)}\.2bpp\.lz"'
+    search = re.search(pattern, pics_source)
+    assert search
+    (trainer_label,) = search.groups()
+
+    pointer_source = (source / "data/trainers/pic_pointers.asm").read_text()
+    dba_pics = enumerate(re.finditer(r"dba_pic\s+(\w+)", pointer_source))
+    return next(i for i, pointer in dba_pics if pointer.group(1) == trainer_label)
+
+
+def extract_trainer_sprite(rom: bytes, trainer_index: int) -> bytes:
+    """Extract one trainer portrait's tiles from the ROM."""
+    tiles = _read_pic(rom, _RomLayout.trainer_pic_pointers + trainer_index * 3)
+    assert len(tiles) == 7 * 7 * 16
+    return tiles
+
+
+def extract_species_sprite(
     rom: bytes,
-    species_names: Sequence[str],
-    species: str,
-    variant: str | None,
+    species_index: int,
     *,
     is_back: bool,
-    shiny: bool,
-    no_fixed_palette: bool = False,
-) -> tuple[bytes, int, int, tuple[tuple[int, int, int], ...]]:
-    """Read one Pokémon's decompressed tiles, dimensions, and RGB555 palette."""
-    layout = get_layout()
-    if len(rom) != layout.rom_size:
-        raise ValueError(f"expected a 1 MiB ROM, got {len(rom)} bytes")
+) -> tuple[bytes, int, int]:
+    """Extract one species' tiles and dimensions from the regular picture table."""
+    entry = _RomLayout.pic_pointers + species_index * 6
+    return _extract_sprite_from_entry(rom, species_index, entry, is_back=is_back)
 
-    source_name = {
-        "farfetchd": "farfetch_d",
-        "mr-mime": "mr__mime",
-        "nidoran-f": "nidoran_f",
-        "nidoran-m": "nidoran_m",
-    }.get(species, species.replace("-", "_"))
-    try:
-        species_index = species_names.index(source_name)
-    except ValueError as exc:
-        raise ValueError(f"unknown Pokémon species: {species}") from exc
 
-    if species == "unown":
-        letter = variant or "a"
-        if len(letter) != 1 or not "a" <= letter <= "z":
-            raise ValueError(f"invalid Unown form: {letter}")
-        entry = layout.unown_pointers + (ord(letter) - ord("a")) * 6
-    else:
-        entry = layout.pic_pointers + species_index * 6
+def extract_unown_sprite(
+    rom: bytes,
+    species_index: int,
+    letter: str,
+    *,
+    is_back: bool,
+) -> tuple[bytes, int, int]:
+    """Extract one Unown letter's tiles and dimensions from the ROM."""
+    assert len(letter) == 1 and "a" <= letter <= "z"
+    entry = _RomLayout.unown_pointers + (ord(letter) - ord("a")) * 6
+    return _extract_sprite_from_entry(rom, species_index, entry, is_back=is_back)
 
-    record = layout.base_data + species_index * layout.base_data_size
-    if record + layout.base_pic_size >= len(rom):
-        raise ValueError(f"{species}: base-stat data is outside ROM")
+
+def extract_pokemon_palette(rom: bytes, species_index: int, *, shiny: bool) -> bytes:
+    """Extract one Pokémon's packed RGB555 palette from the ROM."""
+    assert 0 <= species_index < 251
+    offset = _RomLayout.pokemon_palettes + species_index * 8
+    palette_data = rom[offset : offset + 8]
+    assert len(palette_data) == 8
+    return palette_data[4:] if shiny else palette_data[:4]
+
+
+def extract_trainer_palette(rom: bytes, trainer_index: int) -> bytes:
+    """Extract one trainer's packed RGB555 palette from the ROM."""
+    palette_offset = _RomLayout.trainer_palettes + (trainer_index + 1) * 4
+    palette_data = rom[palette_offset : palette_offset + 4]
+    assert len(palette_data) == 4
+    return palette_data
+
+
+def decode_sprite_image(tiles: bytes, width_tiles: int, height_tiles: int) -> Image.Image:
+    """Decode vertically stored 2bpp tiles into a row-major indexed image."""
+    width, height = width_tiles * 8, height_tiles * 8
+    pixels = bytearray(width * height)
+    for y in range(height):
+        for x in range(width):
+            tile = (x // 8) * height_tiles + (y // 8)
+            low, high = tiles[tile * 16 + (y & 7) * 2 : tile * 16 + (y & 7) * 2 + 2]
+            bit = 7 - (x & 7)
+            pixels[y * width + x] = ((low >> bit) & 1) | (((high >> bit) & 1) << 1)
+    return Image.frombytes("P", (width, height), bytes(pixels))
+
+
+def _read_pic(rom: bytes, entry: int) -> bytes:
+    """Read and decompress a banked picture pointer."""
+    assert 0 <= entry <= len(rom) - 3
+    logical_bank = rom[entry]
+    assert logical_bank != 0xFF
+    address = rom[entry + 1] | (rom[entry + 2] << 8)
+    assert 0x4000 <= address < 0x8000
+
+    bank = _RomLayout.bank_remap.get(logical_bank, logical_bank)
+    offset = bank * 0x4000 + address - 0x4000
+    return _decompress_lz(rom, offset)
+
+
+def _extract_sprite_from_entry(
+    rom: bytes,
+    base_data_index: int,
+    entry: int,
+    *,
+    is_back: bool,
+) -> tuple[bytes, int, int]:
+    """Extract tiles from a picture pointer using its species' base data."""
+    assert len(rom) == _RomLayout.rom_size
+
+    record = _RomLayout.base_data + base_data_index * _RomLayout.base_data_size
+    assert record + _RomLayout.base_pic_size < len(rom)
+
     if is_back:
         width, height = 6, 6
         entry += 3
     else:
-        dimensions = rom[record + layout.base_pic_size]
+        dimensions = rom[record + _RomLayout.base_pic_size]
         width, height = dimensions >> 4, dimensions & 0x0F
-        if not 1 <= width <= 7 or not 1 <= height <= 7:
-            raise ValueError(f"{species}: invalid front dimensions {width}x{height}")
+        assert 1 <= width <= 7 and 1 <= height <= 7
 
-    tiles = read_pic(rom, entry)
-    if tiles is None:
-        raise ValueError(f"{species}: no {'back' if is_back else 'front'} picture in ROM")
+    tiles = _read_pic(rom, entry)
+
     expected_size = width * height * 16
-    if len(tiles) < expected_size:
-        raise ValueError(f"{species}: decoded {len(tiles)} bytes; expected {expected_size}")
-    tiles = tiles[:expected_size]
+    assert len(tiles) >= expected_size
+    return tiles[:expected_size], width, height
 
-    palettes = read_pokemon_palettes(rom, species_index + 1, species)
-    palette = palettes["shiny" if shiny else "normal"]
-    if species == "chansey" and shiny and not no_fixed_palette:
-        # Restore the light pink and assign its blue replacement to the darker pink slot.
-        palette = (palette[0], (27, 19, 23), palette[1], palette[3])
-    return tiles, width, height, palette
+
+def _decompress_lz(rom: bytes, offset: int) -> bytes:
+    """Decode one Pokémon LZ stream."""
+    assert 0 <= offset < len(rom)
+    reader = BytesIO(rom)
+    reader.seek(offset)
+    out = bytearray()
+
+    # Read implementation reference at:
+    # https://github.com/pret/pokecrystal/blob/3c813b0b4d82b39bf62185aceffb76fd6026c70b/tools/lzcompress.c
+
+    while True:
+        (command,) = reader.read(1)
+
+        if command == 0xFF:  # LZ_END
+            return bytes(out)
+
+        command_type = command >> 5
+        length = (command & 0x1F) + 1
+
+        if command_type == 7:  # LZ_LONG
+            command_type = (command & 0x1F) >> 2
+            length_high = (command & 3) << 8
+            (length_low,) = reader.read(1)
+            length = (length_high | length_low) + 1
+
+        if command_type == 0:  # LZ_LITERAL
+            literal = reader.read(length)
+            assert len(literal) == length
+            out.extend(literal)
+        elif command_type == 1:  # LZ_ITERATE
+            (repeated,) = reader.read(1)
+            out.extend((repeated,) * length)
+        elif command_type == 2:  # LZ_ALTERNATE
+            first, second = reader.read(2)
+            out.extend((first, second)[i & 1] for i in range(length))
+        elif command_type == 3:  # LZ_ZERO
+            out.extend(bytes(length))
+        elif command_type in (4, 5, 6):  # LZ_REPEAT, LZ_FLIP, LZ_REVERSE
+            (encoded_offset,) = reader.read(1)
+            if encoded_offset & 0x80:
+                source_offset = -((encoded_offset & 0x7F) + 1)
+                source = len(out) + source_offset
+            else:
+                source_high = encoded_offset << 8
+                (source_low,) = reader.read(1)
+                source = source_high | source_low
+
+            for i in range(length):
+                index = source - i if command_type == 6 else source + i
+                assert 0 <= index < len(out)
+                value = out[index]
+                byte = int(f"{value:08b}"[::-1], 2) if command_type == 5 else value
+                out.append(byte)
+        else:
+            raise ValueError(f"unknown command type: {command_type}")

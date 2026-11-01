@@ -2,18 +2,32 @@
 
 __all__ = ["get_support_spec", "render"]
 
-from importlib.resources import files
-from io import BytesIO
 from pathlib import Path
 
-from PIL import Image
-
 from ... import _dispatch as dispatch
-from ..._rendering import RenderedSprite, Rgb555ConversionMethod, require_supported, sbit_555
+from ..._color import Rgb555ConversionMethod, rgb555_white_to_rgb888
+from ..._image_decoding import read_binary_image, read_indexed_image
+from ..._image_encoding import (
+    encode_grayscale,
+    encode_indexed_rgb555,
+)
+from ..._image_ops import (
+    apply_transparency_mask,
+    convert_indexed_to_grayscale,
+    convert_indexed_to_grayscale_alpha,
+    pad_image,
+    recolorize_image,
+)
+from ..._palette import (
+    append_palette_color,
+    get_image_palette,
+    quantize_to_rgb555,
+    read_rgb555_2color_palette,
+)
+from ..._rendering import RenderedSprite, require_supported
+from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import PokemonCategory, PokemonSprite, Sprite, TrainerCategory, TrainerSprite
-from .._palette import build_palette, encode_dmg_grayscale, finalize_canvas_palette
-from ._trainer import render_trainer
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
@@ -50,90 +64,88 @@ def _(
     sprite: PokemonSprite,
     pokegold: Path,
     *,
-    japanese_variant: bool = False,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    no_added_transparency: bool = False,
-    no_added_padding: bool = False,
-    no_sgb_colors: bool = False,
+    japanese_variant: bool,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+    no_added_transparency: bool,
+    no_added_padding: bool,
+    no_sgb_colors: bool,
 ) -> RenderedSprite:
-    category = sprite.category
     pokemon = sprite.asset
-    species = {
-        "farfetchd": "farfetch_d",
-        "mr-mime": "mr__mime",
-    }.get(pokemon.species, pokemon.species.replace("-", "_"))
+
     if pokemon.species == "unown":
-        # The unown entry without a variant is the A form in the source data.
-        species = f"unown_{pokemon.variant or 'a'}"
-
-    source_dir = pokegold / "gfx" / "pokemon" / species
-    is_back = category.startswith("back-")
-    shiny = category.endswith("-shiny")
-
-    offset = (8, 8)
-    if is_back:
-        source_path = source_dir / "back.png"
+        species_src = pokegold / "gfx" / "pokemon" / f"unown_{pokemon.variant or 'a'}"
+        palette_src = pokegold / "gfx" / "pokemon" / "unown"
     else:
-        source_path = source_dir / "front_silver.png"
-        if not source_path.exists():
-            source_path = source_dir / "front.png"
-        offset = (0, 0)
+        aliases = {"farfetchd": "farfetch_d", "mr-mime": "mr__mime"}
+        sprite_stem = aliases.get(pokemon.species, pokemon.species.replace("-", "_"))
+        species_src = pokegold / "gfx" / "pokemon" / sprite_stem
+        palette_src = species_src
 
-    palette_path = source_dir / "shiny.pal"
-    if pokemon.species == "unown":
-        palette_path = source_dir.parent / "unown" / "shiny.pal"
-    mask_name = pokemon.slug
-    mask_category = "back" if is_back else "front"
-    mask_root = "silver-japanese" if japanese_variant else "silver"
-    mask_path = files("pokerender").joinpath(
-        "_data", "gen2-transparency-masks", mask_root, mask_category, f"{mask_name}.png"
-    )
-    # Japanese mask overrides are only needed where the regional silhouette changed.
-    if not mask_path.is_file() and japanese_variant:
-        mask_path = files("pokerender").joinpath(
-            "_data", "gen2-transparency-masks", "silver", mask_category, f"{mask_name}.png"
-        )
+    is_shiny = sprite.category in {PokemonCategory.FRONT_SHINY, PokemonCategory.BACK_SHINY}
+    is_back = sprite.category in {PokemonCategory.BACK_REGULAR, PokemonCategory.BACK_SHINY}
 
-    with Image.open(source_path) as source:
-        source.load()
-        if no_added_padding:
-            offset = (0, 0)
-        elif not is_back:
-            offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}.get(source.width)
-            if offset is None or source.width != source.height:
-                raise ValueError(f"unsupported front sprite dimensions: {source_path}")
+    if is_back:
+        source_path = species_src / "back.png"
+    elif (species_src / "front.png").exists():
+        source_path = species_src / "front.png"
+    else:
+        source_path = species_src / "front_silver.png"
 
-        mask = None
-        if not no_added_transparency:
-            with mask_path.open("rb") as mask_file, Image.open(mask_file) as mask_image:
-                mask_image.load()
-                if mask_image.size != source.size:
-                    raise ValueError(
-                        f"expected a {source.width}x{source.height} transparency mask: {mask_path}"
-                    )
-                mask = mask_image.copy()
+    palette_path = palette_src / "shiny.pal"
 
-        palette = build_palette(source, shiny, palette_path, rgb555_conversion_method)
-        canvas = source.copy() if no_added_padding else Image.new("P", (56, 56), 4)
-        canvas.putpalette(palette)
-        if not no_added_padding:
-            canvas.paste(source, offset)
-        if mask is not None:
-            canvas.paste(
-                4,
-                (offset[0], offset[1], offset[0] + source.width, offset[1] + source.height),
-                mask,
-            )
+    # See: https://tcrf.net/Pok%C3%A9mon_Gold_and_Silver/Version_Differences#Pok.C3.A9mon_Sprites
+    japanese_masks_back = {
+        "girafarig", "pichu", "pinsir", "politoed", "pupitar", "slugma", "sneasel", "sunkern",
+    }  # fmt: skip
 
-        finalize_canvas_palette(canvas, palette, mask is not None and canvas.histogram()[4] > 0)
-        if no_sgb_colors:
-            return RenderedSprite(encode_dmg_grayscale(canvas))
+    japanese_masks_front = {
+        "aipom", "donphan", "feraligatr", "jynx", "lanturn", "pichu", "slowpoke", "stantler",
+        "teddiursa",
+    }  # fmt: skip
 
-        output = BytesIO()
-        bit_detph = 2 if no_added_transparency else 4
-        canvas.save(output, format="PNG", bits=bit_detph, pnginfo=sbit_555(), compress_level=9)
+    source = read_indexed_image(source_path, drop_transparency=True)
 
-    return RenderedSprite(output.getvalue())
+    if is_shiny:
+        palette = read_rgb555_2color_palette(palette_path, rgb555_conversion_method)
+    else:
+        palette = quantize_to_rgb555(get_image_palette(source), rgb555_conversion_method)
+
+    if not no_added_transparency:
+        japanese_masks = japanese_masks_back if is_back else japanese_masks_front
+        is_japanese_sprite = japanese_variant and pokemon.slug in japanese_masks
+        gen2_masks = get_packaged_data() / "gen2-transparency-masks"
+        mask_set = "silver-japanese" if is_japanese_sprite else "silver"
+        mask_view = "back" if is_back else "front"
+        mask_path = gen2_masks / mask_set / mask_view / f"{pokemon.slug}.png"
+
+        white = rgb555_white_to_rgb888(rgb555_conversion_method)
+        palette = append_palette_color(palette, white)
+        mask = read_binary_image(mask_path)
+        source = apply_transparency_mask(source, mask, transparency_index=4)
+
+    if not no_added_padding:
+        offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
+        background = 0 if no_added_transparency else 4
+        source = pad_image(source, size=(56, 56), offset=offset, background=background)
+
+    if not no_sgb_colors:
+        source = recolorize_image(source, palette)
+    elif no_added_transparency:
+        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
+    else:
+        source = convert_indexed_to_grayscale_alpha(source, mapping=[3, 2, 1, 0], alpha=3)
+
+    match no_sgb_colors, no_added_transparency:
+        case True, True:
+            png_bytes = encode_grayscale(source, bits=2)
+        case True, False:
+            png_bytes = encode_grayscale(source, bits=8)
+        case False, True:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case False, False:
+            png_bytes = encode_indexed_rgb555(source, bits=4)
+
+    return RenderedSprite(png_bytes)
 
 
 @dispatch.register(render)
@@ -141,12 +153,44 @@ def _(
     sprite: TrainerSprite,
     pokegold: Path,
     *,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    no_sgb_colors: bool = False,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+    no_sgb_colors: bool,
 ) -> RenderedSprite:
-    return render_trainer(
-        sprite,
-        pokegold / "gfx" / "trainers",
-        rgb555_conversion_method,
-        no_sgb_colors=no_sgb_colors,
-    )
+    aliases = {
+        "black-belt": "blackbelt_t",
+        "ethan": "cal",
+        "cool-trainer-f": "cooltrainer_f",
+        "cool-trainer-m": "cooltrainer_m",
+        "fisherman": "fisher",
+        "lance": "champion",
+        "professor-oak": "oak",
+        "psychic-m": "psychic_t",
+        "rocket-grunt-f": "grunt_f",
+        "rocket-grunt-m": "grunt_m",
+        "school-kid-m": "schoolboy",
+        "silver": "rival1",
+        "silver-early": "rival1",
+        "silver-late": "rival2",
+    }
+
+    # See: https://tcrf.net/Pok%C3%A9mon_Gold_and_Silver/Version_Differences#Trainer_Sprites
+
+    sprite_stem = aliases.get(sprite.asset.slug, sprite.asset.slug.replace("-", "_"))
+
+    trainer_dir = pokegold / "gfx" / "trainers"
+    source_path = trainer_dir / f"{sprite_stem}.png"
+
+    source = read_indexed_image(source_path, drop_transparency=True)
+
+    palette = quantize_to_rgb555(get_image_palette(source), rgb555_conversion_method)
+
+    if not no_sgb_colors:
+        source = recolorize_image(source, palette)
+
+    if no_sgb_colors:
+        grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
+        png_bytes = encode_grayscale(grayscale, bits=2)
+    else:
+        png_bytes = encode_indexed_rgb555(source, bits=2)
+
+    return RenderedSprite(png_bytes)

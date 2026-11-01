@@ -2,19 +2,14 @@
 
 __all__ = ["get_support_spec", "render"]
 
-from io import BytesIO
 from pathlib import Path
 
-from PIL import Image
-
 from ... import _dispatch as dispatch
-from ..._rendering import (
-    RenderedSprite,
-    Rgb555ConversionMethod,
-    require_supported,
-    rgb555_to_rgb888,
-    sbit_555,
-)
+from ..._color import Rgb555ConversionMethod, rgb555_to_rgb888
+from ..._image_encoding import encode_grayscale, encode_indexed_rgb555
+from ..._image_ops import convert_indexed_to_grayscale, pad_image, recolorize_image
+from ..._palette import decode_rgb555_2color_palette, get_palette_color, replace_palette_color
+from ..._rendering import RenderedSprite, require_supported
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import (
     PokemonCategory,
@@ -23,34 +18,16 @@ from ...assets import (
     TrainerCategory,
     TrainerSprite,
 )
-from ._rom_decoding import get_species, get_trainers, read_pokemon_sprite, read_trainer_sprite
-
-
-def _trainer_source_names() -> dict[str, str]:
-    """Return trainer filename overrides for names that differ from their slugs."""
-    return {
-        "ethan": "cal",
-        "fisherman": "fisher",
-        "professor-oak": "oak",
-        "school-kid-m": "schoolboy",
-        "black-belt": "blackbelt_t",
-        "cool-trainer-f": "cooltrainer_f",
-        "cool-trainer-m": "cooltrainer_m",
-        "lance": "champion",
-        "psychic-m": "psychic_t",
-        "rocket-grunt-f": "grunt_f",
-        "rocket-grunt-m": "grunt_m",
-        "agatha": "koga",
-        "blaine-placeholder": "executive_f",
-        "engineer": "rival2",
-        "giovanni": "will",
-        "kurt": "scientist",
-        "lorelei": "karen",
-        "silver": "rival1",
-        "soldier": "boarder",
-        "sportsman": "executive_m",
-        "teacher-m": "skier",
-    }
+from ._rom_decoding import (
+    decode_sprite_image,
+    extract_pokemon_palette,
+    extract_species_sprite,
+    extract_trainer_palette,
+    extract_trainer_sprite,
+    extract_unown_sprite,
+    get_species_index,
+    get_trainer_index,
+)
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
@@ -93,19 +70,6 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     )
 
 
-def _sprite_pixels(tiles: bytes, width_tiles: int, height_tiles: int) -> bytes:
-    """Convert the ROM's vertically stored 2bpp tiles to row-major pixels."""
-    width, height = width_tiles * 8, height_tiles * 8
-    pixels = bytearray(width * height)
-    for y in range(height):
-        for x in range(width):
-            tile = (x // 8) * height_tiles + (y // 8)
-            low, high = tiles[tile * 16 + (y & 7) * 2 : tile * 16 + (y & 7) * 2 + 2]
-            bit = 7 - (x & 7)
-            pixels[y * width + x] = ((low >> bit) & 1) | (((high >> bit) & 1) << 1)
-    return bytes(pixels)
-
-
 @require_supported(get_support_spec)
 @dispatch.declare
 def render(
@@ -113,7 +77,7 @@ def render(
     pokesilver_spaceworld: Path,
     silver_sw99_gbc: Path,
     *,
-    sgb_color: bool = False,
+    no_sgb_colors: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_padding: bool = False,
     no_fixed_palette: bool = False,
@@ -128,69 +92,53 @@ def _(
     pokesilver_spaceworld: Path,
     silver_sw99_gbc: Path,
     *,
-    sgb_color: bool = False,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    no_added_padding: bool = False,
-    no_fixed_palette: bool = False,
+    no_sgb_colors: bool,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+    no_added_padding: bool,
+    no_fixed_palette: bool,
 ) -> RenderedSprite:
-    """Render one decoded Pokémon sprite with its regular or shiny palette."""
-    is_back = sprite.category in (
-        PokemonCategory.BACK_REGULAR,
-        PokemonCategory.BACK_SHINY,
-    )
-    shiny = sprite.category in (PokemonCategory.FRONT_SHINY, PokemonCategory.BACK_SHINY)
-    tiles, width_tiles, height_tiles, palette = read_pokemon_sprite(
-        silver_sw99_gbc.read_bytes(),
-        get_species(pokesilver_spaceworld),
-        sprite.asset.species,
-        sprite.asset.variant,
-        is_back=is_back,
-        shiny=shiny,
-        no_fixed_palette=no_fixed_palette,
-    )
-    size = (width_tiles * 8, height_tiles * 8)
-    mode = "P" if sgb_color else "L"
-    image = Image.frombytes(mode, size, _sprite_pixels(tiles, width_tiles, height_tiles))
-    rgb_palette = (
-        bytes(
-            channel
-            for color in palette
-            for channel in rgb555_to_rgb888(color, rgb555_conversion_method)
-        )
-        if sgb_color
-        else None
-    )
+    species = sprite.asset.species
+    aliases = {
+        "farfetchd": "farfetch_d",
+        "mr-mime": "mr__mime",
+    }
+    sprite_stem = aliases.get(species, species.replace("-", "_"))
 
-    if rgb_palette is not None:
-        image.putpalette(rgb_palette)
+    is_back = sprite.category in {PokemonCategory.BACK_REGULAR, PokemonCategory.BACK_SHINY}
+    is_shiny = sprite.category in {PokemonCategory.FRONT_SHINY, PokemonCategory.BACK_SHINY}
+
+    rom = silver_sw99_gbc.read_bytes()
+    species_index = get_species_index(pokesilver_spaceworld, sprite_stem)
+
+    if species == "unown":
+        letter = sprite.asset.variant or "a"
+        tiles, width, height = extract_unown_sprite(rom, species_index, letter, is_back=is_back)
     else:
-        image = image.point([255, 170, 85, 0] + [0] * 252)
+        tiles, width, height = extract_species_sprite(rom, species_index, is_back=is_back)
+
+    source = decode_sprite_image(tiles, width, height)
 
     if not no_added_padding:
-        if is_back:
-            offset = (8, 8)
-        else:
-            offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}.get(image.width)
-            if offset is None or image.width != image.height:
-                raise ValueError(f"unsupported front sprite dimensions: {image.size}")
-        canvas = Image.new(mode, (56, 56), 0 if sgb_color else 255)
-        if rgb_palette is not None:
-            canvas.putpalette(rgb_palette)
-        canvas.paste(image, offset)
-        image = canvas
+        offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
+        source = pad_image(source, size=(56, 56), offset=offset, background=0)
 
-    output = BytesIO()
-    if sgb_color:
-        image.save(
-            output,
-            format="PNG",
-            pnginfo=sbit_555(),
-            bits=2,
-            compress_level=9,
-        )
+    if no_sgb_colors:
+        grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
+        png_bytes = encode_grayscale(grayscale, bits=2)
     else:
-        image.save(output, format="PNG", bits=2, compress_level=9)
-    return RenderedSprite(output.getvalue())
+        palette_data = extract_pokemon_palette(rom, species_index, shiny=is_shiny)
+        palette = decode_rgb555_2color_palette(palette_data, rgb555_conversion_method)
+
+        if species == "chansey" and is_shiny and not no_fixed_palette:
+            darker_pink = get_palette_color(palette, color_index=1)
+            fixed_pink = rgb555_to_rgb888((27, 19, 23), rgb555_conversion_method)
+            palette = replace_palette_color(palette, color_index=1, color=fixed_pink)
+            palette = replace_palette_color(palette, color_index=2, color=darker_pink)
+
+        source = recolorize_image(source, palette)
+        png_bytes = encode_indexed_rgb555(source, bits=2)
+
+    return RenderedSprite(png_bytes)
 
 
 @dispatch.register(render)
@@ -199,41 +147,50 @@ def _(
     pokesilver_spaceworld: Path,
     silver_sw99_gbc: Path,
     *,
-    sgb_color: bool = False,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    no_added_padding: bool = False,
+    no_sgb_colors: bool,
+    rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    """Render one 56x56 Silver Spaceworld trainer portrait."""
-    trainer_name = _trainer_source_names().get(
-        sprite.asset.slug, sprite.asset.slug.replace("-", "_")
-    )
-    tiles, palette = read_trainer_sprite(
-        silver_sw99_gbc.read_bytes(),
-        get_trainers(pokesilver_spaceworld),
-        trainer_name,
-    )
-    mode = "P" if sgb_color else "L"
-    image = Image.frombytes(mode, (56, 56), _sprite_pixels(tiles, 7, 7))
-    if sgb_color:
-        image.putpalette(
-            bytes(
-                channel
-                for color in palette
-                for channel in rgb555_to_rgb888(color, rgb555_conversion_method)
-            )
-        )
-    else:
-        image = image.point([255, 170, 85, 0] + [0] * 252)
+    aliases = {
+        "ethan": "cal",
+        "fisherman": "fisher",
+        "professor-oak": "oak",
+        "school-kid-m": "schoolboy",
+        "black-belt": "blackbelt_t",
+        "cool-trainer-f": "cooltrainer_f",
+        "cool-trainer-m": "cooltrainer_m",
+        "lance": "champion",
+        "psychic-m": "psychic_t",
+        "rocket-grunt-f": "grunt_f",
+        "rocket-grunt-m": "grunt_m",
+        "agatha": "koga",
+        "blaine-placeholder": "executive_f",
+        "engineer": "rival2",
+        "giovanni": "will",
+        "kurt": "scientist",
+        "lorelei": "karen",
+        "silver": "rival1",
+        "soldier": "boarder",
+        "sportsman": "executive_m",
+        "teacher-m": "skier",
+    }
 
-    output = BytesIO()
-    if sgb_color:
-        image.save(
-            output,
-            format="PNG",
-            pnginfo=sbit_555(),
-            bits=2,
-            compress_level=9,
-        )
+    sprite_stem = aliases.get(sprite.asset.slug, sprite.asset.slug.replace("-", "_"))
+
+    trainer_index = get_trainer_index(pokesilver_spaceworld, sprite_stem, "silver")
+
+    rom = silver_sw99_gbc.read_bytes()
+    tiles = extract_trainer_sprite(rom, trainer_index)
+    source = decode_sprite_image(tiles, 7, 7)
+
+    if not no_sgb_colors:
+        palette_data = extract_trainer_palette(rom, trainer_index)
+        palette = decode_rgb555_2color_palette(palette_data, rgb555_conversion_method)
+        source = recolorize_image(source, palette)
+
+    if no_sgb_colors:
+        grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
+        png_bytes = encode_grayscale(grayscale, bits=2)
     else:
-        image.save(output, format="PNG", bits=2, compress_level=9)
-    return RenderedSprite(output.getvalue())
+        png_bytes = encode_indexed_rgb555(source, bits=2)
+
+    return RenderedSprite(png_bytes)
