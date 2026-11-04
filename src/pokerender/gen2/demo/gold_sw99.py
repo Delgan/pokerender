@@ -40,16 +40,50 @@ def _trainer_source_names() -> dict[str, str]:
         "psychic-m": "psychic_t",
         "rocket-grunt-f": "grunt_f",
         "rocket-grunt-m": "grunt_m",
+        "agatha": "koga",
+        "blaine-placeholder": "executive_f",
+        "engineer": "rival2",
+        "giovanni": "will",
+        "kurt": "scientist",
+        "lorelei": "karen",
         "silver": "rival1",
-        "silver-early": "rival1",
-        "silver-late": "rival2",
+        "soldier": "boarder",
+        "sportsman": "executive_m",
+        "teacher-m": "skier",
     }
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
     pokemon_set = PokemonSet(gen=2)
-    trainer_set = TrainerSet(gen=2, exclude=("kris", "mysticalman"))
+    trainer_set = TrainerSet(
+        gen=2,
+        exclude=(
+            "boarder",
+            "will",
+            "karen",
+            "koga",
+            "scientist",
+            "skier",
+            "silver-early",
+            "silver-late",
+            "executive-f",
+            "executive-m",
+            "kris",
+            "mysticalman",
+        ),
+        include=(
+            "agatha",
+            "blaine-placeholder",
+            "engineer",
+            "giovanni",
+            "kurt",
+            "lorelei",
+            "soldier",
+            "sportsman",
+            "teacher-m",
+        ),
+    )
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
