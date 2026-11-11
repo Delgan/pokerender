@@ -9,7 +9,15 @@ from typing import assert_never
 from rich.progress import Progress
 
 from ._downloader import download_archive
-from ._errors import SourceResolutionError
+
+
+class SourceResolutionError(RuntimeError):
+    """A game source could not be resolved."""
+
+    def __init__(self, source: str, detail: str) -> None:
+        self.source = source
+        self.detail = detail
+        super().__init__(f"{source}: {detail}")
 
 
 class Source(Enum):

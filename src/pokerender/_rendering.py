@@ -9,9 +9,13 @@ from typing import Concatenate
 from PIL import Image
 from PIL.Image import Image as PILImage
 
-from ._errors import SpriteUnavailableError
 from ._support import SupportSpec
 from .assets import Sprite
+
+
+class SpriteUnavailableError(ValueError):
+    """The requested sprite is not present in the selected game version."""
+
 
 type SupportedRenderer[S: Sprite, **P, R] = Callable[Concatenate[S, P], R]
 

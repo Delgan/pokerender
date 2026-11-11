@@ -8,11 +8,10 @@ from rich.progress import Progress
 
 from . import gen1, gen2, gen3
 from ._color import Rgb555ConversionMethod
-from ._errors import SourceResolutionError
 from ._planning import RenderTask
 from ._registry import RendererVersion
 from ._rendering import RenderedSprite
-from ._sources import Source, resolve_source
+from ._sources import Source, SourceResolutionError, resolve_source
 
 
 def _sources_for(version: RendererVersion, japanese_variant: bool) -> tuple[Source, ...]:

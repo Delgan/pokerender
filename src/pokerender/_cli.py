@@ -10,7 +10,6 @@ from rich.console import Console
 from ._cli_display import show_catalog, show_tree
 from ._color import Rgb555ConversionMethod
 from ._downloader import clear_cache
-from ._errors import SourceResolutionError
 from ._pipeline import run
 from ._planning import (
     RenderTask,
@@ -29,7 +28,7 @@ from ._planning import (
 )
 from ._progress import create_progress
 from ._registry import RendererGeneration, RendererSeries, RendererVersion
-from ._sources import Source, prefetch_all_sources
+from ._sources import Source, SourceResolutionError, prefetch_all_sources
 from .assets import AssetFamily, SpriteCategory
 from .catalog import Catalog, load_catalog
 
