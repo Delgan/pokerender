@@ -56,8 +56,24 @@ def _shared_folder_files(first: Path, second: Path) -> tuple[dict[Path, Path], d
     )
 
 
+def _low_bit_grayscale_transparency(image: Image.Image) -> int | None:
+    """Return the 8-bit transparency key Pillow fails to scale for low-bit grayscale ONGs."""
+    transparency = image.info.get("transparency")
+    if image.format != "PNG" or image.mode != "L" or not isinstance(transparency, int):
+        return None
+
+    tiles = getattr(image, "tile", ())
+    rawmode = tiles[0].args if tiles else None
+    if rawmode not in {"L;2", "L;4"}:
+        return None
+
+    bit_depth = int(rawmode.removeprefix("L;"))
+    return transparency * 255 // ((1 << bit_depth) - 1)
+
+
 def _visible_rgba(image: Image.Image) -> bytes:
     """Return RGBA pixels with RGB data normalized for transparent pixels."""
+    transparent_gray = _low_bit_grayscale_transparency(image)
     rgba = image.convert("RGBA")
     try:
         data = bytearray(rgba.tobytes())
@@ -65,15 +81,14 @@ def _visible_rgba(image: Image.Image) -> bytes:
         rgba.close()
 
     for offset in range(0, len(data), 4):
-        if data[offset + 3] == 0:
-            data[offset : offset + 3] = b"\0\0\0"
+        if data[offset + 3] == 0 or data[offset] == transparent_gray:
+            data[offset : offset + 4] = b"\0\0\0\0"
     return bytes(data)
 
 
 def _visual_digest(path: Path) -> bytes:
     """Return a digest of the decoded visible RGBA pixels in an image."""
     with Image.open(path) as image:
-        image.load()
         payload = (
             image.width.to_bytes(4, "big") + image.height.to_bytes(4, "big") + _visible_rgba(image)
         )
