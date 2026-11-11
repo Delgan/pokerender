@@ -11,15 +11,6 @@ from rich.progress import Progress
 from ._downloader import download_archive
 
 
-class SourceResolutionError(RuntimeError):
-    """A game source could not be resolved."""
-
-    def __init__(self, source: str, detail: str) -> None:
-        self.source = source
-        self.detail = detail
-        super().__init__(f"{source}: {detail}")
-
-
 class Source(Enum):
     """Identities for sources used by renderer versions."""
 
@@ -57,6 +48,16 @@ class _LocalRom:
 
     name: str
     sha256: str
+
+
+class SourceResolutionError(RuntimeError):
+    """A game source could not be resolved."""
+
+    def __init__(self, source: Source, title: str, detail: str) -> None:
+        self.source = source
+        self.title = title
+        self.detail = detail
+        super().__init__(f"{title}: {detail}")
 
 
 def _source_spec(source: Source) -> _GithubRepo | _LocalRom:
@@ -180,7 +181,7 @@ def _resolve_github_repo(
 def _resolve_local_rom(spec: _LocalRom, source_path: Path | None) -> Path:
     """Verify and return a user-provided local ROM."""
     if source_path is None:
-        raise ValueError("a local ROM path is required to render these sprites")
+        raise ValueError(f"a local path to the ROM {spec.name!r} is required")
     if not source_path.is_file():
         raise ValueError(f"ROM path is not a file: {source_path}")
     with source_path.open("rb") as rom:
@@ -201,26 +202,29 @@ def resolve_source(
 ) -> Path:
     """Resolve a source, downloading repositories or verifying local ROMs."""
     spec = _source_spec(source)
-    try:
-        match spec:
-            case _GithubRepo():
+    match spec:
+        case _GithubRepo():
+            try:
                 return _resolve_github_repo(spec, source_path, progress, show_cached)
-            case _LocalRom():
+            except Exception as error:
+                raise SourceResolutionError(source, spec.repository, str(error)) from error
+        case _LocalRom():
+            try:
                 return _resolve_local_rom(spec, source_path)
-    except Exception as error:
-        raise SourceResolutionError(source.name.lower(), str(error)) from error
+            except Exception as error:
+                raise SourceResolutionError(source, spec.name, str(error)) from error
 
 
 def prefetch_all_sources(progress: Progress) -> list[SourceResolutionError]:
     """Download every remote game source and return any failures."""
     failures = []
     for source in Source:
-        try:
-            match _source_spec(source):
-                case _LocalRom():
-                    continue
-                case _GithubRepo():
+        match _source_spec(source):
+            case _LocalRom():
+                continue
+            case _GithubRepo():
+                try:
                     resolve_source(source, progress, show_cached=True)
-        except SourceResolutionError as error:
-            failures.append(error)
+                except SourceResolutionError as error:
+                    failures.append(error)
     return failures

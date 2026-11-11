@@ -9,7 +9,7 @@ from rich.progress import Progress
 from . import gen1, gen2, gen3
 from ._color import Rgb555ConversionMethod
 from ._planning import RenderTask
-from ._registry import RendererVersion
+from ._registry import RendererVersion, get_renderer_info
 from ._rendering import RenderedSprite
 from ._sources import Source, SourceResolutionError, resolve_source
 
@@ -212,39 +212,54 @@ def run(
 ) -> list[SourceResolutionError]:
     """Resolve sources before executing available tasks sequentially."""
     task_list = list(tasks)
-    overrides = source_overrides or {}
-    sources: dict[Source, Path] = {}
 
     if not task_list:
         return []
 
-    required_sources = {
-        source for task in task_list for source in _sources_for(task.version, japanese_variant)
-    }
+    sources_by_version: dict[RendererVersion, tuple[Source, ...]] = {}
+    for task in task_list:
+        if task.version in sources_by_version:
+            continue
+        sources_by_version[task.version] = _sources_for(task.version, japanese_variant)
+
+    unique_sources = {source for sources in sources_by_version.values() for source in sources}
+
+    overrides = source_overrides or {}
+    resolved_sources: dict[Source, Path | SourceResolutionError] = {}
 
     source_task = progress.add_task(
-        "Preparing game data", total=len(required_sources), kind="source", status=""
+        "Preparing game data", total=len(unique_sources), kind="source", status=""
     )
 
-    source_errors = []
-    for source in required_sources:
+    for source in unique_sources:
+        source_path = overrides.get(source)
         try:
-            source_path = overrides.get(source)
-            sources[source] = resolve_source(source, progress, source_path=source_path)
+            resolved_sources[source] = resolve_source(source, progress, source_path=source_path)
         except SourceResolutionError as error:
-            source_errors.append(error)
+            resolved_sources[source] = error
         progress.advance(source_task)
 
-    status = "[yellow]PARTIAL[/yellow]" if source_errors else "[green]OK[/green]"
+    unavailable_versions: set[RendererVersion] = set()
+    source_paths: dict[Source, Path] = {}
+    render_errors: list[SourceResolutionError] = []
+    for version, sources in sources_by_version.items():
+        info = get_renderer_info(version)
+        slug = f"{info.generation}/{info.series}/{version}"
+        for source in sources:
+            result = resolved_sources[source]
+            if isinstance(result, SourceResolutionError):
+                unavailable_versions.add(version)
+                render_errors.append(SourceResolutionError(result.source, slug, result.detail))
+            elif source not in source_paths:
+                source_paths[source] = result
+
+    status = "[yellow]PARTIAL[/yellow]" if render_errors else "[green]OK[/green]"
     progress.update(source_task, status=status)
 
-    render_tasks = [
-        task
-        for task in task_list
-        if all(source in sources for source in _sources_for(task.version, japanese_variant))
-    ]
+    render_tasks = [task for task in task_list if task.version not in unavailable_versions]
+
     if not render_tasks:
-        return source_errors
+        return render_errors
 
     render_task = progress.add_task(
         "Rendering sprites", total=len(render_tasks), kind="render", status=""
@@ -254,7 +269,7 @@ def run(
         destination = _destination(task, output, strip_components, output_as_file)
         result = _render_one(
             task,
-            sources,
+            source_paths,
             japanese_variant,
             no_animation,
             rgb555_conversion_method,
@@ -268,4 +283,4 @@ def run(
         progress.advance(render_task)
 
     progress.update(render_task, status="[green]OK[/green]")
-    return source_errors
+    return render_errors

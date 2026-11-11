@@ -65,7 +65,7 @@ def _echo_source_errors(
     click.echo(f"{click.style(f'{severity}: ', fg=color, bold=True)}{summary}", err=True)
     for error in errors:
         detail = " ".join(error.detail.split())
-        click.echo(f"  - {click.style(error.source, bold=True)}: {detail}", err=True)
+        click.echo(f"  - {click.style(error.title, bold=True)}: {detail}", err=True)
 
 
 def _run_planner(
