@@ -102,7 +102,8 @@ def _animation_durations(path: Path) -> tuple[Fraction, ...] | None:
             return None
 
         durations: list[Fraction] = []
-        for frame in range(getattr(image, "n_frames", 1)):
+        first_frame = 1 if image.info.get("default_image", False) else 0
+        for frame in range(first_frame, getattr(image, "n_frames", 1)):
             image.seek(frame)
             duration = image.info.get("duration")
             if duration is None:

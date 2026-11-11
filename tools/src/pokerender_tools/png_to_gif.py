@@ -41,7 +41,8 @@ def _convert(source: Path, destination: Path) -> None:
     with Image.open(source) as image:
         frames: list[Image.Image] = []
         durations: list[int] = []
-        for frame_number in range(getattr(image, "n_frames", 1)):
+        first_frame = 1 if image.info.get("default_image", False) else 0
+        for frame_number in range(first_frame, getattr(image, "n_frames", 1)):
             image.seek(frame_number)
             frames.append(image.convert("RGBA"))
             # GIF stores delays in centiseconds; round to the nearest 10 ms.

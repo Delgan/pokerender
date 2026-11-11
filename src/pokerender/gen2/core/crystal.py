@@ -161,14 +161,16 @@ def _(
         else:
             poses[i] = convert_indexed_to_grayscale_transparency(poses[i], mapping=[3, 2, 1, 0])
 
+    # Pose #0 is the static default image, stored separately from the animation frames.
+    # This is because the animation does not always starts with this pose.
+    default_pose = poses[0]
+
     if is_animated:
         # The animation is split in two files whose in-game usage is contextual.
         # For example, the "IDLE" one is not played during a battle.
         # The animation is played in its entirety on the status screen.
         # The pose #0 is displayed in-game for 18 frames as a transition between the two parts.
         # We add a final duration of 60 frames to allow a "pause" before the APNG restarts.
-        # Note that pose #0 is NOT always the first frame to be displayed.
-        # Maybe it's possible to configure the APNG to fallback to frame #0 for static mode?
         # Also, we measure durations as 1/60-second of game frames. This is not the most accurate,
         # but that makes the APNG data self-comprehensible. Since "perfect timings" are impossible
         # anyway (not representable in APNG), this is a pragmatic trade-off.
@@ -181,13 +183,13 @@ def _(
 
         match no_sgb_colors, no_added_transparency:
             case True, True:
-                png_bytes = encode_animated_grayscale_l2(frames, durations, bits=2)
+                png_bytes = encode_animated_grayscale_l2(default_pose, frames, durations, bits=2)
             case True, False:
-                png_bytes = encode_animated_grayscale_l2(frames, durations, bits=4)
+                png_bytes = encode_animated_grayscale_l2(default_pose, frames, durations, bits=4)
             case False, True:
-                png_bytes = encode_animated_indexed_rgb555(frames, durations, bits=2)
+                png_bytes = encode_animated_indexed_rgb555(default_pose, frames, durations, bits=2)
             case False, False:
-                png_bytes = encode_animated_indexed_rgb555(frames, durations, bits=4)
+                png_bytes = encode_animated_indexed_rgb555(default_pose, frames, durations, bits=4)
     else:
         # There are actually three ways to consider adding transparency to our grayscale image:
         # - using alpha channel paired with 8-bit grayscale levels in the data (color type 4) ;
@@ -205,13 +207,13 @@ def _(
         # transparency, but the benefits are not clear and doing so would be inconsistent with GEN3.
         match no_sgb_colors, no_added_transparency:
             case True, True:
-                png_bytes = encode_grayscale_l2(poses[0], bits=2)
+                png_bytes = encode_grayscale_l2(default_pose, bits=2)
             case True, False:
-                png_bytes = encode_grayscale_l2(poses[0], bits=4)
+                png_bytes = encode_grayscale_l2(default_pose, bits=4)
             case False, True:
-                png_bytes = encode_indexed_rgb555(poses[0], bits=2)
+                png_bytes = encode_indexed_rgb555(default_pose, bits=2)
             case False, False:
-                png_bytes = encode_indexed_rgb555(poses[0], bits=4)
+                png_bytes = encode_indexed_rgb555(default_pose, bits=4)
 
     return RenderedSprite(png_bytes)
 
