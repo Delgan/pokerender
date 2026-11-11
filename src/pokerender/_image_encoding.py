@@ -17,18 +17,14 @@ def encode_indexed_rgb555(image: Image, *, bits: int) -> bytes:
     return output.getvalue()
 
 
-def encode_grayscale_l2a1(image: Image, *, bits: int) -> bytes:
-    """Encode image as grayscale PNG (2-bit luminance + 1-bit alpha)."""
-    assert image.mode in {"L", "LA"}
-    assert image.mode != "LA" or bits == 8
-    # Pillow packs the N lowest bits when saving and expands samples to 8-bit when loading.
-    # On save, it does **not** scale and round 8-bit luminance to the PNG sample range.
-    # When working with expanded grayscale images, we must make sure the values stay correct.
+def encode_grayscale_l2(image: Image, *, bits: int) -> bytes:
+    """Encode image as grayscale PNG (2-bit luminance)."""
+    assert image.mode == "L"
     scale = 255 // ((1 << bits) - 1)
     assert all(value % scale == 0 for value in image.tobytes())
-    assert image.info.get("transparency", 0) % scale == 0
+    assert image.info.get("transparency", 1) == 1
     output = BytesIO()
-    pnginfo = _sbit(2, 1) if image.mode == "LA" else None
+    pnginfo = _sbit(2) if bits > 2 else None
     image.save(output, format="PNG", bits=bits, pnginfo=pnginfo, compress_level=9)
     return output.getvalue()
 
@@ -49,12 +45,16 @@ def encode_animated_indexed_rgb555(
     return _encode_animated_png(frames, durations, bits=bits, pnginfo=_sbit(5, 5, 5))
 
 
-def encode_animated_grayscale_l2a1(
+def encode_animated_grayscale_l2(
     frames: list[Image], durations: list[tuple[int, int]], *, bits: int
 ) -> bytes:
-    """Encode frames and fractional durations as grayscale APNG (2-bit luminance + 1-bit alpha)."""
-    assert all(frame.mode in {"L", "LA"} for frame in frames)
-    return _encode_animated_png(frames, durations, bits=bits)
+    """Encode frames and fractional durations as grayscale APNG (2-bit luminance)."""
+    assert all(frame.mode == "L" for frame in frames)
+    scale = 255 // ((1 << bits) - 1)
+    assert all(all(value % scale == 0 for value in frame.tobytes()) for frame in frames)
+    assert all(frame.info.get("transparency", 1) == 1 for frame in frames)
+    pnginfo = _sbit(2) if bits > 2 else None
+    return _encode_animated_png(frames, durations, bits=bits, pnginfo=pnginfo)
 
 
 def _sbit(*bits: int) -> PngInfo:

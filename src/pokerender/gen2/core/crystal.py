@@ -8,9 +8,9 @@ from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod, rgb555_white_to_rgb888
 from ..._image_decoding import read_binary_image, read_grayscale_image, read_indexed_image
 from ..._image_encoding import (
-    encode_animated_grayscale_l2a1,
+    encode_animated_grayscale_l2,
     encode_animated_indexed_rgb555,
-    encode_grayscale_l2a1,
+    encode_grayscale_l2,
     encode_indexed_rgb555,
 )
 from ..._image_ops import (
@@ -18,7 +18,7 @@ from ..._image_ops import (
     apply_transparency_mask,
     convert_grayscale_to_indexed,
     convert_indexed_to_grayscale,
-    convert_indexed_to_grayscale_alpha,
+    convert_indexed_to_grayscale_transparency,
     pad_image,
     recolorize_image,
     split_stacked_frames,
@@ -159,7 +159,7 @@ def _(
         elif no_added_transparency:
             poses[i] = convert_indexed_to_grayscale(poses[i], mapping=[3, 2, 1, 0])
         else:
-            poses[i] = convert_indexed_to_grayscale_alpha(poses[i], mapping=[3, 2, 1, 0], alpha=3)
+            poses[i] = convert_indexed_to_grayscale_transparency(poses[i], mapping=[3, 2, 1, 0])
 
     if is_animated:
         # The animation is split in two files whose in-game usage is contextual.
@@ -181,9 +181,9 @@ def _(
 
         match no_sgb_colors, no_added_transparency:
             case True, True:
-                png_bytes = encode_animated_grayscale_l2a1(frames, durations, bits=2)
+                png_bytes = encode_animated_grayscale_l2(frames, durations, bits=2)
             case True, False:
-                png_bytes = encode_animated_grayscale_l2a1(frames, durations, bits=8)
+                png_bytes = encode_animated_grayscale_l2(frames, durations, bits=4)
             case False, True:
                 png_bytes = encode_animated_indexed_rgb555(frames, durations, bits=2)
             case False, False:
@@ -193,7 +193,8 @@ def _(
         # - using alpha channel paired with 8-bit grayscale levels in the data (color type 4) ;
         # - using `tRNS` chunk with a unused 4-bit grayscale level in the data (color type 0) ;
         # - using `tRNS` chunk with 4-bit indexed RGB colors (color type 3).
-        # Here we chose the first option but we may want to change.
+        # Here we chose the second option because it's semantically close to what we are doing for
+        # RGB555 sprites and happens to make the implementation more straightforward.
         # In-game uses a mode which does not exist in PNG: indexed grayscale.
         # All PNG options have trade-offs: indexed palettes are RGB and thus not representative of
         # the grayscale game source ; grayscale images are 1-channel but lose the in-game indexing
@@ -204,9 +205,9 @@ def _(
         # transparency, but the benefits are not clear and doing so would be inconsistent with GEN3.
         match no_sgb_colors, no_added_transparency:
             case True, True:
-                png_bytes = encode_grayscale_l2a1(poses[0], bits=2)
+                png_bytes = encode_grayscale_l2(poses[0], bits=2)
             case True, False:
-                png_bytes = encode_grayscale_l2a1(poses[0], bits=8)
+                png_bytes = encode_grayscale_l2(poses[0], bits=4)
             case False, True:
                 png_bytes = encode_indexed_rgb555(poses[0], bits=2)
             case False, False:
@@ -266,7 +267,7 @@ def _(
         png_bytes = encode_indexed_rgb555(source, bits=2)
     else:
         grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale_l2a1(grayscale, bits=2)
+        png_bytes = encode_grayscale_l2(grayscale, bits=2)
 
     return RenderedSprite(png_bytes)
 

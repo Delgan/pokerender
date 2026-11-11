@@ -88,16 +88,13 @@ def convert_indexed_to_grayscale(image: Image, *, mapping: Sequence[int]) -> Ima
     return image.point(lut, mode="L")
 
 
-def convert_indexed_to_grayscale_alpha(
-    image: Image, *, mapping: Sequence[int], alpha: int
-) -> Image:
-    """Return a grayscale+alpha image with levels mapped from indices (palette is ignored)."""
+def convert_indexed_to_grayscale_transparency(image: Image, *, mapping: Sequence[int]) -> Image:
+    """Return a transparent grayscale image with levels mapped from indices (palette is ignored)."""
     assert image.mode == "P"
     assert "transparency" in image.info
     num_levels = len(mapping)
-    assert num_levels in {2**2, 2**4, 2**8}
+    assert num_levels in {2**2, 2**4}
     assert set(mapping) == set(range(num_levels))
-    assert 0 <= alpha < num_levels
     scale = 255 // (num_levels - 1)
     scaled_values = [level * scale for level in range(num_levels)]
     transparency_index = image.info["transparency"]
@@ -105,10 +102,8 @@ def convert_indexed_to_grayscale_alpha(
     lut = [0] * 256
     for grayscale, index in zip(scaled_values, mapping, strict=True):
         lut[index] = grayscale
-    lut[transparency_index] = alpha * scale
+    lut[transparency_index] = 255 // (num_levels**2 - 1)
     result = image.point(lut, mode="L")
-    result.info.pop("transparency")
-    alpha_lut = [255] * 256
-    alpha_lut[transparency_index] = 0
-    result.putalpha(image.point(alpha_lut, mode="L"))
+    # tRNS stores the raw N-bit sample, while L-mode pixels use 8-bit-expanded values.
+    result.info["transparency"] = 1
     return result

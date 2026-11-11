@@ -8,13 +8,13 @@ from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod, rgb555_white_to_rgb888
 from ..._image_decoding import read_binary_image, read_indexed_image
 from ..._image_encoding import (
-    encode_grayscale_l2a1,
+    encode_grayscale_l2,
     encode_indexed_rgb555,
 )
 from ..._image_ops import (
     apply_transparency_mask,
     convert_indexed_to_grayscale,
-    convert_indexed_to_grayscale_alpha,
+    convert_indexed_to_grayscale_transparency,
     pad_image,
     recolorize_image,
 )
@@ -129,13 +129,13 @@ def _(
     elif no_added_transparency:
         source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
     else:
-        source = convert_indexed_to_grayscale_alpha(source, mapping=[3, 2, 1, 0], alpha=3)
+        source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
 
     match no_sgb_colors, no_added_transparency:
         case True, True:
-            png_bytes = encode_grayscale_l2a1(source, bits=2)
+            png_bytes = encode_grayscale_l2(source, bits=2)
         case True, False:
-            png_bytes = encode_grayscale_l2a1(source, bits=8)
+            png_bytes = encode_grayscale_l2(source, bits=4)
         case False, True:
             png_bytes = encode_indexed_rgb555(source, bits=2)
         case False, False:
@@ -182,7 +182,7 @@ def _(
 
     if no_sgb_colors:
         grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale_l2a1(grayscale, bits=2)
+        png_bytes = encode_grayscale_l2(grayscale, bits=2)
     else:
         png_bytes = encode_indexed_rgb555(source, bits=2)
 
