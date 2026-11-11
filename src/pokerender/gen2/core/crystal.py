@@ -8,9 +8,9 @@ from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod, rgb555_white_to_rgb888
 from ..._image_decoding import read_binary_image, read_grayscale_image, read_indexed_image
 from ..._image_encoding import (
-    encode_animated_grayscale,
+    encode_animated_grayscale_l2a1,
     encode_animated_indexed_rgb555,
-    encode_grayscale,
+    encode_grayscale_l2a1,
     encode_indexed_rgb555,
 )
 from ..._image_ops import (
@@ -181,9 +181,9 @@ def _(
 
         match no_sgb_colors, no_added_transparency:
             case True, True:
-                png_bytes = encode_animated_grayscale(frames, durations, bits=2)
+                png_bytes = encode_animated_grayscale_l2a1(frames, durations, bits=2)
             case True, False:
-                png_bytes = encode_animated_grayscale(frames, durations, bits=8)
+                png_bytes = encode_animated_grayscale_l2a1(frames, durations, bits=8)
             case False, True:
                 png_bytes = encode_animated_indexed_rgb555(frames, durations, bits=2)
             case False, False:
@@ -200,11 +200,13 @@ def _(
         # order ; grayscale+alpha requires upsampling to 8-bit and waste memory by doubling the
         # number of channels ; grayscale+tRNS requires upsampling to 4-bit and add a 5-th imaginary
         # value to the grayscale pixels data.
+        # We could also use the `bKGD`` chunk to hint at the background color before adding
+        # transparency, but the benefits are not clear and doing so would be inconsistent with GEN3.
         match no_sgb_colors, no_added_transparency:
             case True, True:
-                png_bytes = encode_grayscale(poses[0], bits=2)
+                png_bytes = encode_grayscale_l2a1(poses[0], bits=2)
             case True, False:
-                png_bytes = encode_grayscale(poses[0], bits=8)
+                png_bytes = encode_grayscale_l2a1(poses[0], bits=8)
             case False, True:
                 png_bytes = encode_indexed_rgb555(poses[0], bits=2)
             case False, False:
@@ -264,7 +266,7 @@ def _(
         png_bytes = encode_indexed_rgb555(source, bits=2)
     else:
         grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale(grayscale, bits=2)
+        png_bytes = encode_grayscale_l2a1(grayscale, bits=2)
 
     return RenderedSprite(png_bytes)
 

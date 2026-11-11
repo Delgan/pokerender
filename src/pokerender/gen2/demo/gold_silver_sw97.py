@@ -9,7 +9,7 @@ from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod, rgb555_to_rgb888
 from ..._image_decoding import read_grayscale_image
 from ..._image_encoding import (
-    encode_grayscale,
+    encode_grayscale_l2a1,
     encode_indexed_rgb555,
 )
 from ..._image_ops import (
@@ -135,7 +135,7 @@ def _(
     if no_sgb_colors:
         # Shiny status only changes the SGB palette: grayscale keeps the same pixel indices.
         grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale(grayscale, bits=2)
+        png_bytes = encode_grayscale_l2a1(grayscale, bits=2)
     else:
         palette_name = _resolve_palette_name(pokegold_spaceworld, palette_species)
 
@@ -202,7 +202,7 @@ def _(
 
     if no_sgb_colors:
         grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale(grayscale, bits=2)
+        png_bytes = encode_grayscale_l2a1(grayscale, bits=2)
     else:
         png_bytes = encode_indexed_rgb555(source, bits=2)
 

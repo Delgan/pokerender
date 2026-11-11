@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod, rgb555_to_rgb888
-from ..._image_encoding import encode_grayscale, encode_indexed_rgb555
+from ..._image_encoding import encode_grayscale_l2a1, encode_indexed_rgb555
 from ..._image_ops import convert_indexed_to_grayscale, pad_image, recolorize_image
 from ..._palette import decode_rgb555_2color_palette, get_palette_color, replace_palette_color
 from ..._rendering import RenderedSprite, require_supported
@@ -126,7 +126,7 @@ def _(
 
     if no_sgb_colors:
         grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale(grayscale, bits=2)
+        png_bytes = encode_grayscale_l2a1(grayscale, bits=2)
     else:
         palette_data = extract_pokemon_palette(rom, species_index, shiny=is_shiny)
         palette = decode_rgb555_2color_palette(palette_data, rgb555_conversion_method)
@@ -194,7 +194,7 @@ def _(
 
     if no_sgb_colors:
         grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale(grayscale, bits=2)
+        png_bytes = encode_grayscale_l2a1(grayscale, bits=2)
     else:
         png_bytes = encode_indexed_rgb555(source, bits=2)
 

@@ -9,6 +9,7 @@ from PIL.PngImagePlugin import PngInfo
 
 
 def encode_indexed_rgb555(image: Image, *, bits: int) -> bytes:
+    """Encode image as indexed PNG (5-bit RGB palette)."""
     assert image.mode == "P" and image.palette
     output = BytesIO()
     # Transparency is provided by `image.info`, though `transparency` keyword could override it.
@@ -16,8 +17,8 @@ def encode_indexed_rgb555(image: Image, *, bits: int) -> bytes:
     return output.getvalue()
 
 
-def encode_grayscale(image: Image, *, bits: int) -> bytes:
-    """Encode L as low-bit grayscale or LA as 8-bit grayscale-alpha PNG."""
+def encode_grayscale_l2a1(image: Image, *, bits: int) -> bytes:
+    """Encode image as grayscale PNG (2-bit luminance + 1-bit alpha)."""
     assert image.mode in {"L", "LA"}
     assert image.mode != "LA" or bits == 8
     # Pillow packs the N lowest bits when saving and expands samples to 8-bit when loading.
@@ -27,11 +28,13 @@ def encode_grayscale(image: Image, *, bits: int) -> bytes:
     assert all(value % scale == 0 for value in image.tobytes())
     assert image.info.get("transparency", 0) % scale == 0
     output = BytesIO()
-    image.save(output, format="PNG", bits=bits, compress_level=9)
+    pnginfo = _sbit(2, 1) if image.mode == "LA" else None
+    image.save(output, format="PNG", bits=bits, pnginfo=pnginfo, compress_level=9)
     return output.getvalue()
 
 
 def encode_truecolor_rgb5551(image: Image) -> bytes:
+    """Encode image as truecolor PNG (5-bit RGB channels + 1-bit alpha)."""
     assert image.mode == "RGBA"
     output = BytesIO()
     image.save(output, format="PNG", bits=8, pnginfo=_sbit(5, 5, 5, 1), compress_level=9)
@@ -41,15 +44,15 @@ def encode_truecolor_rgb5551(image: Image) -> bytes:
 def encode_animated_indexed_rgb555(
     frames: list[Image], durations: list[tuple[int, int]], *, bits: int
 ) -> bytes:
-    """Encode indexed RGB555 frames as an APNG with the given fractional frame durations."""
+    """Encode frames and fractional durations as indexed APNG (5-bit RGB palette)."""
     assert all(frame.mode == "P" and frame.palette for frame in frames)
     return _encode_animated_png(frames, durations, bits=bits, pnginfo=_sbit(5, 5, 5))
 
 
-def encode_animated_grayscale(
+def encode_animated_grayscale_l2a1(
     frames: list[Image], durations: list[tuple[int, int]], *, bits: int
 ) -> bytes:
-    """Encode grayscale frames as an APNG with the given fractional frame durations."""
+    """Encode frames and fractional durations as grayscale APNG (2-bit luminance + 1-bit alpha)."""
     assert all(frame.mode in {"L", "LA"} for frame in frames)
     return _encode_animated_png(frames, durations, bits=bits)
 
