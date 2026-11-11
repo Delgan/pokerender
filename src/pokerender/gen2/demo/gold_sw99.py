@@ -44,6 +44,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
             "skier",
             "silver-early",
             "silver-late",
+            "teacher",
             "executive-f",
             "executive-m",
             "kris",
@@ -58,6 +59,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
             "lorelei",
             "soldier",
             "sportsman",
+            "teacher-f",
             "teacher-m",
         ),
     )
@@ -173,6 +175,7 @@ def _(
         "silver": "rival1",
         "soldier": "boarder",
         "sportsman": "executive_m",
+        "teacher-f": "teacher",
         "teacher-m": "skier",
     }
 
