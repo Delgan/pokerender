@@ -47,6 +47,7 @@ class _GithubRepo:
 class _LocalRom:
     """Metadata for a renderer source ROM."""
 
+    name: str
     sha256: str
 
 
@@ -121,14 +122,17 @@ def _source_spec(source: Source) -> _GithubRepo | _LocalRom:
             )
         case Source.GOLD_SW99_GBC:
             return _LocalRom(
+                name="Pokémon Gold - Spaceworld 1999 Demo.GBC",
                 sha256="0cf9f40e853734fc8764fd29686f1a4f4307a26fc2c3df099b743cf0424e89f2",
             )
         case Source.SILVER_SW99_GBC:
             return _LocalRom(
+                name="Pokémon Silver - Spaceworld 1999 Demo.GBC",
                 sha256="e82a2613519234d446527114220756709e0f701ff63fc90397fb854909254149",
             )
         case Source.STADIUM_N64:
             return _LocalRom(
+                name="Pokemon Stadium (USA).z64",
                 sha256="502f6082a6436012a8b61419435dec1388869a90ed870e87e2d7bee88f831519",
             )
         case _:
