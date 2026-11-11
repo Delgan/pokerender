@@ -100,7 +100,7 @@ def _(
     source = read_indexed_image(source_path)
 
     if pokemon.species == "spinda" and sprite.category.startswith("front-"):
-        overlay_path = get_packaged_data() / "gen3-spinda-masks" / "ruby-sapphire.png"
+        overlay_path = get_packaged_data() / "gen3-spinda-patches" / "ruby-sapphire.png"
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
 
@@ -134,7 +134,7 @@ def _(
     has_japanese_variant = {"cool-trainer-m", "hex-maniac", "psychic-f", "sailor"}
 
     if japanese_variant and trainer.slug in has_japanese_variant:
-        # Contrary to Spinda masks, note that the image are 8bit indexed PNG,
+        # Unlike the Spinda patches, note that the images are 8-bit indexed PNG
         # with synthetic 16th value of the palette used to indicate transparency.
         patch_path = get_packaged_data() / "gen3-ruby-sapphire-japanese" / f"{trainer.slug}.png"
         patch = read_indexed_image(patch_path)

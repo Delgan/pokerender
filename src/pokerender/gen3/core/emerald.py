@@ -104,8 +104,8 @@ def _(
     source = read_indexed_image(sprite_src / f"{sprite_stem}.png")
 
     if pokemon.species == "spinda" and is_front:
-        mask_path = get_packaged_data() / "gen3-spinda-masks" / "emerald.png"
-        overlay = read_indexed_image(mask_path)
+        overlay_path = get_packaged_data() / "gen3-spinda-patches" / "emerald.png"
+        overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
 
     if (is_front or pokemon.species == "deoxys") and not pokemon.species == "castform":

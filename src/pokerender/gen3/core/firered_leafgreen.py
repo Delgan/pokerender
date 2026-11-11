@@ -114,7 +114,7 @@ def _(
         frames = split_stacked_frames(source)
         source = frames[1] if crop_bottom else frames[0]
     elif pokemon.species == "spinda" and sprite.category.startswith("front-"):
-        overlay_path = get_packaged_data() / "gen3-spinda-masks" / "firered-leafgreen.png"
+        overlay_path = get_packaged_data() / "gen3-spinda-patches" / "firered-leafgreen.png"
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
 
