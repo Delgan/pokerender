@@ -60,6 +60,7 @@ def render(
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
     no_sgb_colors: bool = False,
+    no_fixed_palette: bool = False,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
     raise NotImplementedError
@@ -76,6 +77,7 @@ def _(
     no_added_transparency: bool,
     no_added_padding: bool,
     no_sgb_colors: bool,
+    no_fixed_palette: bool,
 ) -> RenderedSprite:
     pokemon = sprite.asset
 
@@ -99,6 +101,7 @@ def _(
         mask_view = "front"
 
     is_japanese_jynx = japanese_variant and pokemon.species == "jynx"
+    is_grayscale_odd = not is_japanese_jynx and pokemon.species in {"jynx", "spearow"}
 
     gen2_masks = get_packaged_data() / "gen2-transparency-masks"
     mask_set = "crystal-japanese" if is_japanese_jynx else "crystal"
@@ -157,9 +160,11 @@ def _(
         if not no_sgb_colors:
             poses[i] = recolorize_image(poses[i], palette)
         elif no_added_transparency:
-            poses[i] = convert_indexed_to_grayscale(poses[i], mapping=[3, 2, 1, 0])
+            mapping = [3, 1, 2, 0] if not no_fixed_palette and is_grayscale_odd else [3, 2, 1, 0]
+            poses[i] = convert_indexed_to_grayscale(poses[i], mapping=mapping)
         else:
-            poses[i] = convert_indexed_to_grayscale_transparency(poses[i], mapping=[3, 2, 1, 0])
+            mapping = [3, 1, 2, 0] if not no_fixed_palette and is_grayscale_odd else [3, 2, 1, 0]
+            poses[i] = convert_indexed_to_grayscale_transparency(poses[i], mapping=mapping)
 
     # Pose #0 is the static default image, stored separately from the animation frames.
     # This is because the animation does not always starts with this pose.

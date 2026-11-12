@@ -144,6 +144,7 @@ def _render_one(
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
                 no_sgb_colors=no_sgb_colors,
+                no_fixed_palette=no_fixed_palette,
             )
         case RendererVersion.EMERALD:
             result = gen3.core.emerald.render(
