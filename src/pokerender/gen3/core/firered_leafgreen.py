@@ -2,13 +2,19 @@
 
 __all__ = ["get_support_spec", "render"]
 
+import re
 from pathlib import Path
 
 from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_indexed_image
 from ..._image_encoding import encode_indexed_rgb555
-from ..._image_ops import apply_indexed_patch, recolorize_image, split_stacked_frames
+from ..._image_ops import (
+    apply_indexed_patch,
+    recolorize_image,
+    shift_image_down,
+    split_stacked_frames,
+)
 from ..._palette import get_image_palette, quantize_to_rgb555, read_jasc_palette
 from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
@@ -71,7 +77,8 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     pokemon = sprite.asset
-    species_src = pokefirered / "graphics" / "pokemon" / pokemon.species.replace("-", "_")
+    species_stem = pokemon.species.replace("-", "_")
+    species_src = pokefirered / "graphics" / "pokemon" / species_stem
 
     match pokemon.species, pokemon.variant:
         case "unown", "exclamation" | "question":
@@ -107,16 +114,32 @@ def _(
     raw_palette = read_jasc_palette(palette_src / f"{palette_name}.pal")
     new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
 
+    is_front = sprite.category in {PokemonCategory.FRONT_REGULAR, PokemonCategory.FRONT_SHINY}
+
     source = read_indexed_image(source_path)
 
     if pokemon.species == "deoxys":
         crop_bottom = pokemon.variant in {"defense", "attack"}
         frames = split_stacked_frames(source)
         source = frames[1] if crop_bottom else frames[0]
-    elif pokemon.species == "spinda" and sprite.category.startswith("front-"):
+    elif pokemon.species == "spinda" and is_front:
         overlay_path = get_packaged_data() / "gen3-spinda-patches" / "firered-leafgreen.png"
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
+
+    if not is_front:
+        if pokemon.species == "unown" and pokemon.variant is not None and pokemon.variant != "a":
+            suffix = {
+                "exclamation": "EMARK",
+                "question": "QMARK",
+            }.get(pokemon.variant, pokemon.variant.upper())
+            offset = _resolve_back_sprite_offset(pokefirered, f"UNOWN_{suffix}")
+        elif pokemon.species == "castform":
+            offset = 0
+        else:
+            offset = _resolve_back_sprite_offset(pokefirered, species_stem.upper())
+
+        source = shift_image_down(source, offset, background=0)
 
     source = recolorize_image(source, new_palette)
     png_bytes = encode_indexed_rgb555(source, bits=4)
@@ -209,3 +232,16 @@ def _(
     png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
+
+
+def _resolve_back_sprite_offset(pokefired: Path, species_stem: str) -> int:
+    coordinates_path = pokefired / "src" / "data" / "pokemon_graphics" / "back_pic_coordinates.h"
+    pattern = (
+        rf"\[SPECIES_{re.escape(species_stem)}\]\s*=\s*\{{\s*"
+        r"\.size\s*=\s*MON_COORDS_SIZE\(\d+,\s*\d+\),\s*"
+        r"\.y_offset\s*=\s*(\d+),?\s*\}"
+    )
+
+    search = re.search(pattern, coordinates_path.read_text().replace("\n", ""))
+    assert search
+    return int(search.group(1))
