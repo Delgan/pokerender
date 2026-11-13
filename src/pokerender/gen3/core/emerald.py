@@ -2,7 +2,6 @@
 
 __all__ = ["get_support_spec", "render"]
 
-import re
 from pathlib import Path
 
 from ... import _dispatch as dispatch
@@ -28,6 +27,7 @@ from ...assets import (
     TrainerCategory,
     TrainerSprite,
 )
+from ._back_offset_resolver import resolve_back_sprite_offset
 from ._item_icons_resolver import resolve_item_icon_paths
 
 
@@ -131,11 +131,11 @@ def _(
                 "exclamation": "EMARK",
                 "question": "QMARK",
             }.get(pokemon.variant, pokemon.variant.upper())
-            offset = _resolve_back_sprite_offset(pokeemerald, f"UNOWN_{suffix}")
+            offset = resolve_back_sprite_offset(pokeemerald, f"UNOWN_{suffix}")
         elif pokemon.species == "castform":
             offset = 0
         else:
-            offset = _resolve_back_sprite_offset(pokeemerald, species_stem.upper())
+            offset = resolve_back_sprite_offset(pokeemerald, species_stem.upper())
 
         # Note that Deoxys is the only Pokémon whose re-positioning actually truncates a few pixels.
         # One row is trimmed on the "speed" form, and seven ones for the "normal" form.
@@ -238,16 +238,3 @@ def _(
     png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
-
-
-def _resolve_back_sprite_offset(pokeemerald: Path, species_stem: str) -> int:
-    coordinates_path = pokeemerald / "src" / "data" / "pokemon_graphics" / "back_pic_coordinates.h"
-    pattern = (
-        rf"\[SPECIES_{re.escape(species_stem)}\]\s*=\s*\{{\s*"
-        r"\.size\s*=\s*MON_COORDS_SIZE\(\d+,\s*\d+\),\s*"
-        r"\.y_offset\s*=\s*(\d+),?\s*\}"
-    )
-
-    search = re.search(pattern, coordinates_path.read_text())
-    assert search
-    return int(search.group(1))

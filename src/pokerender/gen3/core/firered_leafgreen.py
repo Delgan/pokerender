@@ -2,7 +2,6 @@
 
 __all__ = ["get_support_spec", "render"]
 
-import re
 from pathlib import Path
 
 from ... import _dispatch as dispatch
@@ -28,6 +27,7 @@ from ...assets import (
     TrainerCategory,
     TrainerSprite,
 )
+from ._back_offset_resolver import resolve_back_sprite_offset
 from ._item_icons_resolver import resolve_item_icon_paths
 
 
@@ -133,11 +133,11 @@ def _(
                 "exclamation": "EMARK",
                 "question": "QMARK",
             }.get(pokemon.variant, pokemon.variant.upper())
-            offset = _resolve_back_sprite_offset(pokefirered, f"UNOWN_{suffix}")
+            offset = resolve_back_sprite_offset(pokefirered, f"UNOWN_{suffix}")
         elif pokemon.species == "castform":
             offset = 0
         else:
-            offset = _resolve_back_sprite_offset(pokefirered, species_stem.upper())
+            offset = resolve_back_sprite_offset(pokefirered, species_stem.upper())
 
         source = shift_image_down(source, offset, background=0)
 
@@ -232,16 +232,3 @@ def _(
     png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
-
-
-def _resolve_back_sprite_offset(pokefired: Path, species_stem: str) -> int:
-    coordinates_path = pokefired / "src" / "data" / "pokemon_graphics" / "back_pic_coordinates.h"
-    pattern = (
-        rf"\[SPECIES_{re.escape(species_stem)}\]\s*=\s*\{{\s*"
-        r"\.size\s*=\s*MON_COORDS_SIZE\(\d+,\s*\d+\),\s*"
-        r"\.y_offset\s*=\s*(\d+),?\s*\}"
-    )
-
-    search = re.search(pattern, coordinates_path.read_text().replace("\n", ""))
-    assert search
-    return int(search.group(1))
