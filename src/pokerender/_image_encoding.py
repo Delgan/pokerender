@@ -90,6 +90,9 @@ def _encode_animated_png(
         pnginfo=pnginfo,
         compress_level=9,
     )
+
+    # After saving the APNG with distinctive animation frames, we must re-write the chunk durations.
+    # This ensures the numerator and denominator are encoded as-is without being simplified.
     return _patch_animated_png_durations(output.getvalue(), durations)
 
 
