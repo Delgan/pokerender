@@ -2,13 +2,19 @@
 
 __all__ = ["get_support_spec", "render"]
 
+import re
 from pathlib import Path
 
 from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_indexed_image
 from ..._image_encoding import encode_indexed_rgb555
-from ..._image_ops import apply_indexed_patch, recolorize_image, split_stacked_frames
+from ..._image_ops import (
+    apply_indexed_patch,
+    recolorize_image,
+    shift_image_down,
+    split_stacked_frames,
+)
 from ..._palette import get_image_palette, quantize_to_rgb555, read_jasc_palette
 from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
@@ -68,7 +74,8 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     pokemon = sprite.asset
-    species_src = pokeemerald / "graphics" / "pokemon" / pokemon.species.replace("-", "_")
+    species_stem = pokemon.species.replace("-", "_")
+    species_src = pokeemerald / "graphics" / "pokemon" / species_stem
 
     match pokemon.species, pokemon.variant:
         case "unown", "exclamation" | "question":
@@ -112,6 +119,27 @@ def _(
         crop_bottom = pokemon.species == "deoxys" and pokemon.variant == "speed"
         frames = split_stacked_frames(source)
         source = frames[1] if crop_bottom else frames[0]
+
+    # Shifting down the back sprite is more faithful: it avoids the sprite appearing cropped
+    # in the middle of the image. This matches the way the sprite is rendered in-game during
+    # battles. We could add an option to control it (or re-use --no-added-padding), but I don't
+    # think it's worth it. Front pics also have a documented offset for in-game battle, but we
+    # prefer to use the canonical status page representation, which ignores it.
+    if not is_front:
+        if pokemon.species == "unown" and pokemon.variant is not None and pokemon.variant != "a":
+            suffix = {
+                "exclamation": "EMARK",
+                "question": "QMARK",
+            }.get(pokemon.variant, pokemon.variant.upper())
+            offset = _resolve_back_sprite_offset(pokeemerald, f"UNOWN_{suffix}")
+        elif pokemon.species == "castform":
+            offset = 0
+        else:
+            offset = _resolve_back_sprite_offset(pokeemerald, species_stem.upper())
+
+        # Note that Deoxys is the only Pokémon whose re-positioning actually truncates a few pixels.
+        # One row is trimmed on the "speed" form, and seven ones for the "normal" form.
+        source = shift_image_down(source, offset, background=0)
 
     # Some PNG encoder could optimize away the palette and remove the unused indices.
     # However, we make the deliberate choice not to do this, and keep the entire 4-bit palette
@@ -210,3 +238,16 @@ def _(
     png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
+
+
+def _resolve_back_sprite_offset(pokeemerald: Path, species_stem: str) -> int:
+    coordinates_path = pokeemerald / "src" / "data" / "pokemon_graphics" / "back_pic_coordinates.h"
+    pattern = (
+        rf"\[SPECIES_{re.escape(species_stem)}\]\s*=\s*\{{\s*"
+        r"\.size\s*=\s*MON_COORDS_SIZE\(\d+,\s*\d+\),\s*"
+        r"\.y_offset\s*=\s*(\d+),?\s*\}"
+    )
+
+    search = re.search(pattern, coordinates_path.read_text())
+    assert search
+    return int(search.group(1))

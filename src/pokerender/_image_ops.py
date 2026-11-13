@@ -50,6 +50,12 @@ def pad_image(
     return canvas
 
 
+def shift_image_down(image: Image, offset: int, background: int, check: bool = False) -> Image:
+    """Return an indexed image shifted down on a same-size canvas."""
+    assert offset >= 0
+    return pad_image(image, size=image.size, offset=(0, offset), background=background)
+
+
 def split_stacked_frames(image: Image) -> list[Image]:
     """Split a vertically stacked image into square frames."""
     width, height = image.size
