@@ -229,6 +229,7 @@ def _(
     pokecrystal: Path,
     *,
     rgb555_conversion_method: Rgb555ConversionMethod,
+    no_added_transparency: bool,
     no_sgb_colors: bool,
 ) -> RenderedSprite:
     trainer = sprite.asset
@@ -269,12 +270,31 @@ def _(
 
     new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
 
+    if not no_added_transparency:
+        gen2_masks = get_packaged_data() / "gen2-transparency-masks"
+        mask_path = gen2_masks / "crystal" / "trainer" / f"{trainer.slug}.png"
+
+        white = rgb555_white_to_rgb888(rgb555_conversion_method)
+        new_palette = append_palette_color(new_palette, white)
+        mask = read_binary_image(mask_path)
+        source = apply_transparency_mask(source, mask, transparency_index=4)
+
     if not no_sgb_colors:
         source = recolorize_image(source, new_palette)
-        png_bytes = encode_indexed_rgb555(source, bits=2)
+    elif no_added_transparency:
+        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
     else:
-        grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale_l2(grayscale, bits=2)
+        source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
+
+    match no_sgb_colors, no_added_transparency:
+        case True, True:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case True, False:
+            png_bytes = encode_grayscale_l2(source, bits=4)
+        case False, True:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case False, False:
+            png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
 

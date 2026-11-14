@@ -149,7 +149,9 @@ def _(
     sprite: TrainerSprite,
     pokegold: Path,
     *,
+    japanese_variant: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
+    no_added_transparency: bool,
     no_sgb_colors: bool,
 ) -> RenderedSprite:
     aliases = {
@@ -177,13 +179,33 @@ def _(
     source = read_indexed_image(source_path, drop_transparency=True)
     palette = quantize_to_rgb555(get_image_palette(source), rgb555_conversion_method)
 
+    if not no_added_transparency:
+        japanese_masks = {"beauty", "fisherman", "medium", "sage", "swimmer-f"}
+        is_japanese_sprite = japanese_variant and sprite.asset.slug in japanese_masks
+        gen2_masks = get_packaged_data() / "gen2-transparency-masks"
+        mask_set = "gold-japanese" if is_japanese_sprite else "gold"
+        mask_path = gen2_masks / mask_set / "trainer" / f"{sprite.asset.slug}.png"
+
+        white = rgb555_white_to_rgb888(rgb555_conversion_method)
+        palette = append_palette_color(palette, white)
+        mask = read_binary_image(mask_path)
+        source = apply_transparency_mask(source, mask, transparency_index=4)
+
     if not no_sgb_colors:
         source = recolorize_image(source, palette)
-
-    if no_sgb_colors:
-        grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale_l2(grayscale, bits=2)
+    elif no_added_transparency:
+        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
     else:
-        png_bytes = encode_indexed_rgb555(source, bits=2)
+        source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
+
+    match no_sgb_colors, no_added_transparency:
+        case True, True:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case True, False:
+            png_bytes = encode_grayscale_l2(source, bits=4)
+        case False, True:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case False, False:
+            png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
