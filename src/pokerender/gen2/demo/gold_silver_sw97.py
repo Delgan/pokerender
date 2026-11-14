@@ -44,10 +44,10 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         "beauty", "biker", "black-belt", "blue-placeholder", "bug-catcher",
         "bug-catcher-placeholder", "bugsy", "burglar", "camper-placeholder", "cool-trainer-f",
         "cool-trainer-m", "engineer", "ethan", "falkner", "firebreather", "fisherman", "fledgling",
-        "jasmine", "juggler", "kimono-girl", "kurt", "lass", "medium", "morty",
-        "pokefan-m-placeholder", "pokemaniac", "pokemaniac-placeholder", "professor-oak",
-        "rocket-grunt-m", "school-kid-m", "silver", "soldier", "sportsman", "super-nerd",
-        "swimmer-f", "swimmer-m", "teacher-f", "teacher-m", "twins", "youngster",
+        "jasmine", "juggler", "kimono-girl", "kurt", "lass", "medium", "morty", "pokemaniac",
+        "pokemaniac-placeholder", "professor-oak", "rocket-grunt-m", "school-kid-m", "silver",
+        "soldier", "sportsman", "super-nerd", "super-nerd-placeholder", "swimmer-f", "swimmer-m",
+        "teacher-f", "teacher-m", "twins", "youngster",
     )  # fmt: skip
 
     pokemon_set = PokemonSet(gen=2, exclude=excluded_pokemon, include=included_pokemon)
@@ -175,7 +175,7 @@ def _(
         "bug-catcher-placeholder": "akane",
         "camper-placeholder": "okera",
         "ethan": "protagonist",
-        "pokefan-m-placeholder": "gama",
+        "super-nerd-placeholder": "gama",
         "pokemaniac-placeholder": "blue",
         "bugsy": "tsukushi",
         "cool-trainer-f": "professional_f",
