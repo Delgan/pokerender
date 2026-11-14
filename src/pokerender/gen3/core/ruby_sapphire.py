@@ -8,7 +8,7 @@ from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_indexed_image
 from ..._image_encoding import encode_indexed_rgb555
-from ..._image_ops import apply_indexed_patch, recolorize_image
+from ..._image_ops import apply_indexed_patch, recolorize_image, shift_image_down
 from ..._palette import get_image_palette, quantize_to_rgb555, read_jasc_palette
 from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
@@ -20,6 +20,7 @@ from ...assets import (
     TrainerCategory,
     TrainerSprite,
 )
+from ._back_offset_resolver import resolve_back_sprite_offset_with_extra_steps
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
@@ -67,7 +68,8 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     pokemon = sprite.asset
-    species_src = pokeruby / "graphics" / "pokemon" / pokemon.species.replace("-", "_")
+    species_stem = pokemon.species.replace("-", "_")
+    species_src = pokeruby / "graphics" / "pokemon" / species_stem
 
     match sprite.category:
         case PokemonCategory.FRONT_REGULAR:
@@ -99,10 +101,26 @@ def _(
 
     source = read_indexed_image(source_path)
 
-    if pokemon.species == "spinda" and sprite.category.startswith("front-"):
+    is_front = sprite.category in {PokemonCategory.FRONT_REGULAR, PokemonCategory.FRONT_SHINY}
+
+    if pokemon.species == "spinda" and is_front:
         overlay_path = get_packaged_data() / "gen3-spinda-patches" / "ruby-sapphire.png"
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
+
+    if not is_front:
+        if pokemon.species == "unown" and pokemon.variant is not None and pokemon.variant != "a":
+            suffix = {
+                "exclamation": "EMARK",
+                "question": "QMARK",
+            }.get(pokemon.variant, pokemon.variant.upper())
+            offset = resolve_back_sprite_offset_with_extra_steps(pokeruby, f"UNOWN_{suffix}")
+        elif pokemon.species == "castform":
+            offset = 0
+        else:
+            offset = resolve_back_sprite_offset_with_extra_steps(pokeruby, species_stem.upper())
+
+        source = shift_image_down(source, offset, background=0)
 
     source = recolorize_image(source, new_palette)
     png_bytes = encode_indexed_rgb555(source, bits=4)
