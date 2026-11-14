@@ -26,7 +26,8 @@ def make_transparency_mask(source: Path, destination: Path) -> None:
                 f"input image contains semi-transparent pixels (alpha values: {values})"
             )
 
-        mask = alpha.point(lambda value: 255 if value == 0 else 0).convert("1")
+        mask = Image.new("1", image.size)
+        mask.putdata(bytes(value == 0 for value in alpha.get_flattened_data()))
         mask.save(destination, format="PNG")
 
 
