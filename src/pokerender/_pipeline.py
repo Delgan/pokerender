@@ -111,6 +111,7 @@ def _render_one(
                 gold_sw99_gbc=sources[Source.GOLD_SW99_GBC],
                 no_sgb_colors=no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
+                no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
                 no_fixed_palette=no_fixed_palette,
             )
@@ -121,6 +122,7 @@ def _render_one(
                 silver_sw99_gbc=sources[Source.SILVER_SW99_GBC],
                 no_sgb_colors=no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
+                no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
                 no_fixed_palette=no_fixed_palette,
             )
