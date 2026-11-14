@@ -313,6 +313,7 @@ def _generate_sw97_trainers_catalog() -> Iterator[dict[str, Any]]:
     for name, variant in (
         ("teacher-f", None),
         ("teacher-m", None),
+        ("blue", "placeholder"),
         ("bug-catcher", "placeholder"),
         ("fledgling", None),
         ("pokefan-m", "placeholder"),

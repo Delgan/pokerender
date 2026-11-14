@@ -41,13 +41,13 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         "kyonpan", "purakkusu", "urufuman", "waaurufu", "nameeru", "riifi",
     )  # fmt: skip
     included_trainers = (
-        "beauty", "biker", "black-belt", "blue", "bug-catcher", "bug-catcher-placeholder",
-        "bugsy", "burglar", "camper-placeholder", "cool-trainer-f", "cool-trainer-m", "engineer",
-        "ethan", "falkner", "firebreather", "fisherman", "fledgling", "jasmine", "juggler",
-        "kimono-girl", "kurt", "lass", "medium", "morty", "pokefan-m-placeholder", "pokemaniac",
-        "pokemaniac-placeholder", "professor-oak",  "rocket-grunt-m", "school-kid-m",
-        "silver", "soldier", "sportsman", "super-nerd", "swimmer-f", "swimmer-m", "teacher-f",
-        "teacher-m", "twins", "youngster",
+        "beauty", "biker", "black-belt", "blue-placeholder", "bug-catcher",
+        "bug-catcher-placeholder", "bugsy", "burglar", "camper-placeholder", "cool-trainer-f",
+        "cool-trainer-m", "engineer", "ethan", "falkner", "firebreather", "fisherman", "fledgling",
+        "jasmine", "juggler", "kimono-girl", "kurt", "lass", "medium", "morty",
+        "pokefan-m-placeholder", "pokemaniac", "pokemaniac-placeholder", "professor-oak",
+        "rocket-grunt-m", "school-kid-m", "silver", "soldier", "sportsman", "super-nerd",
+        "swimmer-f", "swimmer-m", "teacher-f", "teacher-m", "twins", "youngster",
     )  # fmt: skip
 
     pokemon_set = PokemonSet(gen=2, exclude=excluded_pokemon, include=included_pokemon)
@@ -170,7 +170,7 @@ def _(
         "professor-oak": "oak",
         "school-kid-m": "schoolboy",
         "black-belt": "blackbelt",
-        "blue": "green",
+        "blue-placeholder": "green",
         "bug-catcher": "bug_catcher_boy",
         "bug-catcher-placeholder": "akane",
         "camper-placeholder": "okera",

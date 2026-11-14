@@ -5202,6 +5202,11 @@
       "generations": []
     },
     {
+      "name": "blue",
+      "variant": "placeholder",
+      "generations": []
+    },
+    {
       "name": "bug-catcher",
       "variant": "placeholder",
       "generations": []
