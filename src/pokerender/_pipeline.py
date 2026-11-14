@@ -100,6 +100,7 @@ def _render_one(
                 pokegold_spaceworld=sources[Source.POKEGOLD_SPACEWORLD],
                 no_sgb_colors=no_sgb_colors,
                 rgb555_conversion_method=rgb555_conversion_method,
+                no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
                 no_fixed_palette=no_fixed_palette,
             )

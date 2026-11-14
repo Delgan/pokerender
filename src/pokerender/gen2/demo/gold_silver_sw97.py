@@ -6,20 +6,23 @@ import re
 from pathlib import Path
 
 from ... import _dispatch as dispatch
-from ..._color import Rgb555ConversionMethod, rgb555_to_rgb888
-from ..._image_decoding import read_grayscale_image
+from ..._color import Rgb555ConversionMethod, rgb555_to_rgb888, rgb555_white_to_rgb888
+from ..._image_decoding import read_binary_image, read_grayscale_image
 from ..._image_encoding import (
     encode_grayscale_l2,
     encode_indexed_rgb555,
 )
 from ..._image_ops import (
+    apply_transparency_mask,
     convert_grayscale_to_indexed,
     convert_indexed_to_grayscale,
+    convert_indexed_to_grayscale_transparency,
     pad_image,
     recolorize_image,
 )
-from ..._palette import read_sw97_palette, replace_palette_color
+from ..._palette import append_palette_color, read_sw97_palette, replace_palette_color
 from ..._rendering import RenderedSprite, require_supported
+from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import PokemonCategory, PokemonSprite, Sprite, TrainerCategory, TrainerSprite
 
@@ -70,6 +73,7 @@ def render(
     *,
     no_sgb_colors: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    no_added_transparency: bool = False,
     no_added_padding: bool = False,
     no_fixed_palette: bool = False,
 ) -> RenderedSprite:
@@ -163,6 +167,7 @@ def _(
     *,
     no_sgb_colors: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
+    no_added_transparency: bool,
 ) -> RenderedSprite:
     # See https://tcrf.net/Proto:Pok%C3%A9mon_Gold_and_Silver/Spaceworld_1997_Demo#Trainer_Classes
     aliases = {
@@ -195,16 +200,33 @@ def _(
     grayscale = read_grayscale_image(source_path, bits=2)
     source = convert_grayscale_to_indexed(grayscale, mapping=[3, 2, 1, 0])
 
+    if not no_added_transparency:
+        gen2_masks = get_packaged_data() / "gen2-transparency-masks"
+        mask_path = gen2_masks / "gold-silver-sw97" / "trainer" / f"{sprite.asset.slug}.png"
+        mask = read_binary_image(mask_path)
+        source = apply_transparency_mask(source, mask, transparency_index=4)
+
     if not no_sgb_colors:
         super_palette = pokegold_spaceworld / "data" / "sgb" / "super_palettes.asm"
         palette = read_sw97_palette(super_palette, "MEWMON", rgb555_conversion_method)
+        if not no_added_transparency:
+            white = rgb555_white_to_rgb888(rgb555_conversion_method)
+            palette = append_palette_color(palette, white)
         source = recolorize_image(source, palette)
-
-    if no_sgb_colors:
-        grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale_l2(grayscale, bits=2)
+    elif no_added_transparency:
+        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
     else:
-        png_bytes = encode_indexed_rgb555(source, bits=2)
+        source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
+
+    match no_sgb_colors, no_added_transparency:
+        case True, True:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case True, False:
+            png_bytes = encode_grayscale_l2(source, bits=4)
+        case False, True:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case False, False:
+            png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
 
