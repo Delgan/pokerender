@@ -110,6 +110,7 @@ def _(
     *,
     no_sgb_colors: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
+    no_added_transparency: bool,
     no_added_padding: bool,
     no_fixed_palette: bool,
 ) -> RenderedSprite:
@@ -134,14 +135,19 @@ def _(
 
     source = decode_sprite_image(tiles, width, height)
 
+    if not no_added_transparency:
+        gen2_masks = get_packaged_data() / "gen2-transparency-masks"
+        mask_view = "back" if is_back else "front"
+        mask_path = gen2_masks / "gold-sw99" / mask_view / f"{sprite.asset.slug}.png"
+        mask = read_binary_image(mask_path)
+        source = apply_transparency_mask(source, mask, transparency_index=4)
+
     if not no_added_padding:
         offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
-        source = pad_image(source, size=(56, 56), offset=offset, background=0)
+        background = 0 if no_added_transparency else 4
+        source = pad_image(source, size=(56, 56), offset=offset, background=background)
 
-    if no_sgb_colors:
-        grayscale = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale_l2(grayscale, bits=2)
-    else:
+    if not no_sgb_colors:
         palette_data = extract_pokemon_palette(rom, species_index, shiny=is_shiny)
         palette = decode_rgb555_2color_palette(palette_data, rgb555_conversion_method)
 
@@ -152,8 +158,25 @@ def _(
             palette = replace_palette_color(palette, color_index=1, color=fixed_pink)
             palette = replace_palette_color(palette, color_index=2, color=darker_pink)
 
+        if not no_added_transparency:
+            white = rgb555_white_to_rgb888(rgb555_conversion_method)
+            palette = append_palette_color(palette, white)
+
         source = recolorize_image(source, palette)
-        png_bytes = encode_indexed_rgb555(source, bits=2)
+    elif no_added_transparency:
+        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
+    else:
+        source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
+
+    match no_sgb_colors, no_added_transparency:
+        case True, True:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case True, False:
+            png_bytes = encode_grayscale_l2(source, bits=4)
+        case False, True:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case False, False:
+            png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
 
