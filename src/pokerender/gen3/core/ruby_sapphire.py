@@ -16,7 +16,6 @@ from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import (
     PokemonCategory,
     PokemonSprite,
-    Sprite,
     TrainerCategory,
     TrainerSprite,
 )
@@ -50,7 +49,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
 @require_supported(get_support_spec)
 @dispatch.declare
 def render(
-    sprite: Sprite,
+    sprite: PokemonSprite | TrainerSprite,
     pokeruby: Path,
     *,
     japanese_variant: bool = False,

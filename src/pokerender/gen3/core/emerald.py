@@ -23,7 +23,6 @@ from ...assets import (
     ItemSprite,
     PokemonCategory,
     PokemonSprite,
-    Sprite,
     TrainerCategory,
     TrainerSprite,
 )
@@ -57,7 +56,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite
 @require_supported(get_support_spec)
 @dispatch.declare
 def render(
-    sprite: Sprite,
+    sprite: PokemonSprite | TrainerSprite | ItemSprite,
     pokeemerald: Path,
     *,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,

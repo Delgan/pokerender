@@ -11,7 +11,6 @@ from ..._rendering import (
     require_supported,
 )
 from ..._support import SupportSpec
-from ...assets import Sprite
 
 
 def get_support_spec() -> SupportSpec[Never]:
@@ -21,7 +20,7 @@ def get_support_spec() -> SupportSpec[Never]:
 
 @require_supported(get_support_spec)
 def render(
-    sprite: Sprite,
+    sprite: Never,
     pokeyellow: Path,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
