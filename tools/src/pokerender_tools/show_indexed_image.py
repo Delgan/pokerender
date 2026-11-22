@@ -42,16 +42,30 @@ def _transparent_indices(transparency: object, mode: str, rawmode: object) -> se
         return set()
     if not isinstance(transparency, int):
         return set()
-    if mode == "1" and transparency in (0, 1):
-        return {transparency * 255}
-    if mode == "L" and isinstance(rawmode, str) and rawmode in {"L;2", "L;4"}:
-        bit_depth = int(rawmode.removeprefix("L;"))
-        return {transparency * 255 // ((1 << bit_depth) - 1)}
+    if mode == "1" or (mode == "L" and isinstance(rawmode, str) and rawmode in {"L;2", "L;4"}):
+        maximum = _grayscale_maximum(mode, rawmode)
+        return {transparency} if 0 <= transparency <= maximum else set()
     return {transparency}
 
 
+def _grayscale_maximum(mode: str, rawmode: object) -> int:
+    """Return the maximum raw grayscale sample for the image's mode and bit depth."""
+    if mode == "1":
+        return 1
+    if isinstance(rawmode, str) and rawmode in {"L;2", "L;4"}:
+        return (1 << int(rawmode.removeprefix("L;"))) - 1
+    return 255
+
+
+def _normalize_grayscale_pixels(pixels: list[int], maximum: int) -> list[int]:
+    """Convert Pillow's expanded grayscale samples back to raw sample indices."""
+    if maximum == 255:
+        return pixels
+    return [value * maximum // 255 for value in pixels]
+
+
 def _palette(
-    image: Image.Image, counts: Counter[int]
+    image: Image.Image, counts: Counter[int], rawmode: object
 ) -> tuple[list[int], dict[int, tuple[int, int, int]]]:
     """Return palette indices and RGB888 colors for an indexed or grayscale image."""
     if image.mode == "P":
@@ -74,8 +88,9 @@ def _palette(
 
     values = sorted(counts)
     if image.mode == "1":
-        values = [0, 255]
-    colors = {value: _rgb(value) for value in values}
+        values = [0, 1]
+    maximum = _grayscale_maximum(image.mode, rawmode)
+    colors = {value: _rgb(value * 255 // maximum) for value in values}
     return values, colors
 
 
@@ -142,13 +157,14 @@ def show_indexed_image(path: Path, console: Console | None = None) -> None:
         rawmode = tiles[0].args if tiles else None
         transparent = _transparent_indices(transparency, image.mode, rawmode)
         pixels = [int(value) for value in cast(Iterable[int], image.getdata())]
-        if image.mode == "1":
-            pixels = [255 if value else 0 for value in pixels]
+        if image.mode != "P":
+            pixels = _normalize_grayscale_pixels(pixels, _grayscale_maximum(image.mode, rawmode))
         counts = Counter(pixels)
-        indices, colors = _palette(image, counts)
+        indices, colors = _palette(image, counts, rawmode)
         if image.mode != "P":
             indices = sorted(set(indices) | transparent)
-            colors.update({index: _rgb(index) for index in transparent})
+            maximum = _grayscale_maximum(image.mode, rawmode)
+            colors.update({index: _rgb(index * 255 // maximum) for index in transparent})
 
         _render_image(image, pixels, colors, console)
         console.print()
