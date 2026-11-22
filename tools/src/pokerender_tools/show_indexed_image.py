@@ -22,6 +22,16 @@ def _rgb(value: int | tuple[int, ...]) -> tuple[int, int, int]:
     return value[0], value[1], value[2]
 
 
+def _contrast_color(red: int, green: int, blue: int, muted: bool = False) -> Color:
+    """Return a foreground with a small, hue-preserving contrast against an RGB color."""
+    brightness = red * 299 + green * 587 + blue * 114
+    target = 0 if brightness >= 128_000 else 255
+    amount = 0.16 if muted else 0.25
+    return Color.from_rgb(
+        *(round(channel + (target - channel) * amount) for channel in (red, green, blue))
+    )
+
+
 def _transparent_indices(transparency: object, mode: str, rawmode: object) -> set[int]:
     """Return palette indices marked transparent by Pillow's tRNS metadata."""
     if mode == "P":
@@ -75,19 +85,17 @@ def _render_image(
     colors: dict[int, tuple[int, int, int]],
     console: Console,
 ) -> None:
-    """Print the image as full-color terminal blocks."""
-    for y in range(0, image.height, 2):
-        top = pixels[y * image.width : (y + 1) * image.width]
-        bottom = (
-            pixels[(y + 1) * image.width : (y + 2) * image.width] if y + 1 < image.height else top
-        )
+    """Print each pixel as a two-character hexadecimal index on its color."""
+    for y in range(image.height):
         line = Text()
-        for upper, lower in zip(top, bottom, strict=True):
+        row = pixels[y * image.width : (y + 1) * image.width]
+        for x, index in enumerate(row):
+            red, green, blue = colors[index]
             line.append(
-                "▀",
+                f"{index:02x}",
                 style=Style(
-                    color=Color.from_rgb(*colors[upper]),
-                    bgcolor=Color.from_rgb(*colors[lower]),
+                    color=_contrast_color(red, green, blue, muted=(x + y) % 2 == 1),
+                    bgcolor=Color.from_rgb(red, green, blue),
                 ),
             )
         console.print(line)
@@ -109,12 +117,10 @@ def _render_palette(
         for index in indices[offset : offset + _PALETTE_COLUMNS]:
             red, green, blue = colors[index]
             token = f"{index:02x}" + ("*" if index in transparent else "")
-            brightness = red * 299 + green * 587 + blue * 114
-            foreground = "black" if brightness >= 128_000 else "white"
             row.append(
                 f"{token:>{cell_width}}",
                 style=Style(
-                    color=foreground,
+                    color="black" if red * 299 + green * 587 + blue * 114 >= 128_000 else "white",
                     bgcolor=Color.from_rgb(red, green, blue),
                 ),
             )
