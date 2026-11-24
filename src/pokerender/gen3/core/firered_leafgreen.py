@@ -79,59 +79,53 @@ def _(
     species_stem = pokemon.species.replace("-", "_")
     species_src = pokefirered / "graphics" / "pokemon" / species_stem
 
-    match pokemon.species, pokemon.variant:
-        case "unown", "exclamation" | "question":
-            palette_src = species_src
-            sprite_src = species_src / f"{pokemon.variant}_mark"
-        case "unown", variant:
-            palette_src = species_src
-            sprite_src = species_src / (variant or "a")
-        case "castform", variant:
-            palette_src = species_src / (variant or "normal")
-            sprite_src = species_src / (variant or "normal")
-        case _:
-            palette_src = species_src
-            sprite_src = species_src
+    assert sprite.category is not PokemonCategory.ICON
 
     match sprite.category:
-        case PokemonCategory.FRONT_REGULAR:
-            sprite_stem, palette_name = "front", "normal"
-        case PokemonCategory.BACK_REGULAR:
-            sprite_stem, palette_name = "back", "normal"
-        case PokemonCategory.FRONT_SHINY:
-            sprite_stem, palette_name = "front", "shiny"
-        case PokemonCategory.BACK_SHINY:
-            sprite_stem, palette_name = "back", "shiny"
-        case PokemonCategory.ICON:
-            raise ValueError("Unsupported category")
+        case PokemonCategory.FRONT_REGULAR | PokemonCategory.FRONT_SHINY:
+            sprite_stem = "front"
+        case PokemonCategory.BACK_REGULAR | PokemonCategory.BACK_SHINY:
+            sprite_stem = "back"
 
-    if pokemon.species == "deoxys" and pokemon.variant == "defense":
+    match sprite.category:
+        case PokemonCategory.FRONT_SHINY | PokemonCategory.BACK_SHINY:
+            palette_name = "shiny"
+        case PokemonCategory.FRONT_REGULAR | PokemonCategory.BACK_REGULAR:
+            palette_name = "normal"
+
+    sprite_src = palette_src = species_src
+
+    if pokemon.species == "unown":
+        variant = pokemon.variant or "a"
+        mark_suffix = "_mark" if variant in {"exclamation", "question"} else ""
+        sprite_src = species_src / f"{variant}{mark_suffix}"
+    elif pokemon.species == "castform":
+        variant = pokemon.variant or "normal"
+        sprite_src = palette_src = species_src / variant
+    elif pokemon.species == "deoxys" and pokemon.variant == "defense":
         sprite_stem += "_def"
 
     source_path = sprite_src / f"{sprite_stem}.png"
+    palette_path = palette_src / f"{palette_name}.pal"
 
-    raw_palette = read_jasc_palette(palette_src / f"{palette_name}.pal")
+    raw_palette = read_jasc_palette(palette_path)
     new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
-
-    is_front = sprite.category in {PokemonCategory.FRONT_REGULAR, PokemonCategory.FRONT_SHINY}
 
     source = read_indexed_image(source_path)
 
     if pokemon.species == "deoxys":
         crop_bottom = pokemon.variant in {"defense", "attack"}
-        frames = split_stacked_frames(source)
-        source = frames[1] if crop_bottom else frames[0]
-    elif pokemon.species == "spinda" and is_front:
+        top, bottom = split_stacked_frames(source)
+        source = bottom if crop_bottom else top
+    elif sprite.category.is_front() and pokemon.species == "spinda":
         overlay_path = get_packaged_data() / "gen3-spinda-patches" / "firered-leafgreen.png"
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
 
-    if not is_front:
-        if pokemon.species == "unown" and pokemon.variant is not None and pokemon.variant != "a":
-            suffix = {
-                "exclamation": "EMARK",
-                "question": "QMARK",
-            }.get(pokemon.variant, pokemon.variant.upper())
+    if sprite.category.is_back():
+        if pokemon.species == "unown" and pokemon.variant not in ("a", None):
+            remap = {"exclamation": "EMARK", "question": "QMARK"}
+            suffix = remap.get(pokemon.variant, pokemon.variant.upper())
             offset = resolve_back_sprite_offset(pokefirered, f"UNOWN_{suffix}")
         elif pokemon.species == "castform":
             offset = 0

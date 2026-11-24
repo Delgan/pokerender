@@ -70,49 +70,46 @@ def _(
     species_stem = pokemon.species.replace("-", "_")
     species_src = pokeruby / "graphics" / "pokemon" / species_stem
 
-    match sprite.category:
-        case PokemonCategory.FRONT_REGULAR:
-            sprite_stem, palette_name = "front", "normal"
-        case PokemonCategory.BACK_REGULAR:
-            sprite_stem, palette_name = "back", "normal"
-        case PokemonCategory.FRONT_SHINY:
-            sprite_stem, palette_name = "front", "shiny"
-        case PokemonCategory.BACK_SHINY:
-            sprite_stem, palette_name = "back", "shiny"
-        case PokemonCategory.ICON:
-            raise ValueError("Unsupported category")
+    assert sprite.category is not PokemonCategory.ICON
 
-    match pokemon.species, pokemon.variant:
-        case "unown", "exclamation" | "question":
-            sprite_stem += f"_{pokemon.variant}_mark"
-        case "unown", variant:
-            sprite_stem += f"_{variant or 'a'}"
-        case "castform", variant:
-            variant = variant or "normal"
-            palette_suffix = "_shiny" if palette_name == "shiny" else ""
-            sprite_stem += f"_{variant}_form"
-            palette_name = f"{variant}_form{palette_suffix}"
+    match sprite.category:
+        case PokemonCategory.FRONT_REGULAR | PokemonCategory.FRONT_SHINY:
+            sprite_stem = "front"
+        case PokemonCategory.BACK_REGULAR | PokemonCategory.BACK_SHINY:
+            sprite_stem = "back"
+
+    match sprite.category:
+        case PokemonCategory.FRONT_SHINY | PokemonCategory.BACK_SHINY:
+            palette_path = species_src / "shiny.pal"
+        case PokemonCategory.FRONT_REGULAR | PokemonCategory.BACK_REGULAR:
+            palette_path = species_src / "normal.pal"
+
+    if pokemon.species == "unown":
+        variant = pokemon.variant or "a"
+        mark_suffix = "_mark" if variant in {"exclamation", "question"} else ""
+        sprite_stem += f"_{variant}{mark_suffix}"
+    elif pokemon.species == "castform":
+        variant = pokemon.variant or "normal"
+        sprite_stem += f"_{variant}_form"
+        palette_suffix = "_shiny" if sprite.category.is_shiny() else ""
+        palette_path = species_src / f"{variant}_form{palette_suffix}.pal"
 
     source_path = species_src / f"{sprite_stem}.png"
 
-    raw_palette = read_jasc_palette(species_src / f"{palette_name}.pal")
+    raw_palette = read_jasc_palette(palette_path)
     new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
 
     source = read_indexed_image(source_path)
 
-    is_front = sprite.category in {PokemonCategory.FRONT_REGULAR, PokemonCategory.FRONT_SHINY}
-
-    if pokemon.species == "spinda" and is_front:
+    if sprite.category.is_front() and pokemon.species == "spinda":
         overlay_path = get_packaged_data() / "gen3-spinda-patches" / "ruby-sapphire.png"
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
 
-    if not is_front:
-        if pokemon.species == "unown" and pokemon.variant is not None and pokemon.variant != "a":
-            suffix = {
-                "exclamation": "EMARK",
-                "question": "QMARK",
-            }.get(pokemon.variant, pokemon.variant.upper())
+    if sprite.category.is_back():
+        if pokemon.species == "unown" and pokemon.variant not in ("a", None):
+            remap = {"exclamation": "EMARK", "question": "QMARK"}
+            suffix = remap.get(pokemon.variant, pokemon.variant.upper())
             offset = resolve_back_sprite_offset_with_extra_steps(pokeruby, f"UNOWN_{suffix}")
         elif pokemon.species == "castform":
             offset = 0

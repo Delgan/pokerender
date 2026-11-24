@@ -36,6 +36,22 @@ class PokemonCategory(StrEnum):
     BACK_SHINY = "back-shiny"
     ICON = "icon"
 
+    def is_front(self) -> bool:
+        """Return whether this is a front sprite category."""
+        return self in (PokemonCategory.FRONT_REGULAR, PokemonCategory.FRONT_SHINY)
+
+    def is_back(self) -> bool:
+        """Return whether this is a back sprite category."""
+        return self in (PokemonCategory.BACK_REGULAR, PokemonCategory.BACK_SHINY)
+
+    def is_shiny(self) -> bool:
+        """Return whether this is a shiny sprite category."""
+        return self in (PokemonCategory.FRONT_SHINY, PokemonCategory.BACK_SHINY)
+
+    def is_regular(self) -> bool:
+        """Return whether this is a regular sprite category."""
+        return self in (PokemonCategory.FRONT_REGULAR, PokemonCategory.BACK_REGULAR)
+
 
 class TrainerCategory(StrEnum):
     """Rendering categories for trainer sprites."""

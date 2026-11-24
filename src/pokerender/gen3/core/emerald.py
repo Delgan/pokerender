@@ -76,60 +76,58 @@ def _(
     species_stem = pokemon.species.replace("-", "_")
     species_src = pokeemerald / "graphics" / "pokemon" / species_stem
 
-    match pokemon.species, pokemon.variant:
-        case "unown", "exclamation" | "question":
-            palette_src = species_src
-            sprite_src = species_src / f"{pokemon.variant}_mark"
-        case "unown", variant:
-            palette_src = species_src
-            sprite_src = species_src / (variant or "a")
-        case "castform", variant:
-            palette_src = species_src / (variant or "normal")
-            sprite_src = palette_src
-        case _:
-            palette_src = species_src
-            sprite_src = species_src
+    assert sprite.category is not PokemonCategory.ICON
 
     match sprite.category:
-        case PokemonCategory.FRONT_REGULAR:
-            sprite_stem, palette_name = "anim_front", "normal"
-        case PokemonCategory.BACK_REGULAR:
-            sprite_stem, palette_name = "back", "normal"
-        case PokemonCategory.FRONT_SHINY:
-            sprite_stem, palette_name = "anim_front", "shiny"
-        case PokemonCategory.BACK_SHINY:
-            sprite_stem, palette_name = "back", "shiny"
-        case PokemonCategory.ICON:
-            raise ValueError("Unsupported category")
+        case PokemonCategory.FRONT_REGULAR | PokemonCategory.FRONT_SHINY:
+            sprite_stem = "anim_front"
+        case PokemonCategory.BACK_REGULAR | PokemonCategory.BACK_SHINY:
+            sprite_stem = "back"
 
-    raw_palette = read_jasc_palette(palette_src / f"{palette_name}.pal")
+    match sprite.category:
+        case PokemonCategory.FRONT_SHINY | PokemonCategory.BACK_SHINY:
+            palette_name = "shiny"
+        case PokemonCategory.FRONT_REGULAR | PokemonCategory.BACK_REGULAR:
+            palette_name = "normal"
+
+    sprite_src = palette_src = species_src
+
+    if pokemon.species == "unown":
+        variant = pokemon.variant or "a"
+        mark_suffix = "_mark" if variant in {"exclamation", "question"} else ""
+        sprite_src = species_src / f"{variant}{mark_suffix}"
+    elif pokemon.species == "castform":
+        variant = pokemon.variant or "normal"
+        sprite_src = palette_src = species_src / variant
+
+    source_path = sprite_src / f"{sprite_stem}.png"
+    palette_path = palette_src / f"{palette_name}.pal"
+
+    raw_palette = read_jasc_palette(palette_path)
     new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
 
-    is_front = sprite.category in {PokemonCategory.FRONT_REGULAR, PokemonCategory.FRONT_SHINY}
+    source = read_indexed_image(source_path)
 
-    source = read_indexed_image(sprite_src / f"{sprite_stem}.png")
-
-    if pokemon.species == "spinda" and is_front:
+    if sprite.category.is_front() and pokemon.species == "spinda":
         overlay_path = get_packaged_data() / "gen3-spinda-patches" / "emerald.png"
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
 
-    if (is_front or pokemon.species == "deoxys") and not pokemon.species == "castform":
-        crop_bottom = pokemon.species == "deoxys" and pokemon.variant == "speed"
-        frames = split_stacked_frames(source)
-        source = frames[1] if crop_bottom else frames[0]
+    if pokemon.species != "castform":
+        is_deoxys_back = sprite.category.is_back() and pokemon.species == "deoxys"
+        if sprite.category.is_front() or is_deoxys_back:
+            top, bottom = split_stacked_frames(source)
+            source = bottom if pokemon.slug == "deoxys-speed" else top
 
     # Shifting down the back sprite is more faithful: it avoids the sprite appearing cropped
     # in the middle of the image. This matches the way the sprite is rendered in-game during
     # battles. We could add an option to control it (or re-use --no-added-padding), but I don't
     # think it's worth it. Front pics also have a documented offset for in-game battle, but we
     # prefer to use the canonical status page representation, which ignores it.
-    if not is_front:
-        if pokemon.species == "unown" and pokemon.variant is not None and pokemon.variant != "a":
-            suffix = {
-                "exclamation": "EMARK",
-                "question": "QMARK",
-            }.get(pokemon.variant, pokemon.variant.upper())
+    if sprite.category.is_back():
+        if pokemon.species == "unown" and pokemon.variant not in ("a", None):
+            remap = {"exclamation": "EMARK", "question": "QMARK"}
+            suffix = remap.get(pokemon.variant, pokemon.variant.upper())
             offset = resolve_back_sprite_offset(pokeemerald, f"UNOWN_{suffix}")
         elif pokemon.species == "castform":
             offset = 0
