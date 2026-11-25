@@ -153,12 +153,14 @@ def _render_one(
             result = gen3.core.emerald.render(
                 task.sprite,
                 pokeemerald=sources[Source.POKEEMERALD],
+                no_animation=no_animation,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.FIRERED_LEAFGREEN:
             result = gen3.core.firered_leafgreen.render(
                 task.sprite,
                 pokefirered=sources[Source.POKEFIRERED],
+                no_animation=no_animation,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.RUBY_SAPPHIRE:
@@ -166,6 +168,7 @@ def _render_one(
                 task.sprite,
                 pokeruby=sources[Source.POKERUBY],
                 japanese_variant=japanese_variant,
+                no_animation=no_animation,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case _:

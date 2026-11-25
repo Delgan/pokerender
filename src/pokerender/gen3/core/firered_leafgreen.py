@@ -7,7 +7,7 @@ from pathlib import Path
 from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_indexed_image
-from ..._image_encoding import encode_indexed_rgb555
+from ..._image_encoding import encode_animated_indexed_rgb555, encode_indexed_rgb555
 from ..._image_ops import (
     apply_indexed_patch,
     recolorize_image,
@@ -70,6 +70,7 @@ def render(
     sprite: PokemonSprite | TrainerSprite | ItemSprite,
     pokefirered: Path,
     *,
+    no_animation: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one FireRed/LeafGreen sprite."""
@@ -81,6 +82,7 @@ def _(
     sprite: PokemonSprite,
     pokefirered: Path,
     *,
+    no_animation: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     pokemon = sprite.asset
@@ -127,13 +129,12 @@ def _(
 
     source = read_indexed_image(source_path)
 
-    if sprite.category is PokemonCategory.ICON:
-        source, _ = split_stacked_frames(source)
-    elif pokemon.species == "deoxys":
+    if pokemon.species == "deoxys" and sprite.category is not PokemonCategory.ICON:
         crop_bottom = pokemon.variant in {"defense", "attack"}
         top, bottom = split_stacked_frames(source)
         source = bottom if crop_bottom else top
-    elif sprite.category.is_front() and pokemon.species == "spinda":
+
+    if pokemon.species == "spinda" and sprite.category.is_front():
         overlay_path = get_packaged_data() / "gen3-spinda-patches" / "firered-leafgreen.png"
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
@@ -151,7 +152,16 @@ def _(
         source = shift_image_down(source, offset, background=0)
 
     source = recolorize_image(source, new_palette)
-    png_bytes = encode_indexed_rgb555(source, bits=4)
+
+    if sprite.category is PokemonCategory.ICON:
+        top, bottom = split_stacked_frames(source)
+
+        if no_animation:
+            png_bytes = encode_indexed_rgb555(top, bits=4)
+        else:
+            png_bytes = encode_animated_indexed_rgb555([top, bottom], [(10, 60), (10, 60)], bits=4)
+    else:
+        png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
 

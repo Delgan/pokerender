@@ -7,7 +7,7 @@ from pathlib import Path
 from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_indexed_image
-from ..._image_encoding import encode_indexed_rgb555
+from ..._image_encoding import encode_animated_indexed_rgb555, encode_indexed_rgb555
 from ..._image_ops import (
     apply_indexed_patch,
     recolorize_image,
@@ -67,6 +67,7 @@ def render(
     sprite: PokemonSprite | TrainerSprite | ItemSprite,
     pokeemerald: Path,
     *,
+    no_animation: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Emerald sprite."""
@@ -78,6 +79,7 @@ def _(
     sprite: PokemonSprite,
     pokeemerald: Path,
     *,
+    no_animation: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     pokemon = sprite.asset
@@ -126,11 +128,9 @@ def _(
     if sprite.category is PokemonCategory.ICON and pokemon.slug == "deoxys-speed":
         source.info["transparency"] = 0
 
-    if sprite.category is PokemonCategory.ICON:
-        source, _ = split_stacked_frames(source)
-    elif pokemon.species == "castform":
+    if pokemon.species == "castform":
         source = source
-    elif sprite.category.is_front() or pokemon.species == "deoxys":
+    elif sprite.category.is_front() or (sprite.category.is_back() and pokemon.species == "deoxys"):
         top, bottom = split_stacked_frames(source)
         source = bottom if pokemon.slug == "deoxys-speed" else top
 
@@ -157,7 +157,19 @@ def _(
     # However, we make the deliberate choice not to do this, and keep the entire 4-bit palette
     # since this accurately reflects the intended in-game data.
     source = recolorize_image(source, new_palette)
-    png_bytes = encode_indexed_rgb555(source, bits=4)
+
+    if sprite.category is PokemonCategory.ICON:
+        top, bottom = split_stacked_frames(source)
+
+        if no_animation:
+            png_bytes = encode_indexed_rgb555(top, bits=4)
+        else:
+            # The frame durations are probably not super faithful.
+            # The in-game delays depends on the Pokémon HPs (we could make it a parameter), and it
+            # can be as fast as 6/60 seconds. Here, we use 10/60 to match existing PokeAPI icons.
+            png_bytes = encode_animated_indexed_rgb555([top, bottom], [(10, 60), (10, 60)], bits=4)
+    else:
+        png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
 
