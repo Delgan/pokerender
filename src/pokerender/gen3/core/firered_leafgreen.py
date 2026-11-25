@@ -28,6 +28,10 @@ from ...assets import (
 )
 from ._back_offset_resolver import resolve_back_sprite_offset
 from ._item_icons_resolver import resolve_item_icon_paths
+from ._pokemon_icons_resolver import (
+    format_pokemon_icon_species_key,
+    resolve_pokemon_icon_palette_path_by_define,
+)
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite]:
@@ -42,7 +46,10 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite
         "swimmer-f", "tuber-f", "twins", "young-couple",
     )  # fmt: skip
 
-    pokemon_set = PokemonSet(gen=3, exclude=("deoxys-speed",))
+    excluded_deoxys = ("deoxys-speed",)
+    excluded_castform = ("castform-rainy", "castform-snowy", "castform-sunny")
+    pokemon_set = PokemonSet(gen=3, exclude=excluded_deoxys)
+    pokemon_icon_set = PokemonSet(gen=3, exclude=(*excluded_deoxys, *excluded_castform))
     trainer_set = TrainerSet(gen=1, exclude=("jessie-and-james",), include=included_trainers)
     item_set = ItemSet(gen=3, exclude=("magma-emblem", "old-sea-map"))
 
@@ -51,6 +58,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
         Support(PokemonCategory.FRONT_SHINY, pokemon_set),
         Support(PokemonCategory.BACK_SHINY, pokemon_set),
+        Support(PokemonCategory.ICON, pokemon_icon_set),
         Support(TrainerCategory.FRONT, trainer_set),
         Support(ItemCategory.ICON, item_set),
     )
@@ -79,19 +87,13 @@ def _(
     species_stem = pokemon.species.replace("-", "_")
     species_src = pokefirered / "graphics" / "pokemon" / species_stem
 
-    assert sprite.category is not PokemonCategory.ICON
-
     match sprite.category:
         case PokemonCategory.FRONT_REGULAR | PokemonCategory.FRONT_SHINY:
             sprite_stem = "front"
         case PokemonCategory.BACK_REGULAR | PokemonCategory.BACK_SHINY:
             sprite_stem = "back"
-
-    match sprite.category:
-        case PokemonCategory.FRONT_SHINY | PokemonCategory.BACK_SHINY:
-            palette_name = "shiny"
-        case PokemonCategory.FRONT_REGULAR | PokemonCategory.BACK_REGULAR:
-            palette_name = "normal"
+        case PokemonCategory.ICON:
+            sprite_stem = "icon"
 
     sprite_src = palette_src = species_src
 
@@ -99,6 +101,10 @@ def _(
         variant = pokemon.variant or "a"
         mark_suffix = "_mark" if variant in {"exclamation", "question"} else ""
         sprite_src = species_src / f"{variant}{mark_suffix}"
+
+    if sprite.category is PokemonCategory.ICON:
+        if pokemon.species == "deoxys" and pokemon.variant in {"attack", "defense"}:
+            sprite_stem = f"icon_{pokemon.variant}"
     elif pokemon.species == "castform":
         variant = pokemon.variant or "normal"
         sprite_src = palette_src = species_src / variant
@@ -106,14 +112,24 @@ def _(
         sprite_stem += "_def"
 
     source_path = sprite_src / f"{sprite_stem}.png"
-    palette_path = palette_src / f"{palette_name}.pal"
+
+    match sprite.category:
+        case PokemonCategory.FRONT_SHINY | PokemonCategory.BACK_SHINY:
+            palette_path = palette_src / "shiny.pal"
+        case PokemonCategory.FRONT_REGULAR | PokemonCategory.BACK_REGULAR:
+            palette_path = palette_src / "normal.pal"
+        case PokemonCategory.ICON:
+            define_id = format_pokemon_icon_species_key(pokemon.species, pokemon.variant)
+            palette_path = resolve_pokemon_icon_palette_path_by_define(pokefirered, define_id)
 
     raw_palette = read_jasc_palette(palette_path)
     new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
 
     source = read_indexed_image(source_path)
 
-    if pokemon.species == "deoxys":
+    if sprite.category is PokemonCategory.ICON:
+        source, _ = split_stacked_frames(source)
+    elif pokemon.species == "deoxys":
         crop_bottom = pokemon.variant in {"defense", "attack"}
         top, bottom = split_stacked_frames(source)
         source = bottom if crop_bottom else top

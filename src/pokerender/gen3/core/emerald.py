@@ -28,6 +28,10 @@ from ...assets import (
 )
 from ._back_offset_resolver import resolve_back_sprite_offset
 from ._item_icons_resolver import resolve_item_icon_paths
+from ._pokemon_icons_resolver import (
+    format_pokemon_icon_species_key,
+    resolve_pokemon_icon_palette_path_by_define,
+)
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite]:
@@ -39,7 +43,10 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite
         "magma-admin-f",
     )  # fmt: skip
 
-    pokemon_set = PokemonSet(gen=3, exclude=("deoxys-defense", "deoxys-attack"))
+    excluded_deoxys = ("deoxys-defense", "deoxys-attack")
+    excluded_castform = ("castform-rainy", "castform-snowy", "castform-sunny")
+    pokemon_set = PokemonSet(gen=3, exclude=excluded_deoxys)
+    pokemon_icon_set = PokemonSet(gen=3, exclude=(*excluded_deoxys, *excluded_castform))
     trainer_set = TrainerSet(gen=3, exclude=excluded_trainers)
     item_set = ItemSet(gen=3)
 
@@ -48,6 +55,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite | ItemSprite
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
         Support(PokemonCategory.FRONT_SHINY, pokemon_set),
         Support(PokemonCategory.BACK_SHINY, pokemon_set),
+        Support(PokemonCategory.ICON, pokemon_icon_set),
         Support(TrainerCategory.FRONT, trainer_set),
         Support(ItemCategory.ICON, item_set),
     )
@@ -76,19 +84,13 @@ def _(
     species_stem = pokemon.species.replace("-", "_")
     species_src = pokeemerald / "graphics" / "pokemon" / species_stem
 
-    assert sprite.category is not PokemonCategory.ICON
-
     match sprite.category:
         case PokemonCategory.FRONT_REGULAR | PokemonCategory.FRONT_SHINY:
             sprite_stem = "anim_front"
         case PokemonCategory.BACK_REGULAR | PokemonCategory.BACK_SHINY:
             sprite_stem = "back"
-
-    match sprite.category:
-        case PokemonCategory.FRONT_SHINY | PokemonCategory.BACK_SHINY:
-            palette_name = "shiny"
-        case PokemonCategory.FRONT_REGULAR | PokemonCategory.BACK_REGULAR:
-            palette_name = "normal"
+        case PokemonCategory.ICON:
+            sprite_stem = "icon_speed" if pokemon.slug == "deoxys-speed" else "icon"
 
     sprite_src = palette_src = species_src
 
@@ -96,12 +98,20 @@ def _(
         variant = pokemon.variant or "a"
         mark_suffix = "_mark" if variant in {"exclamation", "question"} else ""
         sprite_src = species_src / f"{variant}{mark_suffix}"
-    elif pokemon.species == "castform":
+    elif pokemon.species == "castform" and sprite.category is not PokemonCategory.ICON:
         variant = pokemon.variant or "normal"
         sprite_src = palette_src = species_src / variant
 
     source_path = sprite_src / f"{sprite_stem}.png"
-    palette_path = palette_src / f"{palette_name}.pal"
+
+    match sprite.category:
+        case PokemonCategory.FRONT_SHINY | PokemonCategory.BACK_SHINY:
+            palette_path = palette_src / "shiny.pal"
+        case PokemonCategory.FRONT_REGULAR | PokemonCategory.BACK_REGULAR:
+            palette_path = palette_src / "normal.pal"
+        case PokemonCategory.ICON:
+            define_id = format_pokemon_icon_species_key(pokemon.species, pokemon.variant)
+            palette_path = resolve_pokemon_icon_palette_path_by_define(pokeemerald, define_id)
 
     raw_palette = read_jasc_palette(palette_path)
     new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
@@ -113,11 +123,16 @@ def _(
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
 
-    if pokemon.species != "castform":
-        is_deoxys_back = sprite.category.is_back() and pokemon.species == "deoxys"
-        if sprite.category.is_front() or is_deoxys_back:
-            top, bottom = split_stacked_frames(source)
-            source = bottom if pokemon.slug == "deoxys-speed" else top
+    if sprite.category is PokemonCategory.ICON and pokemon.slug == "deoxys-speed":
+        source.info["transparency"] = 0
+
+    if sprite.category is PokemonCategory.ICON:
+        source, _ = split_stacked_frames(source)
+    elif pokemon.species == "castform":
+        source = source
+    elif sprite.category.is_front() or pokemon.species == "deoxys":
+        top, bottom = split_stacked_frames(source)
+        source = bottom if pokemon.slug == "deoxys-speed" else top
 
     # Shifting down the back sprite is more faithful: it avoids the sprite appearing cropped
     # in the middle of the image. This matches the way the sprite is rendered in-game during

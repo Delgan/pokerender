@@ -8,7 +8,12 @@ from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_indexed_image
 from ..._image_encoding import encode_indexed_rgb555
-from ..._image_ops import apply_indexed_patch, recolorize_image, shift_image_down
+from ..._image_ops import (
+    apply_indexed_patch,
+    recolorize_image,
+    shift_image_down,
+    split_stacked_frames,
+)
 from ..._palette import get_image_palette, quantize_to_rgb555, read_jasc_palette
 from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
@@ -20,6 +25,10 @@ from ...assets import (
     TrainerSprite,
 )
 from ._back_offset_resolver import resolve_back_sprite_offset_with_extra_steps
+from ._pokemon_icons_resolver import (
+    format_pokemon_icon_comment_key,
+    resolve_pokemon_icon_palette_path_by_comment,
+)
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
@@ -34,7 +43,10 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         "juan",
     )  # fmt: skip
 
-    pokemon_set = PokemonSet(gen=3, exclude=("deoxys-defense", "deoxys-attack", "deoxys-speed"))
+    excluded_deoxys = ("deoxys-defense", "deoxys-attack", "deoxys-speed")
+    excluded_castform = ("castform-rainy", "castform-snowy", "castform-sunny")
+    pokemon_set = PokemonSet(gen=3, exclude=excluded_deoxys)
+    pokemon_icon_set = PokemonSet(gen=3, exclude=(*excluded_deoxys, *excluded_castform))
     trainer_set = TrainerSet(gen=3, exclude=excluded_trainers)
 
     return SupportSpec(
@@ -42,6 +54,7 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
         Support(PokemonCategory.FRONT_SHINY, pokemon_set),
         Support(PokemonCategory.BACK_SHINY, pokemon_set),
+        Support(PokemonCategory.ICON, pokemon_icon_set),
         Support(TrainerCategory.FRONT, trainer_set),
     )
 
@@ -70,25 +83,28 @@ def _(
     species_stem = pokemon.species.replace("-", "_")
     species_src = pokeruby / "graphics" / "pokemon" / species_stem
 
-    assert sprite.category is not PokemonCategory.ICON
-
     match sprite.category:
         case PokemonCategory.FRONT_REGULAR | PokemonCategory.FRONT_SHINY:
             sprite_stem = "front"
         case PokemonCategory.BACK_REGULAR | PokemonCategory.BACK_SHINY:
             sprite_stem = "back"
+        case PokemonCategory.ICON:
+            sprite_stem = "icon"
 
     match sprite.category:
         case PokemonCategory.FRONT_SHINY | PokemonCategory.BACK_SHINY:
             palette_path = species_src / "shiny.pal"
         case PokemonCategory.FRONT_REGULAR | PokemonCategory.BACK_REGULAR:
             palette_path = species_src / "normal.pal"
+        case PokemonCategory.ICON:
+            comment_name = format_pokemon_icon_comment_key(pokemon.species, pokemon.variant)
+            palette_path = resolve_pokemon_icon_palette_path_by_comment(pokeruby, comment_name)
 
     if pokemon.species == "unown":
         variant = pokemon.variant or "a"
         mark_suffix = "_mark" if variant in {"exclamation", "question"} else ""
         sprite_stem += f"_{variant}{mark_suffix}"
-    elif pokemon.species == "castform":
+    elif pokemon.species == "castform" and sprite.category is not PokemonCategory.ICON:
         variant = pokemon.variant or "normal"
         sprite_stem += f"_{variant}_form"
         palette_suffix = "_shiny" if sprite.category.is_shiny() else ""
@@ -117,6 +133,9 @@ def _(
             offset = resolve_back_sprite_offset_with_extra_steps(pokeruby, species_stem.upper())
 
         source = shift_image_down(source, offset, background=0)
+
+    if sprite.category is PokemonCategory.ICON:
+        source, _ = split_stacked_frames(source)
 
     source = recolorize_image(source, new_palette)
     png_bytes = encode_indexed_rgb555(source, bits=4)
