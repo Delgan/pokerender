@@ -38,27 +38,35 @@ def encode_truecolor_rgb5551(image: Image) -> bytes:
 
 
 def encode_animated_indexed_rgb555(
-    default_image: Image, frames: list[Image], durations: list[tuple[int, int]], *, bits: int
+    frames: list[Image],
+    durations: list[tuple[int, int]],
+    default_image: Image | None = None,
+    *,
+    bits: int,
 ) -> bytes:
     """Encode frames and fractional durations as indexed APNG (5-bit RGB palette)."""
-    assert default_image.mode == "P" and default_image.palette
+    assert default_image is None or (default_image.mode == "P" and default_image.palette)
     assert all(frame.mode == "P" and frame.palette for frame in frames)
-    return _encode_animated_png(default_image, frames, durations, bits=bits, pnginfo=_sbit(5, 5, 5))
+    return _encode_animated_png(frames, durations, default_image, bits=bits, pnginfo=_sbit(5, 5, 5))
 
 
 def encode_animated_grayscale_l2(
-    default_image: Image, frames: list[Image], durations: list[tuple[int, int]], *, bits: int
+    frames: list[Image],
+    durations: list[tuple[int, int]],
+    default_image: Image | None = None,
+    *,
+    bits: int,
 ) -> bytes:
     """Encode frames and fractional durations as grayscale APNG (2-bit luminance)."""
-    assert default_image.mode == "L"
+    assert default_image is None or default_image.mode == "L"
     assert all(frame.mode == "L" for frame in frames)
     scale = 255 // ((1 << bits) - 1)
     assert all(all(value % scale == 0 for value in frame.tobytes()) for frame in frames)
     assert all(frame.info.get("transparency", 1) == 1 for frame in frames)
-    assert all(value % scale == 0 for value in default_image.tobytes())
-    assert default_image.info.get("transparency", 1) == 1
+    assert default_image is None or all(value % scale == 0 for value in default_image.tobytes())
+    assert default_image is None or default_image.info.get("transparency", 1) == 1
     pnginfo = _sbit(2) if bits > 2 else None
-    return _encode_animated_png(default_image, frames, durations, bits=bits, pnginfo=pnginfo)
+    return _encode_animated_png(frames, durations, default_image, bits=bits, pnginfo=pnginfo)
 
 
 def _sbit(*bits: int) -> PngInfo:
@@ -68,23 +76,31 @@ def _sbit(*bits: int) -> PngInfo:
 
 
 def _encode_animated_png(
-    default_image: Image,
     frames: list[Image],
     durations: list[tuple[int, int]],
+    default_image: Image | None,
     *,
     bits: int,
-    pnginfo: PngInfo | None = None,
+    pnginfo: PngInfo | None,
 ) -> bytes:
     assert frames
     assert len(frames) == len(durations)
+    assert default_image is not None or len(frames) > 1
+
+    if default_image is None:
+        first_frame = frames[0]
+        append_images = frames[1:]
+    else:
+        first_frame = default_image
+        append_images = frames
 
     output = BytesIO()
-    default_image.save(
+    first_frame.save(
         output,
         format="PNG",
         save_all=True,
-        append_images=frames,
-        default_image=True,
+        append_images=append_images,
+        default_image=default_image is not None,
         loop=0,  # Omitting duration prevents Pillow from merging identical frames.
         bits=bits,
         pnginfo=pnginfo,

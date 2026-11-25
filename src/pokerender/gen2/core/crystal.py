@@ -188,13 +188,13 @@ def _(
 
         match no_sgb_colors, no_added_transparency:
             case True, True:
-                png_bytes = encode_animated_grayscale_l2(default_pose, frames, durations, bits=2)
+                png_bytes = encode_animated_grayscale_l2(frames, durations, default_pose, bits=2)
             case True, False:
-                png_bytes = encode_animated_grayscale_l2(default_pose, frames, durations, bits=4)
+                png_bytes = encode_animated_grayscale_l2(frames, durations, default_pose, bits=4)
             case False, True:
-                png_bytes = encode_animated_indexed_rgb555(default_pose, frames, durations, bits=2)
+                png_bytes = encode_animated_indexed_rgb555(frames, durations, default_pose, bits=2)
             case False, False:
-                png_bytes = encode_animated_indexed_rgb555(default_pose, frames, durations, bits=4)
+                png_bytes = encode_animated_indexed_rgb555(frames, durations, default_pose, bits=4)
     else:
         # There are actually three ways to consider adding transparency to our grayscale image:
         # - using alpha channel paired with 8-bit grayscale levels in the data (color type 4) ;
