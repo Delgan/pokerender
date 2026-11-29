@@ -16,6 +16,7 @@ class Source(Enum):
 
     # Repositories.
     POKERED = auto()
+    POKEGREEN = auto()
     POKEYELLOW = auto()
     POKEGOLD = auto()
     POKEGOLD_SPACEWORLD = auto()
@@ -68,6 +69,12 @@ def _source_spec(source: Source) -> _GithubRepo | _LocalRom:
                 repository="pret/pokered",
                 commit="a1a22aaf84d1675bcdbaeb194592379d586d838e",
                 sha256="be0520c19c43ef2396e6e91ae7bdb46fd7e7b5ea3a76a5f285e2231c0f32ce3c",
+            )
+        case Source.POKEGREEN:
+            return _GithubRepo(
+                repository="Narishma-gb/pokegreen",
+                commit="953f41b34108621b2bf13c3b1e53abfc9c3e5aec",
+                sha256="515272371509b3e50ad6f5a40ba5a61139bec04cef581c273eb76fc87936fd19",
             )
         case Source.POKEYELLOW:
             return _GithubRepo(

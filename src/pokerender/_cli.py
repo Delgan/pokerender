@@ -126,6 +126,7 @@ def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
     """Map local source CLI arguments to their source identifiers."""
     source_options = {
         "pokered_path": Source.POKERED,
+        "pokegreen_path": Source.POKEGREEN,
         "pokeyellow_path": Source.POKEYELLOW,
         "pokegold_path": Source.POKEGOLD,
         "pokegold_spaceworld_path": Source.POKEGOLD_SPACEWORLD,
@@ -437,6 +438,11 @@ def _main_command() -> click.Group:
         "--pokered-path",
         type=click.Path(exists=True, file_okay=False, path_type=Path),
         help="Use a local pokered checkout instead of downloading it.",
+    )
+    @click.option(
+        "--pokegreen-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokegreen checkout for Japanese Red/Green instead of downloading it.",
     )
     @click.option(
         "--pokeyellow-path",

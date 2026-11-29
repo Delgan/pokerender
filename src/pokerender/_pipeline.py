@@ -17,7 +17,9 @@ from ._sources import Source, SourceResolutionError, resolve_source
 def _sources_for(version: RendererVersion, japanese_variant: bool) -> tuple[Source, ...]:
     """Return the sources required by a version and its rendering variant."""
     match version, japanese_variant:
-        case RendererVersion.RED_BLUE, _:
+        case RendererVersion.RED_BLUE, True:
+            return (Source.POKEGREEN,)
+        case RendererVersion.RED_BLUE, False:
             return (Source.POKERED,)
         case RendererVersion.YELLOW, _:
             return (Source.POKEYELLOW,)
@@ -59,9 +61,10 @@ def _render_one(
     """Render exactly one task using its renderer-specific source."""
     match task.version:
         case RendererVersion.RED_BLUE:
+            source = Source.POKEGREEN if japanese_variant else Source.POKERED
             result = gen1.core.red_blue.render(
                 task.sprite,
-                pokered=sources[Source.POKERED],
+                pokered=sources[source],
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
                 no_sgb_colors=no_sgb_colors,
