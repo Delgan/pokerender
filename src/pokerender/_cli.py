@@ -8,7 +8,7 @@ import click
 from rich.console import Console
 
 from ._cli_display import show_catalog, show_tree
-from ._color import Rgb555ConversionMethod
+from ._color import GbColorMode, Rgb555ConversionMethod
 from ._downloader import clear_cache
 from ._pipeline import run
 from ._planning import (
@@ -46,7 +46,7 @@ class CliContext:
     no_animation: bool
     no_added_transparency: bool
     no_added_padding: bool
-    no_sgb_colors: bool
+    gb_color_mode: GbColorMode
     no_fixed_palette: bool
     fail_on_partial: bool
 
@@ -78,7 +78,7 @@ def _run_planner(
     output_as_file: bool = False,
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
-    no_sgb_colors: bool = False,
+    gb_color_mode: GbColorMode = GbColorMode.AUTO,
     no_fixed_palette: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod,
     japanese_variant: bool,
@@ -103,7 +103,7 @@ def _run_planner(
             output_as_file=output_as_file,
             no_added_transparency=no_added_transparency,
             no_added_padding=no_added_padding,
-            no_sgb_colors=no_sgb_colors,
+            gb_color_mode=gb_color_mode,
             no_fixed_palette=no_fixed_palette,
             rgb555_conversion_method=rgb555_conversion_method,
             japanese_variant=japanese_variant,
@@ -182,7 +182,7 @@ def _category_command(
             fail_on_source_error=True,
             no_added_transparency=state.no_added_transparency,
             no_added_padding=state.no_added_padding,
-            no_sgb_colors=state.no_sgb_colors,
+            gb_color_mode=state.gb_color_mode,
             no_fixed_palette=state.no_fixed_palette,
             rgb555_conversion_method=state.rgb555_conversion_method,
             japanese_variant=state.japanese_variant,
@@ -217,7 +217,7 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
                 fail_on_source_error=True,
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
-                no_sgb_colors=state.no_sgb_colors,
+                gb_color_mode=state.gb_color_mode,
                 no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
@@ -253,7 +253,7 @@ def _version_command(version: RendererVersion) -> click.Group:
                 fail_on_source_error=True,
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
-                no_sgb_colors=state.no_sgb_colors,
+                gb_color_mode=state.gb_color_mode,
                 no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
@@ -290,7 +290,7 @@ def _series_command(generation: RendererGeneration, series: RendererSeries) -> c
                 fail_on_source_error=state.fail_on_partial,
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
-                no_sgb_colors=state.no_sgb_colors,
+                gb_color_mode=state.gb_color_mode,
                 no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
@@ -326,7 +326,7 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
                 fail_on_source_error=state.fail_on_partial,
                 no_added_transparency=state.no_added_transparency,
                 no_added_padding=state.no_added_padding,
-                no_sgb_colors=state.no_sgb_colors,
+                gb_color_mode=state.gb_color_mode,
                 no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
                 japanese_variant=state.japanese_variant,
@@ -374,6 +374,13 @@ def _main_command() -> click.Group:
         ),
     )
     @click.option(
+        "--gb-color-mode",
+        type=click.Choice(GbColorMode, case_sensitive=False),
+        default=GbColorMode.AUTO.name.lower(),
+        show_default=True,
+        help=("Select desired Game Boy rendering colors where supported."),
+    )
+    @click.option(
         "--rgb555-conversion-method",
         type=click.Choice(Rgb555ConversionMethod, case_sensitive=False),
         default=Rgb555ConversionMethod.SCALE_ROUND.name.lower(),
@@ -399,11 +406,6 @@ def _main_command() -> click.Group:
         "--no-added-padding",
         is_flag=True,
         help="Keep sprites at their original dimensions without placement padding.",
-    )
-    @click.option(
-        "--no-sgb-colors",
-        is_flag=True,
-        help="Render generation 1 and 2 sprites in DMG grayscale.",
     )
     @click.option(
         "--no-fixed-palette",
@@ -530,7 +532,7 @@ def _main_command() -> click.Group:
         no_animation: bool,
         no_added_transparency: bool,
         no_added_padding: bool,
-        no_sgb_colors: bool,
+        gb_color_mode: GbColorMode,
         no_fixed_palette: bool,
         **paths: Path | None,
     ) -> None:
@@ -566,7 +568,7 @@ def _main_command() -> click.Group:
             no_animation=no_animation,
             no_added_transparency=no_added_transparency,
             no_added_padding=no_added_padding,
-            no_sgb_colors=no_sgb_colors,
+            gb_color_mode=gb_color_mode,
             no_fixed_palette=no_fixed_palette,
             fail_on_partial=fail_on_partial,
         )
@@ -583,7 +585,7 @@ def _main_command() -> click.Group:
                 fail_on_source_error=ctx.obj.fail_on_partial,
                 no_added_transparency=ctx.obj.no_added_transparency,
                 no_added_padding=ctx.obj.no_added_padding,
-                no_sgb_colors=ctx.obj.no_sgb_colors,
+                gb_color_mode=ctx.obj.gb_color_mode,
                 no_fixed_palette=ctx.obj.no_fixed_palette,
                 rgb555_conversion_method=ctx.obj.rgb555_conversion_method,
                 japanese_variant=ctx.obj.japanese_variant,

@@ -5,7 +5,7 @@ __all__ = ["get_support_spec", "render"]
 from pathlib import Path
 
 from ... import _dispatch as dispatch
-from ..._color import Rgb555ConversionMethod, rgb555_white_to_rgb888
+from ..._color import GbColorMode, Rgb555ConversionMethod, rgb555_white_to_rgb888
 from ..._image_decoding import read_binary_image, read_grayscale_image, read_indexed_image
 from ..._image_encoding import (
     encode_animated_grayscale_l2,
@@ -59,7 +59,7 @@ def render(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
-    no_sgb_colors: bool = False,
+    gb_color_mode: GbColorMode = GbColorMode.AUTO,
     no_fixed_palette: bool = False,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
@@ -76,7 +76,7 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod,
     no_added_transparency: bool,
     no_added_padding: bool,
-    no_sgb_colors: bool,
+    gb_color_mode: GbColorMode,
     no_fixed_palette: bool,
 ) -> RenderedSprite:
     pokemon = sprite.asset
@@ -157,7 +157,7 @@ def _(
         # The game embeds the same code as Gold/Silver that disables the SGB palette.
         # Therefore, we provide a way to render them anyway, just for completeness.
         # This causes some sprites gray colors to be slightly off, such as Jynx and Spearow.
-        if not no_sgb_colors:
+        if gb_color_mode is not GbColorMode.DMG:
             poses[i] = recolorize_image(poses[i], palette)
         elif no_added_transparency:
             mapping = [3, 1, 2, 0] if not no_fixed_palette and is_grayscale_odd else [3, 2, 1, 0]
@@ -186,14 +186,14 @@ def _(
 
         frames = [poses[pose_id] for pose_id, _ in animation]
 
-        match no_sgb_colors, no_added_transparency:
-            case True, True:
+        match gb_color_mode, no_added_transparency:
+            case GbColorMode.DMG, True:
                 png_bytes = encode_animated_grayscale_l2(frames, durations, default_pose, bits=2)
-            case True, False:
+            case GbColorMode.DMG, False:
                 png_bytes = encode_animated_grayscale_l2(frames, durations, default_pose, bits=4)
-            case False, True:
+            case _, True:
                 png_bytes = encode_animated_indexed_rgb555(frames, durations, default_pose, bits=2)
-            case False, False:
+            case _, False:
                 png_bytes = encode_animated_indexed_rgb555(frames, durations, default_pose, bits=4)
     else:
         # There are actually three ways to consider adding transparency to our grayscale image:
@@ -210,14 +210,14 @@ def _(
         # value to the grayscale pixels data.
         # We could also use the `bKGD`` chunk to hint at the background color before adding
         # transparency, but the benefits are not clear and doing so would be inconsistent with GEN3.
-        match no_sgb_colors, no_added_transparency:
-            case True, True:
+        match gb_color_mode, no_added_transparency:
+            case GbColorMode.DMG, True:
                 png_bytes = encode_grayscale_l2(default_pose, bits=2)
-            case True, False:
+            case GbColorMode.DMG, False:
                 png_bytes = encode_grayscale_l2(default_pose, bits=4)
-            case False, True:
+            case _, True:
                 png_bytes = encode_indexed_rgb555(default_pose, bits=2)
-            case False, False:
+            case _, False:
                 png_bytes = encode_indexed_rgb555(default_pose, bits=4)
 
     return RenderedSprite(png_bytes)
@@ -230,7 +230,7 @@ def _(
     *,
     rgb555_conversion_method: Rgb555ConversionMethod,
     no_added_transparency: bool,
-    no_sgb_colors: bool,
+    gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
     trainer = sprite.asset
 
@@ -279,21 +279,21 @@ def _(
         mask = read_binary_image(mask_path)
         source = apply_transparency_mask(source, mask, transparency_index=4)
 
-    if not no_sgb_colors:
+    if gb_color_mode is not GbColorMode.DMG:
         source = recolorize_image(source, new_palette)
     elif no_added_transparency:
         source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
     else:
         source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
 
-    match no_sgb_colors, no_added_transparency:
-        case True, True:
+    match gb_color_mode, no_added_transparency:
+        case GbColorMode.DMG, True:
             png_bytes = encode_grayscale_l2(source, bits=2)
-        case True, False:
+        case GbColorMode.DMG, False:
             png_bytes = encode_grayscale_l2(source, bits=4)
-        case False, True:
+        case _, True:
             png_bytes = encode_indexed_rgb555(source, bits=2)
-        case False, False:
+        case _, False:
             png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)

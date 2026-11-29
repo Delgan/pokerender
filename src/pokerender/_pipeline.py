@@ -7,7 +7,7 @@ from typing import assert_never
 from rich.progress import Progress
 
 from . import gen1, gen2, gen3
-from ._color import Rgb555ConversionMethod
+from ._color import GbColorMode, Rgb555ConversionMethod
 from ._planning import RenderTask
 from ._registry import RendererVersion, get_renderer_info
 from ._rendering import RenderedSprite
@@ -55,7 +55,7 @@ def _render_one(
     rgb555_conversion_method: Rgb555ConversionMethod,
     no_added_transparency: bool,
     no_added_padding: bool,
-    no_sgb_colors: bool,
+    gb_color_mode: GbColorMode,
     no_fixed_palette: bool,
 ) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""
@@ -67,7 +67,7 @@ def _render_one(
                 pokered=sources[source],
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
-                no_sgb_colors=no_sgb_colors,
+                gb_color_mode=gb_color_mode,
             )
         case RendererVersion.YELLOW:
             result = gen1.core.yellow.render(
@@ -75,7 +75,7 @@ def _render_one(
                 pokeyellow=sources[Source.POKEYELLOW],
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
-                no_sgb_colors=no_sgb_colors,
+                gb_color_mode=gb_color_mode,
             )
         case RendererVersion.STADIUM:
             result = gen1.side.stadium.render(
@@ -93,13 +93,13 @@ def _render_one(
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
-                no_sgb_colors=no_sgb_colors,
+                gb_color_mode=gb_color_mode,
             )
         case RendererVersion.GOLD_SILVER_SW97:
             result = gen2.demo.gold_silver_sw97.render(
                 task.sprite,
                 pokegold_spaceworld=sources[Source.POKEGOLD_SPACEWORLD],
-                no_sgb_colors=no_sgb_colors,
+                gb_color_mode=gb_color_mode,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
@@ -110,7 +110,7 @@ def _render_one(
                 task.sprite,
                 pokesilver_spaceworld=sources[Source.POKESILVER_SPACEWORLD],
                 gold_sw99_gbc=sources[Source.GOLD_SW99_GBC],
-                no_sgb_colors=no_sgb_colors,
+                gb_color_mode=gb_color_mode,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
@@ -121,7 +121,7 @@ def _render_one(
                 task.sprite,
                 pokesilver_spaceworld=sources[Source.POKESILVER_SPACEWORLD],
                 silver_sw99_gbc=sources[Source.SILVER_SW99_GBC],
-                no_sgb_colors=no_sgb_colors,
+                gb_color_mode=gb_color_mode,
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
@@ -136,7 +136,7 @@ def _render_one(
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
-                no_sgb_colors=no_sgb_colors,
+                gb_color_mode=gb_color_mode,
             )
         case RendererVersion.CRYSTAL:
             result = gen2.core.crystal.render(
@@ -147,7 +147,7 @@ def _render_one(
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
-                no_sgb_colors=no_sgb_colors,
+                gb_color_mode=gb_color_mode,
                 no_fixed_palette=no_fixed_palette,
             )
         case RendererVersion.EMERALD:
@@ -215,7 +215,7 @@ def run(
     output_as_file: bool = False,
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
-    no_sgb_colors: bool = False,
+    gb_color_mode: GbColorMode = GbColorMode.AUTO,
     no_fixed_palette: bool = False,
 ) -> list[SourceResolutionError]:
     """Resolve sources before executing available tasks sequentially."""
@@ -283,7 +283,7 @@ def run(
             rgb555_conversion_method,
             no_added_transparency,
             no_added_padding,
-            no_sgb_colors,
+            gb_color_mode,
             no_fixed_palette,
         )
         destination.parent.mkdir(parents=True, exist_ok=True)

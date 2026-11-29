@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL.ImagePalette import ImagePalette
 
 from ... import _dispatch as dispatch
-from ..._color import Rgb555ConversionMethod
+from ..._color import GbColorMode, Rgb555ConversionMethod
 from ..._image_decoding import read_grayscale_image
 from ..._image_encoding import encode_grayscale_l2, encode_indexed_rgb555
 from ..._image_ops import (
@@ -48,7 +48,7 @@ def render(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     *,
     no_added_padding: bool = False,
-    no_sgb_colors: bool = False,
+    gb_color_mode: GbColorMode = GbColorMode.AUTO,
 ) -> RenderedSprite:
     """Render one Yellow sprite."""
     raise NotImplementedError
@@ -61,7 +61,7 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod,
     *,
     no_added_padding: bool,
-    no_sgb_colors: bool,
+    gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
     pokemon = sprite.asset
 
@@ -85,7 +85,7 @@ def _(
         offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
         source = pad_image(source, size=(56, 56), offset=offset, background=0)
 
-    if no_sgb_colors:
+    if gb_color_mode is GbColorMode.DMG:
         source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
         png_bytes = encode_grayscale_l2(source, bits=2)
     else:
@@ -102,7 +102,7 @@ def _(
     pokeyellow: Path,
     rgb555_conversion_method: Rgb555ConversionMethod,
     *,
-    no_sgb_colors: bool,
+    gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
     aliases = {
         "bird-keeper": "birdkeeper",
@@ -133,7 +133,7 @@ def _(
         source_path = pokeyellow / "gfx" / "trainers" / f"{sprite_stem}.png"
 
     source = read_grayscale_image(source_path, bits=2)
-    if no_sgb_colors:
+    if gb_color_mode is GbColorMode.DMG:
         png_bytes = encode_grayscale_l2(source, bits=2)
     else:
         # Trainers use entry zero of MonsterPalettes in the battle palette lookup.

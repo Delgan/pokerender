@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from ... import _dispatch as dispatch
-from ..._color import Rgb555ConversionMethod, rgb555_to_rgb888, rgb555_white_to_rgb888
+from ..._color import GbColorMode, Rgb555ConversionMethod, rgb555_to_rgb888, rgb555_white_to_rgb888
 from ..._image_decoding import read_binary_image, read_grayscale_image
 from ..._image_encoding import (
     encode_grayscale_l2,
@@ -71,7 +71,7 @@ def render(
     sprite: PokemonSprite | TrainerSprite,
     pokegold_spaceworld: Path,
     *,
-    no_sgb_colors: bool = False,
+    gb_color_mode: GbColorMode = GbColorMode.AUTO,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     no_added_transparency: bool = False,
     no_added_padding: bool = False,
@@ -86,7 +86,7 @@ def _(
     sprite: PokemonSprite,
     pokegold_spaceworld: Path,
     *,
-    no_sgb_colors: bool,
+    gb_color_mode: GbColorMode,
     rgb555_conversion_method: Rgb555ConversionMethod,
     no_added_transparency: bool,
     no_added_padding: bool,
@@ -144,7 +144,7 @@ def _(
         background = 0 if no_added_transparency else 4
         source = pad_image(source, size=(56, 56), offset=offset, background=background)
 
-    if not no_sgb_colors:
+    if gb_color_mode is not GbColorMode.DMG:
         palette_name = _resolve_palette_name(pokegold_spaceworld, palette_species)
 
         if is_shiny:
@@ -169,14 +169,14 @@ def _(
     else:
         source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
 
-    match no_sgb_colors, no_added_transparency:
-        case True, True:
+    match gb_color_mode, no_added_transparency:
+        case GbColorMode.DMG, True:
             png_bytes = encode_grayscale_l2(source, bits=2)
-        case True, False:
+        case GbColorMode.DMG, False:
             png_bytes = encode_grayscale_l2(source, bits=4)
-        case False, True:
+        case _, True:
             png_bytes = encode_indexed_rgb555(source, bits=2)
-        case False, False:
+        case _, False:
             png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
@@ -187,7 +187,7 @@ def _(
     sprite: TrainerSprite,
     pokegold_spaceworld: Path,
     *,
-    no_sgb_colors: bool,
+    gb_color_mode: GbColorMode,
     rgb555_conversion_method: Rgb555ConversionMethod,
     no_added_transparency: bool,
 ) -> RenderedSprite:
@@ -228,7 +228,7 @@ def _(
         mask = read_binary_image(mask_path)
         source = apply_transparency_mask(source, mask, transparency_index=4)
 
-    if not no_sgb_colors:
+    if gb_color_mode is not GbColorMode.DMG:
         super_palette = pokegold_spaceworld / "data" / "sgb" / "super_palettes.asm"
         palette = read_named_rgb555_palette(super_palette, "MEWMON", rgb555_conversion_method)
         if not no_added_transparency:
@@ -240,14 +240,14 @@ def _(
     else:
         source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
 
-    match no_sgb_colors, no_added_transparency:
-        case True, True:
+    match gb_color_mode, no_added_transparency:
+        case GbColorMode.DMG, True:
             png_bytes = encode_grayscale_l2(source, bits=2)
-        case True, False:
+        case GbColorMode.DMG, False:
             png_bytes = encode_grayscale_l2(source, bits=4)
-        case False, True:
+        case _, True:
             png_bytes = encode_indexed_rgb555(source, bits=2)
-        case False, False:
+        case _, False:
             png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)

@@ -1,7 +1,15 @@
-"""Shared RGB color conversion helpers."""
+"""Shared color types and RGB conversion helpers."""
 
 from enum import Enum, auto
 from typing import assert_never
+
+
+class GbColorMode(Enum):
+    """Game Boy color modes used by the renderers."""
+
+    AUTO = auto()
+    DMG = auto()
+    SGB = auto()
 
 
 class Rgb555ConversionMethod(Enum):
