@@ -61,8 +61,10 @@ def read_rgb555_2color_palette(pal: Traversable, method: Rgb555ConversionMethod)
     return ImagePalette(mode="RGB", palette=_encode_palette(rgb888_colors))
 
 
-def read_sw97_palette(pal: Traversable, name: str, method: Rgb555ConversionMethod) -> ImagePalette:
-    """Read a named SW97 RGB555 palette and upconvert it to RGB888."""
+def read_named_rgb555_palette(
+    pal: Traversable, name: str, method: Rgb555ConversionMethod
+) -> ImagePalette:
+    """Read a named RGB555 palette from an assembly table and expand it to RGB888."""
     palette_lines = (line.partition(";") for line in pal.read_text().splitlines())
     instruction = next(
         instruction

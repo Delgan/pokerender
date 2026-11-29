@@ -64,6 +64,7 @@ def _render_one(
                 pokered=sources[Source.POKERED],
                 rgb555_conversion_method=rgb555_conversion_method,
                 no_added_padding=no_added_padding,
+                no_sgb_colors=no_sgb_colors,
             )
         case RendererVersion.YELLOW:
             result = gen1.core.yellow.render(

@@ -2,19 +2,23 @@
 
 __all__ = ["get_support_spec", "render"]
 
+import re
 from pathlib import Path
 
 from PIL import Image
+from PIL.ImagePalette import ImagePalette
 
 from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_grayscale_image
-from ..._image_encoding import encode_grayscale_l2
+from ..._image_encoding import encode_grayscale_l2, encode_indexed_rgb555
 from ..._image_ops import (
     convert_grayscale_to_indexed,
     convert_indexed_to_grayscale,
     pad_image,
+    recolorize_image,
 )
+from ..._palette import read_named_rgb555_palette
 from ..._rendering import RenderedSprite, require_supported
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import (
@@ -44,8 +48,9 @@ def render(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     *,
     no_added_padding: bool = False,
+    no_sgb_colors: bool = False,
 ) -> RenderedSprite:
-    """Render one Red sprite."""
+    """Render one Red/Blue sprite."""
     raise NotImplementedError
 
 
@@ -56,6 +61,7 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod,
     *,
     no_added_padding: bool,
+    no_sgb_colors: bool,
 ) -> RenderedSprite:
     pokemon = sprite.asset
 
@@ -80,9 +86,13 @@ def _(
         offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
         source = pad_image(source, size=(56, 56), offset=offset, background=0)
 
-    source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-
-    png_bytes = encode_grayscale_l2(source, bits=2)
+    if no_sgb_colors:
+        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
+        png_bytes = encode_grayscale_l2(source, bits=2)
+    else:
+        palette = _read_pokemon_palette(pokered, pokemon.species, rgb555_conversion_method)
+        source = recolorize_image(source, palette)
+        png_bytes = encode_indexed_rgb555(source, bits=2)
 
     return RenderedSprite(png_bytes)
 
@@ -92,6 +102,8 @@ def _(
     sprite: TrainerSprite,
     pokered: Path,
     rgb555_conversion_method: Rgb555ConversionMethod,
+    *,
+    no_sgb_colors: bool,
 ) -> RenderedSprite:
     aliases = {
         "bird-keeper": "birdkeeper",
@@ -121,6 +133,27 @@ def _(
         source_path = pokered / "gfx" / "trainers" / f"{sprite_stem}.png"
 
     source = read_grayscale_image(source_path, bits=2)
-    png_bytes = encode_grayscale_l2(source, bits=2)
+    if no_sgb_colors:
+        png_bytes = encode_grayscale_l2(source, bits=2)
+    else:
+        # Trainers use entry zero of MonsterPalettes in the battle palette lookup.
+        palette_path = pokered / "data" / "sgb" / "sgb_palettes.asm"
+        palette = read_named_rgb555_palette(palette_path, "PAL_MEWMON", rgb555_conversion_method)
+        source = convert_grayscale_to_indexed(source, mapping=[3, 2, 1, 0])
+        source = recolorize_image(source, palette)
+        png_bytes = encode_indexed_rgb555(source, bits=2)
 
     return RenderedSprite(png_bytes)
+
+
+def _read_pokemon_palette(
+    pokered: Path, species: str, rgb555_conversion_method: Rgb555ConversionMethod
+) -> ImagePalette:
+    species_key = species.replace("-", "_").upper()
+    palette_source = pokered / "data" / "pokemon" / "palettes.asm"
+    pattern = rf"^\s*db\s+(PAL_[A-Z0-9_]+)\s*;\s*{re.escape(species_key)}\s*$"
+    match = re.search(pattern, palette_source.read_text(), re.M)
+    assert match
+
+    palette_path = pokered / "data" / "sgb" / "sgb_palettes.asm"
+    return read_named_rgb555_palette(palette_path, match.group(1), rgb555_conversion_method)

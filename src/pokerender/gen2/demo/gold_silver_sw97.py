@@ -20,7 +20,7 @@ from ..._image_ops import (
     pad_image,
     recolorize_image,
 )
-from ..._palette import append_palette_color, read_sw97_palette, replace_palette_color
+from ..._palette import append_palette_color, read_named_rgb555_palette, replace_palette_color
 from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
@@ -151,7 +151,7 @@ def _(
             palette_name = f"SHINY_{palette_name}"
 
         super_palette = pokegold_spaceworld / "data" / "sgb" / "super_palettes.asm"
-        palette = read_sw97_palette(super_palette, palette_name, rgb555_conversion_method)
+        palette = read_named_rgb555_palette(super_palette, palette_name, rgb555_conversion_method)
 
         if palette_name == "SHINY_PINKMON" and not no_fixed_palette:
             # This RGB555 mock-up color is suggested by TCRF.net and matches BLUEMON's third color.
@@ -230,7 +230,7 @@ def _(
 
     if not no_sgb_colors:
         super_palette = pokegold_spaceworld / "data" / "sgb" / "super_palettes.asm"
-        palette = read_sw97_palette(super_palette, "MEWMON", rgb555_conversion_method)
+        palette = read_named_rgb555_palette(super_palette, "MEWMON", rgb555_conversion_method)
         if not no_added_transparency:
             white = rgb555_white_to_rgb888(rgb555_conversion_method)
             palette = append_palette_color(palette, white)
