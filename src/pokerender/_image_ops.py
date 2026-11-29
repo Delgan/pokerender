@@ -56,6 +56,13 @@ def shift_image_down(image: Image, offset: int, background: int, check: bool = F
     return pad_image(image, size=image.size, offset=(0, offset), background=background)
 
 
+def resize_and_crop_image(
+    image: Image, size: tuple[int, int], box: tuple[int, int, int, int]
+) -> Image:
+    """Resize an image with nearest-neighbor sampling, then crop to the given box."""
+    return image.resize(size, resample=PILImage.Resampling.NEAREST).crop(box)
+
+
 def split_stacked_frames(image: Image) -> list[Image]:
     """Split a vertically stacked image into square frames."""
     width, height = image.size

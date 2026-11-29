@@ -5,7 +5,6 @@ __all__ = ["get_support_spec", "render"]
 import re
 from pathlib import Path
 
-from PIL import Image
 from PIL.ImagePalette import ImagePalette
 
 from ... import _dispatch as dispatch
@@ -17,6 +16,7 @@ from ..._image_ops import (
     convert_indexed_to_grayscale,
     pad_image,
     recolorize_image,
+    resize_and_crop_image,
 )
 from ..._palette import read_named_rgb555_palette
 from ..._rendering import RenderedSprite, require_supported
@@ -80,8 +80,7 @@ def _(
 
     if is_back:
         # See "scale_sprites.asm".
-        source = source.resize((64, 64), resample=Image.Resampling.NEAREST)
-        source = source.crop((0, 0, 56, 56))
+        source = resize_and_crop_image(source, size=(64, 64), box=(0, 0, 56, 56))
     elif not no_added_padding:
         offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
         source = pad_image(source, size=(56, 56), offset=offset, background=0)
