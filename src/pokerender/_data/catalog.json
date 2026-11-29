@@ -4873,6 +4873,7 @@
       "name": "red",
       "variant": null,
       "generations": [
+        1,
         2,
         3
       ]

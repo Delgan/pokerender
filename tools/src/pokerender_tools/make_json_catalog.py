@@ -181,6 +181,7 @@ def _generate_trainers_catalog_gen1() -> Iterator[str]:
         yield name
 
     yield "blue"
+    yield "red"
 
 
 def _generate_trainers_catalog_gen2() -> Iterator[str]:

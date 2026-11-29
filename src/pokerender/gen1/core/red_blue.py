@@ -16,23 +16,30 @@ from ..._image_ops import (
     pad_image,
 )
 from ..._rendering import RenderedSprite, require_supported
-from ..._support import PokemonSet, Support, SupportSpec
-from ...assets import PokemonCategory, PokemonSprite
+from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
+from ...assets import (
+    PokemonCategory,
+    PokemonSprite,
+    TrainerCategory,
+    TrainerSprite,
+)
 
 
-def get_support_spec() -> SupportSpec[PokemonSprite]:
+def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
     """Return the renderer's sprite support specification."""
     pokemon_set = PokemonSet(gen=1)
+    trainer_set = TrainerSet(gen=1, exclude=("jessie-and-james",))
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
+        Support(TrainerCategory.FRONT, trainer_set),
     )
 
 
 @require_supported(get_support_spec)
 @dispatch.declare
 def render(
-    sprite: PokemonSprite,
+    sprite: PokemonSprite | TrainerSprite,
     pokered: Path,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     *,
@@ -75,6 +82,45 @@ def _(
 
     source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
 
+    png_bytes = encode_grayscale_l2(source, bits=2)
+
+    return RenderedSprite(png_bytes)
+
+
+@dispatch.register(render)
+def _(
+    sprite: TrainerSprite,
+    pokered: Path,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> RenderedSprite:
+    aliases = {
+        "bird-keeper": "birdkeeper",
+        "blue": "rival1",
+        "black-belt": "blackbelt",
+        "blue-champion": "rival3",
+        "blue-early": "rival1",
+        "blue-late": "rival2",
+        "bug-catcher": "bugcatcher",
+        "camper": "jr.trainerm",
+        "cool-trainer-f": "cooltrainerf",
+        "cool-trainer-m": "cooltrainerm",
+        "cue-ball": "cueball",
+        "fisherman": "fisher",
+        "lt-surge": "lt.surge",
+        "picnicker": "jr.trainerf",
+        "professor-oak": "prof.oak",
+        "psychic-m": "psychic",
+        "rocket-grunt-m": "rocket",
+        "super-nerd": "supernerd",
+        "swimmer-m": "swimmer",
+    }
+    if sprite.asset.slug == "red":
+        source_path = pokered / "gfx" / "player" / "red.png"
+    else:
+        sprite_stem = aliases.get(sprite.asset.slug, sprite.asset.slug)
+        source_path = pokered / "gfx" / "trainers" / f"{sprite_stem}.png"
+
+    source = read_grayscale_image(source_path, bits=2)
     png_bytes = encode_grayscale_l2(source, bits=2)
 
     return RenderedSprite(png_bytes)
