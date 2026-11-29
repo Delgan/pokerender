@@ -10,6 +10,7 @@ class GbColorMode(Enum):
     AUTO = auto()
     DMG = auto()
     SGB = auto()
+    GBC = auto()
 
 
 class Rgb555ConversionMethod(Enum):

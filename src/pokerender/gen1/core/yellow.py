@@ -18,7 +18,7 @@ from ..._image_ops import (
     recolorize_image,
     resize_and_crop_image,
 )
-from ..._palette import read_named_rgb555_palette
+from ..._palette import read_rgb555_cgb_palette, read_rgb555_super_palette
 from ..._rendering import RenderedSprite, require_supported
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import (
@@ -89,7 +89,8 @@ def _(
         source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
         png_bytes = encode_grayscale_l2(source, bits=2)
     else:
-        palette = _read_pokemon_palette(pokeyellow, pokemon.species, rgb555_conversion_method)
+        palette_name = _resolve_pokemon_palette_name(pokeyellow, pokemon.species)
+        palette = _read_palette(pokeyellow, palette_name, rgb555_conversion_method, gb_color_mode)
         source = recolorize_image(source, palette)
         png_bytes = encode_indexed_rgb555(source, bits=2)
 
@@ -137,8 +138,7 @@ def _(
         png_bytes = encode_grayscale_l2(source, bits=2)
     else:
         # Trainers use entry zero of MonsterPalettes in the battle palette lookup.
-        palette_path = pokeyellow / "data" / "sgb" / "sgb_palettes.asm"
-        palette = read_named_rgb555_palette(palette_path, "PAL_MEWMON", rgb555_conversion_method)
+        palette = _read_palette(pokeyellow, "PAL_MEWMON", rgb555_conversion_method, gb_color_mode)
         source = convert_grayscale_to_indexed(source, mapping=[3, 2, 1, 0])
         source = recolorize_image(source, palette)
         png_bytes = encode_indexed_rgb555(source, bits=2)
@@ -146,15 +146,28 @@ def _(
     return RenderedSprite(png_bytes)
 
 
-def _read_pokemon_palette(
-    pokeyellow: Path, species: str, rgb555_conversion_method: Rgb555ConversionMethod
-) -> ImagePalette:
+def _resolve_pokemon_palette_name(pokeyellow: Path, species: str) -> str:
     species_key = species.replace("-", "_").upper()
     palette_source = pokeyellow / "data" / "pokemon" / "palettes.asm"
     pattern = rf"^\s*db\s+(PAL_[A-Z0-9_]+)\s*;\s*{re.escape(species_key)}\s*$"
     match = re.search(pattern, palette_source.read_text(), re.M)
     assert match
+    (palette_name,) = match.groups("")
+    return palette_name
 
-    # SuperPalettes comes before CGBBasePalettes, which reuses the same names.
+
+def _read_palette(
+    pokeyellow: Path,
+    name: str,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+    gb_color_mode: GbColorMode,
+) -> ImagePalette:
+    # To better understand palettes in Gen 1:
+    #   - https://bulbapedia.bulbagarden.net/wiki/Color_palette_(Generations_I%E2%80%93II)
+    #   - https://bulbapedia.bulbagarden.net/wiki/List_of_console-based_Pok%C3%A9mon_color_palettes_in_Generation_I
+    #   - https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_color_palette_in_Generation_I
+    #   - https://bulbapedia.bulbagarden.net/wiki/List_of_color_palettes_by_index_number_in_Generation_I
     palette_path = pokeyellow / "data" / "sgb" / "sgb_palettes.asm"
-    return read_named_rgb555_palette(palette_path, match.group(1), rgb555_conversion_method)
+    if gb_color_mode is GbColorMode.SGB:
+        return read_rgb555_super_palette(palette_path, name, rgb555_conversion_method)
+    return read_rgb555_cgb_palette(palette_path, name, rgb555_conversion_method)

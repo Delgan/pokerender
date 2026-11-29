@@ -1,5 +1,6 @@
 """Shared image palette helpers."""
 
+import re
 from collections.abc import Iterable, Sequence
 from importlib.resources.abc import Traversable
 from itertools import batched
@@ -61,11 +62,14 @@ def read_rgb555_2color_palette(pal: Traversable, method: Rgb555ConversionMethod)
     return ImagePalette(mode="RGB", palette=_encode_palette(rgb888_colors))
 
 
-def read_named_rgb555_palette(
-    pal: Traversable, name: str, method: Rgb555ConversionMethod
+def read_rgb555_asm_palette(
+    pal: Traversable, table: str, name: str, method: Rgb555ConversionMethod
 ) -> ImagePalette:
-    """Read a named RGB555 palette from an assembly table and expand it to RGB888."""
-    palette_lines = (line.partition(";") for line in pal.read_text().splitlines())
+    """Read a RGB555 named palette from an assembly table and expand it to RGB888."""
+    pattern = rf"^{re.escape(table)}::?[ \t]*\n(.*?)(?=^[A-Za-z_]\w*:|\Z)"
+    match = re.search(pattern, pal.read_text(), re.M | re.S)
+    assert match
+    palette_lines = (line.partition(";") for line in match.group(1).splitlines())
     instruction = next(
         instruction
         for instruction, separator, comment in palette_lines
@@ -75,6 +79,20 @@ def read_named_rgb555_palette(
     rgb555_colors = batched(values, n=3, strict=True)
     rgb888_colors = (rgb555_to_rgb888((r, g, b), method) for r, g, b in rgb555_colors)
     return ImagePalette(mode="RGB", palette=_encode_palette(rgb888_colors))
+
+
+def read_rgb555_super_palette(
+    pal: Traversable, name: str, method: Rgb555ConversionMethod
+) -> ImagePalette:
+    """Read a RGB555 SGB palette from an assembly table and expand it to RGB888."""
+    return read_rgb555_asm_palette(pal, "SuperPalettes", name, method)
+
+
+def read_rgb555_cgb_palette(
+    pal: Traversable, name: str, method: Rgb555ConversionMethod
+) -> ImagePalette:
+    """Read a RGB555 GBC palette from an assembly table and expand it to RGB888."""
+    return read_rgb555_asm_palette(pal, "CGBBasePalettes", name, method)
 
 
 def decode_rgb555_2color_palette(data: bytes, method: Rgb555ConversionMethod) -> ImagePalette:
