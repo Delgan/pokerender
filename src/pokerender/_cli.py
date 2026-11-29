@@ -403,7 +403,7 @@ def _main_command() -> click.Group:
     @click.option(
         "--no-sgb-colors",
         is_flag=True,
-        help="Render Red/Blue and Generation 2 sprites in DMG grayscale.",
+        help="Render generation 1 and 2 sprites in DMG grayscale.",
     )
     @click.option(
         "--no-fixed-palette",

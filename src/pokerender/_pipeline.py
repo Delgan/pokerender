@@ -74,6 +74,8 @@ def _render_one(
                 task.sprite,
                 pokeyellow=sources[Source.POKEYELLOW],
                 rgb555_conversion_method=rgb555_conversion_method,
+                no_added_padding=no_added_padding,
+                no_sgb_colors=no_sgb_colors,
             )
         case RendererVersion.STADIUM:
             result = gen1.side.stadium.render(
