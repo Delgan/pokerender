@@ -1,4 +1,4 @@
-"""Generation 1 Red renderer."""
+"""Generation 1 Red/Blue renderer."""
 
 __all__ = ["get_support_spec", "render"]
 
@@ -24,5 +24,5 @@ def render(
     pokered: Path,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
-    """Render one Red sprite."""
+    """Render one Red/Blue sprite."""
     raise NotImplementedError
