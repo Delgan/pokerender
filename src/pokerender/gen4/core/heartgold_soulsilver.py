@@ -8,9 +8,10 @@ from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_indexed_image
 from ..._image_encoding import encode_indexed_rgb555
-from ..._image_ops import recolorize_image, split_hstacked_frames
+from ..._image_ops import apply_indexed_patch, recolorize_image, split_hstacked_frames
 from ..._palette import get_image_palette, quantize_to_rgb555
 from ..._rendering import RenderedSprite, require_supported
+from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec
 from ...assets import PokemonCategory, PokemonSprite
 
@@ -98,6 +99,11 @@ def _(
         palette_path = form_dir / palette_form / f"{palette_view}.png"
 
     source = read_indexed_image(source_path)
+
+    if pokemon.species == "spinda" and sprite.category.is_front():
+        patch_path = get_packaged_data() / "gen4-spinda-patches" / "heartgold-soulsilver.png"
+        patch = read_indexed_image(patch_path)
+        source = apply_indexed_patch(source, patch)
 
     palette_source = read_indexed_image(palette_path)
     palette = quantize_to_rgb555(get_image_palette(palette_source), rgb555_conversion_method)
