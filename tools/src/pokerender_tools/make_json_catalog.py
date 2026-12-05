@@ -46,7 +46,7 @@ def _generate_pokemon_catalog() -> Iterator[dict[str, Any]]:
         version_group = form["introduced_in_version_group_id"]
         generation = generation_by_version_group.get(version_group)
 
-        if generation is None or generation > 3:
+        if generation is None or generation > 4:
             continue
 
         forms_by_pokemon[form["pokemon_id"]].append(form)
@@ -54,7 +54,7 @@ def _generate_pokemon_catalog() -> Iterator[dict[str, Any]]:
     for species in pokemon_species:
         generation = int(species["generation_id"])
 
-        if generation > 3:
+        if generation > 4:
             continue
 
         dex_number = int(national_dex[species["id"]])
@@ -65,7 +65,7 @@ def _generate_pokemon_catalog() -> Iterator[dict[str, Any]]:
             "dex_number": dex_number,
             "species": name,
             "variant": None,
-            "generations": list(range(generation, 4)),
+            "generations": list(range(generation, 5)),
         }
 
         for mon in pokemon_by_species[species["id"]]:
@@ -82,8 +82,18 @@ def _generate_pokemon_catalog() -> Iterator[dict[str, Any]]:
                         "species": name,
                         "variant": variant,
                         "dex_number": dex_number,
-                        "generations": list(range(form_generation, 4)),
+                        "generations": list(range(form_generation, 5)),
                     }
+
+        # Gen 4 is the first generation with gender-specific sprite differences.
+        # Eevee's female-specific appearance was added later, in Let's Go.
+        if species["has_gender_differences"] == "1" and name != "eevee":
+            yield {
+                "species": name,
+                "variant": "female",
+                "dex_number": dex_number,
+                "generations": [4],
+            }
 
     spaceworld = [
         "honooguma", "borubeaa", "dainabea", "kurusu", "akua", "akueria", "mikon", "monja",

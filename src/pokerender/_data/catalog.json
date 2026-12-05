@@ -7,7 +7,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -17,7 +18,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -27,7 +29,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "venusaur",
+      "variant": "female",
+      "dex_number": 3,
+      "generations": [
+        4
       ]
     },
     {
@@ -37,7 +48,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -47,7 +59,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -57,7 +70,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -67,7 +81,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -77,7 +92,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -87,7 +103,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -97,7 +114,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -107,7 +125,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -117,7 +136,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "butterfree",
+      "variant": "female",
+      "dex_number": 12,
+      "generations": [
+        4
       ]
     },
     {
@@ -127,7 +155,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -137,7 +166,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -147,7 +177,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -157,7 +188,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -167,7 +199,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -177,7 +210,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -187,7 +221,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "rattata",
+      "variant": "female",
+      "dex_number": 19,
+      "generations": [
+        4
       ]
     },
     {
@@ -197,7 +240,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "raticate",
+      "variant": "female",
+      "dex_number": 20,
+      "generations": [
+        4
       ]
     },
     {
@@ -207,7 +259,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -217,7 +270,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -227,7 +281,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -237,7 +292,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -247,7 +303,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "pikachu",
+      "variant": "female",
+      "dex_number": 25,
+      "generations": [
+        4
       ]
     },
     {
@@ -257,7 +322,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "raichu",
+      "variant": "female",
+      "dex_number": 26,
+      "generations": [
+        4
       ]
     },
     {
@@ -267,7 +341,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -277,7 +352,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -287,7 +363,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -297,7 +374,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -307,7 +385,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -317,7 +396,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -327,7 +407,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -337,7 +418,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -347,7 +429,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -357,7 +440,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -367,7 +451,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -377,7 +462,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -387,7 +473,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -397,7 +484,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -407,7 +495,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "zubat",
+      "variant": "female",
+      "dex_number": 41,
+      "generations": [
+        4
       ]
     },
     {
@@ -417,7 +514,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "golbat",
+      "variant": "female",
+      "dex_number": 42,
+      "generations": [
+        4
       ]
     },
     {
@@ -427,7 +533,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -437,7 +544,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "gloom",
+      "variant": "female",
+      "dex_number": 44,
+      "generations": [
+        4
       ]
     },
     {
@@ -447,7 +563,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "vileplume",
+      "variant": "female",
+      "dex_number": 45,
+      "generations": [
+        4
       ]
     },
     {
@@ -457,7 +582,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -467,7 +593,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -477,7 +604,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -487,7 +615,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -497,7 +626,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -507,7 +637,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -517,7 +648,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -527,7 +659,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -537,7 +670,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -547,7 +681,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -557,7 +692,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -567,7 +703,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -577,7 +714,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -587,7 +725,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -597,7 +736,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -607,7 +747,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -617,7 +758,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -627,7 +769,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -637,7 +780,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "kadabra",
+      "variant": "female",
+      "dex_number": 64,
+      "generations": [
+        4
       ]
     },
     {
@@ -647,7 +799,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "alakazam",
+      "variant": "female",
+      "dex_number": 65,
+      "generations": [
+        4
       ]
     },
     {
@@ -657,7 +818,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -667,7 +829,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -677,7 +840,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -687,7 +851,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -697,7 +862,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -707,7 +873,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -717,7 +884,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -727,7 +895,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -737,7 +906,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -747,7 +917,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -757,7 +928,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -767,7 +939,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -777,7 +950,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -787,7 +961,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -797,7 +972,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -807,7 +983,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -817,7 +994,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -827,7 +1005,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -837,7 +1016,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "doduo",
+      "variant": "female",
+      "dex_number": 84,
+      "generations": [
+        4
       ]
     },
     {
@@ -847,7 +1035,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "dodrio",
+      "variant": "female",
+      "dex_number": 85,
+      "generations": [
+        4
       ]
     },
     {
@@ -857,7 +1054,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -867,7 +1065,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -877,7 +1076,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -887,7 +1087,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -897,7 +1098,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -907,7 +1109,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -917,7 +1120,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -927,7 +1131,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -937,7 +1142,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -947,7 +1153,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -957,7 +1164,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -967,7 +1175,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "hypno",
+      "variant": "female",
+      "dex_number": 97,
+      "generations": [
+        4
       ]
     },
     {
@@ -977,7 +1194,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -987,7 +1205,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -997,7 +1216,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1007,7 +1227,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1017,7 +1238,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1027,7 +1249,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1037,7 +1260,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1047,7 +1271,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1057,7 +1282,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1067,7 +1293,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1077,7 +1304,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1087,7 +1315,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1097,7 +1326,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1107,7 +1337,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "rhyhorn",
+      "variant": "female",
+      "dex_number": 111,
+      "generations": [
+        4
       ]
     },
     {
@@ -1117,7 +1356,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "rhydon",
+      "variant": "female",
+      "dex_number": 112,
+      "generations": [
+        4
       ]
     },
     {
@@ -1127,7 +1375,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1137,7 +1386,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1147,7 +1397,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1157,7 +1408,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1167,7 +1419,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1177,7 +1430,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "goldeen",
+      "variant": "female",
+      "dex_number": 118,
+      "generations": [
+        4
       ]
     },
     {
@@ -1187,7 +1449,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "seaking",
+      "variant": "female",
+      "dex_number": 119,
+      "generations": [
+        4
       ]
     },
     {
@@ -1197,7 +1468,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1207,7 +1479,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1217,7 +1490,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1227,7 +1501,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "scyther",
+      "variant": "female",
+      "dex_number": 123,
+      "generations": [
+        4
       ]
     },
     {
@@ -1237,7 +1520,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1247,7 +1531,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1257,7 +1542,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1267,7 +1553,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1277,7 +1564,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1287,7 +1575,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "magikarp",
+      "variant": "female",
+      "dex_number": 129,
+      "generations": [
+        4
       ]
     },
     {
@@ -1297,7 +1594,16 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "gyarados",
+      "variant": "female",
+      "dex_number": 130,
+      "generations": [
+        4
       ]
     },
     {
@@ -1307,7 +1613,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1317,7 +1624,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1327,7 +1635,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1337,7 +1646,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1347,7 +1657,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1357,7 +1668,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1367,7 +1679,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1377,7 +1690,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1387,7 +1701,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1397,7 +1712,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1407,7 +1723,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1417,7 +1734,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1427,7 +1745,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1437,7 +1756,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1447,7 +1767,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1457,7 +1778,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1467,7 +1789,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1477,7 +1800,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1487,7 +1811,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1497,7 +1822,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1507,7 +1833,8 @@
       "generations": [
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1516,7 +1843,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1525,7 +1853,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1534,7 +1863,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "meganium",
+      "variant": "female",
+      "dex_number": 154,
+      "generations": [
+        4
       ]
     },
     {
@@ -1543,7 +1881,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1552,7 +1891,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1561,7 +1901,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1570,7 +1911,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1579,7 +1921,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1588,7 +1931,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1597,7 +1941,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1606,7 +1951,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1615,7 +1961,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1624,7 +1971,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1633,7 +1981,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "ledyba",
+      "variant": "female",
+      "dex_number": 165,
+      "generations": [
+        4
       ]
     },
     {
@@ -1642,7 +1999,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "ledian",
+      "variant": "female",
+      "dex_number": 166,
+      "generations": [
+        4
       ]
     },
     {
@@ -1651,7 +2017,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1660,7 +2027,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1669,7 +2037,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1678,7 +2047,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1687,7 +2057,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1696,7 +2067,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "pichu",
+      "variant": "spiky-eared",
+      "dex_number": 172,
+      "generations": [
+        4
       ]
     },
     {
@@ -1705,7 +2085,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1714,7 +2095,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1723,7 +2105,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1732,7 +2115,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1741,7 +2125,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1750,7 +2135,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "xatu",
+      "variant": "female",
+      "dex_number": 178,
+      "generations": [
+        4
       ]
     },
     {
@@ -1759,7 +2153,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1768,7 +2163,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1777,7 +2173,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1786,7 +2183,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1795,7 +2193,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1804,7 +2203,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1813,7 +2213,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "sudowoodo",
+      "variant": "female",
+      "dex_number": 185,
+      "generations": [
+        4
       ]
     },
     {
@@ -1822,7 +2231,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "politoed",
+      "variant": "female",
+      "dex_number": 186,
+      "generations": [
+        4
       ]
     },
     {
@@ -1831,7 +2249,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1840,7 +2259,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1849,7 +2269,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1858,7 +2279,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "aipom",
+      "variant": "female",
+      "dex_number": 190,
+      "generations": [
+        4
       ]
     },
     {
@@ -1867,7 +2297,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1876,7 +2307,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1885,7 +2317,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1894,7 +2327,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "wooper",
+      "variant": "female",
+      "dex_number": 194,
+      "generations": [
+        4
       ]
     },
     {
@@ -1903,7 +2345,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "quagsire",
+      "variant": "female",
+      "dex_number": 195,
+      "generations": [
+        4
       ]
     },
     {
@@ -1912,7 +2363,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1921,7 +2373,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1930,7 +2383,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "murkrow",
+      "variant": "female",
+      "dex_number": 198,
+      "generations": [
+        4
       ]
     },
     {
@@ -1939,7 +2401,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1948,7 +2411,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1957,7 +2421,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1966,7 +2431,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1975,7 +2441,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1984,7 +2451,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -1993,7 +2461,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2002,7 +2471,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2011,7 +2481,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2020,7 +2491,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2029,7 +2501,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2038,7 +2511,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2047,7 +2521,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2056,7 +2531,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2065,7 +2541,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2074,7 +2551,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2083,7 +2561,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2092,7 +2571,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2101,7 +2581,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2110,7 +2591,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2119,7 +2601,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2128,7 +2611,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2137,7 +2621,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2146,7 +2631,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2155,7 +2641,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2164,7 +2651,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2173,7 +2661,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2182,7 +2671,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2191,7 +2681,8 @@
       "dex_number": 201,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2199,7 +2690,8 @@
       "variant": "exclamation",
       "dex_number": 201,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2207,7 +2699,8 @@
       "variant": "question",
       "dex_number": 201,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2216,7 +2709,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "wobbuffet",
+      "variant": "female",
+      "dex_number": 202,
+      "generations": [
+        4
       ]
     },
     {
@@ -2225,7 +2727,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "girafarig",
+      "variant": "female",
+      "dex_number": 203,
+      "generations": [
+        4
       ]
     },
     {
@@ -2234,7 +2745,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2243,7 +2755,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2252,7 +2765,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2261,7 +2775,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "gligar",
+      "variant": "female",
+      "dex_number": 207,
+      "generations": [
+        4
       ]
     },
     {
@@ -2270,7 +2793,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "steelix",
+      "variant": "female",
+      "dex_number": 208,
+      "generations": [
+        4
       ]
     },
     {
@@ -2279,7 +2811,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2288,7 +2821,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2297,7 +2831,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2306,7 +2841,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "scizor",
+      "variant": "female",
+      "dex_number": 212,
+      "generations": [
+        4
       ]
     },
     {
@@ -2315,7 +2859,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2324,7 +2869,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "heracross",
+      "variant": "female",
+      "dex_number": 214,
+      "generations": [
+        4
       ]
     },
     {
@@ -2333,7 +2887,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "sneasel",
+      "variant": "female",
+      "dex_number": 215,
+      "generations": [
+        4
       ]
     },
     {
@@ -2342,7 +2905,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2351,7 +2915,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "ursaring",
+      "variant": "female",
+      "dex_number": 217,
+      "generations": [
+        4
       ]
     },
     {
@@ -2360,7 +2933,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2369,7 +2943,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2378,7 +2953,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2387,7 +2963,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "piloswine",
+      "variant": "female",
+      "dex_number": 221,
+      "generations": [
+        4
       ]
     },
     {
@@ -2396,7 +2981,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2405,7 +2991,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2414,7 +3001,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "octillery",
+      "variant": "female",
+      "dex_number": 224,
+      "generations": [
+        4
       ]
     },
     {
@@ -2423,7 +3019,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2432,7 +3029,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2441,7 +3039,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2450,7 +3049,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2459,7 +3059,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "houndoom",
+      "variant": "female",
+      "dex_number": 229,
+      "generations": [
+        4
       ]
     },
     {
@@ -2468,7 +3077,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2477,7 +3087,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2486,7 +3097,16 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "donphan",
+      "variant": "female",
+      "dex_number": 232,
+      "generations": [
+        4
       ]
     },
     {
@@ -2495,7 +3115,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2504,7 +3125,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2513,7 +3135,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2522,7 +3145,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2531,7 +3155,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2540,7 +3165,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2549,7 +3175,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2558,7 +3185,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2567,7 +3195,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2576,7 +3205,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2585,7 +3215,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2594,7 +3225,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2603,7 +3235,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2612,7 +3245,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2621,7 +3255,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2630,7 +3265,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2639,7 +3275,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2648,7 +3285,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2657,7 +3295,8 @@
       "variant": null,
       "generations": [
         2,
-        3
+        3,
+        4
       ]
     },
     {
@@ -2665,7 +3304,8 @@
       "species": "treecko",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2673,7 +3313,8 @@
       "species": "grovyle",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2681,7 +3322,8 @@
       "species": "sceptile",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2689,7 +3331,16 @@
       "species": "torchic",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "torchic",
+      "variant": "female",
+      "dex_number": 255,
+      "generations": [
+        4
       ]
     },
     {
@@ -2697,7 +3348,16 @@
       "species": "combusken",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "combusken",
+      "variant": "female",
+      "dex_number": 256,
+      "generations": [
+        4
       ]
     },
     {
@@ -2705,7 +3365,16 @@
       "species": "blaziken",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "blaziken",
+      "variant": "female",
+      "dex_number": 257,
+      "generations": [
+        4
       ]
     },
     {
@@ -2713,7 +3382,8 @@
       "species": "mudkip",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2721,7 +3391,8 @@
       "species": "marshtomp",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2729,7 +3400,8 @@
       "species": "swampert",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2737,7 +3409,8 @@
       "species": "poochyena",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2745,7 +3418,8 @@
       "species": "mightyena",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2753,7 +3427,8 @@
       "species": "zigzagoon",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2761,7 +3436,8 @@
       "species": "linoone",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2769,7 +3445,8 @@
       "species": "wurmple",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2777,7 +3454,8 @@
       "species": "silcoon",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2785,7 +3463,16 @@
       "species": "beautifly",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "beautifly",
+      "variant": "female",
+      "dex_number": 267,
+      "generations": [
+        4
       ]
     },
     {
@@ -2793,7 +3480,8 @@
       "species": "cascoon",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2801,7 +3489,16 @@
       "species": "dustox",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "dustox",
+      "variant": "female",
+      "dex_number": 269,
+      "generations": [
+        4
       ]
     },
     {
@@ -2809,7 +3506,8 @@
       "species": "lotad",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2817,7 +3515,8 @@
       "species": "lombre",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2825,7 +3524,16 @@
       "species": "ludicolo",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "ludicolo",
+      "variant": "female",
+      "dex_number": 272,
+      "generations": [
+        4
       ]
     },
     {
@@ -2833,7 +3541,8 @@
       "species": "seedot",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2841,7 +3550,16 @@
       "species": "nuzleaf",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "nuzleaf",
+      "variant": "female",
+      "dex_number": 274,
+      "generations": [
+        4
       ]
     },
     {
@@ -2849,7 +3567,16 @@
       "species": "shiftry",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "shiftry",
+      "variant": "female",
+      "dex_number": 275,
+      "generations": [
+        4
       ]
     },
     {
@@ -2857,7 +3584,8 @@
       "species": "taillow",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2865,7 +3593,8 @@
       "species": "swellow",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2873,7 +3602,8 @@
       "species": "wingull",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2881,7 +3611,8 @@
       "species": "pelipper",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2889,7 +3620,8 @@
       "species": "ralts",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2897,7 +3629,8 @@
       "species": "kirlia",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2905,7 +3638,8 @@
       "species": "gardevoir",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2913,7 +3647,8 @@
       "species": "surskit",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2921,7 +3656,8 @@
       "species": "masquerain",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2929,7 +3665,8 @@
       "species": "shroomish",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2937,7 +3674,8 @@
       "species": "breloom",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2945,7 +3683,8 @@
       "species": "slakoth",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2953,7 +3692,8 @@
       "species": "vigoroth",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2961,7 +3701,8 @@
       "species": "slaking",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2969,7 +3710,8 @@
       "species": "nincada",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2977,7 +3719,8 @@
       "species": "ninjask",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2985,7 +3728,8 @@
       "species": "shedinja",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -2993,7 +3737,8 @@
       "species": "whismur",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3001,7 +3746,8 @@
       "species": "loudred",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3009,7 +3755,8 @@
       "species": "exploud",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3017,7 +3764,8 @@
       "species": "makuhita",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3025,7 +3773,8 @@
       "species": "hariyama",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3033,7 +3782,8 @@
       "species": "azurill",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3041,7 +3791,8 @@
       "species": "nosepass",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3049,7 +3800,8 @@
       "species": "skitty",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3057,7 +3809,8 @@
       "species": "delcatty",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3065,7 +3818,8 @@
       "species": "sableye",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3073,7 +3827,8 @@
       "species": "mawile",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3081,7 +3836,8 @@
       "species": "aron",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3089,7 +3845,8 @@
       "species": "lairon",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3097,7 +3854,8 @@
       "species": "aggron",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3105,7 +3863,16 @@
       "species": "meditite",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "meditite",
+      "variant": "female",
+      "dex_number": 307,
+      "generations": [
+        4
       ]
     },
     {
@@ -3113,7 +3880,16 @@
       "species": "medicham",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "medicham",
+      "variant": "female",
+      "dex_number": 308,
+      "generations": [
+        4
       ]
     },
     {
@@ -3121,7 +3897,8 @@
       "species": "electrike",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3129,7 +3906,8 @@
       "species": "manectric",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3137,7 +3915,8 @@
       "species": "plusle",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3145,7 +3924,8 @@
       "species": "minun",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3153,7 +3933,8 @@
       "species": "volbeat",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3161,7 +3942,8 @@
       "species": "illumise",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3169,7 +3951,16 @@
       "species": "roselia",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "roselia",
+      "variant": "female",
+      "dex_number": 315,
+      "generations": [
+        4
       ]
     },
     {
@@ -3177,7 +3968,16 @@
       "species": "gulpin",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "gulpin",
+      "variant": "female",
+      "dex_number": 316,
+      "generations": [
+        4
       ]
     },
     {
@@ -3185,7 +3985,16 @@
       "species": "swalot",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "swalot",
+      "variant": "female",
+      "dex_number": 317,
+      "generations": [
+        4
       ]
     },
     {
@@ -3193,7 +4002,8 @@
       "species": "carvanha",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3201,7 +4011,8 @@
       "species": "sharpedo",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3209,7 +4020,8 @@
       "species": "wailmer",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3217,7 +4029,8 @@
       "species": "wailord",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3225,7 +4038,16 @@
       "species": "numel",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "numel",
+      "variant": "female",
+      "dex_number": 322,
+      "generations": [
+        4
       ]
     },
     {
@@ -3233,7 +4055,16 @@
       "species": "camerupt",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "camerupt",
+      "variant": "female",
+      "dex_number": 323,
+      "generations": [
+        4
       ]
     },
     {
@@ -3241,7 +4072,8 @@
       "species": "torkoal",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3249,7 +4081,8 @@
       "species": "spoink",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3257,7 +4090,8 @@
       "species": "grumpig",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3265,7 +4099,8 @@
       "species": "spinda",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3273,7 +4108,8 @@
       "species": "trapinch",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3281,7 +4117,8 @@
       "species": "vibrava",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3289,7 +4126,8 @@
       "species": "flygon",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3297,7 +4135,8 @@
       "species": "cacnea",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3305,7 +4144,16 @@
       "species": "cacturne",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "cacturne",
+      "variant": "female",
+      "dex_number": 332,
+      "generations": [
+        4
       ]
     },
     {
@@ -3313,7 +4161,8 @@
       "species": "swablu",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3321,7 +4170,8 @@
       "species": "altaria",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3329,7 +4179,8 @@
       "species": "zangoose",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3337,7 +4188,8 @@
       "species": "seviper",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3345,7 +4197,8 @@
       "species": "lunatone",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3353,7 +4206,8 @@
       "species": "solrock",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3361,7 +4215,8 @@
       "species": "barboach",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3369,7 +4224,8 @@
       "species": "whiscash",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3377,7 +4233,8 @@
       "species": "corphish",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3385,7 +4242,8 @@
       "species": "crawdaunt",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3393,7 +4251,8 @@
       "species": "baltoy",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3401,7 +4260,8 @@
       "species": "claydol",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3409,7 +4269,8 @@
       "species": "lileep",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3417,7 +4278,8 @@
       "species": "cradily",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3425,7 +4287,8 @@
       "species": "anorith",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3433,7 +4296,8 @@
       "species": "armaldo",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3441,7 +4305,8 @@
       "species": "feebas",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3449,7 +4314,16 @@
       "species": "milotic",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "milotic",
+      "variant": "female",
+      "dex_number": 350,
+      "generations": [
+        4
       ]
     },
     {
@@ -3457,7 +4331,8 @@
       "species": "castform",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3465,7 +4340,8 @@
       "variant": "sunny",
       "dex_number": 351,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3473,7 +4349,8 @@
       "variant": "rainy",
       "dex_number": 351,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3481,7 +4358,8 @@
       "variant": "snowy",
       "dex_number": 351,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3489,7 +4367,8 @@
       "species": "kecleon",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3497,7 +4376,8 @@
       "species": "shuppet",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3505,7 +4385,8 @@
       "species": "banette",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3513,7 +4394,8 @@
       "species": "duskull",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3521,7 +4403,8 @@
       "species": "dusclops",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3529,7 +4412,8 @@
       "species": "tropius",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3537,7 +4421,8 @@
       "species": "chimecho",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3545,7 +4430,8 @@
       "species": "absol",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3553,7 +4439,8 @@
       "species": "wynaut",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3561,7 +4448,8 @@
       "species": "snorunt",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3569,7 +4457,8 @@
       "species": "glalie",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3577,7 +4466,8 @@
       "species": "spheal",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3585,7 +4475,8 @@
       "species": "sealeo",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3593,7 +4484,8 @@
       "species": "walrein",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3601,7 +4493,8 @@
       "species": "clamperl",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3609,7 +4502,8 @@
       "species": "huntail",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3617,7 +4511,8 @@
       "species": "gorebyss",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3625,7 +4520,16 @@
       "species": "relicanth",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "species": "relicanth",
+      "variant": "female",
+      "dex_number": 369,
+      "generations": [
+        4
       ]
     },
     {
@@ -3633,7 +4537,8 @@
       "species": "luvdisc",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3641,7 +4546,8 @@
       "species": "bagon",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3649,7 +4555,8 @@
       "species": "shelgon",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3657,7 +4564,8 @@
       "species": "salamence",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3665,7 +4573,8 @@
       "species": "beldum",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3673,7 +4582,8 @@
       "species": "metang",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3681,7 +4591,8 @@
       "species": "metagross",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3689,7 +4600,8 @@
       "species": "regirock",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3697,7 +4609,8 @@
       "species": "regice",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3705,7 +4618,8 @@
       "species": "registeel",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3713,7 +4627,8 @@
       "species": "latias",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3721,7 +4636,8 @@
       "species": "latios",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3729,7 +4645,8 @@
       "species": "kyogre",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3737,7 +4654,8 @@
       "species": "groudon",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3745,7 +4663,8 @@
       "species": "rayquaza",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3753,7 +4672,8 @@
       "species": "jirachi",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3761,7 +4681,8 @@
       "species": "deoxys",
       "variant": null,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3769,7 +4690,8 @@
       "variant": "normal",
       "dex_number": 386,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3777,7 +4699,8 @@
       "variant": "attack",
       "dex_number": 386,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3785,7 +4708,8 @@
       "variant": "defense",
       "dex_number": 386,
       "generations": [
-        3
+        3,
+        4
       ]
     },
     {
@@ -3793,7 +4717,1432 @@
       "variant": "speed",
       "dex_number": 386,
       "generations": [
-        3
+        3,
+        4
+      ]
+    },
+    {
+      "dex_number": 387,
+      "species": "turtwig",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 388,
+      "species": "grotle",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 389,
+      "species": "torterra",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 390,
+      "species": "chimchar",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 391,
+      "species": "monferno",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 392,
+      "species": "infernape",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 393,
+      "species": "piplup",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 394,
+      "species": "prinplup",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 395,
+      "species": "empoleon",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 396,
+      "species": "starly",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "starly",
+      "variant": "female",
+      "dex_number": 396,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 397,
+      "species": "staravia",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "staravia",
+      "variant": "female",
+      "dex_number": 397,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 398,
+      "species": "staraptor",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "staraptor",
+      "variant": "female",
+      "dex_number": 398,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 399,
+      "species": "bidoof",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "bidoof",
+      "variant": "female",
+      "dex_number": 399,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 400,
+      "species": "bibarel",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "bibarel",
+      "variant": "female",
+      "dex_number": 400,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 401,
+      "species": "kricketot",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "kricketot",
+      "variant": "female",
+      "dex_number": 401,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 402,
+      "species": "kricketune",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "kricketune",
+      "variant": "female",
+      "dex_number": 402,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 403,
+      "species": "shinx",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "shinx",
+      "variant": "female",
+      "dex_number": 403,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 404,
+      "species": "luxio",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "luxio",
+      "variant": "female",
+      "dex_number": 404,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 405,
+      "species": "luxray",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "luxray",
+      "variant": "female",
+      "dex_number": 405,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 406,
+      "species": "budew",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 407,
+      "species": "roserade",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "roserade",
+      "variant": "female",
+      "dex_number": 407,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 408,
+      "species": "cranidos",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 409,
+      "species": "rampardos",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 410,
+      "species": "shieldon",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 411,
+      "species": "bastiodon",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 412,
+      "species": "burmy",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "burmy",
+      "variant": "plant",
+      "dex_number": 412,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "burmy",
+      "variant": "sandy",
+      "dex_number": 412,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "burmy",
+      "variant": "trash",
+      "dex_number": 412,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 413,
+      "species": "wormadam",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "wormadam",
+      "variant": "plant",
+      "dex_number": 413,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "wormadam",
+      "variant": "sandy",
+      "dex_number": 413,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "wormadam",
+      "variant": "trash",
+      "dex_number": 413,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 414,
+      "species": "mothim",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "mothim",
+      "variant": "plant",
+      "dex_number": 414,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 415,
+      "species": "combee",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "combee",
+      "variant": "female",
+      "dex_number": 415,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 416,
+      "species": "vespiquen",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 417,
+      "species": "pachirisu",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "pachirisu",
+      "variant": "female",
+      "dex_number": 417,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 418,
+      "species": "buizel",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "buizel",
+      "variant": "female",
+      "dex_number": 418,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 419,
+      "species": "floatzel",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "floatzel",
+      "variant": "female",
+      "dex_number": 419,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 420,
+      "species": "cherubi",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 421,
+      "species": "cherrim",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "cherrim",
+      "variant": "overcast",
+      "dex_number": 421,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "cherrim",
+      "variant": "sunshine",
+      "dex_number": 421,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 422,
+      "species": "shellos",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "shellos",
+      "variant": "west",
+      "dex_number": 422,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "shellos",
+      "variant": "east",
+      "dex_number": 422,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 423,
+      "species": "gastrodon",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "gastrodon",
+      "variant": "west",
+      "dex_number": 423,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "gastrodon",
+      "variant": "east",
+      "dex_number": 423,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 424,
+      "species": "ambipom",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "ambipom",
+      "variant": "female",
+      "dex_number": 424,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 425,
+      "species": "drifloon",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 426,
+      "species": "drifblim",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 427,
+      "species": "buneary",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 428,
+      "species": "lopunny",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 429,
+      "species": "mismagius",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 430,
+      "species": "honchkrow",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 431,
+      "species": "glameow",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 432,
+      "species": "purugly",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 433,
+      "species": "chingling",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 434,
+      "species": "stunky",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 435,
+      "species": "skuntank",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 436,
+      "species": "bronzor",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 437,
+      "species": "bronzong",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 438,
+      "species": "bonsly",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 439,
+      "species": "mime-jr",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 440,
+      "species": "happiny",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 441,
+      "species": "chatot",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 442,
+      "species": "spiritomb",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 443,
+      "species": "gible",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "gible",
+      "variant": "female",
+      "dex_number": 443,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 444,
+      "species": "gabite",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "gabite",
+      "variant": "female",
+      "dex_number": 444,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 445,
+      "species": "garchomp",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "garchomp",
+      "variant": "female",
+      "dex_number": 445,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 446,
+      "species": "munchlax",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 447,
+      "species": "riolu",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 448,
+      "species": "lucario",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 449,
+      "species": "hippopotas",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "hippopotas",
+      "variant": "female",
+      "dex_number": 449,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 450,
+      "species": "hippowdon",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "hippowdon",
+      "variant": "female",
+      "dex_number": 450,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 451,
+      "species": "skorupi",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 452,
+      "species": "drapion",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 453,
+      "species": "croagunk",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "croagunk",
+      "variant": "female",
+      "dex_number": 453,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 454,
+      "species": "toxicroak",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "toxicroak",
+      "variant": "female",
+      "dex_number": 454,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 455,
+      "species": "carnivine",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 456,
+      "species": "finneon",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "finneon",
+      "variant": "female",
+      "dex_number": 456,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 457,
+      "species": "lumineon",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "lumineon",
+      "variant": "female",
+      "dex_number": 457,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 458,
+      "species": "mantyke",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 459,
+      "species": "snover",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "snover",
+      "variant": "female",
+      "dex_number": 459,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 460,
+      "species": "abomasnow",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "abomasnow",
+      "variant": "female",
+      "dex_number": 460,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 461,
+      "species": "weavile",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "weavile",
+      "variant": "female",
+      "dex_number": 461,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 462,
+      "species": "magnezone",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 463,
+      "species": "lickilicky",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 464,
+      "species": "rhyperior",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "rhyperior",
+      "variant": "female",
+      "dex_number": 464,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 465,
+      "species": "tangrowth",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "tangrowth",
+      "variant": "female",
+      "dex_number": 465,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 466,
+      "species": "electivire",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 467,
+      "species": "magmortar",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 468,
+      "species": "togekiss",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 469,
+      "species": "yanmega",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 470,
+      "species": "leafeon",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 471,
+      "species": "glaceon",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 472,
+      "species": "gliscor",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 473,
+      "species": "mamoswine",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "mamoswine",
+      "variant": "female",
+      "dex_number": 473,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 474,
+      "species": "porygon-z",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 475,
+      "species": "gallade",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 476,
+      "species": "probopass",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 477,
+      "species": "dusknoir",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 478,
+      "species": "froslass",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 479,
+      "species": "rotom",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "rotom",
+      "variant": "heat",
+      "dex_number": 479,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "rotom",
+      "variant": "wash",
+      "dex_number": 479,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "rotom",
+      "variant": "frost",
+      "dex_number": 479,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "rotom",
+      "variant": "fan",
+      "dex_number": 479,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "rotom",
+      "variant": "mow",
+      "dex_number": 479,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 480,
+      "species": "uxie",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 481,
+      "species": "mesprit",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 482,
+      "species": "azelf",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 483,
+      "species": "dialga",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 484,
+      "species": "palkia",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 485,
+      "species": "heatran",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 486,
+      "species": "regigigas",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 487,
+      "species": "giratina",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "giratina",
+      "variant": "altered",
+      "dex_number": 487,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "giratina",
+      "variant": "origin",
+      "dex_number": 487,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 488,
+      "species": "cresselia",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 489,
+      "species": "phione",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 490,
+      "species": "manaphy",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 491,
+      "species": "darkrai",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 492,
+      "species": "shaymin",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "shaymin",
+      "variant": "land",
+      "dex_number": 492,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "shaymin",
+      "variant": "sky",
+      "dex_number": 492,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "dex_number": 493,
+      "species": "arceus",
+      "variant": null,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "normal",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "bug",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "dark",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "dragon",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "electric",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "fighting",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "fire",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "flying",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "ghost",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "grass",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "ground",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "ice",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "poison",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "psychic",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "rock",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "steel",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "water",
+      "dex_number": 493,
+      "generations": [
+        4
+      ]
+    },
+    {
+      "species": "arceus",
+      "variant": "unknown",
+      "dex_number": 493,
+      "generations": [
+        4
       ]
     },
     {
