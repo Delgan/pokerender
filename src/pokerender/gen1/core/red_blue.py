@@ -8,18 +8,21 @@ from pathlib import Path
 from PIL.ImagePalette import ImagePalette
 
 from ... import _dispatch as dispatch
-from ..._color import GbColorMode, Rgb555ConversionMethod
-from ..._image_decoding import read_grayscale_image
+from ..._color import GbColorMode, Rgb555ConversionMethod, rgb555_white_to_rgb888
+from ..._image_decoding import read_binary_image, read_grayscale_image
 from ..._image_encoding import encode_grayscale_l2, encode_indexed_rgb555
 from ..._image_ops import (
+    apply_transparency_mask,
     convert_grayscale_to_indexed,
     convert_indexed_to_grayscale,
+    convert_indexed_to_grayscale_transparency,
     pad_image,
     recolorize_image,
     resize_and_crop_image,
 )
-from ..._palette import read_rgb555_super_palette
+from ..._palette import append_palette_color, read_rgb555_super_palette
 from ..._rendering import RenderedSprite, require_supported
+from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import (
     PokemonCategory,
@@ -47,6 +50,8 @@ def render(
     pokered: Path,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     *,
+    japanese_variant: bool = False,
+    no_added_transparency: bool = False,
     no_added_padding: bool = False,
     gb_color_mode: GbColorMode = GbColorMode.AUTO,
 ) -> RenderedSprite:
@@ -60,6 +65,8 @@ def _(
     pokered: Path,
     rgb555_conversion_method: Rgb555ConversionMethod,
     *,
+    japanese_variant: bool,
+    no_added_transparency: bool,
     no_added_padding: bool,
     gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
@@ -78,20 +85,42 @@ def _(
     source = read_grayscale_image(source_path, bits=2)
     source = convert_grayscale_to_indexed(source, mapping=[3, 2, 1, 0])
 
+    palette = _read_pokemon_palette(pokered, pokemon.species, rgb555_conversion_method)
+
+    if not no_added_transparency:
+        white = rgb555_white_to_rgb888(rgb555_conversion_method)
+        palette = append_palette_color(palette, white)
+        gen1_masks = get_packaged_data() / "gen1-transparency-masks"
+        mask_set = "red-blue-japanese" if japanese_variant else "red-blue"
+        mask_view = "back" if is_back else "front"
+        mask_path = gen1_masks / mask_set / mask_view / f"{pokemon.slug}.png"
+        mask = read_binary_image(mask_path)
+        source = apply_transparency_mask(source, mask, transparency_index=4)
+
     if is_back:
         # See "scale_sprites.asm".
         source = resize_and_crop_image(source, size=(64, 64), box=(0, 0, 56, 56))
     elif not no_added_padding:
         offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
-        source = pad_image(source, size=(56, 56), offset=offset, background=0)
+        background = 0 if no_added_transparency else 4
+        source = pad_image(source, size=(56, 56), offset=offset, background=background)
 
-    if gb_color_mode is GbColorMode.DMG:
-        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-        png_bytes = encode_grayscale_l2(source, bits=2)
-    else:
-        palette = _read_pokemon_palette(pokered, pokemon.species, rgb555_conversion_method)
+    if gb_color_mode is not GbColorMode.DMG:
         source = recolorize_image(source, palette)
-        png_bytes = encode_indexed_rgb555(source, bits=2)
+    elif no_added_transparency:
+        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
+    else:
+        source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
+
+    match gb_color_mode, no_added_transparency:
+        case GbColorMode.DMG, True:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case GbColorMode.DMG, False:
+            png_bytes = encode_grayscale_l2(source, bits=4)
+        case _, True:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case _, False:
+            png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
 
@@ -102,6 +131,8 @@ def _(
     pokered: Path,
     rgb555_conversion_method: Rgb555ConversionMethod,
     *,
+    japanese_variant: bool,
+    no_added_transparency: bool,
     gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
     aliases = {
@@ -132,15 +163,37 @@ def _(
         source_path = pokered / "gfx" / "trainers" / f"{sprite_stem}.png"
 
     source = read_grayscale_image(source_path, bits=2)
-    if gb_color_mode is GbColorMode.DMG:
-        png_bytes = encode_grayscale_l2(source, bits=2)
-    else:
-        # Trainers use entry zero of MonsterPalettes in the battle palette lookup.
-        palette_path = pokered / "data" / "sgb" / "sgb_palettes.asm"
-        palette = read_rgb555_super_palette(palette_path, "PAL_MEWMON", rgb555_conversion_method)
-        source = convert_grayscale_to_indexed(source, mapping=[3, 2, 1, 0])
+    source = convert_grayscale_to_indexed(source, mapping=[3, 2, 1, 0])
+
+    # Trainers use entry zero of MonsterPalettes in the battle palette lookup.
+    palette_path = pokered / "data" / "sgb" / "sgb_palettes.asm"
+    palette = read_rgb555_super_palette(palette_path, "PAL_MEWMON", rgb555_conversion_method)
+
+    if not no_added_transparency:
+        white = rgb555_white_to_rgb888(rgb555_conversion_method)
+        palette = append_palette_color(palette, white)
+        gen1_masks = get_packaged_data() / "gen1-transparency-masks"
+        mask_set = "red-blue-japanese" if japanese_variant else "red-blue"
+        mask_path = gen1_masks / mask_set / "trainer" / f"{sprite.asset.slug}.png"
+        mask = read_binary_image(mask_path)
+        source = apply_transparency_mask(source, mask, transparency_index=4)
+
+    if gb_color_mode is not GbColorMode.DMG:
         source = recolorize_image(source, palette)
-        png_bytes = encode_indexed_rgb555(source, bits=2)
+    elif no_added_transparency:
+        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
+    else:
+        source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
+
+    match gb_color_mode, no_added_transparency:
+        case GbColorMode.DMG, True:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case GbColorMode.DMG, False:
+            png_bytes = encode_grayscale_l2(source, bits=4)
+        case _, True:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case _, False:
+            png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
 

@@ -65,7 +65,9 @@ def _render_one(
             result = gen1.core.red_blue.render(
                 task.sprite,
                 pokered=sources[source],
+                japanese_variant=japanese_variant,
                 rgb555_conversion_method=rgb555_conversion_method,
+                no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
                 gb_color_mode=gb_color_mode,
             )
@@ -74,6 +76,7 @@ def _render_one(
                 task.sprite,
                 pokeyellow=sources[Source.POKEYELLOW],
                 rgb555_conversion_method=rgb555_conversion_method,
+                no_added_transparency=no_added_transparency,
                 no_added_padding=no_added_padding,
                 gb_color_mode=gb_color_mode,
             )
