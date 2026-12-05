@@ -21,7 +21,7 @@ from ..._image_ops import (
     convert_indexed_to_grayscale_transparency,
     pad_image,
     recolorize_image,
-    split_stacked_frames,
+    split_vstacked_frames,
 )
 from ..._palette import (
     append_palette_color,
@@ -143,7 +143,7 @@ def _(
         mask = read_binary_image(mask_path)
         source = apply_transparency_mask(source, mask, transparency_index=4)
 
-    poses = split_stacked_frames(source)
+    poses = split_vstacked_frames(source)
 
     for i, pose in enumerate(poses):
         if not no_added_padding:

@@ -63,12 +63,20 @@ def resize_and_crop_image(
     return image.resize(size, resample=PILImage.Resampling.NEAREST).crop(box)
 
 
-def split_stacked_frames(image: Image) -> list[Image]:
+def split_vstacked_frames(image: Image) -> list[Image]:
     """Split a vertically stacked image into square frames."""
     width, height = image.size
     assert height % width == 0
     num_frames = height // width
     return [image.crop((0, i * width, width, (i + 1) * width)) for i in range(num_frames)]
+
+
+def split_hstacked_frames(image: Image) -> list[Image]:
+    """Split a horizontally stacked image into square frames."""
+    width, height = image.size
+    assert width % height == 0
+    num_frames = width // height
+    return [image.crop((i * height, 0, (i + 1) * height, height)) for i in range(num_frames)]
 
 
 def convert_grayscale_to_indexed(image: Image, *, mapping: Sequence[int]) -> Image:

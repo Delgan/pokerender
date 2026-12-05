@@ -12,7 +12,7 @@ from ..._image_ops import (
     apply_indexed_patch,
     recolorize_image,
     shift_image_down,
-    split_stacked_frames,
+    split_vstacked_frames,
 )
 from ..._palette import get_image_palette, quantize_to_rgb555, read_jasc_palette
 from ..._rendering import RenderedSprite, require_supported
@@ -131,7 +131,7 @@ def _(
 
     if pokemon.species == "deoxys" and sprite.category is not PokemonCategory.ICON:
         crop_bottom = pokemon.variant in {"defense", "attack"}
-        top, bottom = split_stacked_frames(source)
+        top, bottom = split_vstacked_frames(source)
         source = bottom if crop_bottom else top
 
     if pokemon.species == "spinda" and sprite.category.is_front():
@@ -154,7 +154,7 @@ def _(
     source = recolorize_image(source, new_palette)
 
     if sprite.category is PokemonCategory.ICON:
-        top, bottom = split_stacked_frames(source)
+        top, bottom = split_vstacked_frames(source)
 
         if no_animation:
             png_bytes = encode_indexed_rgb555(top, bits=4)

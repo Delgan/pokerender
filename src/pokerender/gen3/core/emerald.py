@@ -12,7 +12,7 @@ from ..._image_ops import (
     apply_indexed_patch,
     recolorize_image,
     shift_image_down,
-    split_stacked_frames,
+    split_vstacked_frames,
 )
 from ..._palette import get_image_palette, quantize_to_rgb555, read_jasc_palette
 from ..._rendering import RenderedSprite, require_supported
@@ -131,7 +131,7 @@ def _(
     if pokemon.species == "castform":
         source = source
     elif sprite.category.is_front() or (sprite.category.is_back() and pokemon.species == "deoxys"):
-        top, bottom = split_stacked_frames(source)
+        top, bottom = split_vstacked_frames(source)
         source = bottom if pokemon.slug == "deoxys-speed" else top
 
     # Shifting down the back sprite is more faithful: it avoids the sprite appearing cropped
@@ -159,7 +159,7 @@ def _(
     source = recolorize_image(source, new_palette)
 
     if sprite.category is PokemonCategory.ICON:
-        top, bottom = split_stacked_frames(source)
+        top, bottom = split_vstacked_frames(source)
 
         if no_animation:
             png_bytes = encode_indexed_rgb555(top, bits=4)
