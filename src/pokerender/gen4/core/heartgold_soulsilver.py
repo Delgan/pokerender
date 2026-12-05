@@ -4,11 +4,18 @@ __all__ = ["get_support_spec", "render"]
 
 from pathlib import Path
 
+from ndspy.narc import NARC
+
 from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_indexed_image
 from ..._image_encoding import encode_indexed_rgb555
-from ..._image_ops import apply_indexed_patch, recolorize_image, split_hstacked_frames
+from ..._image_ops import (
+    apply_indexed_patch,
+    recolorize_image,
+    shift_image_down,
+    split_hstacked_frames,
+)
 from ..._palette import get_image_palette, quantize_to_rgb555
 from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
@@ -49,20 +56,46 @@ def _(
     pokemon = sprite.asset
     graphics = pokeheartgold / "files" / "poketool" / "pokegra"
 
-    default_forms = {
-        "arceus": "normal",
-        "burmy": "plant",
-        "castform": "normal",
-        "cherrim": "normal",
-        "deoxys": "normal",
-        "gastrodon": "west",
-        "giratina": "altered",
-        "pichu": "normal",
-        "rotom": "normal",
-        "shaymin": "land",
-        "shellos": "west",
-        "unown": "a",
-        "wormadam": "plant",
+    # Each form of a Pokémon has a specific height, and this data is packed separately.
+    # This mapping gives us the position to retrieve in the lookup table depending on the form.
+    otherpoke_form_orders = {
+        "arceus": (
+            "normal", "fighting", "flying", "poison", "ground", "rock", "bug", "ghost", "steel",
+            "mystery", "fire", "water", "grass", "electric", "psychic", "ice", "dragon", "dark",
+        ),
+        "burmy": ("plant", "sandy", "trash"),
+        "castform": ("normal", "sun", "rain", "ice"),
+        "cherrim": ("normal", "sunshine"),
+        "deoxys": ("normal", "attack", "defense", "speed"),
+        "gastrodon": ("west", "east"),
+        "giratina": ("altered", "origin"),
+        "pichu": ("normal", "spiky"),
+        "rotom": ("normal", "oven", "washer", "fridge", "fan", "lawnmower"),
+        "shaymin": ("land", "sky"),
+        "shellos": ("west", "east"),
+        "unown": (
+            "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+            "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+            "exclamation_mark", "question_mark",
+        ),
+        "wormadam": ("plant", "sandy", "trash"),
+    }  # fmt: skip
+
+    # Again, specific forms has different layout to extract from "height_o.narc".
+    otherpoke_height_layouts = {
+        "arceus": (0x60, 1, 2),
+        "burmy": (0x48, 1, 2),
+        "castform": (0x40, 4, 1),
+        "cherrim": (0x5C, 2, 1),
+        "deoxys": (0x00, 1, 2),
+        "gastrodon": (0x58, 2, 1),
+        "giratina": (0x98, 1, 2),
+        "pichu": (0x9C, 1, 2),
+        "rotom": (0x8C, 1, 2),
+        "shaymin": (0x88, 1, 2),
+        "shellos": (0x54, 2, 1),
+        "unown": (0x08, 1, 2),
+        "wormadam": (0x4E, 1, 2),
     }
 
     form_aliases = {
@@ -83,20 +116,34 @@ def _(
     sprite_view = "front" if sprite.category.is_front() else "back"
     palette_view = "back" if sprite.category.is_shiny() else "front"
 
-    if pokemon.variant == "female" or pokemon.species not in default_forms:
+    # Both front and back sprites have a registered "height" for alignment during battles.
+    # We are actually only using it for rendering back sprites.
+    # See `GetMonPicHeightBySpeciesGenderForm()` for the source formulas.
+    offset_view = 2 if sprite.category.is_front() else 0
+
+    if pokemon.variant == "female" or pokemon.species not in otherpoke_form_orders:
+        assert pokemon.dex_number is not None
         species_dir = graphics / "pokegra" / f"{pokemon.dex_number:04}"
         source_path = _regular_sprite_path(species_dir, pokemon.variant, sprite_view)
         palette_path = _regular_palette_path(species_dir, palette_view)
+        height_path = graphics / "height.narc"
+        gender_index = {"female": 0, "male": 1}[source_path.parent.name]
+        height_member = pokemon.dex_number * 4 + offset_view + gender_index
     else:
+        form_order = otherpoke_form_orders[pokemon.species]
         if pokemon.variant is None:
-            source_form = default_forms[pokemon.species]
+            source_form = form_order[0]
         else:
             source_form = form_aliases.get(pokemon.slug, pokemon.variant)
+        form_index = form_order.index(source_form)
         form_dir = graphics / "otherpoke" / pokemon.species
         source_path = form_dir / source_form / f"{sprite_view}.png"
         shared_palette_forms = {"deoxys": "normal", "unown": "a"}
         palette_form = shared_palette_forms.get(pokemon.species, source_form)
         palette_path = form_dir / palette_form / f"{palette_view}.png"
+        height_path = graphics / "height_o.narc"
+        height_start, facing_step, form_step = otherpoke_height_layouts[pokemon.species]
+        height_member = height_start + offset_view // 2 * facing_step + form_index * form_step
 
     source = read_indexed_image(source_path)
 
@@ -108,6 +155,10 @@ def _(
     palette_source = read_indexed_image(palette_path)
     palette = quantize_to_rgb555(get_image_palette(palette_source), rgb555_conversion_method)
     source = recolorize_image(source, palette)
+
+    if sprite.category.is_back():
+        height_offset = NARC(height_path.read_bytes()).files[height_member][0]
+        source = shift_image_down(source, height_offset, background=0)
 
     left, _ = split_hstacked_frames(source)
     png_bytes = encode_indexed_rgb555(left, bits=4)

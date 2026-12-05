@@ -208,6 +208,15 @@ wheels = [
 ]
 
 [[package]]
+name = "ndspy"
+version = "4.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cd/9e/f793c0dfa05430cf4a873a9ac7ed2299b767288154ecdac2d6159b548775/ndspy-4.2.0.tar.gz", hash = "sha256:f43529628894d202c9c036582cceee18736e83bf1593db34ef6117a163e0054d", size = 115537, upload-time = "2024-09-14T02:36:22.372Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/07/01/c60b57a0aa66074552acbbc16786b34c93caa72f3fdda64fada11866482a/ndspy-4.2.0-py3-none-any.whl", hash = "sha256:d3b03e57ef5ba450e766035e1908293f7a6ba1a738736fae42b2c66952abb85b", size = 139822, upload-time = "2024-09-14T02:36:20.611Z" },
+]
+
+[[package]]
 name = "nodeenv"
 version = "1.11.0"
 source = { registry = "https://pypi.org/simple" }
@@ -302,6 +311,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
+    { name = "ndspy" },
     { name = "pillow" },
     { name = "pooch" },
     { name = "pyyaml" },
@@ -317,6 +327,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=8.5.0" },
+    { name = "ndspy", specifier = ">=4.2.0" },
     { name = "pillow", specifier = "==13.0.0" },
     { name = "pooch", specifier = ">=1.9.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },

@@ -8,6 +8,7 @@ authors = [{ name = "Delgan", email = "delgan.py@gmail.com" }]
 requires-python = ">=3.13"
 dependencies = [
     "click>=8.5.0",
+    "ndspy>=4.2.0",
     "pooch>=1.9.0",
     "pillow==13.0.0",
     "rich>=15.0.0",
