@@ -6,7 +6,7 @@ from typing import assert_never
 
 from rich.progress import Progress
 
-from . import gen1, gen2, gen3
+from . import gen1, gen2, gen3, gen4
 from ._color import GbColorMode, Rgb555ConversionMethod
 from ._planning import RenderTask
 from ._registry import RendererVersion, get_renderer_info
@@ -43,6 +43,8 @@ def _sources_for(version: RendererVersion, japanese_variant: bool) -> tuple[Sour
             return (Source.POKEFIRERED,)
         case RendererVersion.RUBY_SAPPHIRE, _:
             return (Source.POKERUBY,)
+        case RendererVersion.HEARTGOLD_SOULSILVER, _:
+            return (Source.POKEHEARTGOLD,)
         case _:
             assert_never((version, japanese_variant))
 
@@ -173,6 +175,12 @@ def _render_one(
                 pokeruby=sources[Source.POKERUBY],
                 japanese_variant=japanese_variant,
                 no_animation=no_animation,
+                rgb555_conversion_method=rgb555_conversion_method,
+            )
+        case RendererVersion.HEARTGOLD_SOULSILVER:
+            result = gen4.core.heartgold_soulsilver.render(
+                task.sprite,
+                pokeheartgold=sources[Source.POKEHEARTGOLD],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case _:

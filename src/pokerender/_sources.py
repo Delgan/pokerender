@@ -26,6 +26,7 @@ class Source(Enum):
     POKERUBY = auto()
     POKEFIRERED = auto()
     POKEEMERALD = auto()
+    POKEHEARTGOLD = auto()
     POKESTADIUM = auto()
 
     # Roms.
@@ -129,6 +130,12 @@ def _source_spec(source: Source) -> _GithubRepo | _LocalRom:
                 repository="pret/pokeemerald",
                 commit="5eff78649e7170a877b961ef0b3da13b81a16038",
                 sha256="1a112b43069ce03571cf09dd3c7d368c2eaa05d04acc6275e4426d5fce98fe56",
+            )
+        case Source.POKEHEARTGOLD:
+            return _GithubRepo(
+                repository="pret/pokeheartgold",
+                commit="1bb969ba758933a0bc319bbf4017ea0a2ffda588",
+                sha256="9a909032e823f5551e48a004dbf83952860f36b8799cece11499bb20bd11d86c",
             )
         case Source.POKESTADIUM:
             return _GithubRepo(

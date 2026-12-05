@@ -5,7 +5,7 @@ from enum import StrEnum
 from functools import cache
 from typing import assert_never
 
-from . import gen1, gen2, gen3
+from . import gen1, gen2, gen3, gen4
 from ._support import SupportSpec
 
 
@@ -15,6 +15,7 @@ class RendererGeneration(StrEnum):
     GEN1 = "gen1"
     GEN2 = "gen2"
     GEN3 = "gen3"
+    GEN4 = "gen4"
 
     @property
     def ordinal(self) -> int:
@@ -45,6 +46,7 @@ class RendererVersion(StrEnum):
     GOLD_SILVER_SW97 = "gold-silver-sw97"
     GOLD_SW99 = "gold-sw99"
     SILVER_SW99 = "silver-sw99"
+    HEARTGOLD_SOULSILVER = "heartgold-soulsilver"
 
 
 @dataclass(frozen=True, slots=True)
@@ -131,6 +133,12 @@ def get_renderer_info(version: RendererVersion) -> RendererInfo:
                 gen2.demo.silver_sw99.get_support_spec(),
                 RendererGeneration.GEN2,
                 RendererSeries.DEMO,
+            )
+        case RendererVersion.HEARTGOLD_SOULSILVER:
+            return RendererInfo(
+                gen4.core.heartgold_soulsilver.get_support_spec(),
+                RendererGeneration.GEN4,
+                RendererSeries.CORE,
             )
         case _:
             assert_never(version)

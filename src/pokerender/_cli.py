@@ -138,6 +138,7 @@ def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
         "pokeruby_path": Source.POKERUBY,
         "pokefirered_path": Source.POKEFIRERED,
         "pokeemerald_path": Source.POKEEMERALD,
+        "pokeheartgold_path": Source.POKEHEARTGOLD,
         "pokestadium_path": Source.POKESTADIUM,
         "stadium_n64_path": Source.STADIUM_N64,
     }
@@ -504,6 +505,11 @@ def _main_command() -> click.Group:
         metavar="ROM",
         help="Path to a Pokémon Gold Spaceworld '99 ROM dump.",
         show_envvar=True,
+    )
+    @click.option(
+        "--pokeheartgold-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokeheartgold checkout instead of downloading it.",
     )
     @click.option(
         "--pokestadium-path",
