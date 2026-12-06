@@ -8,7 +8,12 @@ from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_indexed_image
 from ..._image_encoding import encode_indexed_rgb555
-from ..._image_ops import apply_indexed_patch, recolorize_image, split_hstacked_frames
+from ..._image_ops import (
+    apply_indexed_patch,
+    recolorize_image,
+    shift_image_down,
+    split_hstacked_frames,
+)
 from ..._palette import quantize_to_rgb555, read_jasc_palette
 from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
@@ -34,7 +39,9 @@ def get_support_spec() -> SupportSpec[PokemonSprite]:
     )
     return SupportSpec(
         Support(PokemonCategory.FRONT_REGULAR, pokemon_set),
+        Support(PokemonCategory.BACK_REGULAR, pokemon_set),
         Support(PokemonCategory.FRONT_SHINY, pokemon_set),
+        Support(PokemonCategory.BACK_SHINY, pokemon_set),
     )
 
 
@@ -46,7 +53,7 @@ def render(
     *,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
-    """Render one Diamond or Pearl regular front Pokémon sprite."""
+    """Render one Diamond or Pearl Pokémon sprite."""
     raise NotImplementedError
 
 
@@ -58,7 +65,9 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     pokemon = sprite.asset
-    graphics = pokediamond / "files" / "poketool" / "pokegra" / "pokegra"
+    graphics_root = pokediamond / "files" / "poketool" / "pokegra"
+    graphics = graphics_root / "pokegra"
+    is_front = sprite.category.is_front()
 
     # These orders match Diamond/Pearl's MON_DATA_FORM values.
     otherpoke_form_orders = {
@@ -98,45 +107,59 @@ def _(
             source_form = form_aliases.get(pokemon.slug, pokemon.variant)
         form_index = form_order.index(source_form)
 
-        # Member bases and strides follow sub_02068C00 for front sprites (sp10=2).
+        # Member bases and strides follow sub_02068C00/sub_02068E88.
         otherpoke_member_layouts = {
-            "arceus": (0x61, 2, 0xAA, 2, 1),
-            "burmy": (0x49, 2, 0x92, 2, 1),
-            "castform": (0x44, 1, 0x8A, 1, 4),
-            "cherrim": (0x5E, 1, 0xA6, 1, 2),
-            "deoxys": (0x01, 2, 0x86, 0, 1),
-            "gastrodon": (0x5A, 1, 0xA2, 2, 1),
-            "shellos": (0x56, 1, 0x9E, 2, 1),
-            "unown": (0x09, 2, 0x88, 0, 1),
-            "wormadam": (0x4F, 2, 0x98, 2, 1),
+            "arceus": (0x60, 1, 2, 0xAA, 2, 1),
+            "burmy": (0x48, 1, 2, 0x92, 2, 1),
+            "castform": (0x40, 4, 1, 0x8A, 1, 4),
+            "cherrim": (0x5C, 2, 1, 0xA6, 1, 2),
+            "deoxys": (0x00, 1, 2, 0x86, 0, 1),
+            "gastrodon": (0x58, 2, 1, 0xA2, 2, 1),
+            "shellos": (0x54, 2, 1, 0x9E, 2, 1),
+            "unown": (0x08, 1, 2, 0x88, 0, 1),
+            "wormadam": (0x4E, 1, 2, 0x98, 2, 1),
         }
 
         layout = otherpoke_member_layouts[pokemon.species]
-        src_start, src_step, pal_start, pal_step, shiny_step = layout
+        graphics_start, view_step, form_step, pal_start, pal_step, shiny_step = layout
 
-        otherpoke = pokediamond / "files" / "poketool" / "pokegra" / "otherpoke"
-        source_path = otherpoke / f"narc_{src_start + form_index * src_step:04}.NCGR"
+        view_index = int(is_front)
+        graphics_member = graphics_start + view_index * view_step + form_index * form_step
         palette_index = pal_start + form_index * pal_step + sprite.category.is_shiny() * shiny_step
+
+        otherpoke = graphics_root / "otherpoke"
+        source_path = otherpoke / f"narc_{graphics_member:04}.NCGR"
         palette_path = otherpoke / f"narc_{palette_index:04}.NCLR"
+        height_path = graphics_root / "height_o"
+        height_member = graphics_start + form_index * form_step
 
         source = decode_ncgr_image(source_path)
         palette = decode_nclr_palette(palette_path, rgb555_conversion_method)
     else:
         assert pokemon.dex_number is not None
-        source_path = _regular_sprite_path(graphics, pokemon.dex_number, pokemon.variant)
+        source_path, gender_index = _regular_sprite_path(
+            graphics, pokemon.dex_number, pokemon.variant, is_front
+        )
+        view_offset = 2 if is_front else 0
         palette_index = pokemon.dex_number * 6 + 4 + sprite.category.is_shiny()
         palette_path = graphics / f"narc_{palette_index:04}.pal"
+        height_path = graphics_root / "height"
+        height_member = pokemon.dex_number * 4 + view_offset + gender_index
 
         palette_source = read_jasc_palette(palette_path)
         palette = quantize_to_rgb555(palette_source, rgb555_conversion_method)
         source = read_indexed_image(source_path)
 
-    if pokemon.species == "spinda" and sprite.category.is_front():
+    if pokemon.species == "spinda" and is_front:
         patch_path = get_packaged_data() / "gen4-spinda-patches" / "heartgold-soulsilver.png"
         patch = read_indexed_image(patch_path)
         source = apply_indexed_patch(source, patch)
 
     source = recolorize_image(source, palette)
+
+    if sprite.category.is_back():
+        (height_data,) = (height_path / f"narc_{height_member:04}.bin").read_bytes()
+        source = shift_image_down(source, height_data, background=0)
 
     left, _ = split_hstacked_frames(source)
     png_bytes = encode_indexed_rgb555(left, bits=4)
@@ -144,14 +167,17 @@ def _(
     return RenderedSprite(png_bytes)
 
 
-def _regular_sprite_path(graphics: Path, species: int, variant: str | None) -> Path:
-    """Return the gender-specific front image, falling back for female-only species."""
-    female_path = graphics / f"narc_{species * 6 + 2:04}.png"
+def _regular_sprite_path(
+    graphics: Path, species: int, variant: str | None, is_front: bool
+) -> tuple[Path, int]:
+    """Return the gender-specific sprite and index, falling back for female-only species."""
+    view_offset = 2 if is_front else 0
+    female_path = graphics / f"narc_{species * 6 + view_offset:04}.png"
     if variant == "female":
-        return female_path
+        return female_path, 0
 
-    male_path = graphics / f"narc_{species * 6 + 3:04}.png"
+    male_path = graphics / f"narc_{species * 6 + view_offset + 1:04}.png"
     if male_path.is_file() and male_path.stat().st_size:
-        return male_path
+        return male_path, 1
 
-    return female_path
+    return female_path, 0
