@@ -226,7 +226,7 @@ def _(
             source = shift_image_down(source, height_offset, background=0)
 
     if pokemon.species == "spinda" and sprite.category.is_front():
-        patch_path = get_packaged_data() / "gen4-spinda-patches" / "heartgold-soulsilver.png"
+        patch_path = get_packaged_data() / "gen4-spinda-patches" / "all-versions.png"
         patch = read_indexed_image(patch_path)
         source = apply_indexed_patch(source, patch)
 
