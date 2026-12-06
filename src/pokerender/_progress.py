@@ -64,7 +64,7 @@ class ProgressInfoColumn(ProgressColumn):
 def create_progress(console: Console) -> Progress:
     """Create the shared progress display."""
     return Progress(
-        TextColumn("{task.description}", table_column=Column(width=44)),
+        TextColumn("{task.description}", table_column=Column(width=50)),
         FailureAwareBarColumn(),
         ProgressInfoColumn(),
         CyanTimeElapsedColumn(),

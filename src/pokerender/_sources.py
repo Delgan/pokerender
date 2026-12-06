@@ -197,7 +197,7 @@ def _resolve_github_repo(
         archive_name=archive_name,
         extract_dir=source_name,
         progress=progress,
-        description=spec.repository,
+        description=f"{spec.repository}[not bold dim]@{spec.commit[:7]}[/not bold dim]",
         show_cached=show_cached,
     )
     roots = [path for path in source_dir.iterdir() if path.is_dir()]

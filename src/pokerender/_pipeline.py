@@ -263,7 +263,7 @@ def run(
     resolved_sources: dict[Source, Path | SourceResolutionError] = {}
 
     source_task = progress.add_task(
-        "Preparing game data", total=len(unique_sources), kind="source", status=""
+        "Preparing game data to render sprites", total=len(unique_sources), kind="source", status=""
     )
 
     for source in unique_sources:
@@ -297,7 +297,7 @@ def run(
         return render_errors
 
     render_task = progress.add_task(
-        "Rendering sprites", total=len(render_tasks), kind="render", status=""
+        "Rendering and saving sprite images", total=len(render_tasks), kind="render", status=""
     )
 
     for task in render_tasks:
