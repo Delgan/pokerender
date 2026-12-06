@@ -1,10 +1,10 @@
-"""Resolve HeartGold/SoulSilver overworld follower Pokémon indices."""
+"""Resolve HeartGold/SoulSilver follower Pokémon model indices."""
 
 import re
 from pathlib import Path
 
 
-def resolve_overworld_model_index(
+def resolve_follower_model_index(
     source_root: Path,
     dex_number: int,
     form_index: int,

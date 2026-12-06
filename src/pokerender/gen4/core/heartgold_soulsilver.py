@@ -22,8 +22,8 @@ from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec
 from ...assets import PokemonCategory, PokemonSprite
+from ._follower_resolver import resolve_follower_model_index
 from ._nitro_graphics import decode_nsbtx_image, decode_nsbtx_palette
-from ._overworld_resolver import resolve_overworld_model_index
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite]:
@@ -34,10 +34,14 @@ def get_support_spec() -> SupportSpec[PokemonSprite]:
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
         Support(PokemonCategory.FRONT_SHINY, pokemon_set),
         Support(PokemonCategory.BACK_SHINY, pokemon_set),
-        Support(PokemonCategory.OVERWORLD_TOP, pokemon_set),
-        Support(PokemonCategory.OVERWORLD_LEFT, pokemon_set),
-        Support(PokemonCategory.OVERWORLD_RIGHT, pokemon_set),
-        Support(PokemonCategory.OVERWORLD_BOTTOM, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_TOP_REGULAR, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_LEFT_REGULAR, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_RIGHT_REGULAR, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_BOTTOM_REGULAR, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_TOP_SHINY, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_LEFT_SHINY, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_RIGHT_SHINY, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_BOTTOM_SHINY, pokemon_set),
     )
 
 
@@ -120,7 +124,7 @@ def _(
         "unown-question": "question_mark",
     }
 
-    overworld_form_orders = {
+    follower_form_orders = {
             "arceus": (
                 "normal", "fighting", "flying", "poison", "ground", "rock", "bug", "ghost", "steel",
                 "mystery", "fire", "water", "grass", "electric", "psychic", "ice", "dragon", "dark",
@@ -141,31 +145,35 @@ def _(
             "wormadam": ("plant", "sandy", "trash"),
         }  # fmt: skip
 
-    overworld_form_aliases = {
+    follower_form_aliases = {
         "arceus-unknown": "mystery",
         "unown-exclamation": "exclamation_mark",
         "unown-question": "question_mark",
     }
 
-    overworld_texture_indices = {
-        PokemonCategory.OVERWORLD_TOP: 0,
-        PokemonCategory.OVERWORLD_LEFT: 4,
-        PokemonCategory.OVERWORLD_RIGHT: 6,
-        PokemonCategory.OVERWORLD_BOTTOM: 2,
+    follower_texture_indices = {
+        PokemonCategory.FOLLOWER_TOP_REGULAR: 0,
+        PokemonCategory.FOLLOWER_LEFT_REGULAR: 4,
+        PokemonCategory.FOLLOWER_RIGHT_REGULAR: 6,
+        PokemonCategory.FOLLOWER_BOTTOM_REGULAR: 2,
+        PokemonCategory.FOLLOWER_TOP_SHINY: 0,
+        PokemonCategory.FOLLOWER_LEFT_SHINY: 4,
+        PokemonCategory.FOLLOWER_RIGHT_SHINY: 6,
+        PokemonCategory.FOLLOWER_BOTTOM_SHINY: 2,
     }
 
     shared_palette_forms = {"deoxys": "normal", "unown": "a"}
     gender_indices = {"female": 0, "male": 1}
 
-    if sprite.category.is_overworld():
-        if pokemon.species in overworld_form_orders:
-            form_order = overworld_form_orders[pokemon.species]
-            form = overworld_form_aliases.get(pokemon.slug, pokemon.variant) or form_order[0]
+    if sprite.category.is_follower():
+        if pokemon.species in follower_form_orders:
+            form_order = follower_form_orders[pokemon.species]
+            form = follower_form_aliases.get(pokemon.slug, pokemon.variant) or form_order[0]
             form_index = form_order.index(form)
         else:
             form_index = 0
 
-        follower_index = resolve_overworld_model_index(
+        follower_index = resolve_follower_model_index(
             pokeheartgold,
             pokemon.dex_number,
             form_index,
@@ -175,9 +183,10 @@ def _(
         mmodel_folder = pokeheartgold / "files" / "data" / "mmodel" / "mmodel"
         texture_path = mmodel_folder / f"mmodel_{297 + follower_index:08}.NSBTX"
         resource = NSBTX(texture_path.read_bytes())
-        texture_index = overworld_texture_indices[sprite.category]
+        texture_index = follower_texture_indices[sprite.category]
         source = decode_nsbtx_image(resource, texture_index)
-        palette = decode_nsbtx_palette(resource, 0, rgb555_conversion_method)
+        palette_index = int(sprite.category.is_shiny())
+        palette = decode_nsbtx_palette(resource, palette_index, rgb555_conversion_method)
     else:
         graphics = pokeheartgold / "files" / "poketool" / "pokegra"
 
@@ -223,7 +232,7 @@ def _(
 
     source = recolorize_image(source, palette)
 
-    if not sprite.category.is_overworld():
+    if not sprite.category.is_follower():
         source, _ = split_hstacked_frames(source)
 
     png_bytes = encode_indexed_rgb555(source, bits=4)

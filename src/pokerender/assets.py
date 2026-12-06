@@ -35,10 +35,14 @@ class PokemonCategory(StrEnum):
     FRONT_SHINY = "front-shiny"
     BACK_SHINY = "back-shiny"
     ICON = "icon"
-    OVERWORLD_TOP = "overworld-top"
-    OVERWORLD_LEFT = "overworld-left"
-    OVERWORLD_RIGHT = "overworld-right"
-    OVERWORLD_BOTTOM = "overworld-bottom"
+    FOLLOWER_TOP_REGULAR = "follower-top-regular"
+    FOLLOWER_LEFT_REGULAR = "follower-left-regular"
+    FOLLOWER_RIGHT_REGULAR = "follower-right-regular"
+    FOLLOWER_BOTTOM_REGULAR = "follower-bottom-regular"
+    FOLLOWER_TOP_SHINY = "follower-top-shiny"
+    FOLLOWER_LEFT_SHINY = "follower-left-shiny"
+    FOLLOWER_RIGHT_SHINY = "follower-right-shiny"
+    FOLLOWER_BOTTOM_SHINY = "follower-bottom-shiny"
 
     def is_front(self) -> bool:
         """Return whether this is a front sprite category."""
@@ -50,19 +54,37 @@ class PokemonCategory(StrEnum):
 
     def is_shiny(self) -> bool:
         """Return whether this is a shiny sprite category."""
-        return self in (PokemonCategory.FRONT_SHINY, PokemonCategory.BACK_SHINY)
+        return self in (
+            PokemonCategory.FRONT_SHINY,
+            PokemonCategory.BACK_SHINY,
+            PokemonCategory.FOLLOWER_TOP_SHINY,
+            PokemonCategory.FOLLOWER_LEFT_SHINY,
+            PokemonCategory.FOLLOWER_RIGHT_SHINY,
+            PokemonCategory.FOLLOWER_BOTTOM_SHINY,
+        )
 
     def is_regular(self) -> bool:
         """Return whether this is a regular sprite category."""
-        return self in (PokemonCategory.FRONT_REGULAR, PokemonCategory.BACK_REGULAR)
-
-    def is_overworld(self) -> bool:
-        """Return whether this is an overworld sprite category."""
         return self in (
-            PokemonCategory.OVERWORLD_TOP,
-            PokemonCategory.OVERWORLD_LEFT,
-            PokemonCategory.OVERWORLD_RIGHT,
-            PokemonCategory.OVERWORLD_BOTTOM,
+            PokemonCategory.FRONT_REGULAR,
+            PokemonCategory.BACK_REGULAR,
+            PokemonCategory.FOLLOWER_TOP_REGULAR,
+            PokemonCategory.FOLLOWER_LEFT_REGULAR,
+            PokemonCategory.FOLLOWER_RIGHT_REGULAR,
+            PokemonCategory.FOLLOWER_BOTTOM_REGULAR,
+        )
+
+    def is_follower(self) -> bool:
+        """Return whether this is a follower sprite category."""
+        return self in (
+            PokemonCategory.FOLLOWER_TOP_REGULAR,
+            PokemonCategory.FOLLOWER_LEFT_REGULAR,
+            PokemonCategory.FOLLOWER_RIGHT_REGULAR,
+            PokemonCategory.FOLLOWER_BOTTOM_REGULAR,
+            PokemonCategory.FOLLOWER_TOP_SHINY,
+            PokemonCategory.FOLLOWER_LEFT_SHINY,
+            PokemonCategory.FOLLOWER_RIGHT_SHINY,
+            PokemonCategory.FOLLOWER_BOTTOM_SHINY,
         )
 
 
