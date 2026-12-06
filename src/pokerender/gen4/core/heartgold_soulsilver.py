@@ -5,6 +5,7 @@ __all__ = ["get_support_spec", "render"]
 from pathlib import Path
 
 from ndspy.narc import NARC
+from ndspy.texture import NSBTX
 
 from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
@@ -21,6 +22,8 @@ from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec
 from ...assets import PokemonCategory, PokemonSprite
+from ._nitro_graphics import decode_nsbtx_image, decode_nsbtx_palette
+from ._overworld_resolver import resolve_overworld_model_index
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite]:
@@ -31,6 +34,10 @@ def get_support_spec() -> SupportSpec[PokemonSprite]:
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
         Support(PokemonCategory.FRONT_SHINY, pokemon_set),
         Support(PokemonCategory.BACK_SHINY, pokemon_set),
+        Support(PokemonCategory.OVERWORLD_TOP, pokemon_set),
+        Support(PokemonCategory.OVERWORLD_LEFT, pokemon_set),
+        Support(PokemonCategory.OVERWORLD_RIGHT, pokemon_set),
+        Support(PokemonCategory.OVERWORLD_BOTTOM, pokemon_set),
     )
 
 
@@ -54,7 +61,7 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     pokemon = sprite.asset
-    graphics = pokeheartgold / "files" / "poketool" / "pokegra"
+    assert pokemon.dex_number is not None
 
     # Each form of a Pokémon has a specific height, and this data is packed separately.
     # This mapping gives us the position to retrieve in the lookup table depending on the form.
@@ -98,7 +105,7 @@ def _(
         "wormadam": (0x4E, 1, 2),
     }
 
-    form_aliases = {
+    otherpoke_form_aliases = {
         "arceus-unknown": "mystery",
         "castform-sunny": "sun",
         "castform-rainy": "rain",
@@ -113,56 +120,113 @@ def _(
         "unown-question": "question_mark",
     }
 
-    sprite_view = "front" if sprite.category.is_front() else "back"
-    palette_view = "back" if sprite.category.is_shiny() else "front"
+    overworld_form_orders = {
+            "arceus": (
+                "normal", "fighting", "flying", "poison", "ground", "rock", "bug", "ghost", "steel",
+                "mystery", "fire", "water", "grass", "electric", "psychic", "ice", "dragon", "dark",
+            ),
+            "burmy": ("plant", "sandy", "trash"),
+            "castform": ("normal", "sunny", "rainy", "snowy"),
+            "cherrim": ("overcast", "sunshine"),
+            "deoxys": ("normal", "attack", "defense", "speed"),
+            "giratina": ("altered", "origin"),
+            "pichu": ("normal", "spiky-eared"),
+            "rotom": ("normal", "heat", "wash", "frost", "fan", "mow"),
+            "shaymin": ("land", "sky"),
+            "unown": (
+                "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+                "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+                "exclamation_mark", "question_mark",
+            ),
+            "wormadam": ("plant", "sandy", "trash"),
+        }  # fmt: skip
 
-    # Both front and back sprites have a registered "height" for alignment during battles.
-    # We are actually only using it for rendering back sprites.
-    # See `GetMonPicHeightBySpeciesGenderForm()` for the source formulas.
-    offset_view = 2 if sprite.category.is_front() else 0
+    overworld_form_aliases = {
+        "arceus-unknown": "mystery",
+        "unown-exclamation": "exclamation_mark",
+        "unown-question": "question_mark",
+    }
 
-    if pokemon.variant == "female" or pokemon.species not in otherpoke_form_orders:
-        assert pokemon.dex_number is not None
-        species_dir = graphics / "pokegra" / f"{pokemon.dex_number:04}"
-        source_path = _regular_sprite_path(species_dir, pokemon.variant, sprite_view)
-        palette_path = _regular_palette_path(species_dir, palette_view)
-        height_path = graphics / "height.narc"
-        gender_index = {"female": 0, "male": 1}[source_path.parent.name]
-        height_member = pokemon.dex_number * 4 + offset_view + gender_index
-    else:
-        form_order = otherpoke_form_orders[pokemon.species]
-        if pokemon.variant is None:
-            source_form = form_order[0]
+    overworld_texture_indices = {
+        PokemonCategory.OVERWORLD_TOP: 0,
+        PokemonCategory.OVERWORLD_LEFT: 4,
+        PokemonCategory.OVERWORLD_RIGHT: 6,
+        PokemonCategory.OVERWORLD_BOTTOM: 2,
+    }
+
+    shared_palette_forms = {"deoxys": "normal", "unown": "a"}
+    gender_indices = {"female": 0, "male": 1}
+
+    if sprite.category.is_overworld():
+        if pokemon.species in overworld_form_orders:
+            form_order = overworld_form_orders[pokemon.species]
+            form = overworld_form_aliases.get(pokemon.slug, pokemon.variant) or form_order[0]
+            form_index = form_order.index(form)
         else:
-            source_form = form_aliases.get(pokemon.slug, pokemon.variant)
-        form_index = form_order.index(source_form)
-        form_dir = graphics / "otherpoke" / pokemon.species
-        source_path = form_dir / source_form / f"{sprite_view}.png"
-        shared_palette_forms = {"deoxys": "normal", "unown": "a"}
-        palette_form = shared_palette_forms.get(pokemon.species, source_form)
-        palette_path = form_dir / palette_form / f"{palette_view}.png"
-        height_path = graphics / "height_o.narc"
-        height_start, facing_step, form_step = otherpoke_height_layouts[pokemon.species]
-        height_member = height_start + offset_view // 2 * facing_step + form_index * form_step
+            form_index = 0
 
-    source = read_indexed_image(source_path)
+        follower_index = resolve_overworld_model_index(
+            pokeheartgold,
+            pokemon.dex_number,
+            form_index,
+            pokemon.variant == "female",
+        )
+
+        mmodel_folder = pokeheartgold / "files" / "data" / "mmodel" / "mmodel"
+        texture_path = mmodel_folder / f"mmodel_{297 + follower_index:08}.NSBTX"
+        resource = NSBTX(texture_path.read_bytes())
+        texture_index = overworld_texture_indices[sprite.category]
+        source = decode_nsbtx_image(resource, texture_index)
+        palette = decode_nsbtx_palette(resource, 0, rgb555_conversion_method)
+    else:
+        graphics = pokeheartgold / "files" / "poketool" / "pokegra"
+
+        sprite_view = "front" if sprite.category.is_front() else "back"
+        palette_view = "back" if sprite.category.is_shiny() else "front"
+        offset_view = 2 if sprite.category.is_front() else 0
+
+        if pokemon.variant == "female" or pokemon.species not in otherpoke_form_orders:
+            assert pokemon.dex_number is not None
+            species_dir = graphics / "pokegra" / f"{pokemon.dex_number:04}"
+            source_path = _regular_sprite_path(species_dir, pokemon.variant, sprite_view)
+            palette_path = _regular_palette_path(species_dir, palette_view)
+            height_path = graphics / "height.narc"
+            gender_index = gender_indices[source_path.parent.name]
+            height_member = pokemon.dex_number * 4 + offset_view + gender_index
+        else:
+            form_order = otherpoke_form_orders[pokemon.species]
+            if pokemon.variant is None:
+                source_form = form_order[0]
+            else:
+                source_form = otherpoke_form_aliases.get(pokemon.slug, pokemon.variant)
+            form_index = form_order.index(source_form)
+            form_dir = graphics / "otherpoke" / pokemon.species
+            source_path = form_dir / source_form / f"{sprite_view}.png"
+            palette_form = shared_palette_forms.get(pokemon.species, source_form)
+            palette_path = form_dir / palette_form / f"{palette_view}.png"
+            height_path = graphics / "height_o.narc"
+            height_start, facing_step, form_step = otherpoke_height_layouts[pokemon.species]
+            height_member = height_start + offset_view // 2 * facing_step + form_index * form_step
+
+        source = read_indexed_image(source_path)
+        palette_source = read_indexed_image(palette_path)
+        palette = quantize_to_rgb555(get_image_palette(palette_source), rgb555_conversion_method)
+
+        if sprite.category.is_back():
+            height_offset = NARC(height_path.read_bytes()).files[height_member][0]
+            source = shift_image_down(source, height_offset, background=0)
 
     if pokemon.species == "spinda" and sprite.category.is_front():
         patch_path = get_packaged_data() / "gen4-spinda-patches" / "heartgold-soulsilver.png"
         patch = read_indexed_image(patch_path)
         source = apply_indexed_patch(source, patch)
 
-    palette_source = read_indexed_image(palette_path)
-    palette = quantize_to_rgb555(get_image_palette(palette_source), rgb555_conversion_method)
     source = recolorize_image(source, palette)
 
-    if sprite.category.is_back():
-        height_offset = NARC(height_path.read_bytes()).files[height_member][0]
-        source = shift_image_down(source, height_offset, background=0)
+    if not sprite.category.is_overworld():
+        source, _ = split_hstacked_frames(source)
 
-    left, _ = split_hstacked_frames(source)
-    png_bytes = encode_indexed_rgb555(left, bits=4)
-
+    png_bytes = encode_indexed_rgb555(source, bits=4)
     return RenderedSprite(png_bytes)
 
 

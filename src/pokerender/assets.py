@@ -35,6 +35,10 @@ class PokemonCategory(StrEnum):
     FRONT_SHINY = "front-shiny"
     BACK_SHINY = "back-shiny"
     ICON = "icon"
+    OVERWORLD_TOP = "overworld-top"
+    OVERWORLD_LEFT = "overworld-left"
+    OVERWORLD_RIGHT = "overworld-right"
+    OVERWORLD_BOTTOM = "overworld-bottom"
 
     def is_front(self) -> bool:
         """Return whether this is a front sprite category."""
@@ -51,6 +55,15 @@ class PokemonCategory(StrEnum):
     def is_regular(self) -> bool:
         """Return whether this is a regular sprite category."""
         return self in (PokemonCategory.FRONT_REGULAR, PokemonCategory.BACK_REGULAR)
+
+    def is_overworld(self) -> bool:
+        """Return whether this is an overworld sprite category."""
+        return self in (
+            PokemonCategory.OVERWORLD_TOP,
+            PokemonCategory.OVERWORLD_LEFT,
+            PokemonCategory.OVERWORLD_RIGHT,
+            PokemonCategory.OVERWORLD_BOTTOM,
+        )
 
 
 class TrainerCategory(StrEnum):

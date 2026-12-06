@@ -85,6 +85,13 @@ def _(
     no_animation: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
+    assert sprite.category not in (
+        PokemonCategory.OVERWORLD_TOP,
+        PokemonCategory.OVERWORLD_LEFT,
+        PokemonCategory.OVERWORLD_RIGHT,
+        PokemonCategory.OVERWORLD_BOTTOM,
+    )
+
     pokemon = sprite.asset
     species_stem = pokemon.species.replace("-", "_")
     species_src = pokefirered / "graphics" / "pokemon" / species_stem

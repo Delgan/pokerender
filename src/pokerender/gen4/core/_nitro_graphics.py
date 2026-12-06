@@ -1,7 +1,8 @@
-"""Private Nintendo DS NCGR and NCLR decoders."""
+"""Private Nintendo DS NCGR, NCLR, and NSBTX decoders."""
 
 from pathlib import Path
 
+from ndspy.texture import NSBTX
 from PIL import Image
 from PIL.ImagePalette import ImagePalette
 
@@ -51,4 +52,27 @@ def decode_nclr_palette(
         rgb555 = (color & 0x1F, (color >> 5) & 0x1F, (color >> 10) & 0x1F)
         colors.extend(rgb555_to_rgb888(rgb555, rgb555_conversion_method))
 
+    return ImagePalette(mode="RGB", palette=bytes(colors))
+
+
+def decode_nsbtx_image(nsbtx: NSBTX, texture_index: int) -> Image.Image:
+    """Decode one 4bpp NSBTX texture as an indexed Pillow image."""
+    _, texture = nsbtx.textures[texture_index]
+    indices = bytes(pixel for value in texture.data1 for pixel in (value & 0x0F, value >> 4))
+    image = Image.frombytes("P", texture.size, indices)
+    if texture.isColor0Transparent:
+        image.info["transparency"] = 0
+    return image
+
+
+def decode_nsbtx_palette(
+    nsbtx: NSBTX,
+    palette_index: int,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+) -> ImagePalette:
+    """Decode one NSBTX RGB555 palette into a Pillow image palette."""
+    _, palette = nsbtx.palettes[palette_index]
+    colors = []
+    for color in palette.colors:
+        colors.extend(rgb555_to_rgb888((color.r, color.g, color.b), rgb555_conversion_method))
     return ImagePalette(mode="RGB", palette=bytes(colors))
