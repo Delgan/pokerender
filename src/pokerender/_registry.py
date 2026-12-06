@@ -48,6 +48,7 @@ class RendererVersion(StrEnum):
     SILVER_SW99 = "silver-sw99"
     HEARTGOLD_SOULSILVER = "heartgold-soulsilver"
     DIAMOND_PEARL = "diamond-pearl"
+    PLATINUM = "platinum"
 
 
 @dataclass(frozen=True, slots=True)
@@ -144,6 +145,12 @@ def get_renderer_info(version: RendererVersion) -> RendererInfo:
         case RendererVersion.DIAMOND_PEARL:
             return RendererInfo(
                 gen4.core.diamond_pearl.get_support_spec(),
+                RendererGeneration.GEN4,
+                RendererSeries.CORE,
+            )
+        case RendererVersion.PLATINUM:
+            return RendererInfo(
+                gen4.core.platinum.get_support_spec(),
                 RendererGeneration.GEN4,
                 RendererSeries.CORE,
             )

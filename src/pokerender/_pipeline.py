@@ -47,6 +47,8 @@ def _sources_for(version: RendererVersion, japanese_variant: bool) -> tuple[Sour
             return (Source.POKEHEARTGOLD,)
         case RendererVersion.DIAMOND_PEARL, _:
             return (Source.POKEDIAMOND,)
+        case RendererVersion.PLATINUM, _:
+            return (Source.POKEPLATINUM,)
         case _:
             assert_never((version, japanese_variant))
 
@@ -189,6 +191,12 @@ def _render_one(
             result = gen4.core.diamond_pearl.render(
                 task.sprite,
                 pokediamond=sources[Source.POKEDIAMOND],
+                rgb555_conversion_method=rgb555_conversion_method,
+            )
+        case RendererVersion.PLATINUM:
+            result = gen4.core.platinum.render(
+                task.sprite,
+                pokeplatinum=sources[Source.POKEPLATINUM],
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case _:

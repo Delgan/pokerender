@@ -140,6 +140,7 @@ def _source_overrides(paths: dict[str, Path | None]) -> dict[Source, Path]:
         "pokeemerald_path": Source.POKEEMERALD,
         "pokeheartgold_path": Source.POKEHEARTGOLD,
         "pokediamond_path": Source.POKEDIAMOND,
+        "pokeplatinum_path": Source.POKEPLATINUM,
         "pokestadium_path": Source.POKESTADIUM,
         "stadium_n64_path": Source.STADIUM_N64,
     }
@@ -516,6 +517,11 @@ def _main_command() -> click.Group:
         "--pokediamond-path",
         type=click.Path(exists=True, file_okay=False, path_type=Path),
         help="Use a local pokediamond checkout instead of downloading it.",
+    )
+    @click.option(
+        "--pokeplatinum-path",
+        type=click.Path(exists=True, file_okay=False, path_type=Path),
+        help="Use a local pokeplatinum checkout instead of downloading it.",
     )
     @click.option(
         "--pokestadium-path",
