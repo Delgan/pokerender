@@ -50,10 +50,16 @@ def pad_image(
     return canvas
 
 
-def shift_image_down(image: Image, offset: int, background: int, check: bool = False) -> Image:
+def shift_image_down(image: Image, offset: int, background: int) -> Image:
     """Return an indexed image shifted down on a same-size canvas."""
     assert offset >= 0
     return pad_image(image, size=image.size, offset=(0, offset), background=background)
+
+
+def shift_image_up(image: Image, offset: int, background: int) -> Image:
+    """Return an indexed image shifted up on a same-size canvas."""
+    assert offset >= 0
+    return pad_image(image, size=image.size, offset=(0, -offset), background=background)
 
 
 def resize_and_crop_image(
