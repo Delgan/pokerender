@@ -6,11 +6,12 @@ from pathlib import Path
 
 from ndspy.narc import NARC
 from ndspy.texture import NSBTX
+from PIL.Image import Image
 
 from ... import _dispatch as dispatch
 from ..._color import Rgb555ConversionMethod
 from ..._image_decoding import read_indexed_image
-from ..._image_encoding import encode_indexed_rgb555
+from ..._image_encoding import encode_animated_indexed_rgb555, encode_indexed_rgb555
 from ..._image_ops import (
     apply_indexed_patch,
     recolorize_image,
@@ -22,7 +23,7 @@ from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec
 from ...assets import PokemonCategory, PokemonSprite
-from ._follower_resolver import resolve_follower_model_index
+from ._follower_resolver import resolve_follower_model_index, resolve_shape_param_low
 from ._nitro_graphics import decode_nsbtx_image, decode_nsbtx_palette
 
 
@@ -51,6 +52,7 @@ def render(
     sprite: PokemonSprite,
     pokeheartgold: Path,
     *,
+    no_animation: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one HeartGold or SoulSilver Pokémon sprite."""
@@ -62,6 +64,7 @@ def _(
     sprite: PokemonSprite,
     pokeheartgold: Path,
     *,
+    no_animation: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     pokemon = sprite.asset
@@ -151,19 +154,41 @@ def _(
         "unown-question": "question_mark",
     }
 
-    follower_texture_indices = {
+    follower_directions = {
         PokemonCategory.FOLLOWER_TOP_REGULAR: 0,
-        PokemonCategory.FOLLOWER_LEFT_REGULAR: 4,
-        PokemonCategory.FOLLOWER_RIGHT_REGULAR: 6,
-        PokemonCategory.FOLLOWER_BOTTOM_REGULAR: 2,
         PokemonCategory.FOLLOWER_TOP_SHINY: 0,
-        PokemonCategory.FOLLOWER_LEFT_SHINY: 4,
-        PokemonCategory.FOLLOWER_RIGHT_SHINY: 6,
-        PokemonCategory.FOLLOWER_BOTTOM_SHINY: 2,
+        PokemonCategory.FOLLOWER_BOTTOM_REGULAR: 1,
+        PokemonCategory.FOLLOWER_BOTTOM_SHINY: 1,
+        PokemonCategory.FOLLOWER_LEFT_REGULAR: 2,
+        PokemonCategory.FOLLOWER_LEFT_SHINY: 2,
+        PokemonCategory.FOLLOWER_RIGHT_REGULAR: 3,
+        PokemonCategory.FOLLOWER_RIGHT_SHINY: 3,
     }
 
     shared_palette_forms = {"deoxys": "normal", "unown": "a"}
     gender_indices = {"female": 0, "male": 1}
+
+    # The follower animations are composed from two different sprites A and B. However, they are
+    # not simply alternating between each other. They follow a pattern that differs by species
+    # and by moving direction.
+    #
+    # There exists basically two patterns: AA'BB' and A'A'BB. Here, A' and B' design a sprite with
+    # a "bob effect" applied. This effect is just the image being shifted down by one pixel, thus
+    # causing up to four distinct frames in total for an animation. The pattern chosen for each
+    # species depends on their `shape_param_low` value: first one if `false`, second one otherwise.
+    #
+    # The "bottom" direction is a special case: the patterns are adjusted to AB'BA' and A'BBA'.
+    #
+    # The size of the sprites (32x32 for most species, 64x64 for "big" ones) has no effect on the
+    # animation. However, some base sprites may touch the top or bottom borders of the image (thus
+    # shifting the sprite cannot be done arbitrarily).
+    #
+    # For consistency, we use the first frame of the animation when generating a static sprite. This
+    # means it can differs from the first image extracted, and may have a bob effect applied.
+    #
+    # Last but not least, note that the game renders the sprites using a 3D billboard. Projection
+    # and pixel rounding mean that for in-game rendering, the bob does not actually always shift by
+    # the same number of pixels (it varies depending on the follower's world position).
 
     if sprite.category.is_follower():
         if pokemon.species in follower_form_orders:
@@ -183,10 +208,27 @@ def _(
         mmodel_folder = pokeheartgold / "files" / "data" / "mmodel" / "mmodel"
         texture_path = mmodel_folder / f"mmodel_{297 + follower_index:08}.NSBTX"
         resource = NSBTX(texture_path.read_bytes())
-        texture_index = follower_texture_indices[sprite.category]
-        source = decode_nsbtx_image(resource, texture_index)
-        palette_index = int(sprite.category.is_shiny())
+
+        palette_index = 1 if sprite.category.is_shiny() else 0
         palette = decode_nsbtx_palette(resource, palette_index, rgb555_conversion_method)
+
+        shape_param_low = resolve_shape_param_low(pokeheartgold, follower_index)
+
+        direction = follower_directions[sprite.category]
+
+        frame_0 = decode_nsbtx_image(resource, direction * 2)
+        frame_1 = decode_nsbtx_image(resource, direction * 2 + 1)
+
+        frame_0 = recolorize_image(frame_0, palette)
+        frame_1 = recolorize_image(frame_1, palette)
+
+        frames = _emulate_animation(frame_0, frame_1, shape_param_low, direction)
+        durations = [(10, 60)] * len(frames)
+
+        if no_animation:
+            png_bytes = encode_indexed_rgb555(frames[0], bits=4)
+        else:
+            png_bytes = encode_animated_indexed_rgb555(frames, durations, bits=4)
     else:
         graphics = pokeheartgold / "files" / "poketool" / "pokegra"
 
@@ -225,17 +267,17 @@ def _(
             height_offset = NARC(height_path.read_bytes()).files[height_member][0]
             source = shift_image_down(source, height_offset, background=0)
 
-    if pokemon.species == "spinda" and sprite.category.is_front():
-        patch_path = get_packaged_data() / "gen4-spinda-patches" / "all-versions.png"
-        patch = read_indexed_image(patch_path)
-        source = apply_indexed_patch(source, patch)
+        if pokemon.species == "spinda" and sprite.category.is_front():
+            patch_path = get_packaged_data() / "gen4-spinda-patches" / "all-versions.png"
+            patch = read_indexed_image(patch_path)
+            source = apply_indexed_patch(source, patch)
 
-    source = recolorize_image(source, palette)
+        source = recolorize_image(source, palette)
 
-    if not sprite.category.is_follower():
         source, _ = split_hstacked_frames(source)
 
-    png_bytes = encode_indexed_rgb555(source, bits=4)
+        png_bytes = encode_indexed_rgb555(source, bits=4)
+
     return RenderedSprite(png_bytes)
 
 
@@ -259,3 +301,21 @@ def _regular_palette_path(species_dir: Path, facing: str) -> Path:
     if female_path.stat().st_size:
         return female_path
     return species_dir / "male" / f"{facing}.png"
+
+
+def _emulate_animation(
+    frame_0: Image, frame_1: Image, shape_param_low: bool, direction: int
+) -> list[Image]:
+    is_south = direction == 1
+
+    shifted_0 = shift_image_down(frame_0, 1, 0)
+    shifted_1 = shift_image_down(frame_1, 1, 0)
+
+    sequences = {
+        (True, True): [shifted_0, frame_1, frame_1, shifted_0],
+        (True, False): [frame_0, shifted_1, frame_1, shifted_0],
+        (False, True): [shifted_0, shifted_0, frame_1, frame_1],
+        (False, False): [frame_0, shifted_0, frame_1, shifted_1],
+    }
+
+    return sequences[(is_south, shape_param_low)]

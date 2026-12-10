@@ -1,5 +1,6 @@
 """Resolve HeartGold/SoulSilver follower Pokémon model indices."""
 
+import csv
 import re
 from pathlib import Path
 
@@ -39,3 +40,13 @@ def resolve_follower_model_index(
         return follower_index + form_index
 
     return follower_index
+
+
+def resolve_shape_param_low(source_root: Path, follower_index: int) -> bool:
+    """Return the `shape_param_low` attribute of a given follower."""
+    path = source_root / "files" / "fielddata" / "tsurepoke" / "tp_param.csv"
+    with path.open(newline="") as source:
+        data = list(csv.DictReader(source))
+    shape_param_low = data[follower_index]["unk2_0"]
+    assert isinstance(shape_param_low, str)
+    return shape_param_low == "true"

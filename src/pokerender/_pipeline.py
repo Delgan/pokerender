@@ -185,6 +185,7 @@ def _render_one(
             result = gen4.core.heartgold_soulsilver.render(
                 task.sprite,
                 pokeheartgold=sources[Source.POKEHEARTGOLD],
+                no_animation=no_animation,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.DIAMOND_PEARL:
