@@ -35,14 +35,14 @@ def get_support_spec() -> SupportSpec[PokemonSprite]:
         Support(PokemonCategory.BACK_REGULAR, pokemon_set),
         Support(PokemonCategory.FRONT_SHINY, pokemon_set),
         Support(PokemonCategory.BACK_SHINY, pokemon_set),
-        Support(PokemonCategory.FOLLOWER_TOP_REGULAR, pokemon_set),
-        Support(PokemonCategory.FOLLOWER_LEFT_REGULAR, pokemon_set),
-        Support(PokemonCategory.FOLLOWER_RIGHT_REGULAR, pokemon_set),
-        Support(PokemonCategory.FOLLOWER_BOTTOM_REGULAR, pokemon_set),
-        Support(PokemonCategory.FOLLOWER_TOP_SHINY, pokemon_set),
-        Support(PokemonCategory.FOLLOWER_LEFT_SHINY, pokemon_set),
-        Support(PokemonCategory.FOLLOWER_RIGHT_SHINY, pokemon_set),
-        Support(PokemonCategory.FOLLOWER_BOTTOM_SHINY, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_NORTH_REGULAR, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_WEST_REGULAR, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_EAST_REGULAR, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_SOUTH_REGULAR, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_NORTH_SHINY, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_WEST_SHINY, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_EAST_SHINY, pokemon_set),
+        Support(PokemonCategory.FOLLOWER_SOUTH_SHINY, pokemon_set),
     )
 
 
@@ -155,14 +155,14 @@ def _(
     }
 
     follower_directions = {
-        PokemonCategory.FOLLOWER_TOP_REGULAR: 0,
-        PokemonCategory.FOLLOWER_TOP_SHINY: 0,
-        PokemonCategory.FOLLOWER_BOTTOM_REGULAR: 1,
-        PokemonCategory.FOLLOWER_BOTTOM_SHINY: 1,
-        PokemonCategory.FOLLOWER_LEFT_REGULAR: 2,
-        PokemonCategory.FOLLOWER_LEFT_SHINY: 2,
-        PokemonCategory.FOLLOWER_RIGHT_REGULAR: 3,
-        PokemonCategory.FOLLOWER_RIGHT_SHINY: 3,
+        PokemonCategory.FOLLOWER_NORTH_REGULAR: 0,
+        PokemonCategory.FOLLOWER_NORTH_SHINY: 0,
+        PokemonCategory.FOLLOWER_SOUTH_REGULAR: 1,
+        PokemonCategory.FOLLOWER_SOUTH_SHINY: 1,
+        PokemonCategory.FOLLOWER_WEST_REGULAR: 2,
+        PokemonCategory.FOLLOWER_WEST_SHINY: 2,
+        PokemonCategory.FOLLOWER_EAST_REGULAR: 3,
+        PokemonCategory.FOLLOWER_EAST_SHINY: 3,
     }
 
     shared_palette_forms = {"deoxys": "normal", "unown": "a"}
@@ -177,7 +177,7 @@ def _(
     # causing up to four distinct frames in total for an animation. The pattern chosen for each
     # species depends on their `shape_param_low` value: first one if `false`, second one otherwise.
     #
-    # The "bottom" direction is a special case: the patterns are adjusted to AB'BA' and A'BBA'.
+    # The "south" direction is a special case: the patterns are adjusted to AB'BA' and A'BBA'.
     #
     # The size of the sprites (32x32 for most species, 64x64 for "big" ones) has no effect on the
     # animation. However, some base sprites may touch the top or bottom borders of the image (thus

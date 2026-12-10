@@ -82,14 +82,14 @@ def _(
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     assert sprite.category not in (
-        PokemonCategory.FOLLOWER_TOP_REGULAR,
-        PokemonCategory.FOLLOWER_LEFT_REGULAR,
-        PokemonCategory.FOLLOWER_RIGHT_REGULAR,
-        PokemonCategory.FOLLOWER_BOTTOM_REGULAR,
-        PokemonCategory.FOLLOWER_TOP_SHINY,
-        PokemonCategory.FOLLOWER_LEFT_SHINY,
-        PokemonCategory.FOLLOWER_RIGHT_SHINY,
-        PokemonCategory.FOLLOWER_BOTTOM_SHINY,
+        PokemonCategory.FOLLOWER_NORTH_REGULAR,
+        PokemonCategory.FOLLOWER_WEST_REGULAR,
+        PokemonCategory.FOLLOWER_EAST_REGULAR,
+        PokemonCategory.FOLLOWER_SOUTH_REGULAR,
+        PokemonCategory.FOLLOWER_NORTH_SHINY,
+        PokemonCategory.FOLLOWER_WEST_SHINY,
+        PokemonCategory.FOLLOWER_EAST_SHINY,
+        PokemonCategory.FOLLOWER_SOUTH_SHINY,
     )
 
     pokemon = sprite.asset
