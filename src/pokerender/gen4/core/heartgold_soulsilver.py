@@ -183,10 +183,8 @@ def _(
     # animation. However, some base sprites may touch the top or bottom borders of the image (thus
     # shifting the sprite cannot be done arbitrarily).
     #
-    # For consistency, we use the first frame of the animation when generating a static sprite. This
-    # means it can differs from the first image extracted, and may have a bob effect applied. The
-    # downside is that the static pose of a few species lack spacing between the sprite and the
-    # bottom image border, which is visually unpleasing.
+    # Static sprites use the original A frame, ignoring any bob shifting, and thus does not always
+    # match the first frame of the animation. This preserves a bit of spacing around the sprite.
     #
     # Last but not least, note that the game renders the sprites using a 3D billboard. Projection
     # and pixel rounding mean that the in-game rendering of the sprites will vary depending on the
@@ -214,22 +212,18 @@ def _(
         palette_index = 1 if sprite.category.is_shiny() else 0
         palette = decode_nsbtx_palette(resource, palette_index, rgb555_conversion_method)
 
-        shape_param_low = resolve_shape_param_low(pokeheartgold, follower_index)
-
         direction = follower_directions[sprite.category]
-
         frame_0 = decode_nsbtx_image(resource, direction * 2)
-        frame_1 = decode_nsbtx_image(resource, direction * 2 + 1)
-
         frame_0 = recolorize_image(frame_0, palette)
-        frame_1 = recolorize_image(frame_1, palette)
-
-        frames = _emulate_animation(frame_0, frame_1, shape_param_low, direction)
-        durations = [(10, 60)] * len(frames)
 
         if no_animation:
-            png_bytes = encode_indexed_rgb555(frames[0], bits=4)
+            png_bytes = encode_indexed_rgb555(frame_0, bits=4)
         else:
+            shape_param_low = resolve_shape_param_low(pokeheartgold, follower_index)
+            frame_1 = decode_nsbtx_image(resource, direction * 2 + 1)
+            frame_1 = recolorize_image(frame_1, palette)
+            frames = _emulate_animation(frame_0, frame_1, shape_param_low, direction)
+            durations = [(10, 60)] * len(frames)
             png_bytes = encode_animated_indexed_rgb555(frames, durations, bits=4)
     else:
         graphics = pokeheartgold / "files" / "poketool" / "pokegra"
