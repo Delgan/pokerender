@@ -27,6 +27,7 @@ from ._planning import (
     supported_versions,
 )
 from ._progress import create_progress
+from ._regions import Region
 from ._registry import RendererGeneration, RendererSeries, RendererVersion
 from ._sources import Source, SourceResolutionError, prefetch_all_sources
 from .assets import AssetFamily, SpriteCategory
@@ -39,15 +40,15 @@ class CliContext:
 
     catalog: Catalog
     source_overrides: dict[Source, Path]
-    filters: tuple[str, ...]
     output: Path | None
-    rgb555_conversion_method: Rgb555ConversionMethod
-    japanese_variant: bool
-    no_animation: bool
-    no_added_transparency: bool
-    no_added_padding: bool
+    filters: tuple[str, ...]
     gb_color_mode: GbColorMode
-    no_fixed_palette: bool
+    rgb555_conversion_method: Rgb555ConversionMethod
+    region: Region
+    animated: bool
+    added_transparency: bool
+    added_padding: bool
+    fixed_palette: bool
     fail_on_partial: bool
 
 
@@ -71,18 +72,18 @@ def _echo_source_errors(
 def _run_planner(
     planner: Iterable[RenderTask],
     source_overrides: dict[Source, Path],
-    filters: tuple[str, ...],
     output: Path | None,
+    filters: tuple[str, ...],
     *,
     strip_components: int,
     output_as_file: bool = False,
-    no_added_transparency: bool = False,
-    no_added_padding: bool = False,
     gb_color_mode: GbColorMode = GbColorMode.AUTO,
-    no_fixed_palette: bool = False,
     rgb555_conversion_method: Rgb555ConversionMethod,
-    japanese_variant: bool,
-    no_animation: bool,
+    region: Region,
+    animated: bool,
+    added_transparency: bool = True,
+    added_padding: bool = True,
+    fixed_palette: bool = True,
     fail_on_source_error: bool = False,
 ) -> None:
     """Plan, filter, and run tasks, converting planning errors for the CLI."""
@@ -101,13 +102,13 @@ def _run_planner(
             output=output,
             strip_components=strip_components,
             output_as_file=output_as_file,
-            no_added_transparency=no_added_transparency,
-            no_added_padding=no_added_padding,
             gb_color_mode=gb_color_mode,
-            no_fixed_palette=no_fixed_palette,
             rgb555_conversion_method=rgb555_conversion_method,
-            japanese_variant=japanese_variant,
-            no_animation=no_animation,
+            region=region,
+            animated=animated,
+            added_transparency=added_transparency,
+            added_padding=added_padding,
+            fixed_palette=fixed_palette,
         )
 
     if source_errors:
@@ -178,18 +179,18 @@ def _category_command(
         _run_planner(
             planner=planner,
             source_overrides=state.source_overrides,
-            filters=state.filters,
             output=state.output,
+            filters=state.filters,
             strip_components=5,
             output_as_file=slug is not None,
-            fail_on_source_error=True,
-            no_added_transparency=state.no_added_transparency,
-            no_added_padding=state.no_added_padding,
             gb_color_mode=state.gb_color_mode,
-            no_fixed_palette=state.no_fixed_palette,
             rgb555_conversion_method=state.rgb555_conversion_method,
-            japanese_variant=state.japanese_variant,
-            no_animation=state.no_animation,
+            region=state.region,
+            animated=state.animated,
+            added_transparency=state.added_transparency,
+            added_padding=state.added_padding,
+            fixed_palette=state.fixed_palette,
+            fail_on_source_error=True,
         )
 
     return category_command
@@ -214,17 +215,17 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
             _run_planner(
                 planner=planner,
                 source_overrides=state.source_overrides,
-                filters=state.filters,
                 output=state.output,
+                filters=state.filters,
                 strip_components=4,
-                fail_on_source_error=True,
-                no_added_transparency=state.no_added_transparency,
-                no_added_padding=state.no_added_padding,
                 gb_color_mode=state.gb_color_mode,
-                no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
-                japanese_variant=state.japanese_variant,
-                no_animation=state.no_animation,
+                region=state.region,
+                animated=state.animated,
+                added_transparency=state.added_transparency,
+                added_padding=state.added_padding,
+                fixed_palette=state.fixed_palette,
+                fail_on_source_error=True,
             )
 
     for category in supported_categories(version, family):
@@ -250,17 +251,17 @@ def _version_command(version: RendererVersion) -> click.Group:
             _run_planner(
                 planner=planner,
                 source_overrides=state.source_overrides,
-                filters=state.filters,
                 output=state.output,
+                filters=state.filters,
                 strip_components=3,
-                fail_on_source_error=True,
-                no_added_transparency=state.no_added_transparency,
-                no_added_padding=state.no_added_padding,
                 gb_color_mode=state.gb_color_mode,
-                no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
-                japanese_variant=state.japanese_variant,
-                no_animation=state.no_animation,
+                region=state.region,
+                animated=state.animated,
+                added_transparency=state.added_transparency,
+                added_padding=state.added_padding,
+                fixed_palette=state.fixed_palette,
+                fail_on_source_error=True,
             )
 
     for family in supported_families(version):
@@ -287,17 +288,17 @@ def _series_command(generation: RendererGeneration, series: RendererSeries) -> c
             _run_planner(
                 planner=planner,
                 source_overrides=state.source_overrides,
-                filters=state.filters,
                 output=state.output,
+                filters=state.filters,
                 strip_components=2,
-                fail_on_source_error=state.fail_on_partial,
-                no_added_transparency=state.no_added_transparency,
-                no_added_padding=state.no_added_padding,
                 gb_color_mode=state.gb_color_mode,
-                no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
-                japanese_variant=state.japanese_variant,
-                no_animation=state.no_animation,
+                region=state.region,
+                animated=state.animated,
+                added_transparency=state.added_transparency,
+                added_padding=state.added_padding,
+                fixed_palette=state.fixed_palette,
+                fail_on_source_error=state.fail_on_partial,
             )
 
     for version in supported_versions(generation, series):
@@ -323,17 +324,17 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
             _run_planner(
                 planner=planner,
                 source_overrides=state.source_overrides,
-                filters=state.filters,
                 output=state.output,
+                filters=state.filters,
                 strip_components=1,
-                fail_on_source_error=state.fail_on_partial,
-                no_added_transparency=state.no_added_transparency,
-                no_added_padding=state.no_added_padding,
                 gb_color_mode=state.gb_color_mode,
-                no_fixed_palette=state.no_fixed_palette,
                 rgb555_conversion_method=state.rgb555_conversion_method,
-                japanese_variant=state.japanese_variant,
-                no_animation=state.no_animation,
+                region=state.region,
+                animated=state.animated,
+                added_transparency=state.added_transparency,
+                added_padding=state.added_padding,
+                fixed_palette=state.fixed_palette,
+                fail_on_source_error=state.fail_on_partial,
             )
 
     for series in supported_series(generation):
@@ -369,14 +370,6 @@ def _main_command() -> click.Group:
         ),
     )
     @click.option(
-        "--fail-on-partial",
-        is_flag=True,
-        help=(
-            "Exit with a non-zero status if a source is unavailable during a bulk render spanning "
-            "multiple versions (single-version commands always treat source errors as fatal)."
-        ),
-    )
-    @click.option(
         "--gb-color-mode",
         type=click.Choice(GbColorMode, case_sensitive=False),
         default=GbColorMode.AUTO.name.lower(),
@@ -391,53 +384,39 @@ def _main_command() -> click.Group:
         help="Method for converting RGB555 colors to RGB888.",
     )
     @click.option(
-        "--japanese-variant",
-        is_flag=True,
-        help="Use Japanese-region data where available.",
+        "--region",
+        type=click.Choice(Region, case_sensitive=False),
+        default=Region.INTERNATIONAL.name.lower(),
+        show_default=True,
+        help="Select the region-specific data to use where available.",
     )
     @click.option(
-        "--no-animation",
-        is_flag=True,
-        help="Render static sprites, even when animations are available.",
+        "--animated",
+        type=bool,
+        default=True,
+        show_default=True,
+        help="Render animated sprites, when animations are available.",
     )
     @click.option(
-        "--no-added-transparency",
-        is_flag=True,
-        help="Keep older-generation sprite backgrounds white and opaque.",
+        "--added-transparency",
+        type=bool,
+        default=True,
+        show_default=True,
+        help="Replace older-generation sprite backgrounds with transparency.",
     )
     @click.option(
-        "--no-added-padding",
-        is_flag=True,
-        help="Keep sprites at their original dimensions without placement padding.",
+        "--added-padding",
+        type=bool,
+        default=True,
+        show_default=True,
+        help="Pad sprites to their expected dimensions for placement.",
     )
     @click.option(
-        "--no-fixed-palette",
-        is_flag=True,
-        help="Disable fixed-palette handling where applicable.",
-    )
-    @click.option(
-        "--show-tree",
-        "show_tree_action",
-        is_flag=True,
-        help="Display the tree of available sprites and exit.",
-    )
-    @click.option(
-        "--show-catalog",
-        "show_catalog_action",
-        is_flag=True,
-        help="Display the available asset catalogs and exit.",
-    )
-    @click.option(
-        "--prefetch-sources",
-        "prefetch_sources_action",
-        is_flag=True,
-        help="Download all game sources and exit.",
-    )
-    @click.option(
-        "--clear-cache",
-        "clear_cache_action",
-        is_flag=True,
-        help="Clear the source cache and exit.",
+        "--fixed-palette",
+        type=bool,
+        default=True,
+        show_default=True,
+        help="Apply fixed-palette handling where applicable.",
     )
     @click.option(
         "--pokered-path",
@@ -535,23 +514,55 @@ def _main_command() -> click.Group:
         help="Path to a local Pokémon Stadium (N64) ROM dump.",
         show_envvar=True,
     )
+    @click.option(
+        "--fail-on-partial",
+        is_flag=True,
+        help=(
+            "Exit with a non-zero status if a source is unavailable during a bulk render spanning "
+            "multiple versions (single-version commands always treat source errors as fatal)."
+        ),
+    )
+    @click.option(
+        "--show-tree",
+        "show_tree_action",
+        is_flag=True,
+        help="Display the tree of available sprites and exit.",
+    )
+    @click.option(
+        "--show-catalog",
+        "show_catalog_action",
+        is_flag=True,
+        help="Display the available asset catalogs and exit.",
+    )
+    @click.option(
+        "--prefetch-sources",
+        "prefetch_sources_action",
+        is_flag=True,
+        help="Download all game sources and exit.",
+    )
+    @click.option(
+        "--clear-cache",
+        "clear_cache_action",
+        is_flag=True,
+        help="Clear the source cache and exit.",
+    )
     @click.pass_context
     def main(
         ctx: click.Context,
-        filters: tuple[str, ...],
-        rgb555_conversion_method: Rgb555ConversionMethod,
         output: Path,
+        filters: tuple[str, ...],
+        gb_color_mode: GbColorMode,
+        rgb555_conversion_method: Rgb555ConversionMethod,
+        region: Region,
+        animated: bool,
+        added_transparency: bool,
+        added_padding: bool,
+        fixed_palette: bool,
         fail_on_partial: bool,
-        clear_cache_action: bool,
-        prefetch_sources_action: bool,
         show_tree_action: bool,
         show_catalog_action: bool,
-        japanese_variant: bool,
-        no_animation: bool,
-        no_added_transparency: bool,
-        no_added_padding: bool,
-        gb_color_mode: GbColorMode,
-        no_fixed_palette: bool,
+        prefetch_sources_action: bool,
+        clear_cache_action: bool,
         **paths: Path | None,
     ) -> None:
         if clear_cache_action:
@@ -579,15 +590,15 @@ def _main_command() -> click.Group:
         ctx.obj = CliContext(
             catalog=catalog,
             source_overrides=_source_overrides(paths),
-            filters=filters,
             output=output,
-            rgb555_conversion_method=rgb555_conversion_method,
-            japanese_variant=japanese_variant,
-            no_animation=no_animation,
-            no_added_transparency=no_added_transparency,
-            no_added_padding=no_added_padding,
+            filters=filters,
             gb_color_mode=gb_color_mode,
-            no_fixed_palette=no_fixed_palette,
+            rgb555_conversion_method=rgb555_conversion_method,
+            region=region,
+            animated=animated,
+            added_transparency=added_transparency,
+            added_padding=added_padding,
+            fixed_palette=fixed_palette,
             fail_on_partial=fail_on_partial,
         )
         if ctx.invoked_subcommand is None:
@@ -597,17 +608,17 @@ def _main_command() -> click.Group:
             _run_planner(
                 planner=planner,
                 source_overrides=ctx.obj.source_overrides,
-                filters=ctx.obj.filters,
                 output=ctx.obj.output,
+                filters=ctx.obj.filters,
                 strip_components=0,
-                fail_on_source_error=ctx.obj.fail_on_partial,
-                no_added_transparency=ctx.obj.no_added_transparency,
-                no_added_padding=ctx.obj.no_added_padding,
                 gb_color_mode=ctx.obj.gb_color_mode,
-                no_fixed_palette=ctx.obj.no_fixed_palette,
                 rgb555_conversion_method=ctx.obj.rgb555_conversion_method,
-                japanese_variant=ctx.obj.japanese_variant,
-                no_animation=ctx.obj.no_animation,
+                region=ctx.obj.region,
+                animated=ctx.obj.animated,
+                added_transparency=ctx.obj.added_transparency,
+                added_padding=ctx.obj.added_padding,
+                fixed_palette=ctx.obj.fixed_palette,
+                fail_on_source_error=ctx.obj.fail_on_partial,
             )
 
     for generation in supported_generations():

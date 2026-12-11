@@ -70,7 +70,7 @@ def render(
     sprite: PokemonSprite | TrainerSprite | ItemSprite,
     pokefirered: Path,
     *,
-    no_animation: bool = False,
+    animated: bool = True,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one FireRed/LeafGreen sprite."""
@@ -82,7 +82,7 @@ def _(
     sprite: PokemonSprite,
     pokefirered: Path,
     *,
-    no_animation: bool,
+    animated: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     assert sprite.category not in (
@@ -167,10 +167,10 @@ def _(
     if sprite.category is PokemonCategory.ICON:
         top, bottom = split_vstacked_frames(source)
 
-        if no_animation:
-            png_bytes = encode_indexed_rgb555(top, bits=4)
-        else:
+        if animated:
             png_bytes = encode_animated_indexed_rgb555([top, bottom], [(10, 60), (10, 60)], bits=4)
+        else:
+            png_bytes = encode_indexed_rgb555(top, bits=4)
     else:
         png_bytes = encode_indexed_rgb555(source, bits=4)
 

@@ -55,9 +55,9 @@ class _RenderTask:
     source: Path
     destination: Path
     generation: int
-    animated: bool = False
-    no_animation: bool | None = None
-    no_added_transparency: bool = False
+    as_gif: bool = False
+    animated: bool | None = None
+    added_transparency: bool = True
 
 
 def _pokemon_filename(pokemon: Pokemon) -> str:
@@ -80,14 +80,14 @@ def _destination(
     category: PokemonCategory,
     *,
     transparent: bool = False,
-    animated: bool = False,
+    in_animated_dir: bool = False,
 ) -> Path:
+    """Return the PokeAPI destination path of a rendered PNG."""
     subdirectories = _CATEGORY_PATHS[category]
-    if animated:
+    if in_animated_dir:
         subdirectories = ("animated", *subdirectories)
     if transparent:
         subdirectories = ("transparent", *subdirectories)
-    suffix = ".gif" if animated else ".png"
     return (
         output
         / "pokemon"
@@ -95,7 +95,7 @@ def _destination(
         / _GENERATION_NAMES[generation]
         / version
         / Path(*subdirectories)
-        / f"{_pokemon_filename(pokemon)}{suffix}"
+        / f"{_pokemon_filename(pokemon)}.png"
     )
 
 
@@ -106,8 +106,8 @@ def _render_to_file(
     destination: Path,
     *,
     generation: int,
-    no_animation: bool | None = None,
-    no_added_transparency: bool = False,
+    animated: bool | None = None,
+    added_transparency: bool = True,
 ) -> bool:
     """Render one sprite, returning False when the renderer does not provide it."""
     options: dict[str, object] = {
@@ -118,10 +118,10 @@ def _render_to_file(
         )
     }
     if generation == 2:
-        options["no_added_transparency"] = no_added_transparency
-        options["no_added_padding"] = no_added_transparency
-    if no_animation is not None:
-        options["no_animation"] = no_animation
+        options["added_transparency"] = added_transparency
+        options["added_padding"] = added_transparency
+    if animated is not None:
+        options["animated"] = animated
 
     try:
         rendered = render(sprite, source, **options)
@@ -167,14 +167,14 @@ def generate_for_pokeapi(
             for category in categories:
                 sprite = PokemonSprite(pokemon, category)
                 if generation == 2:
-                    for no_added_transparency in (False, True):
+                    for added_transparency in (False, True):
                         target = _destination(
                             destination,
                             generation,
                             version_name,
                             pokemon,
                             category,
-                            transparent=not no_added_transparency,
+                            transparent=added_transparency,
                         )
                         tasks.append(
                             _RenderTask(
@@ -183,8 +183,8 @@ def generate_for_pokeapi(
                                 source,
                                 target,
                                 generation,
-                                no_animation=True if version == "crystal" else None,
-                                no_added_transparency=no_added_transparency,
+                                animated=False if version == "crystal" else None,
+                                added_transparency=added_transparency,
                             )
                         )
                 else:
@@ -199,8 +199,8 @@ def generate_for_pokeapi(
                         version_name,
                         pokemon,
                         category,
-                        animated=True,
-                    ).with_suffix(".png")
+                        in_animated_dir=True,
+                    )
                     tasks.append(
                         _RenderTask(
                             render,
@@ -208,8 +208,8 @@ def generate_for_pokeapi(
                             source,
                             target,
                             generation,
+                            as_gif=True,
                             animated=True,
-                            no_animation=False,
                         )
                     )
 
@@ -228,10 +228,10 @@ def generate_for_pokeapi(
                 task.source,
                 task.destination,
                 generation=task.generation,
-                no_animation=task.no_animation,
-                no_added_transparency=task.no_added_transparency,
+                animated=task.animated,
+                added_transparency=task.added_transparency,
             )
-            if task.animated and rendered:
+            if task.as_gif and rendered:
                 # Remove an old GIF because png_to_gif rejects existing destinations.
                 task.destination.with_suffix(".gif").unlink(missing_ok=True)
                 png_to_gif((task.destination,), yes=True)

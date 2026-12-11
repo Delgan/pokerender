@@ -67,7 +67,7 @@ def render(
     sprite: PokemonSprite | TrainerSprite | ItemSprite,
     pokeemerald: Path,
     *,
-    no_animation: bool = False,
+    animated: bool = True,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Emerald sprite."""
@@ -79,7 +79,7 @@ def _(
     sprite: PokemonSprite,
     pokeemerald: Path,
     *,
-    no_animation: bool,
+    animated: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     assert sprite.category not in (
@@ -147,7 +147,7 @@ def _(
 
     # Shifting down the back sprite is more faithful: it avoids the sprite appearing cropped
     # in the middle of the image. This matches the way the sprite is rendered in-game during
-    # battles. We could add an option to control it (or re-use --no-added-padding), but I don't
+    # battles. We could add an option to control it (or re-use --added-padding), but I don't
     # think it's worth it. Front pics also have a documented offset for in-game battle, but we
     # prefer to use the canonical status page representation, which ignores it.
     if sprite.category.is_back():
@@ -172,13 +172,13 @@ def _(
     if sprite.category is PokemonCategory.ICON:
         top, bottom = split_vstacked_frames(source)
 
-        if no_animation:
-            png_bytes = encode_indexed_rgb555(top, bits=4)
-        else:
+        if animated:
             # The frame durations are probably not super faithful.
             # The in-game delays depends on the Pokémon HPs (we could make it a parameter), and it
             # can be as fast as 6/60 seconds. Here, we use 10/60 to match existing PokeAPI icons.
             png_bytes = encode_animated_indexed_rgb555([top, bottom], [(10, 60), (10, 60)], bits=4)
+        else:
+            png_bytes = encode_indexed_rgb555(top, bits=4)
     else:
         png_bytes = encode_indexed_rgb555(source, bits=4)
 

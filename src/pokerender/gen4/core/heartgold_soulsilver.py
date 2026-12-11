@@ -52,7 +52,7 @@ def render(
     sprite: PokemonSprite,
     pokeheartgold: Path,
     *,
-    no_animation: bool = False,
+    animated: bool = True,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one HeartGold or SoulSilver Pokémon sprite."""
@@ -64,7 +64,7 @@ def _(
     sprite: PokemonSprite,
     pokeheartgold: Path,
     *,
-    no_animation: bool,
+    animated: bool,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     pokemon = sprite.asset
@@ -216,15 +216,15 @@ def _(
         frame_0 = decode_nsbtx_image(resource, direction * 2)
         frame_0 = recolorize_image(frame_0, palette)
 
-        if no_animation:
-            png_bytes = encode_indexed_rgb555(frame_0, bits=4)
-        else:
+        if animated:
             shape_param_low = resolve_shape_param_low(pokeheartgold, follower_index)
             frame_1 = decode_nsbtx_image(resource, direction * 2 + 1)
             frame_1 = recolorize_image(frame_1, palette)
             frames = _emulate_animation(frame_0, frame_1, shape_param_low, direction)
             durations = [(10, 60)] * len(frames)
             png_bytes = encode_animated_indexed_rgb555(frames, durations, bits=4)
+        else:
+            png_bytes = encode_indexed_rgb555(frame_0, bits=4)
     else:
         graphics = pokeheartgold / "files" / "poketool" / "pokegra"
 

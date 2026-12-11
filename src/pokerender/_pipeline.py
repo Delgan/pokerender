@@ -9,25 +9,26 @@ from rich.progress import Progress
 from . import gen1, gen2, gen3, gen4
 from ._color import GbColorMode, Rgb555ConversionMethod
 from ._planning import RenderTask
+from ._regions import Region
 from ._registry import RendererVersion, get_renderer_info
 from ._rendering import RenderedSprite
 from ._sources import Source, SourceResolutionError, resolve_source
 
 
-def _sources_for(version: RendererVersion, japanese_variant: bool) -> tuple[Source, ...]:
-    """Return the sources required by a version and its rendering variant."""
-    match version, japanese_variant:
-        case RendererVersion.RED_BLUE, True:
+def _sources_for(version: RendererVersion, region: Region) -> tuple[Source, ...]:
+    """Return the sources required by a version and its rendering region."""
+    match version, region:
+        case RendererVersion.RED_BLUE, Region.JAPANESE:
             return (Source.POKEGREEN,)
-        case RendererVersion.RED_BLUE, False:
+        case RendererVersion.RED_BLUE, Region.INTERNATIONAL:
             return (Source.POKERED,)
         case RendererVersion.YELLOW, _:
             return (Source.POKEYELLOW,)
         case RendererVersion.STADIUM, _:
             return (Source.POKESTADIUM, Source.STADIUM_N64)
-        case RendererVersion.GOLD | RendererVersion.SILVER, True:
+        case RendererVersion.GOLD | RendererVersion.SILVER, Region.JAPANESE:
             return (Source.POKESILVER_JP,)
-        case RendererVersion.GOLD | RendererVersion.SILVER, False:
+        case RendererVersion.GOLD | RendererVersion.SILVER, Region.INTERNATIONAL:
             return (Source.POKEGOLD,)
         case RendererVersion.GOLD_SILVER_SW97, _:
             return (Source.POKEGOLD_SPACEWORLD,)
@@ -50,31 +51,31 @@ def _sources_for(version: RendererVersion, japanese_variant: bool) -> tuple[Sour
         case RendererVersion.PLATINUM, _:
             return (Source.POKEPLATINUM,)
         case _:
-            assert_never((version, japanese_variant))
+            assert_never((version, region))
 
 
 def _render_one(
     task: RenderTask,
     sources: Mapping[Source, Path],
-    japanese_variant: bool,
-    no_animation: bool,
-    rgb555_conversion_method: Rgb555ConversionMethod,
-    no_added_transparency: bool,
-    no_added_padding: bool,
     gb_color_mode: GbColorMode,
-    no_fixed_palette: bool,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+    region: Region,
+    animated: bool,
+    added_transparency: bool,
+    added_padding: bool,
+    fixed_palette: bool,
 ) -> RenderedSprite:
     """Render exactly one task using its renderer-specific source."""
     match task.version:
         case RendererVersion.RED_BLUE:
-            source = Source.POKEGREEN if japanese_variant else Source.POKERED
+            source = Source.POKEGREEN if region is Region.JAPANESE else Source.POKERED
             result = gen1.core.red_blue.render(
                 task.sprite,
                 pokered=sources[source],
-                japanese_variant=japanese_variant,
+                region=region,
                 rgb555_conversion_method=rgb555_conversion_method,
-                no_added_transparency=no_added_transparency,
-                no_added_padding=no_added_padding,
+                added_transparency=added_transparency,
+                added_padding=added_padding,
                 gb_color_mode=gb_color_mode,
             )
         case RendererVersion.YELLOW:
@@ -82,8 +83,8 @@ def _render_one(
                 task.sprite,
                 pokeyellow=sources[Source.POKEYELLOW],
                 rgb555_conversion_method=rgb555_conversion_method,
-                no_added_transparency=no_added_transparency,
-                no_added_padding=no_added_padding,
+                added_transparency=added_transparency,
+                added_padding=added_padding,
                 gb_color_mode=gb_color_mode,
             )
         case RendererVersion.STADIUM:
@@ -94,14 +95,14 @@ def _render_one(
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.GOLD:
-            source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
+            source = Source.POKESILVER_JP if region is Region.JAPANESE else Source.POKEGOLD
             result = gen2.core.gold.render(
                 task.sprite,
                 pokegold=sources[source],
-                japanese_variant=japanese_variant,
+                region=region,
                 rgb555_conversion_method=rgb555_conversion_method,
-                no_added_transparency=no_added_transparency,
-                no_added_padding=no_added_padding,
+                added_transparency=added_transparency,
+                added_padding=added_padding,
                 gb_color_mode=gb_color_mode,
             )
         case RendererVersion.GOLD_SILVER_SW97:
@@ -110,9 +111,9 @@ def _render_one(
                 pokegold_spaceworld=sources[Source.POKEGOLD_SPACEWORLD],
                 gb_color_mode=gb_color_mode,
                 rgb555_conversion_method=rgb555_conversion_method,
-                no_added_transparency=no_added_transparency,
-                no_added_padding=no_added_padding,
-                no_fixed_palette=no_fixed_palette,
+                added_transparency=added_transparency,
+                added_padding=added_padding,
+                fixed_palette=fixed_palette,
             )
         case RendererVersion.GOLD_SW99:
             result = gen2.demo.gold_sw99.render(
@@ -121,9 +122,9 @@ def _render_one(
                 gold_sw99_gbc=sources[Source.GOLD_SW99_GBC],
                 gb_color_mode=gb_color_mode,
                 rgb555_conversion_method=rgb555_conversion_method,
-                no_added_transparency=no_added_transparency,
-                no_added_padding=no_added_padding,
-                no_fixed_palette=no_fixed_palette,
+                added_transparency=added_transparency,
+                added_padding=added_padding,
+                fixed_palette=fixed_palette,
             )
         case RendererVersion.SILVER_SW99:
             result = gen2.demo.silver_sw99.render(
@@ -132,60 +133,60 @@ def _render_one(
                 silver_sw99_gbc=sources[Source.SILVER_SW99_GBC],
                 gb_color_mode=gb_color_mode,
                 rgb555_conversion_method=rgb555_conversion_method,
-                no_added_transparency=no_added_transparency,
-                no_added_padding=no_added_padding,
-                no_fixed_palette=no_fixed_palette,
+                added_transparency=added_transparency,
+                added_padding=added_padding,
+                fixed_palette=fixed_palette,
             )
         case RendererVersion.SILVER:
-            source = Source.POKESILVER_JP if japanese_variant else Source.POKEGOLD
+            source = Source.POKESILVER_JP if region is Region.JAPANESE else Source.POKEGOLD
             result = gen2.core.silver.render(
                 task.sprite,
                 pokegold=sources[source],
-                japanese_variant=japanese_variant,
+                region=region,
                 rgb555_conversion_method=rgb555_conversion_method,
-                no_added_transparency=no_added_transparency,
-                no_added_padding=no_added_padding,
+                added_transparency=added_transparency,
+                added_padding=added_padding,
                 gb_color_mode=gb_color_mode,
             )
         case RendererVersion.CRYSTAL:
             result = gen2.core.crystal.render(
                 task.sprite,
                 pokecrystal=sources[Source.POKECRYSTAL],
-                japanese_variant=japanese_variant,
-                no_animation=no_animation,
+                region=region,
+                animated=animated,
                 rgb555_conversion_method=rgb555_conversion_method,
-                no_added_transparency=no_added_transparency,
-                no_added_padding=no_added_padding,
+                added_transparency=added_transparency,
+                added_padding=added_padding,
                 gb_color_mode=gb_color_mode,
-                no_fixed_palette=no_fixed_palette,
+                fixed_palette=fixed_palette,
             )
         case RendererVersion.EMERALD:
             result = gen3.core.emerald.render(
                 task.sprite,
                 pokeemerald=sources[Source.POKEEMERALD],
-                no_animation=no_animation,
+                animated=animated,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.FIRERED_LEAFGREEN:
             result = gen3.core.firered_leafgreen.render(
                 task.sprite,
                 pokefirered=sources[Source.POKEFIRERED],
-                no_animation=no_animation,
+                animated=animated,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.RUBY_SAPPHIRE:
             result = gen3.core.ruby_sapphire.render(
                 task.sprite,
                 pokeruby=sources[Source.POKERUBY],
-                japanese_variant=japanese_variant,
-                no_animation=no_animation,
+                region=region,
+                animated=animated,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.HEARTGOLD_SOULSILVER:
             result = gen4.core.heartgold_soulsilver.render(
                 task.sprite,
                 pokeheartgold=sources[Source.POKEHEARTGOLD],
-                no_animation=no_animation,
+                animated=animated,
                 rgb555_conversion_method=rgb555_conversion_method,
             )
         case RendererVersion.DIAMOND_PEARL:
@@ -235,16 +236,16 @@ def run(
     source_overrides: dict[Source, Path] | None = None,
     *,
     progress: Progress,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    japanese_variant: bool = False,
-    no_animation: bool = False,
     output: Path | None = None,
     strip_components: int = 0,
     output_as_file: bool = False,
-    no_added_transparency: bool = False,
-    no_added_padding: bool = False,
     gb_color_mode: GbColorMode = GbColorMode.AUTO,
-    no_fixed_palette: bool = False,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    region: Region = Region.INTERNATIONAL,
+    animated: bool = True,
+    added_transparency: bool = True,
+    added_padding: bool = True,
+    fixed_palette: bool = True,
 ) -> list[SourceResolutionError]:
     """Resolve sources before executing available tasks sequentially."""
     task_list = list(tasks)
@@ -256,7 +257,7 @@ def run(
     for task in task_list:
         if task.version in sources_by_version:
             continue
-        sources_by_version[task.version] = _sources_for(task.version, japanese_variant)
+        sources_by_version[task.version] = _sources_for(task.version, region)
 
     unique_sources = {source for sources in sources_by_version.values() for source in sources}
 
@@ -306,13 +307,13 @@ def run(
         result = _render_one(
             task,
             source_paths,
-            japanese_variant,
-            no_animation,
-            rgb555_conversion_method,
-            no_added_transparency,
-            no_added_padding,
             gb_color_mode,
-            no_fixed_palette,
+            rgb555_conversion_method,
+            region,
+            animated,
+            added_transparency,
+            added_padding,
+            fixed_palette,
         )
         destination.parent.mkdir(parents=True, exist_ok=True)
         result.save_to(destination)

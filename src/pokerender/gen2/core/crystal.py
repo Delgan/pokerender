@@ -29,6 +29,7 @@ from ..._palette import (
     quantize_to_rgb555,
     read_rgb555_2color_palette,
 )
+from ..._regions import Region
 from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
@@ -54,13 +55,13 @@ def render(
     sprite: PokemonSprite | TrainerSprite,
     pokecrystal: Path,
     *,
-    japanese_variant: bool = False,
-    no_animation: bool = False,
+    region: Region = Region.INTERNATIONAL,
+    animated: bool = True,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    no_added_transparency: bool = False,
-    no_added_padding: bool = False,
+    added_transparency: bool = True,
+    added_padding: bool = True,
     gb_color_mode: GbColorMode = GbColorMode.AUTO,
-    no_fixed_palette: bool = False,
+    fixed_palette: bool = True,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
     raise NotImplementedError
@@ -71,13 +72,13 @@ def _(
     sprite: PokemonSprite,
     pokecrystal: Path,
     *,
-    japanese_variant: bool,
-    no_animation: bool,
+    region: Region,
+    animated: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
-    no_added_transparency: bool,
-    no_added_padding: bool,
+    added_transparency: bool,
+    added_padding: bool,
     gb_color_mode: GbColorMode,
-    no_fixed_palette: bool,
+    fixed_palette: bool,
 ) -> RenderedSprite:
     pokemon = sprite.asset
 
@@ -100,14 +101,14 @@ def _(
         source_path = species_src / "front.png"
         mask_view = "front"
 
-    is_japanese_jynx = japanese_variant and pokemon.species == "jynx"
+    is_japanese_jynx = region is Region.JAPANESE and pokemon.species == "jynx"
     is_grayscale_odd = not is_japanese_jynx and pokemon.species in {"jynx", "spearow"}
 
     gen2_masks = get_packaged_data() / "gen2-transparency-masks"
     mask_set = "crystal-japanese" if is_japanese_jynx else "crystal"
     mask_path = gen2_masks / mask_set / mask_view / f"{pokemon.slug}.png"
 
-    is_animated = not no_animation and not is_back
+    is_animated = animated and not is_back
 
     source = read_indexed_image(source_path, drop_transparency=True)
 
@@ -131,7 +132,7 @@ def _(
     else:
         palette = quantize_to_rgb555(get_image_palette(source), rgb555_conversion_method)
 
-    if not no_added_transparency:
+    if added_transparency:
         # Add a 5th entry for transparency, to differentiate from non-background white.
         # Conventionally, the index `0` in the palette is used for transparency.
         # However, it's preferable here to append the transparency value at the end.
@@ -146,9 +147,9 @@ def _(
     poses = split_vstacked_frames(source)
 
     for i, pose in enumerate(poses):
-        if not no_added_padding:
+        if added_padding:
             offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[pose.width]
-            background = 0 if no_added_transparency else 4
+            background = 4 if added_transparency else 0
             poses[i] = pad_image(pose, size=(56, 56), offset=offset, background=background)
 
         # Technically, Pokémon Crystal is **not** compatible with DMG Game Boy.
@@ -159,11 +160,11 @@ def _(
         # This causes some sprites gray colors to be slightly off, such as Jynx and Spearow.
         if gb_color_mode is not GbColorMode.DMG:
             poses[i] = recolorize_image(poses[i], palette)
-        elif no_added_transparency:
-            mapping = [3, 1, 2, 0] if not no_fixed_palette and is_grayscale_odd else [3, 2, 1, 0]
+        elif not added_transparency:
+            mapping = [3, 1, 2, 0] if fixed_palette and is_grayscale_odd else [3, 2, 1, 0]
             poses[i] = convert_indexed_to_grayscale(poses[i], mapping=mapping)
         else:
-            mapping = [3, 1, 2, 0] if not no_fixed_palette and is_grayscale_odd else [3, 2, 1, 0]
+            mapping = [3, 1, 2, 0] if fixed_palette and is_grayscale_odd else [3, 2, 1, 0]
             poses[i] = convert_indexed_to_grayscale_transparency(poses[i], mapping=mapping)
 
     # Pose #0 is the static default image, stored separately from the animation frames.
@@ -181,19 +182,19 @@ def _(
         # anyway (not representable in APNG), this is a pragmatic trade-off.
         first_part = _emulate_animation(species_src / "anim.asm")
         second_part = _emulate_animation(species_src / "anim_idle.asm")
-        animation = [*first_part, (0, 18), *second_part, (0, 60)]
-        durations = [(ticks, 60) for _, ticks in animation]
+        timeline = [*first_part, (0, 18), *second_part, (0, 60)]
+        durations = [(ticks, 60) for _, ticks in timeline]
 
-        frames = [poses[pose_id] for pose_id, _ in animation]
+        frames = [poses[pose_id] for pose_id, _ in timeline]
 
-        match gb_color_mode, no_added_transparency:
-            case GbColorMode.DMG, True:
-                png_bytes = encode_animated_grayscale_l2(frames, durations, default_pose, bits=2)
+        match gb_color_mode, added_transparency:
             case GbColorMode.DMG, False:
+                png_bytes = encode_animated_grayscale_l2(frames, durations, default_pose, bits=2)
+            case GbColorMode.DMG, True:
                 png_bytes = encode_animated_grayscale_l2(frames, durations, default_pose, bits=4)
-            case _, True:
-                png_bytes = encode_animated_indexed_rgb555(frames, durations, default_pose, bits=2)
             case _, False:
+                png_bytes = encode_animated_indexed_rgb555(frames, durations, default_pose, bits=2)
+            case _, True:
                 png_bytes = encode_animated_indexed_rgb555(frames, durations, default_pose, bits=4)
     else:
         # There are actually three ways to consider adding transparency to our grayscale image:
@@ -210,14 +211,14 @@ def _(
         # value to the grayscale pixels data.
         # We could also use the `bKGD`` chunk to hint at the background color before adding
         # transparency, but the benefits are not clear and doing so would be inconsistent with GEN3.
-        match gb_color_mode, no_added_transparency:
-            case GbColorMode.DMG, True:
-                png_bytes = encode_grayscale_l2(default_pose, bits=2)
+        match gb_color_mode, added_transparency:
             case GbColorMode.DMG, False:
+                png_bytes = encode_grayscale_l2(default_pose, bits=2)
+            case GbColorMode.DMG, True:
                 png_bytes = encode_grayscale_l2(default_pose, bits=4)
-            case _, True:
-                png_bytes = encode_indexed_rgb555(default_pose, bits=2)
             case _, False:
+                png_bytes = encode_indexed_rgb555(default_pose, bits=2)
+            case _, True:
                 png_bytes = encode_indexed_rgb555(default_pose, bits=4)
 
     return RenderedSprite(png_bytes)
@@ -229,7 +230,7 @@ def _(
     pokecrystal: Path,
     *,
     rgb555_conversion_method: Rgb555ConversionMethod,
-    no_added_transparency: bool,
+    added_transparency: bool,
     gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
     trainer = sprite.asset
@@ -270,7 +271,7 @@ def _(
 
     new_palette = quantize_to_rgb555(raw_palette, rgb555_conversion_method)
 
-    if not no_added_transparency:
+    if added_transparency:
         gen2_masks = get_packaged_data() / "gen2-transparency-masks"
         mask_path = gen2_masks / "crystal" / "trainer" / f"{trainer.slug}.png"
 
@@ -281,19 +282,19 @@ def _(
 
     if gb_color_mode is not GbColorMode.DMG:
         source = recolorize_image(source, new_palette)
-    elif no_added_transparency:
+    elif not added_transparency:
         source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
     else:
         source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
 
-    match gb_color_mode, no_added_transparency:
-        case GbColorMode.DMG, True:
-            png_bytes = encode_grayscale_l2(source, bits=2)
+    match gb_color_mode, added_transparency:
         case GbColorMode.DMG, False:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case GbColorMode.DMG, True:
             png_bytes = encode_grayscale_l2(source, bits=4)
-        case _, True:
-            png_bytes = encode_indexed_rgb555(source, bits=2)
         case _, False:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case _, True:
             png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)

@@ -15,6 +15,7 @@ from ..._image_ops import (
     split_vstacked_frames,
 )
 from ..._palette import get_image_palette, quantize_to_rgb555, read_jasc_palette
+from ..._regions import Region
 from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
@@ -65,8 +66,8 @@ def render(
     sprite: PokemonSprite | TrainerSprite,
     pokeruby: Path,
     *,
-    japanese_variant: bool = False,
-    no_animation: bool = False,
+    region: Region = Region.INTERNATIONAL,
+    animated: bool = True,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     """Render one Ruby/Sapphire sprite."""
@@ -78,7 +79,7 @@ def _(
     sprite: PokemonSprite,
     pokeruby: Path,
     *,
-    no_animation: bool,
+    animated: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     assert sprite.category not in (
@@ -152,10 +153,10 @@ def _(
     if sprite.category is PokemonCategory.ICON:
         top, bottom = split_vstacked_frames(source)
 
-        if no_animation:
-            png_bytes = encode_indexed_rgb555(top, bits=4)
-        else:
+        if animated:
             png_bytes = encode_animated_indexed_rgb555([top, bottom], [(10, 60), (10, 60)], bits=4)
+        else:
+            png_bytes = encode_indexed_rgb555(top, bits=4)
     else:
         png_bytes = encode_indexed_rgb555(source, bits=4)
 
@@ -167,7 +168,7 @@ def _(
     sprite: TrainerSprite,
     pokeruby: Path,
     *,
-    japanese_variant: bool,
+    region: Region,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     trainer = sprite.asset
@@ -185,7 +186,7 @@ def _(
     # See: https://tcrf.net/Pok%C3%A9mon_Ruby_and_Sapphire/Version_Differences#Trainer_Sprites
     has_japanese_variant = {"cool-trainer-m", "hex-maniac", "psychic-f", "sailor"}
 
-    if japanese_variant and trainer.slug in has_japanese_variant:
+    if region is Region.JAPANESE and trainer.slug in has_japanese_variant:
         # Unlike the Spinda patches, note that the images are 8-bit indexed PNG
         # with synthetic 16th value of the palette used to indicate transparency.
         patch_path = get_packaged_data() / "gen3-ruby-sapphire-japanese" / f"{trainer.slug}.png"

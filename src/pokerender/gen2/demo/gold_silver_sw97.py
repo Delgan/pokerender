@@ -73,9 +73,9 @@ def render(
     *,
     gb_color_mode: GbColorMode = GbColorMode.AUTO,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    no_added_transparency: bool = False,
-    no_added_padding: bool = False,
-    no_fixed_palette: bool = False,
+    added_transparency: bool = True,
+    added_padding: bool = True,
+    fixed_palette: bool = True,
 ) -> RenderedSprite:
     """Render one Gold/Silver Spaceworld '97 sprite."""
     raise NotImplementedError
@@ -88,9 +88,9 @@ def _(
     *,
     gb_color_mode: GbColorMode,
     rgb555_conversion_method: Rgb555ConversionMethod,
-    no_added_transparency: bool,
-    no_added_padding: bool,
-    no_fixed_palette: bool,
+    added_transparency: bool,
+    added_padding: bool,
+    fixed_palette: bool,
 ) -> RenderedSprite:
     pokemon = sprite.asset
 
@@ -133,15 +133,15 @@ def _(
     grayscale = read_grayscale_image(source_path, bits=2)
     source = convert_grayscale_to_indexed(grayscale, mapping=[3, 2, 1, 0])
 
-    if not no_added_transparency:
+    if added_transparency:
         gen2_masks = get_packaged_data() / "gen2-transparency-masks"
         mask_path = gen2_masks / "gold-silver-sw97" / sprite_name / f"{pokemon.slug}.png"
         mask = read_binary_image(mask_path)
         source = apply_transparency_mask(source, mask, transparency_index=4)
 
-    if not no_added_padding:
+    if added_padding:
         offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
-        background = 0 if no_added_transparency else 4
+        background = 4 if added_transparency else 0
         source = pad_image(source, size=(56, 56), offset=offset, background=background)
 
     if gb_color_mode is not GbColorMode.DMG:
@@ -153,30 +153,30 @@ def _(
         super_palette = pokegold_spaceworld / "data" / "sgb" / "super_palettes.asm"
         palette = read_rgb555_super_palette(super_palette, palette_name, rgb555_conversion_method)
 
-        if palette_name == "SHINY_PINKMON" and not no_fixed_palette:
+        if palette_name == "SHINY_PINKMON" and fixed_palette:
             # This RGB555 mock-up color is suggested by TCRF.net and matches BLUEMON's third color.
             fixed_pink = rgb555_to_rgb888((11, 15, 23), rgb555_conversion_method)
             palette = replace_palette_color(palette, color_index=2, color=fixed_pink)
 
-        if not no_added_transparency:
+        if added_transparency:
             white = rgb555_white_to_rgb888(rgb555_conversion_method)
             palette = append_palette_color(palette, white)
 
         source = recolorize_image(source, palette)
-    elif no_added_transparency:
+    elif not added_transparency:
         # Shiny status only changes the SGB palette: grayscale keeps the same pixel indices.
         source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
     else:
         source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
 
-    match gb_color_mode, no_added_transparency:
-        case GbColorMode.DMG, True:
-            png_bytes = encode_grayscale_l2(source, bits=2)
+    match gb_color_mode, added_transparency:
         case GbColorMode.DMG, False:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case GbColorMode.DMG, True:
             png_bytes = encode_grayscale_l2(source, bits=4)
-        case _, True:
-            png_bytes = encode_indexed_rgb555(source, bits=2)
         case _, False:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case _, True:
             png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
@@ -189,7 +189,7 @@ def _(
     *,
     gb_color_mode: GbColorMode,
     rgb555_conversion_method: Rgb555ConversionMethod,
-    no_added_transparency: bool,
+    added_transparency: bool,
 ) -> RenderedSprite:
     # See https://tcrf.net/Proto:Pok%C3%A9mon_Gold_and_Silver/Spaceworld_1997_Demo#Trainer_Classes
     aliases = {
@@ -222,7 +222,7 @@ def _(
     grayscale = read_grayscale_image(source_path, bits=2)
     source = convert_grayscale_to_indexed(grayscale, mapping=[3, 2, 1, 0])
 
-    if not no_added_transparency:
+    if added_transparency:
         gen2_masks = get_packaged_data() / "gen2-transparency-masks"
         mask_path = gen2_masks / "gold-silver-sw97" / "trainer" / f"{sprite.asset.slug}.png"
         mask = read_binary_image(mask_path)
@@ -231,23 +231,23 @@ def _(
     if gb_color_mode is not GbColorMode.DMG:
         super_palette = pokegold_spaceworld / "data" / "sgb" / "super_palettes.asm"
         palette = read_rgb555_super_palette(super_palette, "MEWMON", rgb555_conversion_method)
-        if not no_added_transparency:
+        if added_transparency:
             white = rgb555_white_to_rgb888(rgb555_conversion_method)
             palette = append_palette_color(palette, white)
         source = recolorize_image(source, palette)
-    elif no_added_transparency:
+    elif not added_transparency:
         source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
     else:
         source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
 
-    match gb_color_mode, no_added_transparency:
-        case GbColorMode.DMG, True:
-            png_bytes = encode_grayscale_l2(source, bits=2)
+    match gb_color_mode, added_transparency:
         case GbColorMode.DMG, False:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case GbColorMode.DMG, True:
             png_bytes = encode_grayscale_l2(source, bits=4)
-        case _, True:
-            png_bytes = encode_indexed_rgb555(source, bits=2)
         case _, False:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case _, True:
             png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)

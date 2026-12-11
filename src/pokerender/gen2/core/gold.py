@@ -24,6 +24,7 @@ from ..._palette import (
     quantize_to_rgb555,
     read_rgb555_2color_palette,
 )
+from ..._regions import Region
 from ..._rendering import RenderedSprite, require_supported
 from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
@@ -49,10 +50,10 @@ def render(
     sprite: PokemonSprite | TrainerSprite,
     pokegold: Path,
     *,
-    japanese_variant: bool = False,
+    region: Region = Region.INTERNATIONAL,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
-    no_added_transparency: bool = False,
-    no_added_padding: bool = False,
+    added_transparency: bool = True,
+    added_padding: bool = True,
     gb_color_mode: GbColorMode = GbColorMode.AUTO,
 ) -> RenderedSprite:
     """Render one Gold sprite."""
@@ -64,10 +65,10 @@ def _(
     sprite: PokemonSprite,
     pokegold: Path,
     *,
-    japanese_variant: bool,
+    region: Region,
     rgb555_conversion_method: Rgb555ConversionMethod,
-    no_added_transparency: bool,
-    no_added_padding: bool,
+    added_transparency: bool,
+    added_padding: bool,
     gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
     pokemon = sprite.asset
@@ -106,9 +107,9 @@ def _(
     else:
         palette = quantize_to_rgb555(get_image_palette(source), rgb555_conversion_method)
 
-    if not no_added_transparency:
+    if added_transparency:
         japanese_masks = japanese_masks_back if is_back else japanese_masks_front
-        is_japanese_sprite = japanese_variant and pokemon.slug in japanese_masks
+        is_japanese_sprite = region is Region.JAPANESE and pokemon.slug in japanese_masks
         gen2_masks = get_packaged_data() / "gen2-transparency-masks"
         mask_set = "gold-japanese" if is_japanese_sprite else "gold"
         mask_view = "back" if is_back else "front"
@@ -119,26 +120,26 @@ def _(
         mask = read_binary_image(mask_path)
         source = apply_transparency_mask(source, mask, transparency_index=4)
 
-    if not no_added_padding:
+    if added_padding:
         offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
-        background = 0 if no_added_transparency else 4
+        background = 4 if added_transparency else 0
         source = pad_image(source, size=(56, 56), offset=offset, background=background)
 
     if gb_color_mode is not GbColorMode.DMG:
         source = recolorize_image(source, palette)
-    elif no_added_transparency:
+    elif not added_transparency:
         source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
     else:
         source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
 
-    match gb_color_mode, no_added_transparency:
-        case GbColorMode.DMG, True:
-            png_bytes = encode_grayscale_l2(source, bits=2)
+    match gb_color_mode, added_transparency:
         case GbColorMode.DMG, False:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case GbColorMode.DMG, True:
             png_bytes = encode_grayscale_l2(source, bits=4)
-        case _, True:
-            png_bytes = encode_indexed_rgb555(source, bits=2)
         case _, False:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case _, True:
             png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
@@ -149,9 +150,9 @@ def _(
     sprite: TrainerSprite,
     pokegold: Path,
     *,
-    japanese_variant: bool,
+    region: Region,
     rgb555_conversion_method: Rgb555ConversionMethod,
-    no_added_transparency: bool,
+    added_transparency: bool,
     gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
     aliases = {
@@ -179,9 +180,9 @@ def _(
     source = read_indexed_image(source_path, drop_transparency=True)
     palette = quantize_to_rgb555(get_image_palette(source), rgb555_conversion_method)
 
-    if not no_added_transparency:
+    if added_transparency:
         japanese_masks = {"beauty", "fisherman", "medium", "sage", "swimmer-f"}
-        is_japanese_sprite = japanese_variant and sprite.asset.slug in japanese_masks
+        is_japanese_sprite = region is Region.JAPANESE and sprite.asset.slug in japanese_masks
         gen2_masks = get_packaged_data() / "gen2-transparency-masks"
         mask_set = "gold-japanese" if is_japanese_sprite else "gold"
         mask_path = gen2_masks / mask_set / "trainer" / f"{sprite.asset.slug}.png"
@@ -193,19 +194,19 @@ def _(
 
     if gb_color_mode is not GbColorMode.DMG:
         source = recolorize_image(source, palette)
-    elif no_added_transparency:
+    elif not added_transparency:
         source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
     else:
         source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
 
-    match gb_color_mode, no_added_transparency:
-        case GbColorMode.DMG, True:
-            png_bytes = encode_grayscale_l2(source, bits=2)
+    match gb_color_mode, added_transparency:
         case GbColorMode.DMG, False:
+            png_bytes = encode_grayscale_l2(source, bits=2)
+        case GbColorMode.DMG, True:
             png_bytes = encode_grayscale_l2(source, bits=4)
-        case _, True:
-            png_bytes = encode_indexed_rgb555(source, bits=2)
         case _, False:
+            png_bytes = encode_indexed_rgb555(source, bits=2)
+        case _, True:
             png_bytes = encode_indexed_rgb555(source, bits=4)
 
     return RenderedSprite(png_bytes)
