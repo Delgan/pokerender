@@ -64,7 +64,7 @@ def _(
     sprite: PokemonSprite,
     pokeheartgold: Path,
     *,
-    no_animation: bool = False,
+    no_animation: bool,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
 ) -> RenderedSprite:
     pokemon = sprite.asset
@@ -184,11 +184,13 @@ def _(
     # shifting the sprite cannot be done arbitrarily).
     #
     # For consistency, we use the first frame of the animation when generating a static sprite. This
-    # means it can differs from the first image extracted, and may have a bob effect applied.
+    # means it can differs from the first image extracted, and may have a bob effect applied. The
+    # downside is that the static pose of a few species lack spacing between the sprite and the
+    # bottom image border, which is visually unpleasing.
     #
     # Last but not least, note that the game renders the sprites using a 3D billboard. Projection
-    # and pixel rounding mean that for in-game rendering, the bob does not actually always shift by
-    # the same number of pixels (it varies depending on the follower's world position).
+    # and pixel rounding mean that the in-game rendering of the sprites will vary depending on the
+    # follower's world position and camera. Bob shifting is inconsistent and sprites can be aliased.
 
     if sprite.category.is_follower():
         if pokemon.species in follower_form_orders:
@@ -308,14 +310,13 @@ def _emulate_animation(
 ) -> list[Image]:
     is_south = direction == 1
 
-    shifted_0 = shift_image_down(frame_0, 1, 0)
-    shifted_1 = shift_image_down(frame_1, 1, 0)
+    shifted_0 = shift_image_down(frame_0, offset=1, background=0)
+    if shape_param_low:
+        if is_south:
+            return [shifted_0, frame_1, frame_1, shifted_0]
+        return [shifted_0, shifted_0, frame_1, frame_1]
 
-    sequences = {
-        (True, True): [shifted_0, frame_1, frame_1, shifted_0],
-        (True, False): [frame_0, shifted_1, frame_1, shifted_0],
-        (False, True): [shifted_0, shifted_0, frame_1, frame_1],
-        (False, False): [frame_0, shifted_0, frame_1, shifted_1],
-    }
-
-    return sequences[(is_south, shape_param_low)]
+    shifted_1 = shift_image_down(frame_1, offset=1, background=0)
+    if is_south:
+        return [frame_0, shifted_1, frame_1, shifted_0]
+    return [frame_0, shifted_0, frame_1, shifted_1]
