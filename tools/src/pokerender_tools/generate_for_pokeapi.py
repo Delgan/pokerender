@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import click
 from rich.progress import (
@@ -23,21 +24,60 @@ from pokerender.gen3.core import emerald, firered_leafgreen, ruby_sapphire
 
 from .png_to_gif import png_to_gif
 
-_GENERATION_NAMES = {2: "generation-ii", 3: "generation-iii"}
-_VERSION_CONFIG = {
-    "gold": (2, "gold", gold.render),
-    "silver": (2, "silver", silver.render),
-    "crystal": (2, "crystal", crystal.render),
-    "ruby-sapphire": (3, "ruby-sapphire", ruby_sapphire.render),
-    "emerald": (3, "emerald", emerald.render),
-    "firered-leafgreen": (3, "firered-leafgreen", firered_leafgreen.render),
+_FRONT = PokemonCategory.FRONT_REGULAR
+_BACK = PokemonCategory.BACK_REGULAR
+_FRONT_SHINY = PokemonCategory.FRONT_SHINY
+_BACK_SHINY = PokemonCategory.BACK_SHINY
+
+_OPAQUE = {"added_transparency": False, "added_padding": False}
+_STATIC = {"animated": False}
+_ANIMATED = {"animated": True}
+_REPLICATE = {"rgb555_conversion_method": Rgb555ConversionMethod.BIT_REPLICATION}
+_TRUNCATE = {"rgb555_conversion_method": Rgb555ConversionMethod.SCALE_TRUNCATE}
+
+_SPRITES = {
+    # Generation II
+    "generation-ii/gold": (gold, _FRONT, _OPAQUE | _REPLICATE),
+    "generation-ii/gold/back": (gold, _BACK, _OPAQUE | _REPLICATE),
+    "generation-ii/gold/back/shiny": (gold, _BACK_SHINY, _OPAQUE | _REPLICATE),
+    "generation-ii/gold/shiny": (gold, _FRONT_SHINY, _OPAQUE | _REPLICATE),
+    "generation-ii/gold/transparent": (gold, _FRONT, _REPLICATE),
+    "generation-ii/gold/transparent/back": (gold, _BACK, _REPLICATE),
+    "generation-ii/gold/transparent/back/shiny": (gold, _BACK_SHINY, _REPLICATE),
+    "generation-ii/gold/transparent/shiny": (gold, _FRONT_SHINY, _REPLICATE),
+    "generation-ii/silver": (silver, _FRONT, _OPAQUE | _REPLICATE),
+    "generation-ii/silver/back": (silver, _BACK, _OPAQUE | _REPLICATE),
+    "generation-ii/silver/back/shiny": (silver, _BACK_SHINY, _OPAQUE | _REPLICATE),
+    "generation-ii/silver/shiny": (silver, _FRONT_SHINY, _OPAQUE | _REPLICATE),
+    "generation-ii/silver/transparent": (silver, _FRONT, _REPLICATE),
+    "generation-ii/silver/transparent/back": (silver, _BACK, _REPLICATE),
+    "generation-ii/silver/transparent/back/shiny": (silver, _BACK_SHINY, _REPLICATE),
+    "generation-ii/silver/transparent/shiny": (silver, _FRONT_SHINY, _REPLICATE),
+    "generation-ii/crystal": (crystal, _FRONT, _OPAQUE | _STATIC | _REPLICATE),
+    "generation-ii/crystal/back": (crystal, _BACK, _OPAQUE | _STATIC | _REPLICATE),
+    "generation-ii/crystal/back/shiny": (crystal, _BACK_SHINY, _OPAQUE | _STATIC | _REPLICATE),
+    "generation-ii/crystal/shiny": (crystal, _FRONT_SHINY, _OPAQUE | _STATIC | _REPLICATE),
+    "generation-ii/crystal/transparent": (crystal, _FRONT, _STATIC | _REPLICATE),
+    "generation-ii/crystal/transparent/back": (crystal, _BACK, _STATIC | _REPLICATE),
+    "generation-ii/crystal/transparent/back/shiny": (crystal, _BACK_SHINY, _STATIC | _REPLICATE),
+    "generation-ii/crystal/transparent/shiny": (crystal, _FRONT_SHINY, _STATIC | _REPLICATE),
+    "generation-ii/crystal/animated": (crystal, _FRONT, _ANIMATED | _REPLICATE),
+    "generation-ii/crystal/animated/shiny": (crystal, _FRONT_SHINY, _ANIMATED | _REPLICATE),
+    # Generation III
+    "generation-iii/emerald": (emerald, _FRONT, _TRUNCATE),
+    "generation-iii/emerald/back": (emerald, _BACK, _TRUNCATE),
+    "generation-iii/emerald/back/shiny": (emerald, _BACK_SHINY, _TRUNCATE),
+    "generation-iii/emerald/shiny": (emerald, _FRONT_SHINY, _TRUNCATE),
+    "generation-iii/firered-leafgreen": (firered_leafgreen, _FRONT, _TRUNCATE),
+    "generation-iii/firered-leafgreen/back": (firered_leafgreen, _BACK, _TRUNCATE),
+    "generation-iii/firered-leafgreen/back/shiny": (firered_leafgreen, _BACK_SHINY, _TRUNCATE),
+    "generation-iii/firered-leafgreen/shiny": (firered_leafgreen, _FRONT_SHINY, _TRUNCATE),
+    "generation-iii/ruby-sapphire": (ruby_sapphire, _FRONT, _TRUNCATE),
+    "generation-iii/ruby-sapphire/back": (ruby_sapphire, _BACK, _TRUNCATE),
+    "generation-iii/ruby-sapphire/back/shiny": (ruby_sapphire, _BACK_SHINY, _TRUNCATE),
+    "generation-iii/ruby-sapphire/shiny": (ruby_sapphire, _FRONT_SHINY, _TRUNCATE),
 }
-_CATEGORY_PATHS = {
-    PokemonCategory.FRONT_REGULAR: (),
-    PokemonCategory.BACK_REGULAR: ("back",),
-    PokemonCategory.FRONT_SHINY: ("shiny",),
-    PokemonCategory.BACK_SHINY: ("back", "shiny"),
-}
+
 _FORM_IDS = {
     ("castform", "sunny"): 10013,
     ("castform", "rainy"): 10014,
@@ -54,10 +94,8 @@ class _RenderTask:
     sprite: PokemonSprite
     source: Path
     destination: Path
-    generation: int
+    options: dict[str, Any]
     as_gif: bool = False
-    animated: bool | None = None
-    transparent: bool = True
 
 
 def _pokemon_filename(pokemon: Pokemon) -> str:
@@ -72,66 +110,20 @@ def _pokemon_filename(pokemon: Pokemon) -> str:
     return filename
 
 
-def _destination(
-    output: Path,
-    generation: int,
-    version: str,
-    pokemon: Pokemon,
-    category: PokemonCategory,
-    *,
-    transparent: bool = False,
-    in_animated_dir: bool = False,
-) -> Path:
+def _destination(output: Path, path: Path, pokemon: Pokemon) -> Path:
     """Return the PokeAPI destination path of a rendered PNG."""
-    subdirectories = _CATEGORY_PATHS[category]
-    if in_animated_dir:
-        subdirectories = ("animated", *subdirectories)
-    if transparent:
-        subdirectories = ("transparent", *subdirectories)
-    return (
-        output
-        / "pokemon"
-        / "versions"
-        / _GENERATION_NAMES[generation]
-        / version
-        / Path(*subdirectories)
-        / f"{_pokemon_filename(pokemon)}.png"
-    )
+    return output / "pokemon" / "versions" / path / f"{_pokemon_filename(pokemon)}.png"
 
 
-def _render_to_file(
-    render: Callable[..., RenderedSprite],
-    sprite: PokemonSprite,
-    source: Path,
-    destination: Path,
-    *,
-    generation: int,
-    animated: bool | None = None,
-    transparent: bool = True,
-) -> bool:
+def _render_to_file(task: _RenderTask) -> bool:
     """Render one sprite, returning False when the renderer does not provide it."""
-    options: dict[str, object] = {
-        "rgb555_conversion_method": (
-            Rgb555ConversionMethod.BIT_REPLICATION
-            if generation == 2
-            else Rgb555ConversionMethod.SCALE_TRUNCATE
-        )
-    }
-    if generation == 2:
-        # The PokéAPI layout expects the transparent variant to be padded to a common canvas,
-        # while the opaque one is exported at the native sprite size.
-        options["added_transparency"] = transparent
-        options["added_padding"] = transparent
-    if animated is not None:
-        options["animated"] = animated
-
     try:
-        rendered = render(sprite, source, **options)
+        rendered = task.renderer(task.sprite, task.source, **task.options)
     except SpriteUnavailableError:
         return False
 
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    rendered.save_to(destination)
+    task.destination.parent.mkdir(parents=True, exist_ok=True)
+    rendered.save_to(task.destination)
     return True
 
 
@@ -146,6 +138,17 @@ def generate_for_pokeapi(
 ) -> None:
     """Generate supported generation II and III species sprites."""
     catalog = load_catalog().pokemon
+    generations = {"generation-ii": 2, "generation-iii": 3}
+    pokemon_by_generation = {
+        generation: tuple(
+            pokemon
+            for pokemon in catalog
+            if generation in pokemon.generations
+            # Deoxys-normal duplicates the base-form sprite in the PokéAPI layout.
+            and not (pokemon.species == "deoxys" and pokemon.variant == "normal")
+        )
+        for generation in generations.values()
+    }
     sources = {
         "gold": pokegold,
         "silver": pokegold,
@@ -154,66 +157,18 @@ def generate_for_pokeapi(
         "emerald": pokeemerald,
         "firered-leafgreen": pokefirered,
     }
-    categories = tuple(_CATEGORY_PATHS)
-    tasks: list[_RenderTask] = []
-    for version, (generation, version_name, render) in _VERSION_CONFIG.items():
-        source = sources[version]
-        pokemon_entries = (
-            pokemon
-            for pokemon in catalog
-            if generation in pokemon.generations
-            # Deoxys-normal duplicates the base-form sprite in the PokéAPI layout.
-            and not (pokemon.species == "deoxys" and pokemon.variant == "normal")
-        )
-        for pokemon in pokemon_entries:
-            for category in categories:
-                sprite = PokemonSprite(pokemon, category)
-                if generation == 2:
-                    for transparent in (False, True):
-                        target = _destination(
-                            destination,
-                            generation,
-                            version_name,
-                            pokemon,
-                            category,
-                            transparent=transparent,
-                        )
-                        tasks.append(
-                            _RenderTask(
-                                render,
-                                sprite,
-                                source,
-                                target,
-                                generation,
-                                animated=False if version == "crystal" else None,
-                                transparent=transparent,
-                            )
-                        )
-                else:
-                    target = _destination(destination, generation, version_name, pokemon, category)
-                    tasks.append(_RenderTask(render, sprite, source, target, generation))
 
-            if version == "crystal":
-                for category in (PokemonCategory.FRONT_REGULAR, PokemonCategory.FRONT_SHINY):
-                    target = _destination(
-                        destination,
-                        generation,
-                        version_name,
-                        pokemon,
-                        category,
-                        in_animated_dir=True,
-                    )
-                    tasks.append(
-                        _RenderTask(
-                            render,
-                            PokemonSprite(pokemon, category),
-                            source,
-                            target,
-                            generation,
-                            as_gif=True,
-                            animated=True,
-                        )
-                    )
+    tasks: list[_RenderTask] = []
+    for directory, (module, category, options) in _SPRITES.items():
+        path = Path(directory)
+        generation = generations[path.parts[0]]
+        source = sources[path.parts[1]]
+        as_gif = "animated" in path.parts
+        for pokemon in pokemon_by_generation[generation]:
+            sprite = PokemonSprite(pokemon, category)
+            dest = _destination(destination, path, pokemon)
+            task = _RenderTask(module.render, sprite, source, dest, options, as_gif=as_gif)
+            tasks.append(task)
 
     with Progress(
         SpinnerColumn(),
@@ -224,15 +179,7 @@ def generate_for_pokeapi(
         TimeRemainingColumn(),
     ) as progress:
         for task in progress.track(tasks, description="Generating sprites"):
-            rendered = _render_to_file(
-                task.renderer,
-                task.sprite,
-                task.source,
-                task.destination,
-                generation=task.generation,
-                animated=task.animated,
-                transparent=task.transparent,
-            )
+            rendered = _render_to_file(task)
             if task.as_gif and rendered:
                 # Remove an old GIF because png_to_gif rejects existing destinations.
                 task.destination.with_suffix(".gif").unlink(missing_ok=True)
