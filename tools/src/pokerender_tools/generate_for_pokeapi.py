@@ -57,7 +57,7 @@ class _RenderTask:
     generation: int
     as_gif: bool = False
     animated: bool | None = None
-    added_transparency: bool = True
+    transparent: bool = True
 
 
 def _pokemon_filename(pokemon: Pokemon) -> str:
@@ -107,7 +107,7 @@ def _render_to_file(
     *,
     generation: int,
     animated: bool | None = None,
-    added_transparency: bool = True,
+    transparent: bool = True,
 ) -> bool:
     """Render one sprite, returning False when the renderer does not provide it."""
     options: dict[str, object] = {
@@ -118,8 +118,10 @@ def _render_to_file(
         )
     }
     if generation == 2:
-        options["added_transparency"] = added_transparency
-        options["added_padding"] = added_transparency
+        # The PokéAPI layout expects the transparent variant to be padded to a common canvas,
+        # while the opaque one is exported at the native sprite size.
+        options["added_transparency"] = transparent
+        options["added_padding"] = transparent
     if animated is not None:
         options["animated"] = animated
 
@@ -167,14 +169,14 @@ def generate_for_pokeapi(
             for category in categories:
                 sprite = PokemonSprite(pokemon, category)
                 if generation == 2:
-                    for added_transparency in (False, True):
+                    for transparent in (False, True):
                         target = _destination(
                             destination,
                             generation,
                             version_name,
                             pokemon,
                             category,
-                            transparent=added_transparency,
+                            transparent=transparent,
                         )
                         tasks.append(
                             _RenderTask(
@@ -184,7 +186,7 @@ def generate_for_pokeapi(
                                 target,
                                 generation,
                                 animated=False if version == "crystal" else None,
-                                added_transparency=added_transparency,
+                                transparent=transparent,
                             )
                         )
                 else:
@@ -229,7 +231,7 @@ def generate_for_pokeapi(
                 task.destination,
                 generation=task.generation,
                 animated=task.animated,
-                added_transparency=task.added_transparency,
+                transparent=task.transparent,
             )
             if task.as_gif and rendered:
                 # Remove an old GIF because png_to_gif rejects existing destinations.
