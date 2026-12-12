@@ -245,7 +245,7 @@ def run(
     animated: bool = True,
     added_transparency: bool = True,
     added_padding: bool = True,
-    fixed_palette: bool = True,
+    fixed_palette: bool = False,
 ) -> list[SourceResolutionError]:
     """Resolve sources before executing available tasks sequentially."""
     task_list = list(tasks)

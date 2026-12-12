@@ -61,7 +61,7 @@ def render(
     added_transparency: bool = True,
     added_padding: bool = True,
     gb_color_mode: GbColorMode = GbColorMode.AUTO,
-    fixed_palette: bool = True,
+    fixed_palette: bool = False,
 ) -> RenderedSprite:
     """Render one Crystal sprite."""
     raise NotImplementedError

@@ -83,7 +83,7 @@ def _run_planner(
     animated: bool,
     added_transparency: bool = True,
     added_padding: bool = True,
-    fixed_palette: bool = True,
+    fixed_palette: bool = False,
     fail_on_source_error: bool = False,
 ) -> None:
     """Plan, filter, and run tasks, converting planning errors for the CLI."""
@@ -414,7 +414,7 @@ def _main_command() -> click.Group:
     @click.option(
         "--fixed-palette",
         type=bool,
-        default=True,
+        default=False,
         show_default=True,
         help="Apply fixed-palette handling where applicable.",
     )

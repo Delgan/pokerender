@@ -75,7 +75,7 @@ def render(
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     added_transparency: bool = True,
     added_padding: bool = True,
-    fixed_palette: bool = True,
+    fixed_palette: bool = False,
 ) -> RenderedSprite:
     """Render one Gold/Silver Spaceworld '97 sprite."""
     raise NotImplementedError
