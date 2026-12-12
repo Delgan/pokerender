@@ -190,7 +190,7 @@ def _(
     # and pixel rounding mean that the in-game rendering of the sprites will vary depending on the
     # follower's world position and camera. Bob shifting is inconsistent and sprites can be aliased.
 
-    if sprite.category.is_follower():
+    if PokemonCategory.is_follower(sprite.category):
         if pokemon.species in follower_form_orders:
             form_order = follower_form_orders[pokemon.species]
             form = follower_form_aliases.get(pokemon.slug, pokemon.variant) or form_order[0]
@@ -209,7 +209,7 @@ def _(
         texture_path = mmodel_folder / f"mmodel_{297 + follower_index:08}.NSBTX"
         resource = NSBTX(texture_path.read_bytes())
 
-        palette_index = 1 if sprite.category.is_shiny() else 0
+        palette_index = 1 if PokemonCategory.is_shiny(sprite.category) else 0
         palette = decode_nsbtx_palette(resource, palette_index, rgb555_conversion_method)
 
         direction = follower_directions[sprite.category]
@@ -228,9 +228,9 @@ def _(
     else:
         graphics = pokeheartgold / "files" / "poketool" / "pokegra"
 
-        sprite_view = "front" if sprite.category.is_front() else "back"
-        palette_view = "back" if sprite.category.is_shiny() else "front"
-        offset_view = 2 if sprite.category.is_front() else 0
+        sprite_view = "front" if PokemonCategory.is_front(sprite.category) else "back"
+        palette_view = "back" if PokemonCategory.is_shiny(sprite.category) else "front"
+        offset_view = 2 if PokemonCategory.is_front(sprite.category) else 0
 
         if pokemon.variant == "female" or pokemon.species not in otherpoke_form_orders:
             assert pokemon.dex_number is not None
@@ -259,11 +259,11 @@ def _(
         palette_source = read_indexed_image(palette_path)
         palette = quantize_to_rgb555(get_image_palette(palette_source), rgb555_conversion_method)
 
-        if sprite.category.is_back():
+        if PokemonCategory.is_back(sprite.category):
             height_offset = NARC(height_path.read_bytes()).files[height_member][0]
             source = shift_image_down(source, height_offset, background=0)
 
-        if pokemon.species == "spinda" and sprite.category.is_front():
+        if pokemon.species == "spinda" and PokemonCategory.is_front(sprite.category):
             patch_path = get_packaged_data() / "gen4-spinda-patches" / "all-versions.png"
             patch = read_indexed_image(patch_path)
             source = apply_indexed_patch(source, patch)

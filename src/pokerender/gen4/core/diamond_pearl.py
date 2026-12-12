@@ -67,7 +67,6 @@ def _(
     pokemon = sprite.asset
     graphics_root = pokediamond / "files" / "poketool" / "pokegra"
     graphics = graphics_root / "pokegra"
-    is_front = sprite.category.is_front()
 
     # These orders match Diamond/Pearl's MON_DATA_FORM values.
     otherpoke_form_orders = {
@@ -99,6 +98,9 @@ def _(
         "unown-question": "question_mark",
     }
 
+    is_front_sprite = PokemonCategory.is_front(sprite.category)
+    is_shiny_sprite = PokemonCategory.is_shiny(sprite.category)
+
     if pokemon.species in otherpoke_form_orders:
         form_order = otherpoke_form_orders[pokemon.species]
         if pokemon.variant is None:
@@ -123,9 +125,9 @@ def _(
         layout = otherpoke_member_layouts[pokemon.species]
         graphics_start, view_step, form_step, pal_start, pal_step, shiny_step = layout
 
-        view_index = int(is_front)
+        view_index = int(is_front_sprite)
         graphics_member = graphics_start + view_index * view_step + form_index * form_step
-        palette_index = pal_start + form_index * pal_step + sprite.category.is_shiny() * shiny_step
+        palette_index = pal_start + form_index * pal_step + is_shiny_sprite * shiny_step
 
         otherpoke = graphics_root / "otherpoke"
         source_path = otherpoke / f"narc_{graphics_member:04}.NCGR"
@@ -138,10 +140,10 @@ def _(
     else:
         assert pokemon.dex_number is not None
         source_path, gender_index = _regular_sprite_path(
-            graphics, pokemon.dex_number, pokemon.variant, is_front
+            graphics, pokemon.dex_number, pokemon.variant, is_front_sprite
         )
-        view_offset = 2 if is_front else 0
-        palette_index = pokemon.dex_number * 6 + 4 + sprite.category.is_shiny()
+        view_offset = 2 if is_front_sprite else 0
+        palette_index = pokemon.dex_number * 6 + 4 + int(is_shiny_sprite)
         palette_path = graphics / f"narc_{palette_index:04}.pal"
         height_path = graphics_root / "height"
         height_member = pokemon.dex_number * 4 + view_offset + gender_index
@@ -150,14 +152,14 @@ def _(
         palette = quantize_to_rgb555(palette_source, rgb555_conversion_method)
         source = read_indexed_image(source_path)
 
-    if pokemon.species == "spinda" and is_front:
+    if pokemon.species == "spinda" and is_front_sprite:
         patch_path = get_packaged_data() / "gen4-spinda-patches" / "all-versions.png"
         patch = read_indexed_image(patch_path)
         source = apply_indexed_patch(source, patch)
 
     source = recolorize_image(source, palette)
 
-    if sprite.category.is_back():
+    if PokemonCategory.is_back(sprite.category):
         (height_data,) = (height_path / f"narc_{height_member:04}.bin").read_bytes()
         source = shift_image_down(source, height_data, background=0)
 

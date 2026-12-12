@@ -85,16 +85,7 @@ def _(
     animated: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    assert sprite.category not in (
-        PokemonCategory.FOLLOWER_NORTH_REGULAR,
-        PokemonCategory.FOLLOWER_WEST_REGULAR,
-        PokemonCategory.FOLLOWER_EAST_REGULAR,
-        PokemonCategory.FOLLOWER_SOUTH_REGULAR,
-        PokemonCategory.FOLLOWER_NORTH_SHINY,
-        PokemonCategory.FOLLOWER_WEST_SHINY,
-        PokemonCategory.FOLLOWER_EAST_SHINY,
-        PokemonCategory.FOLLOWER_SOUTH_SHINY,
-    )
+    assert not PokemonCategory.is_follower(sprite.category)
 
     pokemon = sprite.asset
     species_stem = pokemon.species.replace("-", "_")
@@ -145,12 +136,12 @@ def _(
         top, bottom = split_vstacked_frames(source)
         source = bottom if crop_bottom else top
 
-    if pokemon.species == "spinda" and sprite.category.is_front():
+    if pokemon.species == "spinda" and PokemonCategory.is_front(sprite.category):
         overlay_path = get_packaged_data() / "gen3-spinda-patches" / "firered-leafgreen.png"
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
 
-    if sprite.category.is_back():
+    if PokemonCategory.is_back(sprite.category):
         if pokemon.species == "unown" and pokemon.variant not in ("a", None):
             remap = {"exclamation": "EMARK", "question": "QMARK"}
             suffix = remap.get(pokemon.variant, pokemon.variant.upper())

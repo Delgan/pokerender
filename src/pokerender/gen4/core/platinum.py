@@ -57,7 +57,6 @@ def _(
     pokemon = sprite.asset
     pokemon_root = pokeplatinum / "res" / "pokemon"
     pokemon_dirname = pokemon.species.replace("-", "_")
-    is_front = sprite.category.is_front()
 
     # Form order matches Platinum's pl_otherpoke and height_o archives.
     otherpoke_form_orders = {
@@ -117,9 +116,11 @@ def _(
         "wormadam-plant": "base",
     }
 
-    sprite_view = "front" if is_front else "back"
-    offset_view = 2 if is_front else 0
-    palette_name = "shiny.pal" if sprite.category.is_shiny() else "normal.pal"
+    is_front_sprite = PokemonCategory.is_front(sprite.category)
+
+    sprite_view = "front" if is_front_sprite else "back"
+    offset_view = 2 if is_front_sprite else 0
+    palette_name = "shiny.pal" if PokemonCategory.is_shiny(sprite.category) else "normal.pal"
 
     if pokemon.variant == "female" or pokemon.species not in otherpoke_form_orders:
         assert pokemon.dex_number is not None
@@ -154,14 +155,14 @@ def _(
     palette_source = read_jasc_palette(palette_path)
     palette = quantize_to_rgb555(palette_source, rgb555_conversion_method)
 
-    if pokemon.species == "spinda" and is_front:
+    if pokemon.species == "spinda" and is_front_sprite:
         patch_path = get_packaged_data() / "gen4-spinda-patches" / "all-versions.png"
         patch = read_indexed_image(patch_path)
         source = apply_indexed_patch(source, patch)
 
     source = recolorize_image(source, palette)
 
-    if sprite.category.is_back():
+    if PokemonCategory.is_back(sprite.category):
         source = shift_image_down(source, height_offset, background=0)
 
     left, _ = split_hstacked_frames(source)

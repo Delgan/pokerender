@@ -82,16 +82,7 @@ def _(
     animated: bool,
     rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
-    assert sprite.category not in (
-        PokemonCategory.FOLLOWER_NORTH_REGULAR,
-        PokemonCategory.FOLLOWER_WEST_REGULAR,
-        PokemonCategory.FOLLOWER_EAST_REGULAR,
-        PokemonCategory.FOLLOWER_SOUTH_REGULAR,
-        PokemonCategory.FOLLOWER_NORTH_SHINY,
-        PokemonCategory.FOLLOWER_WEST_SHINY,
-        PokemonCategory.FOLLOWER_EAST_SHINY,
-        PokemonCategory.FOLLOWER_SOUTH_SHINY,
-    )
+    assert not PokemonCategory.is_follower(sprite.category)
 
     pokemon = sprite.asset
     species_stem = pokemon.species.replace("-", "_")
@@ -131,7 +122,10 @@ def _(
 
     source = read_indexed_image(source_path)
 
-    if sprite.category.is_front() and pokemon.species == "spinda":
+    is_front_sprite = PokemonCategory.is_front(sprite.category)
+    is_back_sprite = PokemonCategory.is_back(sprite.category)
+
+    if is_front_sprite and pokemon.species == "spinda":
         overlay_path = get_packaged_data() / "gen3-spinda-patches" / "emerald.png"
         overlay = read_indexed_image(overlay_path)
         source = apply_indexed_patch(source, overlay)
@@ -141,7 +135,7 @@ def _(
 
     if pokemon.species == "castform":
         source = source
-    elif sprite.category.is_front() or (sprite.category.is_back() and pokemon.species == "deoxys"):
+    elif is_front_sprite or (is_back_sprite and pokemon.species == "deoxys"):
         top, bottom = split_vstacked_frames(source)
         source = bottom if pokemon.slug == "deoxys-speed" else top
 
@@ -150,7 +144,7 @@ def _(
     # battles. We could add an option to control it (or re-use --added-padding), but I don't
     # think it's worth it. Front pics also have a documented offset for in-game battle, but we
     # prefer to use the canonical status page representation, which ignores it.
-    if sprite.category.is_back():
+    if is_back_sprite:
         if pokemon.species == "unown" and pokemon.variant not in ("a", None):
             remap = {"exclamation": "EMARK", "question": "QMARK"}
             suffix = remap.get(pokemon.variant, pokemon.variant.upper())
