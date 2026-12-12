@@ -18,10 +18,10 @@ from ._sources import Source, SourceResolutionError, resolve_source
 def _sources_for(version: RendererVersion, region: Region) -> tuple[Source, ...]:
     """Return the sources required by a version and its rendering region."""
     match version, region:
-        case RendererVersion.RED_BLUE, Region.JAPANESE:
-            return (Source.POKEGREEN,)
-        case RendererVersion.RED_BLUE, Region.INTERNATIONAL:
+        case RendererVersion.RED_BLUE, _:
             return (Source.POKERED,)
+        case RendererVersion.RED_GREEN, _:
+            return (Source.POKEGREEN,)
         case RendererVersion.YELLOW, _:
             return (Source.POKEYELLOW,)
         case RendererVersion.STADIUM, _:
@@ -68,11 +68,18 @@ def _render_one(
     """Render exactly one task using its renderer-specific source."""
     match task.version:
         case RendererVersion.RED_BLUE:
-            source = Source.POKEGREEN if region is Region.JAPANESE else Source.POKERED
             result = gen1.core.red_blue.render(
                 task.sprite,
-                pokered=sources[source],
-                region=region,
+                pokered=sources[Source.POKERED],
+                rgb555_conversion_method=rgb555_conversion_method,
+                added_transparency=added_transparency,
+                added_padding=added_padding,
+                gb_color_mode=gb_color_mode,
+            )
+        case RendererVersion.RED_GREEN:
+            result = gen1.core.red_green.render(
+                task.sprite,
+                pokegreen=sources[Source.POKEGREEN],
                 rgb555_conversion_method=rgb555_conversion_method,
                 added_transparency=added_transparency,
                 added_padding=added_padding,

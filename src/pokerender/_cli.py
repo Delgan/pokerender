@@ -426,7 +426,7 @@ def _main_command() -> click.Group:
     @click.option(
         "--pokegreen-path",
         type=click.Path(exists=True, file_okay=False, path_type=Path),
-        help="Use a local pokegreen checkout for Japanese Red/Green instead of downloading it.",
+        help="Use a local pokegreen checkout for Red/Green instead of downloading it.",
     )
     @click.option(
         "--pokeyellow-path",

@@ -2,28 +2,11 @@
 
 __all__ = ["get_support_spec", "render"]
 
-import re
 from pathlib import Path
 
-from PIL.ImagePalette import ImagePalette
-
 from ... import _dispatch as dispatch
-from ..._color import GbColorMode, Rgb555ConversionMethod, rgb555_white_to_rgb888
-from ..._image_decoding import read_binary_image, read_grayscale_image
-from ..._image_encoding import encode_grayscale_l2, encode_indexed_rgb555
-from ..._image_ops import (
-    apply_transparency_mask,
-    convert_grayscale_to_indexed,
-    convert_indexed_to_grayscale,
-    convert_indexed_to_grayscale_transparency,
-    pad_image,
-    recolorize_image,
-    resize_and_crop_image,
-)
-from ..._palette import append_palette_color, read_rgb555_super_palette
-from ..._regions import Region
+from ..._color import GbColorMode, Rgb555ConversionMethod
 from ..._rendering import RenderedSprite, require_supported
-from ..._resources import get_packaged_data
 from ..._support import PokemonSet, Support, SupportSpec, TrainerSet
 from ...assets import (
     PokemonCategory,
@@ -31,6 +14,7 @@ from ...assets import (
     TrainerCategory,
     TrainerSprite,
 )
+from ._red_blue_green import render_pokemon, render_trainer
 
 
 def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
@@ -51,7 +35,6 @@ def render(
     pokered: Path,
     rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     *,
-    region: Region = Region.INTERNATIONAL,
     added_transparency: bool = True,
     added_padding: bool = True,
     gb_color_mode: GbColorMode = GbColorMode.AUTO,
@@ -66,64 +49,19 @@ def _(
     pokered: Path,
     rgb555_conversion_method: Rgb555ConversionMethod,
     *,
-    region: Region,
     added_transparency: bool,
     added_padding: bool,
     gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
-    pokemon = sprite.asset
-
-    aliases = {"mr-mime": "mr.mime", "nidoran-f": "nidoranf", "nidoran-m": "nidoranm"}
-    species_stem = aliases.get(pokemon.species, pokemon.species)
-
-    is_back = sprite.category is PokemonCategory.BACK_REGULAR
-
-    if is_back:
-        source_path = pokered / "gfx" / "pokemon" / "back" / f"{species_stem}b.png"
-    else:
-        source_path = pokered / "gfx" / "pokemon" / "front" / f"{species_stem}.png"
-
-    source = read_grayscale_image(source_path, bits=2)
-    source = convert_grayscale_to_indexed(source, mapping=[3, 2, 1, 0])
-
-    palette = _read_pokemon_palette(pokered, pokemon.species, rgb555_conversion_method)
-
-    if added_transparency:
-        white = rgb555_white_to_rgb888(rgb555_conversion_method)
-        palette = append_palette_color(palette, white)
-        gen1_masks = get_packaged_data() / "gen1-transparency-masks"
-        mask_set = "red-blue-japanese" if region is Region.JAPANESE else "red-blue"
-        mask_view = "back" if is_back else "front"
-        mask_path = gen1_masks / mask_set / mask_view / f"{pokemon.slug}.png"
-        mask = read_binary_image(mask_path)
-        source = apply_transparency_mask(source, mask, transparency_index=4)
-
-    if is_back:
-        # See "scale_sprites.asm".
-        source = resize_and_crop_image(source, size=(64, 64), box=(0, 0, 56, 56))
-    elif added_padding:
-        offset = {40: (8, 16), 48: (8, 8), 56: (0, 0)}[source.width]
-        background = 4 if added_transparency else 0
-        source = pad_image(source, size=(56, 56), offset=offset, background=background)
-
-    if gb_color_mode is not GbColorMode.DMG:
-        source = recolorize_image(source, palette)
-    elif not added_transparency:
-        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-    else:
-        source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
-
-    match gb_color_mode, added_transparency:
-        case GbColorMode.DMG, False:
-            png_bytes = encode_grayscale_l2(source, bits=2)
-        case GbColorMode.DMG, True:
-            png_bytes = encode_grayscale_l2(source, bits=4)
-        case _, False:
-            png_bytes = encode_indexed_rgb555(source, bits=2)
-        case _, True:
-            png_bytes = encode_indexed_rgb555(source, bits=4)
-
-    return RenderedSprite(png_bytes)
+    return render_pokemon(
+        sprite,
+        pokered,
+        mask_set="red-blue",
+        rgb555_conversion_method=rgb555_conversion_method,
+        added_transparency=added_transparency,
+        added_padding=added_padding,
+        gb_color_mode=gb_color_mode,
+    )
 
 
 @dispatch.register(render)
@@ -132,81 +70,14 @@ def _(
     pokered: Path,
     rgb555_conversion_method: Rgb555ConversionMethod,
     *,
-    region: Region,
     added_transparency: bool,
     gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
-    aliases = {
-        "bird-keeper": "birdkeeper",
-        "blue": "rival1",
-        "black-belt": "blackbelt",
-        "blue-champion": "rival3",
-        "blue-early": "rival1",
-        "blue-late": "rival2",
-        "bug-catcher": "bugcatcher",
-        "camper": "jr.trainerm",
-        "cool-trainer-f": "cooltrainerf",
-        "cool-trainer-m": "cooltrainerm",
-        "cue-ball": "cueball",
-        "fisherman": "fisher",
-        "lt-surge": "lt.surge",
-        "picnicker": "jr.trainerf",
-        "professor-oak": "prof.oak",
-        "psychic-m": "psychic",
-        "rocket-grunt-m": "rocket",
-        "super-nerd": "supernerd",
-        "swimmer-m": "swimmer",
-    }
-    if sprite.asset.slug == "red":
-        source_path = pokered / "gfx" / "player" / "red.png"
-    else:
-        sprite_stem = aliases.get(sprite.asset.slug, sprite.asset.slug)
-        source_path = pokered / "gfx" / "trainers" / f"{sprite_stem}.png"
-
-    source = read_grayscale_image(source_path, bits=2)
-    source = convert_grayscale_to_indexed(source, mapping=[3, 2, 1, 0])
-
-    # Trainers use entry zero of MonsterPalettes in the battle palette lookup.
-    palette_path = pokered / "data" / "sgb" / "sgb_palettes.asm"
-    palette = read_rgb555_super_palette(palette_path, "PAL_MEWMON", rgb555_conversion_method)
-
-    if added_transparency:
-        white = rgb555_white_to_rgb888(rgb555_conversion_method)
-        palette = append_palette_color(palette, white)
-        gen1_masks = get_packaged_data() / "gen1-transparency-masks"
-        mask_set = "red-blue-japanese" if region is Region.JAPANESE else "red-blue"
-        mask_path = gen1_masks / mask_set / "trainer" / f"{sprite.asset.slug}.png"
-        mask = read_binary_image(mask_path)
-        source = apply_transparency_mask(source, mask, transparency_index=4)
-
-    if gb_color_mode is not GbColorMode.DMG:
-        source = recolorize_image(source, palette)
-    elif not added_transparency:
-        source = convert_indexed_to_grayscale(source, mapping=[3, 2, 1, 0])
-    else:
-        source = convert_indexed_to_grayscale_transparency(source, mapping=[3, 2, 1, 0])
-
-    match gb_color_mode, added_transparency:
-        case GbColorMode.DMG, False:
-            png_bytes = encode_grayscale_l2(source, bits=2)
-        case GbColorMode.DMG, True:
-            png_bytes = encode_grayscale_l2(source, bits=4)
-        case _, False:
-            png_bytes = encode_indexed_rgb555(source, bits=2)
-        case _, True:
-            png_bytes = encode_indexed_rgb555(source, bits=4)
-
-    return RenderedSprite(png_bytes)
-
-
-def _read_pokemon_palette(
-    pokered: Path, species: str, rgb555_conversion_method: Rgb555ConversionMethod
-) -> ImagePalette:
-    species_key = species.replace("-", "_").upper()
-    palette_source = pokered / "data" / "pokemon" / "palettes.asm"
-    pattern = rf"^\s*db\s+(PAL_[A-Z0-9_]+)\s*;\s*{re.escape(species_key)}\s*$"
-    match = re.search(pattern, palette_source.read_text(), re.M)
-    assert match
-    group = match.group(1)
-    palette_path = pokered / "data" / "sgb" / "sgb_palettes.asm"
-    return read_rgb555_super_palette(palette_path, group, rgb555_conversion_method)
+    return render_trainer(
+        sprite,
+        pokered,
+        mask_set="red-blue",
+        rgb555_conversion_method=rgb555_conversion_method,
+        added_transparency=added_transparency,
+        gb_color_mode=gb_color_mode,
+    )

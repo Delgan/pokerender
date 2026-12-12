@@ -35,6 +35,7 @@ class RendererVersion(StrEnum):
     """Identifiers for game-version renderers."""
 
     RED_BLUE = "red-blue"
+    RED_GREEN = "red-green"
     YELLOW = "yellow"
     STADIUM = "stadium"
     GOLD = "gold"
@@ -67,6 +68,12 @@ def get_renderer_info(version: RendererVersion) -> RendererInfo:
         case RendererVersion.RED_BLUE:
             return RendererInfo(
                 gen1.core.red_blue.get_support_spec(),
+                RendererGeneration.GEN1,
+                RendererSeries.CORE,
+            )
+        case RendererVersion.RED_GREEN:
+            return RendererInfo(
+                gen1.core.red_green.get_support_spec(),
                 RendererGeneration.GEN1,
                 RendererSeries.CORE,
             )
