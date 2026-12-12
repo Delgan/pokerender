@@ -22,6 +22,7 @@ from pokerender.catalog import Pokemon, load_catalog
 from pokerender.gen1.core import red_blue, red_green, yellow
 from pokerender.gen2.core import crystal, gold, silver
 from pokerender.gen3.core import emerald, firered_leafgreen, ruby_sapphire
+from pokerender.gen4.core import diamond_pearl, heartgold_soulsilver, platinum
 
 from .png_to_gif import png_to_gif
 
@@ -103,6 +104,41 @@ _SPRITES = {
     "generation-iii/ruby-sapphire/back": (ruby_sapphire, _BACK, _TRUNCATE),
     "generation-iii/ruby-sapphire/back/shiny": (ruby_sapphire, _BACK_SHINY, _TRUNCATE),
     "generation-iii/ruby-sapphire/shiny": (ruby_sapphire, _FRONT_SHINY, _TRUNCATE),
+    # Generation IV
+    "generation-iv/diamond-pearl": (diamond_pearl, _FRONT, _TRUNCATE),
+    "generation-iv/diamond-pearl/back": (diamond_pearl, _BACK, _TRUNCATE),
+    "generation-iv/diamond-pearl/back/shiny": (diamond_pearl, _BACK_SHINY, _TRUNCATE),
+    "generation-iv/diamond-pearl/female": (diamond_pearl, _FRONT, _TRUNCATE),
+    "generation-iv/diamond-pearl/shiny": (diamond_pearl, _FRONT_SHINY, _TRUNCATE),
+    "generation-iv/diamond-pearl/shiny/female": (diamond_pearl, _FRONT_SHINY, _TRUNCATE),
+    "generation-iv/platinum": (platinum, _FRONT, {}),
+    "generation-iv/platinum/back": (platinum, _BACK, {}),
+    "generation-iv/platinum/back/shiny": (platinum, _BACK_SHINY, {}),
+    "generation-iv/platinum/female": (platinum, _FRONT, {}),
+    "generation-iv/platinum/shiny": (platinum, _FRONT_SHINY, {}),
+    "generation-iv/platinum/shiny/female": (platinum, _FRONT_SHINY, {}),
+    "generation-iv/heartgold-soulsilver": (heartgold_soulsilver, _FRONT, _STATIC | _TRUNCATE),
+    "generation-iv/heartgold-soulsilver/back": (heartgold_soulsilver, _BACK, _STATIC | _TRUNCATE),
+    "generation-iv/heartgold-soulsilver/back/shiny": (
+        heartgold_soulsilver,
+        _BACK_SHINY,
+        _STATIC | _TRUNCATE,
+    ),
+    "generation-iv/heartgold-soulsilver/female": (
+        heartgold_soulsilver,
+        _FRONT,
+        _STATIC | _TRUNCATE,
+    ),
+    "generation-iv/heartgold-soulsilver/shiny": (
+        heartgold_soulsilver,
+        _FRONT_SHINY,
+        _STATIC | _TRUNCATE,
+    ),
+    "generation-iv/heartgold-soulsilver/shiny/female": (
+        heartgold_soulsilver,
+        _FRONT_SHINY,
+        _STATIC | _TRUNCATE,
+    ),
 }
 
 _FORM_IDS = {
@@ -112,6 +148,27 @@ _FORM_IDS = {
     ("deoxys", "attack"): 10001,
     ("deoxys", "defense"): 10002,
     ("deoxys", "speed"): 10003,
+    ("giratina", "origin"): 10007,
+    ("rotom", "heat"): 10008,
+    ("rotom", "wash"): 10009,
+    ("rotom", "frost"): 10010,
+    ("rotom", "fan"): 10011,
+    ("rotom", "mow"): 10012,
+    ("shaymin", "sky"): 10006,
+    ("wormadam", "sandy"): 10004,
+    ("wormadam", "trash"): 10005,
+}
+
+# Some Generation IV forms predate PokeAPI form IDs and are named "<dex>-<variant>".
+_VARIANT_SUFFIX_SPECIES = {"arceus", "burmy", "cherrim", "gastrodon", "pichu", "shellos", "unown"}
+
+# Variants duplicating the base form of their species, which is named by dex number alone.
+_DEFAULT_VARIANTS = {
+    "deoxys": "normal",
+    "giratina": "altered",
+    "mothim": "plant",
+    "shaymin": "land",
+    "wormadam": "plant",
 }
 
 
@@ -132,7 +189,7 @@ def _pokemon_filename(pokemon: Pokemon) -> str:
         return str(form_id)
 
     filename = str(pokemon.dex_number)
-    if pokemon.species == "unown" and pokemon.variant is not None:
+    if pokemon.variant is not None and pokemon.species in _VARIANT_SUFFIX_SPECIES:
         filename += f"-{pokemon.variant}"
     return filename
 
@@ -165,17 +222,25 @@ def generate_for_pokeapi(
     pokeruby: Path,
     pokeemerald: Path,
     pokefirered: Path,
+    pokediamond: Path,
+    pokeplatinum: Path,
+    pokeheartgold: Path,
 ) -> None:
-    """Generate supported generation I, II and III species sprites."""
+    """Generate supported generation I, II, III and IV species sprites."""
     catalog = load_catalog().pokemon
-    generations = {"generation-i": 1, "generation-ii": 2, "generation-iii": 3}
+    generations = {
+        "generation-i": 1,
+        "generation-ii": 2,
+        "generation-iii": 3,
+        "generation-iv": 4,
+    }
+    # Default variants duplicate the base form of their species, named by dex number alone.
+    default_variants = {f"{species}-{variant}" for species, variant in _DEFAULT_VARIANTS.items()}
     pokemon_by_generation = {
         generation: tuple(
             pokemon
             for pokemon in catalog
-            if generation in pokemon.generations
-            # Deoxys-normal duplicates the base-form sprite in the PokéAPI layout.
-            and not (pokemon.species == "deoxys" and pokemon.variant == "normal")
+            if generation in pokemon.generations and pokemon.slug not in default_variants
         )
         for generation in generations.values()
     }
@@ -189,6 +254,9 @@ def generate_for_pokeapi(
         "ruby-sapphire": pokeruby,
         "emerald": pokeemerald,
         "firered-leafgreen": pokefirered,
+        "diamond-pearl": pokediamond,
+        "platinum": pokeplatinum,
+        "heartgold-soulsilver": pokeheartgold,
     }
 
     tasks: list[_RenderTask] = []
@@ -196,8 +264,11 @@ def generate_for_pokeapi(
         path = Path(directory)
         generation = generations[path.parts[0]]
         source = sources[path.parts[1]]
+        is_female_directory = "female" in path.parts
         as_gif = "animated" in path.parts
         for pokemon in pokemon_by_generation[generation]:
+            if (pokemon.variant == "female") != is_female_directory:
+                continue
             sprite = PokemonSprite(pokemon, category)
             dest = _destination(destination, path, pokemon)
             task = _RenderTask(module.render, sprite, source, dest, options, as_gif=as_gif)
@@ -269,6 +340,24 @@ def generate_for_pokeapi(
     type=click.Path(exists=True, file_okay=False, path_type=Path),
     help="Local pret/pokefirered checkout.",
 )
+@click.option(
+    "--pokediamond",
+    required=True,
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    help="Local pret/pokediamond checkout.",
+)
+@click.option(
+    "--pokeplatinum",
+    required=True,
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    help="Local pret/pokeplatinum checkout.",
+)
+@click.option(
+    "--pokeheartgold",
+    required=True,
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    help="Local pret/pokeheartgold checkout.",
+)
 def command(
     destination: Path,
     pokered: Path,
@@ -279,8 +368,11 @@ def command(
     pokeruby: Path,
     pokeemerald: Path,
     pokefirered: Path,
+    pokediamond: Path,
+    pokeplatinum: Path,
+    pokeheartgold: Path,
 ) -> None:
-    """Generate supported Gen I, II and III sprites in PokeAPI's layout."""
+    """Generate supported Gen I, II, III and IV sprites in PokeAPI's layout."""
     generate_for_pokeapi(
         destination,
         pokered=pokered,
@@ -291,4 +383,7 @@ def command(
         pokeruby=pokeruby,
         pokeemerald=pokeemerald,
         pokefirered=pokefirered,
+        pokediamond=pokediamond,
+        pokeplatinum=pokeplatinum,
+        pokeheartgold=pokeheartgold,
     )
