@@ -22,14 +22,11 @@ repos:
       - id: ruff-format
 
   # Type checking
-  - repo: local
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.4.0
     hooks:
       - id: ty
-        name: ty
-        entry: uv run --locked --all-packages ty check
-        language: system
-        types: [python]
-        pass_filenames: false
+        args: ['--all-packages', '--locked']
 
   # Spell checking
   - repo: https://github.com/crate-ci/typos
