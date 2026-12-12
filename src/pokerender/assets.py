@@ -18,7 +18,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from enum import StrEnum
 from functools import cache
-from typing import ClassVar, Literal, TypeIs, cast, get_args, get_type_hints
+from typing import ClassVar, Literal, TypeIs, get_args, get_type_hints
 
 from .catalog import CatalogEntry, Item, Pokemon, Trainer
 
@@ -35,7 +35,7 @@ class AssetFamily(StrEnum):
 def _guard_members(guard: Callable[..., object]) -> frozenset[PokemonCategory]:
     """Return the categories listed in a guard's `TypeIs[Literal[...]]` return type."""
     literal = get_args(get_type_hints(guard)["return"])[0]
-    return cast(frozenset[PokemonCategory], frozenset(get_args(literal)))
+    return frozenset(get_args(literal))
 
 
 class PokemonCategory(StrEnum):

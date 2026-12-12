@@ -141,7 +141,7 @@ def _parse_png(path: Path) -> Iterator[PngChunk]:
 
         payload = data[chunk_start:chunk_end]
         crc = struct.unpack_from(">I", data, chunk_end)[0]
-        fields = _fields_for_chunk(chunk_type, payload, color_type)
+        fields: dict[str, object] = _fields_for_chunk(chunk_type, payload, color_type)
         if chunk_type == "IHDR" and len(payload) == 13:
             color_type = payload[9]
         if not fields and chunk_type not in {"IDAT", "fdAT", "fcTL"}:
