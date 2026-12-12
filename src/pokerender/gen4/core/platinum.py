@@ -52,7 +52,7 @@ def _(
     sprite: PokemonSprite,
     pokeplatinum: Path,
     *,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     pokemon = sprite.asset
     pokemon_root = pokeplatinum / "res" / "pokemon"

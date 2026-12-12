@@ -62,7 +62,7 @@ def _(
     sprite: PokemonSprite,
     pokediamond: Path,
     *,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     pokemon = sprite.asset
     graphics_root = pokediamond / "files" / "poketool" / "pokegra"

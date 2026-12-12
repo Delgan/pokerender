@@ -65,7 +65,7 @@ def _(
     pokeheartgold: Path,
     *,
     animated: bool,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
+    rgb555_conversion_method: Rgb555ConversionMethod,
 ) -> RenderedSprite:
     pokemon = sprite.asset
     assert pokemon.dex_number is not None
