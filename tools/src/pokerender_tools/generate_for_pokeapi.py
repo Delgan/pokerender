@@ -30,6 +30,7 @@ _FRONT = PokemonCategory.FRONT_REGULAR
 _BACK = PokemonCategory.BACK_REGULAR
 _FRONT_SHINY = PokemonCategory.FRONT_SHINY
 _BACK_SHINY = PokemonCategory.BACK_SHINY
+_ICON = PokemonCategory.ICON
 
 _OPAQUE = {"added_transparency": False, "added_padding": False}
 _DMG = {"gb_color_mode": GbColorMode.DMG}
@@ -100,6 +101,7 @@ _SPRITES = {
     "generation-iii/firered-leafgreen/back": (firered_leafgreen, _BACK, _TRUNCATE),
     "generation-iii/firered-leafgreen/back/shiny": (firered_leafgreen, _BACK_SHINY, _TRUNCATE),
     "generation-iii/firered-leafgreen/shiny": (firered_leafgreen, _FRONT_SHINY, _TRUNCATE),
+    "generation-iii/icons": (emerald, _ICON, _STATIC | _TRUNCATE),
     "generation-iii/ruby-sapphire": (ruby_sapphire, _FRONT, _TRUNCATE),
     "generation-iii/ruby-sapphire/back": (ruby_sapphire, _BACK, _TRUNCATE),
     "generation-iii/ruby-sapphire/back/shiny": (ruby_sapphire, _BACK_SHINY, _TRUNCATE),
@@ -257,6 +259,7 @@ def generate_for_pokeapi(
         "diamond-pearl": pokediamond,
         "platinum": pokeplatinum,
         "heartgold-soulsilver": pokeheartgold,
+        "icons": pokeemerald,
     }
 
     tasks: list[_RenderTask] = []
@@ -266,12 +269,22 @@ def generate_for_pokeapi(
         source = sources[path.parts[1]]
         is_female_directory = "female" in path.parts
         as_gif = "animated" in path.parts
+
         for pokemon in pokemon_by_generation[generation]:
             if (pokemon.variant == "female") != is_female_directory:
                 continue
+
+            renderer, repo = module, source
+
+            if directory == "generation-iii/icons" and pokemon.slug in {
+                "deoxys-attack",
+                "deoxys-defense",
+            }:
+                renderer, repo = firered_leafgreen, pokefirered
+
             sprite = PokemonSprite(pokemon, category)
             dest = _destination(destination, path, pokemon)
-            task = _RenderTask(module.render, sprite, source, dest, options, as_gif=as_gif)
+            task = _RenderTask(renderer.render, sprite, repo, dest, options, as_gif=as_gif)
             tasks.append(task)
 
     with Progress(
