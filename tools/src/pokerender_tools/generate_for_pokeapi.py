@@ -16,9 +16,10 @@ from rich.progress import (
     TimeRemainingColumn,
 )
 
-from pokerender import RenderedSprite, Rgb555ConversionMethod, SpriteUnavailableError
+from pokerender import GbColorMode, RenderedSprite, Rgb555ConversionMethod, SpriteUnavailableError
 from pokerender.assets import PokemonCategory, PokemonSprite
 from pokerender.catalog import Pokemon, load_catalog
+from pokerender.gen1.core import red_blue, red_green, yellow
 from pokerender.gen2.core import crystal, gold, silver
 from pokerender.gen3.core import emerald, firered_leafgreen, ruby_sapphire
 
@@ -30,12 +31,38 @@ _FRONT_SHINY = PokemonCategory.FRONT_SHINY
 _BACK_SHINY = PokemonCategory.BACK_SHINY
 
 _OPAQUE = {"added_transparency": False, "added_padding": False}
+_DMG = {"gb_color_mode": GbColorMode.DMG}
+_SGB = {"gb_color_mode": GbColorMode.SGB}
+_GBC = {"gb_color_mode": GbColorMode.GBC}
 _STATIC = {"animated": False}
 _ANIMATED = {"animated": True}
 _REPLICATE = {"rgb555_conversion_method": Rgb555ConversionMethod.BIT_REPLICATION}
 _TRUNCATE = {"rgb555_conversion_method": Rgb555ConversionMethod.SCALE_TRUNCATE}
 
 _SPRITES = {
+    # Generation I
+    "generation-i/red-green-japan": (red_green, _FRONT, {}),
+    "generation-i/red-green-japan/back": (red_green, _BACK, {}),
+    "generation-i/red-green-japan/back/gray": (red_green, _BACK, _DMG),
+    "generation-i/red-green-japan/gray": (red_green, _FRONT, _DMG),
+    "generation-i/red-blue": (red_blue, _FRONT, _OPAQUE),
+    "generation-i/red-blue/back": (red_blue, _BACK, _OPAQUE),
+    "generation-i/red-blue/back/gray": (red_blue, _BACK, _OPAQUE | _DMG),
+    "generation-i/red-blue/gray": (red_blue, _FRONT, _OPAQUE | _DMG),
+    "generation-i/red-blue/transparent": (red_blue, _FRONT, {}),
+    "generation-i/red-blue/transparent/back": (red_blue, _BACK, {}),
+    "generation-i/red-blue/transparent/back/gray": (red_blue, _BACK, _DMG),
+    "generation-i/red-blue/transparent/gray": (red_blue, _FRONT, _DMG),
+    "generation-i/yellow": (yellow, _FRONT, _OPAQUE | _SGB),
+    "generation-i/yellow/back": (yellow, _BACK, _OPAQUE | _SGB),
+    "generation-i/yellow/back/gbc": (yellow, _BACK, _OPAQUE | _GBC),
+    "generation-i/yellow/back/gray": (yellow, _BACK, _OPAQUE | _DMG),
+    "generation-i/yellow/gbc": (yellow, _FRONT, _OPAQUE | _GBC),
+    "generation-i/yellow/gray": (yellow, _FRONT, _OPAQUE | _DMG),
+    "generation-i/yellow/transparent": (yellow, _FRONT, _GBC),
+    "generation-i/yellow/transparent/back": (yellow, _BACK, _GBC),
+    "generation-i/yellow/transparent/back/gray": (yellow, _BACK, _DMG),
+    "generation-i/yellow/transparent/gray": (yellow, _FRONT, _DMG),
     # Generation II
     "generation-ii/gold": (gold, _FRONT, _OPAQUE | _REPLICATE),
     "generation-ii/gold/back": (gold, _BACK, _OPAQUE | _REPLICATE),
@@ -130,15 +157,18 @@ def _render_to_file(task: _RenderTask) -> bool:
 def generate_for_pokeapi(
     destination: Path,
     *,
+    pokered: Path,
+    pokegreen: Path,
+    pokeyellow: Path,
     pokegold: Path,
     pokecrystal: Path,
     pokeruby: Path,
     pokeemerald: Path,
     pokefirered: Path,
 ) -> None:
-    """Generate supported generation II and III species sprites."""
+    """Generate supported generation I, II and III species sprites."""
     catalog = load_catalog().pokemon
-    generations = {"generation-ii": 2, "generation-iii": 3}
+    generations = {"generation-i": 1, "generation-ii": 2, "generation-iii": 3}
     pokemon_by_generation = {
         generation: tuple(
             pokemon
@@ -150,6 +180,9 @@ def generate_for_pokeapi(
         for generation in generations.values()
     }
     sources = {
+        "red-green-japan": pokegreen,
+        "red-blue": pokered,
+        "yellow": pokeyellow,
         "gold": pokegold,
         "silver": pokegold,
         "crystal": pokecrystal,
@@ -189,6 +222,24 @@ def generate_for_pokeapi(
 @click.command(name="generate-for-pokeapi")
 @click.argument("destination", type=click.Path(file_okay=False, path_type=Path))
 @click.option(
+    "--pokered",
+    required=True,
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    help="Local pret/pokered checkout (also used for Blue sprites).",
+)
+@click.option(
+    "--pokegreen",
+    required=True,
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    help="Local pret/pokegreen checkout.",
+)
+@click.option(
+    "--pokeyellow",
+    required=True,
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    help="Local pret/pokeyellow checkout.",
+)
+@click.option(
     "--pokegold",
     required=True,
     type=click.Path(exists=True, file_okay=False, path_type=Path),
@@ -220,15 +271,21 @@ def generate_for_pokeapi(
 )
 def command(
     destination: Path,
+    pokered: Path,
+    pokegreen: Path,
+    pokeyellow: Path,
     pokegold: Path,
     pokecrystal: Path,
     pokeruby: Path,
     pokeemerald: Path,
     pokefirered: Path,
 ) -> None:
-    """Generate supported Gen II and III sprites in PokeAPI's layout."""
+    """Generate supported Gen I, II and III sprites in PokeAPI's layout."""
     generate_for_pokeapi(
         destination,
+        pokered=pokered,
+        pokegreen=pokegreen,
+        pokeyellow=pokeyellow,
         pokegold=pokegold,
         pokecrystal=pokecrystal,
         pokeruby=pokeruby,
