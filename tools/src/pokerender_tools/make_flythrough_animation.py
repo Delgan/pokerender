@@ -2,6 +2,7 @@
 
 import base64
 import random
+from bisect import bisect_right
 from io import BytesIO
 from itertools import batched
 from pathlib import Path
@@ -39,6 +40,8 @@ DURATION = 4.0
 STEP = DURATION / PLANE_COUNT
 LOOP_DURATION = DURATION * PASS_COUNT
 START_DELAY = 1.0
+
+KEYFRAME_GAP = 0.001
 
 DEPTH_RATIO = 10.0
 NEAR_DEPTH = 10.0
@@ -99,6 +102,41 @@ def plane_scale(depth: float) -> float:
 def plane_opacity(depth: float) -> float:
     """Return the opacity of a plane at *depth*."""
     return smoothstep(0.0, FADE_IN, depth) * (1.0 - smoothstep(FADE_OUT_START, 1.0, depth))
+
+
+def opacity_at(depth: float) -> float:
+    """Return the linearly interpolated fly-through opacity at *depth*."""
+    if depth <= DEPTH_STOPS[0]:
+        return plane_opacity(DEPTH_STOPS[0])
+
+    if depth >= DEPTH_STOPS[-1]:
+        return plane_opacity(DEPTH_STOPS[-1])
+
+    index = bisect_right(DEPTH_STOPS, depth) - 1
+    lower = DEPTH_STOPS[index]
+    upper = DEPTH_STOPS[index + 1]
+    start = plane_opacity(lower)
+    end = plane_opacity(upper)
+    progress = (depth - lower) / (upper - lower)
+
+    return start + progress * (end - start)
+
+
+def opacity_stops() -> list[tuple[float, float]]:
+    """Return fly-through opacity stops without redundant constant stops."""
+    stops = [(depth, plane_opacity(depth)) for depth in DEPTH_STOPS]
+
+    trimmed = [stops[0]]
+    for index in range(1, len(stops) - 1):
+        depth, alpha = stops[index]
+        previous_alpha = stops[index - 1][1]
+        next_alpha = stops[index + 1][1]
+
+        if abs(alpha - previous_alpha) > 1e-12 or abs(alpha - next_alpha) > 1e-12:
+            trimmed.append((depth, alpha))
+
+    trimmed.append(stops[-1])
+    return trimmed
 
 
 # ---------------------------------------------------------------------------
@@ -214,25 +252,14 @@ def render_plane_quadrants(
 # ---------------------------------------------------------------------------
 
 
-def keyframe_values(scale: float, alpha: float) -> str:
-    """Return the CSS declarations for a plane's scale and opacity."""
-    return f"transform: scale({format_number(scale)}); opacity: {format_number(alpha)};"
-
-
 def plane_delays() -> list[str]:
     """Return the fly-through animation delay for each plane."""
     return [format_seconds(START_DELAY - plane_index * STEP) for plane_index in range(PLANE_COUNT)]
 
 
-def build_fly_keyframes() -> list[str]:
-    """Return the shared 4s fly-through keyframes."""
-    lines = ["    @keyframes fly-through {"]
-    for depth in DEPTH_STOPS:
-        percent = format_number(depth * 100)
-        values = keyframe_values(plane_scale(depth), plane_opacity(depth))
-        lines.append(f"      {percent}% {{ {values} }}")
-    lines.append("    }")
-    return lines
+def gate_plane_count(gate: str) -> int:
+    """Return the plane count for a gate, omitting the never-visible copy-B of the last plane."""
+    return PLANE_COUNT if gate == "a" else PLANE_COUNT - 1
 
 
 def build_visibility_keyframes() -> list[str]:
@@ -253,34 +280,108 @@ def build_visibility_keyframes() -> list[str]:
     return lines
 
 
-def build_move_keyframes() -> list[str]:
-    """Return the 16s quadrant-translate keyframes for each base quadrant."""
+def build_transform_keyframes() -> list[str]:
+    """Return the 16s fly-through and pass-layout transform keyframes."""
     lines = []
+
     for quadrant in range(QUADRANTS_PER_PLANE):
         base_x, base_y = QUADRANT_POSITIONS[quadrant]
-        lines.append(f"    @keyframes quadrant-move-{quadrant} {{")
+        lines.append(f"    @keyframes fly-t-q{quadrant} {{")
 
         for pass_index, order in enumerate(PASS_QUADRANTS):
             x, y = QUADRANT_POSITIONS[order.index(quadrant)]
-            dx = x - base_x
-            dy = y - base_y
-            stop = (
-                "0%, 100%"
-                if pass_index == 0
-                else (f"{format_number(pass_index * 100 / PASS_COUNT)}%")
-            )
-            lines.append(
-                f"      {stop} {{ transform: translate({format_number(dx)}px, "
-                f"{format_number(dy)}px); }}"
-            )
+            dx = format_number(x - base_x)
+            dy = format_number(y - base_y)
+            start_percent = format_number(pass_index * 100 / PASS_COUNT)
+            start_scale = format_number(plane_scale(DEPTH_STOPS[0]))
+
+            transform = f"transform: scale({start_scale}) translate({dx}px, {dy}px);"
+            lines.append(f"      {start_percent}% {{ {transform} }}")
+
+            for depth in DEPTH_STOPS[1:-1]:
+                percent = format_number((pass_index + depth) * 100 / PASS_COUNT)
+                scale = format_number(plane_scale(depth))
+                transform = f"transform: scale({scale}) translate({dx}px, {dy}px);"
+                lines.append(f"      {percent}% {{ {transform} }}")
+
+            # End each pass just before the next pass starts. Opacity is 0
+            # from the separate opacity animation at this point, hiding the
+            # scale reset from 10 back to 1. The last pass ends at 100%.
+            if pass_index < PASS_COUNT - 1:
+                end_percent = format_number((pass_index + 1) * 100 / PASS_COUNT - KEYFRAME_GAP)
+            else:
+                end_percent = "100"
+
+            end_scale = format_number(plane_scale(DEPTH_STOPS[-1]))
+            transform = f"transform: scale({end_scale}) translate({dx}px, {dy}px);"
+            lines.append(f"      {end_percent}% {{ {transform} }}")
 
         lines.append("    }")
 
     return lines
 
 
+def build_opacity_keyframes() -> list[str]:
+    """Return the 4s fly-through and A/B gate opacity keyframes."""
+    lines = []
+
+    # Drop 0%/100% stops: missing keyframes fall back to the base `.tile` opacity of 0.
+    _, *stops, _ = opacity_stops()
+
+    for gate in ("a", "b"):
+        for plane_index in range(gate_plane_count(gate)):
+            cut_depth = (plane_index + 1) / PLANE_COUNT
+            cut_percent = cut_depth * 100
+
+            # Small offset separating discontinuous keyframes (CSS requires distinct offsets).
+            after_depth = cut_depth + KEYFRAME_GAP / 100
+            after_percent = cut_percent + KEYFRAME_GAP
+
+            lines.append(f"    @keyframes op-{gate}{plane_index} {{")
+
+            if gate == "a":  # Copy-A: fly fade while visible before the cut, then 0.
+                for depth, alpha in stops:
+                    if depth < cut_depth:
+                        percent = format_number(depth * 100)
+                        lines.append(f"      {percent}% {{ opacity: {format_number(alpha)}; }}")
+
+                if cut_depth < 1.0:
+                    alpha = format_number(opacity_at(cut_depth))
+                    step = f"opacity: {alpha};  animation-timing-function: step-end;"
+                    lines.append(f"      {format_number(cut_percent)}% {{ {step} }}")
+                    lines.append(f"      {format_number(after_percent)}% {{ opacity: 0; }}")
+            else:  # Copy-B: 0 while hidden before the cut, then fly fade.
+                alpha = format_number(opacity_at(after_depth))
+                values = "opacity: 0; animation-timing-function: step-end;"
+                lines.append(f"      {format_number(cut_percent)}% {{ {values} }}")
+                lines.append(f"      {format_number(after_percent)}% {{ opacity: {alpha}; }}")
+
+                for depth, alpha in stops:
+                    if depth > cut_depth:
+                        percent = format_number(depth * 100)
+                        lines.append(f"      {percent}% {{ opacity: {format_number(alpha)}; }}")
+
+            lines.append("    }")
+
+    return lines
+
+
+def build_selector_rules() -> list[str]:
+    """Return the explicit rule for each quadrant, gate, and plane."""
+    lines = []
+
+    for quadrant in range(QUADRANTS_PER_PLANE):
+        for gate in ("a", "b"):
+            for plane_index in range(gate_plane_count(gate)):
+                selector = f".move-{quadrant}.gate-{gate}.plane-{plane_index}"
+                animation_name = f"fly-t-q{quadrant}, op-{gate}{plane_index}"
+                lines.append(f"    {selector} {{ animation-name: {animation_name}; }}")
+
+    return lines
+
+
 def build_style() -> str:
-    """Build the CSS animating the quadrant images and plane tiles."""
+    """Build the CSS animating the quadrant <use> elements and A/B gates."""
     lines = [
         "    image {",
         "      image-rendering: pixelated;",
@@ -288,52 +389,26 @@ def build_style() -> str:
         "",
         "    .tile {",
         f"      transform-origin: {HALF_WIDTH}px {HALF_HEIGHT}px;",
-        f"      animation-duration: {format_seconds(DURATION)}, {format_seconds(DURATION)};",
-        "      animation-timing-function: linear, step-end;",
+        f"      animation-duration: {format_seconds(LOOP_DURATION)}, {format_seconds(DURATION)};",
+        "      animation-timing-function: linear, linear;",
         "      animation-iteration-count: infinite;",
         "      opacity: 0;",
-        "      visibility: hidden;",
-        "    }",
-        "",
-        "    .quadrant {",
-        f"      animation-duration: {format_seconds(LOOP_DURATION)};",
-        "      animation-timing-function: step-end;",
-        "      animation-iteration-count: infinite;",
         "    }",
         "",
     ]
 
-    lines.extend(
-        f"    .move-{quadrant} {{ animation-name: quadrant-move-{quadrant}; }}"
-        for quadrant in range(QUADRANTS_PER_PLANE)
-    )
-
-    lines.append("")
     delays = plane_delays()
     for plane_index, flight_delay in enumerate(delays):
         lines.append(f"    .plane-{plane_index} {{ animation-delay: {flight_delay}; }}")
 
     lines.append("")
-    for plane_index, flight_delay in enumerate(delays):
-        lines.append(
-            f"    .gate-a.plane-{plane_index} {{ animation-name: fly-through, "
-            f"visibility-{plane_index + 1}; "
-            f"animation-delay: {flight_delay}, {flight_delay}; }}"
-        )
-        lines.append(
-            f"    .gate-b.plane-{plane_index} {{ animation-name: fly-through, "
-            f"visibility-{PLANE_COUNT - plane_index - 1}; "
-            f"animation-delay: {flight_delay}, {format_seconds(STEP)}; }}"
-        )
+    lines.extend(build_selector_rules())
 
     lines.append("")
-    lines.extend(build_fly_keyframes())
+    lines.extend(build_transform_keyframes())
 
     lines.append("")
-    lines.extend(build_visibility_keyframes())
-
-    lines.append("")
-    lines.extend(build_move_keyframes())
+    lines.extend(build_opacity_keyframes())
 
     return "\n".join(lines)
 
@@ -354,22 +429,19 @@ def build_svg(quadrant_uris: list[str], style: str, seed: int) -> str:
     for plane_index in range(PLANE_COUNT):
         base = plane_index * QUADRANTS_PER_PLANE
         for quadrant, (x, y) in enumerate(QUADRANT_POSITIONS):
-            defs.append(
-                f'    <image id="quad-{plane_index}-{quadrant}" '
-                f'class="quadrant move-{quadrant} plane-{plane_index}" '
-                f'href="{quadrant_uris[base + quadrant]}" '
-                f'x="{format_number(x)}" y="{format_number(y)}" '
-                f'width="{width}" height="{height}" />'
-            )
+            image_id = f'id="quad-{plane_index}-{quadrant}"'
+            href = f'href="{quadrant_uris[base + quadrant]}"'
+            position = f'x="{format_number(x)}" y="{format_number(y)}"'
+            size = f'width="{width}" height="{height}"'
+            defs.append(f"    <image {image_id} {href} {position} {size} />")
 
     uses = []
-    for gate in ("gate-a", "gate-b"):
-        for plane_index in range(PLANE_COUNT):
-            uses.extend(
-                f'  <use class="tile {gate} plane-{plane_index}" '
-                f'href="#quad-{plane_index}-{quadrant}" />'
-                for quadrant in range(QUADRANTS_PER_PLANE)
-            )
+    for gate in ("a", "b"):
+        for plane_index in range(gate_plane_count(gate)):
+            for quadrant in range(QUADRANTS_PER_PLANE):
+                class_name = f"tile gate-{gate} plane-{plane_index} move-{quadrant}"
+                href_uri = f"#quad-{plane_index}-{quadrant}"
+                uses.append(f'  <use class="{class_name}" href="{href_uri}" />')
 
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" data-seed="{seed}" '
