@@ -1,6 +1,7 @@
 """Flythrough animation generation utility."""
 
 import base64
+import hashlib
 import random
 from bisect import bisect_right
 from io import BytesIO
@@ -35,6 +36,11 @@ QUADRANT_WIDTH = QUADRANT_HEIGHT * HALF_WIDTH // HALF_HEIGHT
 PLANE_WIDTH = QUADRANT_WIDTH * 2
 PLANE_HEIGHT = QUADRANT_HEIGHT * 2
 SMALL_SPRITE_MAX_SIDE = 38
+
+FRONT_BACK_WEIGHT = 2.0
+BACK_WEIGHT = 0.2
+SHINY_WEIGHT = 0.2
+FOLLOWER_NORTH_WEIGHT = 0.0
 
 DURATION = 4.0
 STEP = DURATION / PLANE_COUNT
@@ -152,9 +158,65 @@ def encode_webp(image: Image.Image) -> str:
     return f"data:image/webp;base64,{data}"
 
 
-def sample_sprites(paths: list[Path], count: int, rng: random.Random) -> list[Path]:
-    """Return *count* distinct sprites sampled deterministically from *paths*."""
-    return rng.sample(paths, count)
+def unique_sprite_paths(paths: list[Path]) -> list[Path]:
+    """Return one path per visually distinct sprite image."""
+    unique = []
+    seen = set()
+
+    for path in paths:
+        with Image.open(path) as source:
+            image = source.convert("RGBA")
+        alpha = image.getchannel("A")
+        transparent = alpha.point(lambda value: 255 if value == 0 else 0)
+        image = Image.composite(
+            Image.new("RGBA", image.size, (0, 0, 0, 0)),
+            image,
+            transparent,
+        )
+        key = (image.size, hashlib.sha256(image.tobytes()).digest())
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(path)
+
+    return unique
+
+
+def sprite_weight(path: Path) -> float:
+    """Return the weighted-selection weight of one sprite path."""
+    category = path.parent.name
+    weight = 1.0
+    if "front" in category or "back" in category:
+        weight *= FRONT_BACK_WEIGHT
+        if "back" in category:
+            weight *= BACK_WEIGHT
+        if "shiny" in category:
+            weight *= SHINY_WEIGHT
+    if "follower-north" in category:
+        weight *= FOLLOWER_NORTH_WEIGHT
+    return weight
+
+
+def weighted_sample(
+    paths: list[Path],
+    count: int,
+    rng: random.Random,
+) -> list[Path]:
+    """Return *count* distinct paths using weighted random keys."""
+    keyed = []
+
+    for path in paths:
+        weight = sprite_weight(path)
+        if weight == 0:
+            continue
+        key = rng.random() ** (1.0 / weight)
+        keyed.append((key, path))
+
+    keyed.sort(key=lambda item: item[0], reverse=True)
+    picked = [path for _, path in keyed[:count]]
+    rng.shuffle(picked)
+
+    return picked
 
 
 def split_sprites(sprites: list[Path]) -> list[list[Path]]:
@@ -467,6 +529,7 @@ def make_flythrough_animation(
 ) -> None:
     """Generate the flythrough SVG from PNG sprites in *input_path*."""
     sprite_paths = sorted(input_path.rglob("*.png"))
+    sprite_paths = unique_sprite_paths(sprite_paths)
     assert len(sprite_paths) >= TOTAL_SPRITES
 
     if seed is None:
@@ -474,7 +537,7 @@ def make_flythrough_animation(
 
     rng = random.Random(seed)
 
-    sprites = sample_sprites(sprite_paths, TOTAL_SPRITES, rng)
+    sprites = weighted_sample(sprite_paths, TOTAL_SPRITES, rng)
     plane_batches = split_sprites(sprites)
 
     quadrants = []
