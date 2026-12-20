@@ -1,11 +1,9 @@
 [project]
 name = "pokerender-tools"
 version = "0.1.0"
-description = "Add your description here"
+description = "Various utilities intended to help developing PokéRender"
 readme = "README.md"
-authors = [
-    { name = "Delgan", email = "delgan.py@gmail.com" }
-]
+authors = [{ name = "Delgan", email = "delgan.py@gmail.com" }]
 requires-python = ">=3.13"
 dependencies = [
     "click>=8.5.0",

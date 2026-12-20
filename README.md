@@ -2,11 +2,11 @@
 
 # PokéRender
 
-[![Version](https://img.shields.io/badge/Version-0.1.0-green)](https://pypi.org/project/pokerender/) [![Python](https://img.shields.io/badge/Python-3.13%2B-blue)](https://pypi.org/project/pokerender/) [![License](https://img.shields.io/badge/License-MIT-8A2BE2)](https://github.com/Delgan/pokerender/blob/main/LICENSE)
+[![Version](https://img.shields.io/badge/Version-1.0.0-green)](https://pypi.org/project/pokerender/) [![Python](https://img.shields.io/badge/Python-3.13%2B-blue)](https://pypi.org/project/pokerender/) [![License](https://img.shields.io/badge/License-MIT-8A2BE2)](https://github.com/Delgan/pokerender/blob/main/LICENSE)
 
 *Faithful rendering of every Pokémon sprite*
 
-<img src="flythrough.svg" alt="Showcase" width="800" height="200">
+<img src="https://raw.githubusercontent.com/Delgan/pokerender/1.0.0/flythrough.svg" alt="Showcase" width="800" height="200">
 
 </div>
 
