@@ -28,6 +28,7 @@ def render_pokemon(
     source: Path,
     *,
     mask_set: str,
+    palette_nth: int,
     rgb555_conversion_method: Rgb555ConversionMethod,
     added_transparency: bool,
     added_padding: bool,
@@ -49,7 +50,10 @@ def render_pokemon(
     image = read_grayscale_image(source_path, bits=2)
     image = convert_grayscale_to_indexed(image, mapping=[3, 2, 1, 0])
 
-    palette = _read_pokemon_palette(source, pokemon.species, rgb555_conversion_method)
+    # Note that within each version pair, the two games actually have distinct SGB palettes.
+    # However, Red and Blue monster palettes happen to match, thus there is no visible difference.
+    # On the ohe other hand, Red and Green define a different white shade. We use Green by default.
+    palette = _read_pokemon_palette(source, pokemon.species, rgb555_conversion_method, palette_nth)
 
     if added_transparency:
         white = rgb555_white_to_rgb888(rgb555_conversion_method)
@@ -93,6 +97,7 @@ def render_trainer(
     source: Path,
     *,
     mask_set: str,
+    palette_nth: int,
     rgb555_conversion_method: Rgb555ConversionMethod,
     added_transparency: bool,
     gb_color_mode: GbColorMode,
@@ -130,7 +135,9 @@ def render_trainer(
 
     # Trainers use entry zero of MonsterPalettes in the battle palette lookup.
     palette_path = source / "data" / "sgb" / "sgb_palettes.asm"
-    palette = read_rgb555_super_palette(palette_path, "PAL_MEWMON", rgb555_conversion_method)
+    palette = read_rgb555_super_palette(
+        palette_path, "PAL_MEWMON", rgb555_conversion_method, nth=palette_nth
+    )
 
     if added_transparency:
         white = rgb555_white_to_rgb888(rgb555_conversion_method)
@@ -161,7 +168,10 @@ def render_trainer(
 
 
 def _read_pokemon_palette(
-    source: Path, species: str, rgb555_conversion_method: Rgb555ConversionMethod
+    source: Path,
+    species: str,
+    rgb555_conversion_method: Rgb555ConversionMethod,
+    palette_nth: int,
 ) -> ImagePalette:
     species_key = species.replace("-", "_").upper()
     palette_source = source / "data" / "pokemon" / "palettes.asm"
@@ -170,4 +180,4 @@ def _read_pokemon_palette(
     assert match
     group = match.group(1)
     palette_path = source / "data" / "sgb" / "sgb_palettes.asm"
-    return read_rgb555_super_palette(palette_path, group, rgb555_conversion_method)
+    return read_rgb555_super_palette(palette_path, group, rgb555_conversion_method, nth=palette_nth)

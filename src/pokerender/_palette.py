@@ -63,18 +63,24 @@ def read_rgb555_2color_palette(pal: Traversable, method: Rgb555ConversionMethod)
 
 
 def read_rgb555_asm_palette(
-    pal: Traversable, table: str, name: str, method: Rgb555ConversionMethod
+    pal: Traversable,
+    table: str,
+    name: str,
+    method: Rgb555ConversionMethod,
+    *,
+    nth: int = 1,
 ) -> ImagePalette:
     """Read a RGB555 named palette from an assembly table and expand it to RGB888."""
     pattern = rf"^{re.escape(table)}::?[ \t]*\n(.*?)(?=^[A-Za-z_]\w*:|\Z)"
     match = re.search(pattern, pal.read_text(), re.M | re.S)
     assert match
     palette_lines = (line.partition(";") for line in match.group(1).splitlines())
-    instruction = next(
+    matches = [
         instruction
         for instruction, separator, comment in palette_lines
         if separator and instruction.lstrip().startswith("RGB ") and comment.strip() == name
-    )
+    ]
+    instruction = matches[nth - 1]
     values = map(int, instruction.strip().removeprefix("RGB ").split(","))
     rgb555_colors = batched(values, n=3, strict=True)
     rgb888_colors = (rgb555_to_rgb888((r, g, b), method) for r, g, b in rgb555_colors)
@@ -82,10 +88,14 @@ def read_rgb555_asm_palette(
 
 
 def read_rgb555_super_palette(
-    pal: Traversable, name: str, method: Rgb555ConversionMethod
+    pal: Traversable,
+    name: str,
+    method: Rgb555ConversionMethod,
+    *,
+    nth: int = 1,
 ) -> ImagePalette:
     """Read a RGB555 SGB palette from an assembly table and expand it to RGB888."""
-    return read_rgb555_asm_palette(pal, "SuperPalettes", name, method)
+    return read_rgb555_asm_palette(pal, "SuperPalettes", name, method, nth=nth)
 
 
 def read_rgb555_cgb_palette(
