@@ -50,6 +50,7 @@ class CliContext:
     added_padding: bool
     fixed_palette: bool
     fail_on_partial: bool
+    workers: int | None
 
 
 _pass_cli_context = click.make_pass_decorator(CliContext)
@@ -85,6 +86,7 @@ def _run_planner(
     added_padding: bool = True,
     fixed_palette: bool = False,
     fail_on_source_error: bool = False,
+    workers: int | None = None,
 ) -> None:
     """Plan, filter, and run tasks, converting planning errors for the CLI."""
     try:
@@ -109,6 +111,7 @@ def _run_planner(
             added_transparency=added_transparency,
             added_padding=added_padding,
             fixed_palette=fixed_palette,
+            workers=workers,
         )
 
     if source_errors:
@@ -191,6 +194,7 @@ def _category_command(
             added_padding=state.added_padding,
             fixed_palette=state.fixed_palette,
             fail_on_source_error=True,
+            workers=state.workers,
         )
 
     return category_command
@@ -226,6 +230,7 @@ def _family_command(version: RendererVersion, family: AssetFamily) -> click.Grou
                 added_padding=state.added_padding,
                 fixed_palette=state.fixed_palette,
                 fail_on_source_error=True,
+                workers=state.workers,
             )
 
     for category in supported_categories(version, family):
@@ -262,6 +267,7 @@ def _version_command(version: RendererVersion) -> click.Group:
                 added_padding=state.added_padding,
                 fixed_palette=state.fixed_palette,
                 fail_on_source_error=True,
+                workers=state.workers,
             )
 
     for family in supported_families(version):
@@ -299,6 +305,7 @@ def _series_command(generation: RendererGeneration, series: RendererSeries) -> c
                 added_padding=state.added_padding,
                 fixed_palette=state.fixed_palette,
                 fail_on_source_error=state.fail_on_partial,
+                workers=state.workers,
             )
 
     for version in supported_versions(generation, series):
@@ -335,6 +342,7 @@ def _generation_command(generation: RendererGeneration) -> click.Group:
                 added_padding=state.added_padding,
                 fixed_palette=state.fixed_palette,
                 fail_on_source_error=state.fail_on_partial,
+                workers=state.workers,
             )
 
     for series in supported_series(generation):
@@ -515,6 +523,13 @@ def _main_command() -> click.Group:
         show_envvar=True,
     )
     @click.option(
+        "--workers",
+        type=click.IntRange(min=1),
+        metavar="N",
+        default=None,
+        help="Render sprites using N worker processes. Defaults to rendering in the main thread.",
+    )
+    @click.option(
         "--fail-on-partial",
         is_flag=True,
         help=(
@@ -559,6 +574,7 @@ def _main_command() -> click.Group:
         added_padding: bool,
         fixed_palette: bool,
         fail_on_partial: bool,
+        workers: int | None,
         show_tree_action: bool,
         show_catalog_action: bool,
         prefetch_sources_action: bool,
@@ -600,6 +616,7 @@ def _main_command() -> click.Group:
             added_padding=added_padding,
             fixed_palette=fixed_palette,
             fail_on_partial=fail_on_partial,
+            workers=workers,
         )
         if ctx.invoked_subcommand is None:
             planner = plan_all_sprites(
@@ -619,6 +636,7 @@ def _main_command() -> click.Group:
                 added_padding=ctx.obj.added_padding,
                 fixed_palette=ctx.obj.fixed_palette,
                 fail_on_source_error=ctx.obj.fail_on_partial,
+                workers=ctx.obj.workers,
             )
 
     for generation in supported_generations():

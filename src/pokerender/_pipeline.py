@@ -1,6 +1,8 @@
-"""Sequential execution of sprite tasks."""
+"""Execution of sprite tasks, either sequentially or in a worker pool."""
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
+from functools import partial
+from multiprocessing import Pool
 from pathlib import Path
 from typing import assert_never
 
@@ -253,8 +255,9 @@ def run(
     added_transparency: bool = True,
     added_padding: bool = True,
     fixed_palette: bool = False,
+    workers: int | None = None,
 ) -> list[SourceResolutionError]:
-    """Resolve sources before executing available tasks sequentially."""
+    """Resolve sources before executing available tasks in the main thread or a worker pool."""
     task_list = list(tasks)
 
     if not task_list:
@@ -309,19 +312,29 @@ def run(
         "Rendering and saving sprite images", total=len(render_tasks), kind="render", status=""
     )
 
-    for task in render_tasks:
+    render_one = partial(
+        _render_one,
+        sources=source_paths,
+        gb_color_mode=gb_color_mode,
+        rgb555_conversion_method=rgb555_conversion_method,
+        region=region,
+        animated=animated,
+        added_transparency=added_transparency,
+        added_padding=added_padding,
+        fixed_palette=fixed_palette,
+    )
+
+    def _render_sprites() -> Iterator[RenderedSprite]:
+        if workers is None:
+            yield from map(render_one, render_tasks)
+        else:
+            with Pool(processes=workers) as pool:
+                yield from pool.imap(render_one, render_tasks, chunksize=1)
+
+    sprites = _render_sprites()
+
+    for task, result in zip(render_tasks, sprites, strict=True):
         destination = _destination(task, output, strip_components, output_as_file)
-        result = _render_one(
-            task,
-            source_paths,
-            gb_color_mode,
-            rgb555_conversion_method,
-            region,
-            animated,
-            added_transparency,
-            added_padding,
-            fixed_palette,
-        )
         destination.parent.mkdir(parents=True, exist_ok=True)
         result.save_to(destination)
         progress.advance(render_task)
