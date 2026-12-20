@@ -6,6 +6,8 @@
 
 *Faithful rendering of every Pokémon sprite*
 
+<img src="flythrough.svg" alt="Showcase" width="800" height="200">
+
 </div>
 
 
