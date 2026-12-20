@@ -51,7 +51,7 @@ def require_supported[S: Sprite, **P, R](
 
     def decorator(render: SupportedRenderer[S, P, R]) -> SupportedRenderer[Sprite, P, R]:
         support_spec = get_support_spec()
-        *_, gen, version = render.__module__.split(".")[-2:]
+        _, gen, _, version = render.__module__.split(".")
         version = version.replace("_", "-")
 
         @wraps(render)
