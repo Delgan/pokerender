@@ -33,8 +33,8 @@ def get_support_spec() -> SupportSpec[PokemonSprite | TrainerSprite]:
 def render(
     sprite: PokemonSprite | TrainerSprite,
     pokegreen: Path,
-    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     *,
+    rgb555_conversion_method: Rgb555ConversionMethod = Rgb555ConversionMethod.SCALE_ROUND,
     added_transparency: bool = True,
     added_padding: bool = True,
     gb_color_mode: GbColorMode = GbColorMode.AUTO,
@@ -47,8 +47,8 @@ def render(
 def _(
     sprite: PokemonSprite,
     pokegreen: Path,
-    rgb555_conversion_method: Rgb555ConversionMethod,
     *,
+    rgb555_conversion_method: Rgb555ConversionMethod,
     added_transparency: bool,
     added_padding: bool,
     gb_color_mode: GbColorMode,
@@ -68,8 +68,8 @@ def _(
 def _(
     sprite: TrainerSprite,
     pokegreen: Path,
-    rgb555_conversion_method: Rgb555ConversionMethod,
     *,
+    rgb555_conversion_method: Rgb555ConversionMethod,
     added_transparency: bool,
     gb_color_mode: GbColorMode,
 ) -> RenderedSprite:
