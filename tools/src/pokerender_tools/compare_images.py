@@ -56,8 +56,8 @@ def _shared_folder_files(first: Path, second: Path) -> tuple[dict[Path, Path], d
     )
 
 
-def _low_bit_grayscale_transparency(image: Image.Image) -> int | None:
-    """Return the 8-bit transparency key Pillow fails to scale for low-bit grayscale ONGs."""
+def low_bit_grayscale_transparency(image: Image.Image) -> int | None:
+    """Return the 8-bit transparency key Pillow fails to scale for low-bit grayscale PNGs."""
     transparency = image.info.get("transparency")
     if image.format != "PNG" or image.mode != "L" or not isinstance(transparency, int):
         return None
@@ -73,7 +73,7 @@ def _low_bit_grayscale_transparency(image: Image.Image) -> int | None:
 
 def _visible_rgba(image: Image.Image) -> bytes:
     """Return RGBA pixels with RGB data normalized for transparent pixels."""
-    transparent_gray = _low_bit_grayscale_transparency(image)
+    transparent_gray = low_bit_grayscale_transparency(image)
     rgba = image.convert("RGBA")
     try:
         data = bytearray(rgba.tobytes())

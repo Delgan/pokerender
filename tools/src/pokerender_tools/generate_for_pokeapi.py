@@ -2,10 +2,12 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
 import click
+from PIL import Image
 from rich.progress import (
     BarColumn,
     MofNCompleteColumn,
@@ -24,6 +26,7 @@ from pokerender.gen2.core import crystal, gold, silver
 from pokerender.gen3.core import emerald, firered_leafgreen, ruby_sapphire
 from pokerender.gen4.core import diamond_pearl, heartgold_soulsilver, platinum
 
+from .compare_images import low_bit_grayscale_transparency
 from .png_to_gif import png_to_gif
 
 _FRONT = PokemonCategory.FRONT_REGULAR
@@ -201,16 +204,41 @@ def _destination(output: Path, path: Path, pokemon: Pokemon) -> Path:
     return output / "pokemon" / "versions" / path / f"{_pokemon_filename(pokemon)}.png"
 
 
-def _render_to_file(task: _RenderTask) -> bool:
-    """Render one sprite, returning False when the renderer does not provide it."""
+def _convert_transparent_grayscale(sprite: RenderedSprite) -> RenderedSprite:
+    """Convert grayscale images with tRNS transparency to grayscale with alpha."""
+    image = Image.open(BytesIO(sprite.data))
+    if image.mode != "L" or "transparency" not in image.info:
+        return sprite
+    if getattr(image, "n_frames", 1) > 1:
+        raise ValueError("animated grayscale PNGs are not supported")
+
+    transparency = low_bit_grayscale_transparency(image)
+    if transparency is not None:
+        image.info["transparency"] = transparency
+    la = image.convert("LA")
+
+    output = BytesIO()
+    la.save(output, format="PNG", compress_level=9)
+    return RenderedSprite(output.getvalue())
+
+
+def _render_to_file(task: _RenderTask) -> None:
+    """Render one sprite and apply its PokeAPI-specific output transformations."""
     try:
         rendered = task.renderer(task.sprite, task.source, **task.options)
     except SpriteUnavailableError:
-        return False
+        return
+
+    # Grayscale + tRNS may confuse some decoders: https://code.ffmpeg.org/FFmpeg/FFmpeg/issues/27091
+    rendered = _convert_transparent_grayscale(rendered)
 
     task.destination.parent.mkdir(parents=True, exist_ok=True)
     rendered.save_to(task.destination)
-    return True
+
+    if task.as_gif:
+        # Remove an old GIF because png_to_gif rejects existing destinations.
+        task.destination.with_suffix(".gif").unlink(missing_ok=True)
+        png_to_gif((task.destination,), yes=True)
 
 
 def generate_for_pokeapi(
@@ -296,11 +324,7 @@ def generate_for_pokeapi(
         TimeRemainingColumn(),
     ) as progress:
         for task in progress.track(tasks, description="Generating sprites"):
-            rendered = _render_to_file(task)
-            if task.as_gif and rendered:
-                # Remove an old GIF because png_to_gif rejects existing destinations.
-                task.destination.with_suffix(".gif").unlink(missing_ok=True)
-                png_to_gif((task.destination,), yes=True)
+            _render_to_file(task)
 
 
 @click.command(name="generate-for-pokeapi")
