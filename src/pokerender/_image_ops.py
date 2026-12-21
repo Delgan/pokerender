@@ -129,8 +129,11 @@ def convert_indexed_to_grayscale_transparency(image: Image, *, mapping: Sequence
     lut = [0] * 256
     for grayscale, index in zip(scaled_values, mapping, strict=True):
         lut[index] = grayscale
-    lut[transparency_index] = 255 // (num_levels**2 - 1)
+    lut[transparency_index] = 255 - 255 // (num_levels**2 - 1)
     result = image.point(lut, mode="L")
+    # We use the unused sample just below white, because it matches all image backgrounds so far.
+    # This could become a parameter, though.
+    near_white = num_levels**2 - 2
     # tRNS stores the raw N-bit sample, while L-mode pixels use 8-bit-expanded values.
-    result.info["transparency"] = 1
+    result.info["transparency"] = near_white
     return result

@@ -22,7 +22,8 @@ def encode_grayscale_l2(image: Image, *, bits: int) -> bytes:
     assert image.mode == "L"
     scale = 255 // ((1 << bits) - 1)
     assert all(value % scale == 0 for value in image.tobytes())
-    assert image.info.get("transparency", 1) == 1
+    expected_transparency = (1 << bits) - 2  # Near white.
+    assert image.info.get("transparency", expected_transparency) == expected_transparency
     output = BytesIO()
     pnginfo = _sbit(2) if bits > 2 else None
     image.save(output, format="PNG", bits=bits, pnginfo=pnginfo, compress_level=9)
@@ -62,9 +63,10 @@ def encode_animated_grayscale_l2(
     assert all(frame.mode == "L" for frame in frames)
     scale = 255 // ((1 << bits) - 1)
     assert all(all(value % scale == 0 for value in frame.tobytes()) for frame in frames)
-    assert all(frame.info.get("transparency", 1) == 1 for frame in frames)
+    expected = (1 << bits) - 2  # Near white.
+    assert all(frame.info.get("transparency", expected) == expected for frame in frames)
     assert default_image is None or all(value % scale == 0 for value in default_image.tobytes())
-    assert default_image is None or default_image.info.get("transparency", 1) == 1
+    assert default_image is None or default_image.info.get("transparency", expected) == expected
     pnginfo = _sbit(2) if bits > 2 else None
     return _encode_animated_png(frames, durations, default_image, bits=bits, pnginfo=pnginfo)
 
